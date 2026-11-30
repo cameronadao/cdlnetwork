@@ -44,6 +44,18 @@ window.CDL_PROMOTION_PRICING = Object.freeze({
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+    // Add the OnTourWithCam page to the shared navigation on every site page.
+    const primaryNav = document.querySelector(".nav-menu");
+    if (primaryNav && !primaryNav.querySelector('[data-ontourwithcam-link]')) {
+        const onTourLink = document.createElement("a");
+        onTourLink.href = "/ontourwithcam.html";
+        onTourLink.className = "nav-link";
+        onTourLink.textContent = "OnTourWithCam";
+        onTourLink.dataset.ontourwithcamLink = "";
+        const navCta = primaryNav.querySelector(".nav-cta");
+        if (navCta) primaryNav.insertBefore(onTourLink, navCta);
+        else primaryNav.append(onTourLink);
+    }
 
     // Keep marketplace links available in the shared footer on every page.
     const footerMain = document.querySelector(".footer-main");

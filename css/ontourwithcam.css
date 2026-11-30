@@ -1,0 +1,39 @@
+/* OnTourWithCam landing page */
+.ontour-page{background:#080808;color:#f7f5f1}
+.ontour-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 46%,rgba(197,90,71,.18),transparent 38%),#080808;padding:clamp(4.5rem,10vw,9rem) 0}
+.ontour-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(2rem,7vw,7rem);min-height:470px}
+.ontour-kicker{display:flex;align-items:center;gap:.7rem;color:#c7c3be;font-size:.76rem;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+.ontour-kicker-line{display:inline-block;width:28px;height:1px;background:#d87560}
+.ontour-copy h1{max-width:760px;margin:1.2rem 0 1.35rem;font-family:var(--font-heading);font-size:clamp(3.1rem,7.5vw,6.7rem);font-weight:700;letter-spacing:-.075em;line-height:.98}
+.ontour-lead{max-width:540px;color:#b7b4b0;font-size:clamp(1.05rem,1.7vw,1.28rem);line-height:1.75}
+.ontour-primary{display:inline-flex;align-items:center;gap:1rem;margin-top:2rem;padding:1rem 1.35rem;background:#f3eee7;color:#111;border-radius:2px;font-weight:700;transition:transform .2s ease,background .2s ease}
+.ontour-primary:hover{transform:translateY(-3px);background:#fff}
+.ontour-links{display:flex;gap:1.5rem;margin-top:1.35rem}
+.ontour-links a{color:#d4cfca;font-size:.93rem;font-weight:600}
+.ontour-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.ontour-art{position:relative;display:grid;place-items:center;min-height:390px}
+.ontour-disc{position:relative;z-index:2;display:grid;place-items:center;width:min(54vw,290px);aspect-ratio:1;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:linear-gradient(145deg,#282523,#111);box-shadow:0 25px 90px rgba(0,0,0,.5),inset 0 0 0 12px rgba(255,255,255,.025);font-family:var(--font-heading);font-size:clamp(2.8rem,5vw,4.6rem);font-weight:800;letter-spacing:-.09em;line-height:.82;text-align:center}
+.ontour-disc span{transform:rotate(-9deg)}
+.ontour-disc i{position:absolute;width:20%;aspect-ratio:1;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:#c86e59}
+.ontour-orbit{position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;transform:rotate(-28deg)}
+.orbit-one{width:95%;height:62%}
+.orbit-two{width:75%;height:108%;transform:rotate(35deg)}
+.ontour-art-label{position:absolute;right:0;bottom:5%;color:#a5a09b;font-size:.68rem;font-weight:700;letter-spacing:.23em}
+.ontour-art-label b{padding:0 .35rem;color:#db8069}
+.ontour-platforms{padding:clamp(4rem,8vw,7rem) 0;background:#f6f5f2;color:#101010}
+.ontour-section-head{max-width:680px;margin:0 auto 2.6rem;text-align:center}
+.ontour-section-head .ontour-kicker{justify-content:center;color:#6e6a66}
+.ontour-section-head h2{margin:.8rem 0 .45rem;font-family:var(--font-heading);font-size:clamp(2.1rem,4vw,3.4rem);letter-spacing:-.055em;line-height:1.1}
+.ontour-section-head>p:last-child{color:#696662}
+.ontour-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.ontour-platform-card{position:relative;display:flex;min-height:220px;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:1.5rem;background:#fff;border:1px solid #e7e4df;transition:transform .2s ease,border-color .2s ease}
+.ontour-platform-card:hover{transform:translateY(-5px);border-color:#c7aaa0}
+.platform-icon{position:absolute;top:1.45rem;left:1.5rem;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:1.15rem;font-weight:800}
+.youtube-icon{background:#ffeded;color:#d81e2b}
+.music-icon{background:#f3e9fb;color:#7534b7}
+.tiktok-icon{background:#e9f7f5;color:#101010}
+.platform-name{font-family:var(--font-heading);font-size:1.35rem;font-weight:700}
+.platform-copy{margin-top:.35rem;color:#77736f;font-size:.95rem}
+.platform-arrow{position:absolute;right:1.5rem;bottom:1.55rem;font-size:1.25rem}
+@media(max-width:800px){.ontour-hero-grid{grid-template-columns:1fr;gap:1.5rem}.ontour-art{min-height:300px;order:-1}.ontour-copy h1{font-size:clamp(3.2rem,12vw,5.6rem)}.ontour-art-label{right:8%}.ontour-card-grid{grid-template-columns:1fr}.ontour-platform-card{min-height:175px}}
+@media(prefers-reduced-motion:reduce){.ontour-platform-card,.ontour-primary{transition:none}}
