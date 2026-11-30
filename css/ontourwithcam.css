@@ -56,3 +56,13 @@
 .ontour-video-section .ontour-section-head .ontour-kicker{color:#c7c3be}
 .ontour-video-frame{width:min(100%,960px);margin:0 auto;aspect-ratio:16/9;background:#000;box-shadow:0 24px 70px rgba(0,0,0,.3)}
 .ontour-video-frame iframe{display:block;width:100%;height:100%;border:0}
+
+/* TikTok profile and concert embeds */
+.ontour-tiktok-section{background:#080808}
+.ontour-creator-embed{display:flex;justify-content:center;margin:0 auto 2.5rem;overflow:hidden}
+.ontour-creator-embed blockquote{margin:0!important}
+.ontour-tiktok-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;max-width:1120px;margin:0 auto}
+.ontour-tiktok-frame{width:min(100%,325px);aspect-ratio:325/578;margin:0 auto;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.12);border-radius:12px}
+.ontour-tiktok-frame iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:900px){.ontour-tiktok-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ontour-tiktok-grid{grid-template-columns:1fr}.ontour-tiktok-frame{width:min(100%,325px)}}
