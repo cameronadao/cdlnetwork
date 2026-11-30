@@ -77,7 +77,15 @@
   }
 
   function updateProductMetadata(product, title, description, coverPath, price) {
-    const canonicalUrl = new URL(`/product.html?id=${encodeURIComponent(product.id)}`, window.location.origin).href;
+    const canonicalPage = new URL('/product.html', window.location.origin);
+    canonicalPage.searchParams.set('id', product.id);
+    const supportedLanguages = [...new Set([
+      ...(Array.isArray(product.language) ? product.language : [product.language]),
+      ...Object.keys(product.translations || {})
+    ].filter((value) => value === 'en' || value === 'fr'))];
+    window.CDL_I18N?.setSeoLanguages(supportedLanguages.length ? supportedLanguages : ['en']);
+    canonicalPage.searchParams.set('lang', window.CDL_I18N?.language || 'en');
+    const canonicalUrl = canonicalPage.href;
     const image = coverPath ? new URL(coverPath, window.location.origin).href : new URL('/assets/images/logo-black.png', window.location.origin).href;
     const summary = String(product.shortDescription || description || '').replace(/[#*_`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
     const canonical = document.head.querySelector('link[rel="canonical"]') || document.head.appendChild(document.createElement('link'));

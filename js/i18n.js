@@ -22,13 +22,105 @@
     return document.documentElement.lang?.toLowerCase().startsWith('fr') ? 'fr' : 'en';
   }
 
-  let language = detectSystemLanguage();
+  const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+  let language = requestedLanguage === 'fr' || requestedLanguage === 'en' ? requestedLanguage : detectSystemLanguage();
 
-  try {
-    const savedLanguage = localStorage.getItem(languageStorageKey);
-    if (savedLanguage === 'fr' || savedLanguage === 'en') language = savedLanguage;
-  } catch (error) {
-    // Automatic detection still works if storage is unavailable.
+  if (requestedLanguage !== 'fr' && requestedLanguage !== 'en') {
+    try {
+      const savedLanguage = localStorage.getItem(languageStorageKey);
+      if (savedLanguage === 'fr' || savedLanguage === 'en') language = savedLanguage;
+    } catch (error) {
+      // Automatic detection still works if storage is unavailable.
+    }
+  }
+
+  let seoLanguages = ['en', 'fr'];
+
+  function canonicalLocaleUrl(nextLanguage = language) {
+    const current = new URL(window.location.href);
+    const canonical = new URL(current.pathname === '/index.html' ? '/' : current.pathname, window.location.origin);
+    if (canonical.pathname.endsWith('/product.html') || canonical.pathname === '/product.html') {
+      const productId = current.searchParams.get('id');
+      if (productId) canonical.searchParams.set('id', productId);
+    }
+    canonical.searchParams.set('lang', nextLanguage);
+    return canonical;
+  }
+
+  function ensureMeta(selector, attribute, key, value) {
+    let element = document.head.querySelector(`${selector}[${attribute}="${key}"]`);
+    if (!element) {
+      element = document.createElement('meta');
+      element.setAttribute(attribute, key);
+      document.head.append(element);
+    }
+    element.content = value;
+  }
+
+  function syncLocaleSeo() {
+    const current = new URL(window.location.href);
+    if (current.searchParams.get('lang') !== language) {
+      current.searchParams.set('lang', language);
+      window.history.replaceState(window.history.state, '', `${current.pathname}${current.search}${current.hash}`);
+    }
+
+    const canonicalUrl = canonicalLocaleUrl().href;
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.append(canonical);
+    }
+    canonical.href = canonicalUrl;
+    ensureMeta('meta', 'property', 'og:url', canonicalUrl);
+    const localeMeta = document.head.querySelector('meta[property="og:locale"]');
+    if (localeMeta) localeMeta.content = language === 'fr' ? 'fr_FR' : 'en_US';
+
+    for (const locale of ['en', 'fr']) {
+      let link = document.head.querySelector(`link[rel="alternate"][hreflang="${locale}"]`);
+      if (seoLanguages.includes(locale)) {
+        if (!link) {
+          link = document.createElement('link');
+          link.rel = 'alternate';
+          link.hreflang = locale;
+          document.head.append(link);
+        }
+        link.href = canonicalLocaleUrl(locale).href;
+      } else if (link) {
+        link.remove();
+      }
+    }
+    let defaultLink = document.head.querySelector('link[rel="alternate"][hreflang="x-default"]');
+    if (seoLanguages.includes('en')) {
+      if (!defaultLink) {
+        defaultLink = document.createElement('link');
+        defaultLink.rel = 'alternate';
+        defaultLink.hreflang = 'x-default';
+        document.head.append(defaultLink);
+      }
+      defaultLink.href = canonicalLocaleUrl('en').href;
+    } else if (defaultLink) {
+      defaultLink.remove();
+    }
+  }
+
+  function localizeInternalLinks(root) {
+    if (!root?.querySelectorAll) return;
+    const anchors = [];
+    if (root.nodeType === Node.ELEMENT_NODE && root.matches('a[href]')) anchors.push(root);
+    anchors.push(...root.querySelectorAll('a[href]'));
+    anchors.forEach((anchor) => {
+      const href = anchor.getAttribute('href') || '';
+      if (!href || href.startsWith('#')) return;
+      try {
+        const url = new URL(href, window.location.origin);
+        if (url.origin !== window.location.origin) return;
+        url.searchParams.set('lang', language);
+        anchor.setAttribute('href', `${url.pathname}${url.search}${url.hash}`);
+      } catch (error) {
+        // Leave non-URL and malformed links unchanged.
+      }
+    });
   }
 
   const normalize = (value) => String(value).replace(/\s+/g, ' ').trim();
@@ -88,30 +180,20 @@
 
   function applyLanguage() {
     document.documentElement.lang = language;
-    const openGraphLocale = document.querySelector('meta[property="og:locale"]');
-    if (openGraphLocale) openGraphLocale.setAttribute('content', language === 'fr' ? 'fr_FR' : 'en_US');
     translateElement(document.documentElement);
+    syncLocaleSeo();
+    localizeInternalLinks(document.body);
     updateLanguageControls();
     document.dispatchEvent(new CustomEvent('cdl:languagechange', { detail: { language } }));
   }
 
   function setLanguage(nextLanguage) {
     if (nextLanguage !== 'en' && nextLanguage !== 'fr') return;
-    const alternatePage = document.querySelector(`link[rel="alternate"][hreflang="${nextLanguage}"]`);
-    if (alternatePage?.href && new URL(alternatePage.href).pathname !== window.location.pathname) {
-      try {
-        localStorage.setItem(languageStorageKey, nextLanguage);
-      } catch (error) {
-        // Keep the selected language in the destination page URL.
-      }
-      window.location.assign(alternatePage.href);
-      return;
-    }
     language = nextLanguage;
     try {
       localStorage.setItem(languageStorageKey, language);
     } catch (error) {
-      // Keep the selected language for the current page.
+      // The URL remains the source of truth when storage is unavailable.
     }
     applyLanguage();
   }
@@ -164,7 +246,12 @@
       });
       return result;
     },
-    setLanguage
+    setLanguage,
+    setSeoLanguages(values) {
+      const supported = [...new Set((values || []).filter((value) => value === 'en' || value === 'fr'))];
+      seoLanguages = supported.length ? supported : [language];
+      syncLocaleSeo();
+    }
   };
 
   mountLanguageControls();
@@ -173,7 +260,10 @@
     records.forEach((record) => {
       if (record.type === 'characterData') translateTextNode(record.target);
       if (record.type === 'attributes') translateAttribute(record.target, record.attributeName);
-      record.addedNodes?.forEach((node) => translateElement(node));
+      record.addedNodes?.forEach((node) => {
+        translateElement(node);
+        localizeInternalLinks(node);
+      });
     });
   });
   observer.observe(document.documentElement, {

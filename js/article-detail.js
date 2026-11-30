@@ -31,7 +31,11 @@
   }
 
   function updateArticleMetadata(language) {
-    const canonicalUrl = new URL(window.location.pathname, window.location.origin).href;
+    const canonicalPage = new URL(window.location.pathname, window.location.origin);
+    canonicalPage.searchParams.set('lang', language);
+    const canonicalUrl = canonicalPage.href;
+    const supportedLanguages = Object.keys(currentArticle.title || {}).filter((value) => value === 'en' || value === 'fr');
+    window.CDL_I18N?.setSeoLanguages(supportedLanguages.length ? supportedLanguages : [language]);
     const headline = text(currentArticle.title, language);
     const seoTitle = text(currentArticle.seoTitle, language) || `${headline} | CDB Projects`;
     const description = text(currentArticle.metaDescription, language) || text(currentArticle.summary, language);
