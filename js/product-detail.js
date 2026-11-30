@@ -212,7 +212,10 @@
       purchaseButton = `<button class="product-detail-buy" type="button" data-stripe-checkout data-product-id="${escapeHtml(product.id)}">${escapeHtml(t('Buy now'))}${product.price !== undefined ? ` · ${formatPrice(promoActive ? window.CDL_PROMOTION_PRICING.discountedAmount(product.price) : product.price, product.currency)}` : ''}</button><p class="checkout-status" data-checkout-status role="status" aria-live="polite"></p>`;
     } else if (!purchaseButton && product.purchaseUrl) {
       try {
-        const purchaseUrl = new URL(product.purchaseUrl);
+        const requestedPurchaseUrl = typeof product.purchaseUrl === 'string'
+          ? product.purchaseUrl
+          : product.purchaseUrl?.[locale] || product.purchaseUrl?.en || product.purchaseUrl?.fr || '';
+        const purchaseUrl = new URL(requestedPurchaseUrl);
         const isPayhip = purchaseUrl.protocol === 'https:' && ['payhip.com', 'www.payhip.com'].includes(purchaseUrl.hostname);
         const isEtsy = purchaseUrl.protocol === 'https:' && ['etsy.com', 'www.etsy.com'].includes(purchaseUrl.hostname);
         const isAppleBooks = purchaseUrl.protocol === 'https:' && ['books.apple.com', 'itunes.apple.com'].includes(purchaseUrl.hostname);

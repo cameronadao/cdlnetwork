@@ -1,29 +1,6 @@
 [
   {
-    "id": "ultimate-guide-stress-free-christmas-fr",
-    "title": "Le Guide ultime pour un Noël sans stress",
-    "shortDescription": "Un guide numérique pour préparer et vivre un Noël plus serein.",
-    "description": "Un guide numérique pour vous aider à préparer les fêtes de Noël avec davantage de sérénité.",
-    "category": "Learning & Guides",
-    "subcategory": "HOLIDAYS",
-    "productGroup": "Learning & Guides",
-    "productFamily": "learning-guides",
-    "productType": "guidebook",
-    "audience": "Family & Niches Market",
-    "language": "fr",
-    "price": 6.99,
-    "currency": "EUR",
-    "isFree": false,
-    "formats": [
-      "EPUB"
-    ],
-    "publishedAt": "2026-11-30T00:00:00+01:00",
-    "status": "published",
-    "purchaseUrl": "https://books.apple.com/us/book/id6841092783",
-    "cover": "/assets/images/christmas-guide-cover-fr.jpg"
-  },
-  {
-    "id": "ultimate-guide-stress-free-christmas-en",
+    "id": "ultimate-guide-stress-free-christmas",
     "title": "The Ultimate Guide to a Stress-free Christmas",
     "shortDescription": "A digital guide to help you plan and enjoy a calmer Christmas.",
     "description": "A digital guide to help you prepare for the Christmas season with more calm and less stress.",
@@ -33,7 +10,10 @@
     "productFamily": "learning-guides",
     "productType": "guidebook",
     "audience": "Family & Niches Market",
-    "language": "en",
+    "language": [
+      "en",
+      "fr"
+    ],
     "price": 6.99,
     "currency": "EUR",
     "isFree": false,
@@ -42,8 +22,29 @@
     ],
     "publishedAt": "2026-11-30T00:00:00+01:00",
     "status": "published",
-    "purchaseUrl": "https://books.apple.com/us/book/id6841104562",
-    "cover": "/assets/images/christmas-guide-cover-en.jpg"
+    "purchaseUrl": {
+      "en": "https://books.apple.com/us/book/id6841104562",
+      "fr": "https://books.apple.com/us/book/id6841092783"
+    },
+    "translations": {
+      "en": {
+        "title": "The Ultimate Guide to a Stress-free Christmas",
+        "shortDescription": "A digital guide to help you plan and enjoy a calmer Christmas.",
+        "description": "A digital guide to help you prepare for the Christmas season with more calm and less stress.",
+        "subcategory": "HOLIDAYS"
+      },
+      "fr": {
+        "title": "Le Guide ultime pour un Noël sans stress",
+        "shortDescription": "Un guide numérique pour préparer et vivre un Noël plus serein.",
+        "description": "Un guide numérique pour vous aider à préparer les fêtes de Noël avec davantage de sérénité.",
+        "subcategory": "HOLIDAYS"
+      }
+    },
+    "cover": "/assets/images/christmas-guide-cover-en.jpg",
+    "covers": {
+      "en": "/assets/images/christmas-guide-cover-en.jpg",
+      "fr": "/assets/images/christmas-guide-cover-fr.jpg"
+    }
   },
   {
     "id": "beauty-feed-method-30-day-workbook",
