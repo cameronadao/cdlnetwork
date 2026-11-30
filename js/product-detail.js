@@ -215,12 +215,13 @@
         const purchaseUrl = new URL(product.purchaseUrl);
         const isPayhip = purchaseUrl.protocol === 'https:' && ['payhip.com', 'www.payhip.com'].includes(purchaseUrl.hostname);
         const isEtsy = purchaseUrl.protocol === 'https:' && ['etsy.com', 'www.etsy.com'].includes(purchaseUrl.hostname);
+        const isAppleBooks = purchaseUrl.protocol === 'https:' && ['books.apple.com', 'itunes.apple.com'].includes(purchaseUrl.hostname);
         const productCode = purchaseUrl.pathname.match(/^\/b\/([A-Za-z0-9]+)\/?$/)?.[1];
-        if (isPayhip || isEtsy) {
+        if (isPayhip || isEtsy || isAppleBooks) {
           const checkoutUrl = isPayhip && productCode
             ? `${purchaseUrl.origin}/buy?link=${encodeURIComponent(productCode)}`
             : purchaseUrl.href;
-          const newTabAttributes = isEtsy ? ` target="_blank" rel="noopener noreferrer"` : '';
+          const newTabAttributes = isEtsy || isAppleBooks ? ` target="_blank" rel="noopener noreferrer"` : '';
           purchaseButton = `<a class="product-detail-buy" href="${escapeHtml(checkoutUrl)}"${newTabAttributes}>${escapeHtml(t('Buy now'))}${product.price !== undefined ? ` · ${formatPrice(promoActive ? window.CDL_PROMOTION_PRICING.discountedAmount(product.price) : product.price, product.currency)}` : ''}</a>`;
         }
       } catch (error) {
