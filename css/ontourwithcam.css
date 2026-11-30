@@ -35,3 +35,17 @@
 .platform-arrow{position:absolute;right:1.5rem;bottom:1.55rem;font-size:1.25rem}
 @media(max-width:800px){.ontour-hero-grid{grid-template-columns:1fr;gap:1.5rem}.ontour-art{min-height:300px;order:-1}.ontour-copy h1{font-size:clamp(3.2rem,12vw,5.6rem)}.ontour-art-label{right:8%}.ontour-card-grid{grid-template-columns:1fr}.ontour-platform-card{min-height:175px}}
 @media(prefers-reduced-motion:reduce){.ontour-platform-card,.ontour-primary{transition:none}}
+
+/* Audience metrics and TikTok-first emphasis */
+.ontour-card-grid{grid-template-columns:1.18fr 1fr 1fr}
+.ontour-platform-card{min-height:250px;padding-top:4.7rem}
+.tiktok-card{background:#101010;color:#fff;border-color:#101010}
+.tiktok-card .platform-name,.tiktok-card .platform-stats{color:#fff}
+.tiktok-card .platform-copy,.tiktok-card .platform-note{color:#c8c3bd}
+.platform-featured{position:absolute;top:1.55rem;right:1.5rem;color:#e8a393;font-size:.65rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.platform-stats{margin-top:.75rem;color:#141414;font-size:.94rem;font-weight:700;line-height:1.45}
+.platform-note{max-width:90%;margin-top:.3rem;color:#77736f;font-size:.76rem;line-height:1.45}
+.ontour-count-note{max-width:850px;margin:1.1rem auto 0;color:#77736f;font-size:.75rem;line-height:1.55;text-align:center}
+.ontour-count-note a{text-decoration:underline;text-underline-offset:3px}
+.tiktok-primary{background:#f2ded8}
+@media(max-width:800px){.ontour-card-grid{grid-template-columns:1fr}.ontour-platform-card{min-height:195px}}
