@@ -192,7 +192,7 @@
       ? `<div class="product-detail-description">${renderDescription(productDescription)}</div>`
       : `<p>${escapeHtml(t('Product information will be added soon.'))}</p>`;
     const plainDescription = productDescription ? String(productDescription).replace(/[#*_`]/g, '').replace(/\s+/g, ' ').trim() : '';
-    const galleryImages = locale === 'en' ? asValues(product.gallery?.en) : [];
+    const galleryImages = asValues(product.gallery?.[locale]);
     const cover = galleryImages.length
       ? `<section class="product-image-gallery" data-product-gallery aria-label="${escapeHtml(locale === 'fr' ? 'Galerie du produit' : 'Product image gallery')}">
           <div class="product-gallery-frame">
