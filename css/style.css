@@ -5036,6 +5036,81 @@ html[lang="fr"] .testimonial-quote-fr {
     background: #000;
 }
 
+.product-image-gallery {
+    width: 100%;
+    max-width: 430px;
+}
+.product-gallery-frame {
+    position: relative;
+    display: grid;
+    min-height: 340px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid #252525;
+    background: #101510;
+}
+.product-detail-cover.product-gallery-image {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: min(68vh, 620px);
+    min-height: 340px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    background: transparent;
+    transition: opacity .25s ease;
+}
+.product-gallery-arrow {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 50%;
+    background: rgba(0,0,0,.62);
+    color: #fff;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+.product-gallery-arrow:hover,
+.product-gallery-arrow:focus-visible { background: #d7b979; color: #080808; }
+.product-gallery-arrow:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.product-gallery-prev { left: 14px; }
+.product-gallery-next { right: 14px; }
+.product-gallery-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    color: #aaa;
+    font-size: 12px;
+}
+.product-gallery-dots { display: flex; gap: 8px; }
+.product-gallery-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #666;
+    cursor: pointer;
+}
+.product-gallery-dot.is-active { background: #d7b979; transform: scale(1.25); }
+.product-gallery-dot:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 680px) {
+    .product-image-gallery { max-width: 430px; }
+    .product-gallery-frame { min-height: 300px; }
+    .product-detail-cover.product-gallery-image { height: min(76vh, 560px); min-height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .product-detail-cover.product-gallery-image { transition: none; }
+}
+
 .product-detail-copy .eyebrow,
 .product-detail-state .eyebrow {
     color: #aaa;

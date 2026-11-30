@@ -40,10 +40,19 @@
         "subcategory": "HOLIDAYS"
       }
     },
-    "cover": "/assets/images/christmas-guide-cover-en.jpg",
+    "cover": "/assets/images/christmas-guide-gallery-0.jpg",
     "covers": {
-      "en": "/assets/images/christmas-guide-cover-en.jpg",
+      "en": "/assets/images/christmas-guide-gallery-0.jpg",
       "fr": "/assets/images/christmas-guide-cover-fr.jpg"
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/christmas-guide-gallery-0.jpg",
+        "/assets/images/christmas-guide-gallery-1.jpg",
+        "/assets/images/christmas-guide-gallery-2.jpg",
+        "/assets/images/christmas-guide-gallery-3.jpg",
+        "/assets/images/christmas-guide-gallery-4.jpg"
+      ]
     }
   },
   {

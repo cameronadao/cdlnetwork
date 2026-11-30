@@ -192,7 +192,17 @@
       ? `<div class="product-detail-description">${renderDescription(productDescription)}</div>`
       : `<p>${escapeHtml(t('Product information will be added soon.'))}</p>`;
     const plainDescription = productDescription ? String(productDescription).replace(/[#*_`]/g, '').replace(/\s+/g, ' ').trim() : '';
-    const cover = coverPath ? `<img class="product-detail-cover" src="${escapeHtml(coverPath)}" alt="${escapeHtml(t('Cover of {title}', { title: rawTitle }))}">` : '';
+    const galleryImages = locale === 'en' ? asValues(product.gallery?.en) : [];
+    const cover = galleryImages.length
+      ? `<section class="product-image-gallery" data-product-gallery aria-label="${escapeHtml(locale === 'fr' ? 'Galerie du produit' : 'Product image gallery')}">
+          <div class="product-gallery-frame">
+            <img class="product-detail-cover product-gallery-image" src="${escapeHtml(galleryImages[0])}" alt="${escapeHtml(t('Cover of {title}', { title: rawTitle }))}" data-gallery-image>
+            <button class="product-gallery-arrow product-gallery-prev" type="button" aria-label="${escapeHtml(locale === 'fr' ? 'Image précédente' : 'Previous image')}" data-gallery-prev><span aria-hidden="true">‹</span></button>
+            <button class="product-gallery-arrow product-gallery-next" type="button" aria-label="${escapeHtml(locale === 'fr' ? 'Image suivante' : 'Next image')}" data-gallery-next><span aria-hidden="true">›</span></button>
+          </div>
+          <div class="product-gallery-footer"><span data-gallery-counter>1 / ${galleryImages.length}</span><div class="product-gallery-dots" role="group" aria-label="${escapeHtml(locale === 'fr' ? 'Choisir une image' : 'Choose an image')}">${galleryImages.map((_, index) => `<button type="button" class="product-gallery-dot${index === 0 ? ' is-active' : ''}" aria-label="${escapeHtml(locale === 'fr' ? `Afficher l’image ${index + 1}` : `Show image ${index + 1}`)}" aria-pressed="${index === 0}" data-gallery-index="${index}"></button>`).join('')}</div></div>
+        </section>`
+      : (coverPath ? `<img class="product-detail-cover" src="${escapeHtml(coverPath)}" alt="${escapeHtml(t('Cover of {title}', { title: rawTitle }))}">` : '');
     const fields = [
       ['Category', product.category], ['Format', Array.isArray(product.formats) ? product.formats.join(', ') : product.format],
       ['Author', product.author], ['Language', product.language ? asValues(product.language).map((language) => t(({ en: 'English', fr: 'French' }[String(language).toLowerCase()] || language))).join(', ') : '']
@@ -251,6 +261,39 @@
       ? `<section class="product-related" aria-labelledby="product-related-title"><h2 id="product-related-title">${escapeHtml(locale === 'fr' ? 'Produit similaire' : 'Similar product')}</h2><p>${escapeHtml(locale === 'fr' ? 'Voir aussi' : 'See also')}</p><a href="/product.html?id=${encodeURIComponent(relatedProduct.id)}">${escapeHtml(relatedTitle)} <span aria-hidden="true">↗</span></a></section>`
       : '';
     target.innerHTML = `<article class="product-detail-layout">${cover}<div class="product-detail-copy"><p class="eyebrow">${escapeHtml(t('CDB Projects · Digital store'))}</p><h1>${title}</h1>${description}${localizedMetadata}${purchaseButton}${relatedSection}</div></article>`;
+    if (galleryImages.length > 1) {
+      const gallery = target.querySelector('[data-product-gallery]');
+      const image = gallery?.querySelector('[data-gallery-image]');
+      const counter = gallery?.querySelector('[data-gallery-counter]');
+      const dots = [...(gallery?.querySelectorAll('[data-gallery-index]') || [])];
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      let currentIndex = 0;
+      let timer;
+      const showImage = (index) => {
+        currentIndex = (index + galleryImages.length) % galleryImages.length;
+        image.src = galleryImages[currentIndex];
+        image.alt = `${t('Cover of {title}', { title: rawTitle })} — ${currentIndex + 1} / ${galleryImages.length}`;
+        counter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+        dots.forEach((dot, dotIndex) => {
+          dot.classList.toggle('is-active', dotIndex === currentIndex);
+          dot.setAttribute('aria-pressed', String(dotIndex === currentIndex));
+        });
+      };
+      const stopTimer = () => { if (timer) window.clearInterval(timer); timer = undefined; };
+      const startTimer = () => {
+        stopTimer();
+        if (!reducedMotion && !document.hidden) timer = window.setInterval(() => showImage(currentIndex + 1), 5000);
+      };
+      gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => { showImage(currentIndex - 1); startTimer(); });
+      gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => { showImage(currentIndex + 1); startTimer(); });
+      dots.forEach((dot) => dot.addEventListener('click', () => { showImage(Number(dot.dataset.galleryIndex)); startTimer(); }));
+      gallery.addEventListener('mouseenter', stopTimer);
+      gallery.addEventListener('mouseleave', startTimer);
+      gallery.addEventListener('focusin', stopTimer);
+      gallery.addEventListener('focusout', (event) => { if (!gallery.contains(event.relatedTarget)) startTimer(); });
+      document.addEventListener('visibilitychange', () => document.hidden ? stopTimer() : startTimer());
+      startTimer();
+    }
     document.title = `${t(rawTitle)} | CDB Projects`;
     const schemaPrice = promoActive ? window.CDL_PROMOTION_PRICING.discountedAmount(product.price) : product.price;
     updateProductMetadata(product, t(rawTitle), plainDescription, coverPath, schemaPrice);
