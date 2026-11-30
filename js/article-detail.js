@@ -206,9 +206,12 @@
     const isBeautyPriceListArticle = currentArticle.id === 'carte-tarifs-beaute-reference-unique';
     const isBeautyWelcomePackArticle = currentArticle.id === 'livret-accueil-client-institut-beaute';
     const isBeautyBrandIdentityArticle = currentArticle.id === 'beauty-brand-identity-consistent-touchpoints';
+    const isChristmasGuideArticle = currentArticle.id === 'noel-sans-stress-methode-organisation';
     if (productLink) {
       productLink.href = t(currentArticle.productUrl);
-      productLink.textContent = isAiArticle
+      productLink.textContent = isChristmasGuideArticle
+        ? t({ fr: 'Découvrir le Guide ultime pour un Noël sans stress ↗', en: 'Explore The Ultimate Guide to a Stress-free Christmas ↗' })
+        : isAiArticle
         ? t({ fr: 'Découvrir THE AI MARKETING EDGE ↗', en: 'Explore THE AI MARKETING EDGE ↗' })
         : isDiscographyArticle
           ? t({ fr: 'Découvrir MICHAEL JACKSON / Songs, Context, Truth ↗', en: 'Explore MICHAEL JACKSON / Songs, Context, Truth ↗' })
@@ -234,8 +237,10 @@
     }
     const categoryLink = article.querySelector('.article-detail-end a:last-child');
     if (categoryLink) {
-      categoryLink.href = (isBeautyInstagramArticle || isBeautyPriceListArticle || isBeautyWelcomePackArticle || isBeautyBrandIdentityArticle) ? '/shop.html?audience=specialists' : isPlrCatalogArticle ? '/shop.html?audience=business-builder' : isTravelBudgetArticle ? '/shop.html?audience=lifestyle-hobbyist' : isFacelessMarketingArticle ? '/shop.html?audience=business-builder' : isAiArticle ? '/shop.html?group=learning-guides' : (isDiscographyArticle || isFamilyHostingArticle || isChefMethodArticle) ? '/shop.html?group=strategy-frameworks' : '/shop.html?group=planning-tracking';
-      categoryLink.textContent = isAiArticle
+      categoryLink.href = isChristmasGuideArticle ? '/shop.html?audience=family-niches-market' : (isBeautyInstagramArticle || isBeautyPriceListArticle || isBeautyWelcomePackArticle || isBeautyBrandIdentityArticle) ? '/shop.html?audience=specialists' : isPlrCatalogArticle ? '/shop.html?audience=business-builder' : isTravelBudgetArticle ? '/shop.html?audience=lifestyle-hobbyist' : isFacelessMarketingArticle ? '/shop.html?audience=business-builder' : isAiArticle ? '/shop.html?group=learning-guides' : (isDiscographyArticle || isFamilyHostingArticle || isChefMethodArticle) ? '/shop.html?group=strategy-frameworks' : '/shop.html?group=planning-tracking';
+      categoryLink.textContent = isChristmasGuideArticle
+        ? t({ fr: 'Explorer les ressources pour la famille ↗', en: 'Explore family resources ↗' })
+        : isAiArticle
         ? t({ fr: 'Explorer Learning & Guides ↗', en: 'Explore Learning & Guides ↗' })
         : (isDiscographyArticle || isFamilyHostingArticle || isChefMethodArticle)
           ? t({ fr: 'Explorer Strategy & Frameworks ↗', en: 'Explore Strategy & Frameworks ↗' })
