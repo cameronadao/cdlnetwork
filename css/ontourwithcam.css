@@ -37,7 +37,7 @@
 @media(prefers-reduced-motion:reduce){.ontour-platform-card,.ontour-primary{transition:none}}
 
 /* Audience metrics and TikTok-first emphasis */
-.ontour-card-grid{grid-template-columns:1.18fr 1fr 1fr}
+.ontour-card-grid{grid-template-columns:1.18fr 1fr}
 .ontour-platform-card{min-height:250px;padding-top:4.7rem}
 .tiktok-card{background:#101010;color:#fff;border-color:#101010}
 .tiktok-card .platform-name,.tiktok-card .platform-stats{color:#fff}
