@@ -6032,3 +6032,30 @@ html[lang="en"] .newsletter-form details[lang="fr"] { display: none; }
     letter-spacing: -.05em;
     overflow-wrap: anywhere;
 }
+
+
+/* Intro film directly below the navigation */
+.intro-film {
+    width: 100%;
+    background: #080808;
+    overflow: hidden;
+}
+
+.intro-film-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #080808;
+}
+
+@media (max-width: 767px) {
+    .intro-film-video {
+        aspect-ratio: 9 / 16;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-film-video[autoplay] { animation: none; }
+}
