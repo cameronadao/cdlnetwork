@@ -889,6 +889,67 @@ img {
     margin-bottom: 45px;
 }
 
+.featured-ebook {
+    display: grid;
+    grid-template-columns: minmax(210px, 340px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 72px);
+    margin-bottom: 48px;
+    padding: clamp(20px, 4vw, 52px);
+    border: 1px solid #e8e4da;
+    background: #f7f6f2;
+}
+
+.featured-ebook-cover {
+    display: block;
+    max-width: 340px;
+    overflow: hidden;
+    background: #e8e4da;
+}
+
+.featured-ebook-cover img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    transition: transform .45s ease;
+}
+
+.featured-ebook-cover:hover img {
+    transform: scale(1.025);
+}
+
+.featured-ebook-copy {
+    max-width: 640px;
+}
+
+.featured-ebook-label {
+    display: block;
+    margin-bottom: 18px;
+    color: #777;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.featured-ebook-copy h3 {
+    margin-bottom: 16px;
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 3.2vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -.04em;
+}
+
+.featured-ebook-copy p {
+    max-width: 540px;
+    margin-bottom: 24px;
+    color: var(--gray-dark);
+    font-size: 15px;
+}
+
+.featured-ebook-link {
+    width: fit-content;
+}
+
 .products-intro {
     display: flex;
     justify-content: space-between;
@@ -6058,4 +6119,18 @@ html[lang="en"] .newsletter-form details[lang="fr"] { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
     .intro-film-video[autoplay] { animation: none; }
+}
+
+
+@media (max-width: 700px) {
+    .featured-ebook {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px;
+    }
+
+    .featured-ebook-cover {
+        width: min(100%, 270px);
+        margin: 0 auto;
+    }
 }
