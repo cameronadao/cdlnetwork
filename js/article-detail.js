@@ -244,8 +244,10 @@
     }
     const categoryLink = article.querySelector('.article-detail-end a:last-child');
     if (categoryLink) {
-      categoryLink.href = isChristmasGuideArticle ? '/shop.html?audience=family-niches-market' : (isBeautyInstagramArticle || isBeautyPriceListArticle || isBeautyWelcomePackArticle || isBeautyBrandIdentityArticle) ? '/shop.html?audience=specialists' : isPlrCatalogArticle ? '/shop.html?audience=business-builder' : isTravelBudgetArticle ? '/shop.html?audience=lifestyle-hobbyist' : isFacelessMarketingArticle ? '/shop.html?audience=business-builder' : isAiArticle ? '/shop.html?group=learning-guides' : (isDiscographyArticle || isFamilyHostingArticle || isChefMethodArticle) ? '/shop.html?group=strategy-frameworks' : '/shop.html?group=planning-tracking';
-      categoryLink.textContent = isChristmasGuideArticle
+      categoryLink.href = isChristmasCampaignArticle ? '/shop.html?group=templates-documents' : isChristmasGuideArticle ? '/shop.html?audience=family-niches-market' : (isBeautyInstagramArticle || isBeautyPriceListArticle || isBeautyWelcomePackArticle || isBeautyBrandIdentityArticle) ? '/shop.html?audience=specialists' : isPlrCatalogArticle ? '/shop.html?audience=business-builder' : isTravelBudgetArticle ? '/shop.html?audience=lifestyle-hobbyist' : isFacelessMarketingArticle ? '/shop.html?audience=business-builder' : isAiArticle ? '/shop.html?group=learning-guides' : (isDiscographyArticle || isFamilyHostingArticle || isChefMethodArticle) ? '/shop.html?group=strategy-frameworks' : '/shop.html?group=planning-tracking';
+      categoryLink.textContent = isChristmasCampaignArticle
+        ? t({ fr: 'Explorer les templates et documents ↗', en: 'Explore Templates & Documents ↗' })
+        : isChristmasGuideArticle
         ? t({ fr: 'Explorer les ressources pour la famille ↗', en: 'Explore family resources ↗' })
         : isAiArticle
         ? t({ fr: 'Explorer Learning & Guides ↗', en: 'Explore Learning & Guides ↗' })
