@@ -3,6 +3,12 @@ const ETSY_API_BASE = 'https://openapi.etsy.com/v3/application';
 const PAGE_SIZE = 100;
 const MAX_LISTINGS = 1000;
 const DETAIL_BATCH_SIZE = 8;
+const COVER_OVERRIDES = {
+  '4633863816': {
+    fr: '/assets/images/christmas-business-marketing-kit-cover-fr.jpg',
+    en: '/assets/images/christmas-business-marketing-kit-cover-en.jpg'
+  }
+};
 const FASHION_BEAUTY_LISTING_IDS = new Set(['4624836019', '4624733718', '4623813287', '4623387359', '4623375699']);
 const HIDDEN_LISTING_IDS = new Set(['4475628519', '4475159726']);
 const AUDIENCE_OVERRIDES = {
@@ -158,7 +164,9 @@ function normalizeListing(listing) {
   const listingId = String(listing?.listing_id || '');
   const price = priceForDisplay(listing?.price, listing?.is_taxable !== false);
   const image = Array.isArray(listing?.images) ? listing.images[0] : null;
-  const cover = image?.url_fullxfull || image?.url_570xN || '';
+  const originalCover = image?.url_fullxfull || image?.url_570xN || '';
+  const covers = COVER_OVERRIDES[listingId];
+  const cover = covers?.en || originalCover;
   if (!/^\d+$/.test(listingId) || !price || !listing.title || !cover || listing.listing_type !== 'download') return null;
   const languageCode = String(listing.language || 'en').toLowerCase().slice(0, 2);
   const language = ['en', 'fr'].includes(languageCode) ? languageCode : 'en';
@@ -180,6 +188,7 @@ function normalizeListing(listing) {
     formats: ['Digital download'],
     publishedAt: publishedTimestamp ? new Date(publishedTimestamp * 1000).toISOString() : new Date().toISOString(),
     cover,
+    ...(covers ? { covers } : {}),
     status: 'published',
     purchaseUrl: listingUrl,
     listingTags: Array.isArray(listing.tags) ? listing.tags : [],

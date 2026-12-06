@@ -207,6 +207,7 @@
     const isTravelBudgetArticle = currentArticle.id === 'travel-budget-separate-commitments-estimates';
     const isPlrCatalogArticle = currentArticle.id === 'sell-plr-products-personalization-proof';
     const isBeautyInstagramArticle = currentArticle.id === 'instagram-beaute-identite-visuelle-reconnaissable';
+    const isChristmasCampaignArticle = currentArticle.id === 'campagne-noel-librairie-precommandes-retrait';
     const isBeautyPriceListArticle = currentArticle.id === 'carte-tarifs-beaute-reference-unique';
     const isBeautyWelcomePackArticle = currentArticle.id === 'livret-accueil-client-institut-beaute';
     const isBeautyBrandIdentityArticle = currentArticle.id === 'beauty-brand-identity-consistent-touchpoints';
@@ -237,7 +238,9 @@
           ? t({ fr: 'Découvrir le Beauty Visual Identity Kit ↗', en: 'Explore the Beauty Visual Identity Kit ↗' })
                       : isBeautyInstagramArticle
                       ? t({ fr: 'Découvrir le Beauty Instagram Kit ↗', en: 'Explore the Beauty Instagram Kit ↗' })
-                      : t({ fr: 'Découvrir les planificateurs ↗', en: 'Explore the planners ↗' });
+                      : isChristmasCampaignArticle
+                        ? t({ fr: 'Découvrir le Christmas Business Marketing Kit ↗', en: 'Explore the Christmas Business Marketing Kit ↗' })
+                        : t({ fr: 'Découvrir les planificateurs ↗', en: 'Explore the planners ↗' });
     }
     const categoryLink = article.querySelector('.article-detail-end a:last-child');
     if (categoryLink) {

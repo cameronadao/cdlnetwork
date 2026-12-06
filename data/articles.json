@@ -5351,5 +5351,305 @@
         ]
       }
     ]
+  },
+  {
+    "id": "campagne-noel-librairie-precommandes-retrait",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Comment préparer une campagne de Noël en librairie, de la précommande au retrait ?",
+      "en": "How to Plan a Christmas Bookshop Campaign, from Preorders to Collection"
+    },
+    "seoTitle": {
+      "fr": "Campagne de Noël en librairie : précommandes et retrait",
+      "en": "Christmas Bookshop Campaign: Preorders and Collection"
+    },
+    "metaDescription": {
+      "fr": "Une méthode pratique pour définir l’offre, répartir le stock, coordonner les réservations et préparer les messages de retrait d’une campagne de Noël en librairie.",
+      "en": "A practical method for defining the offer, allocating stock, coordinating reservations, and preparing collection messages for a Christmas bookshop campaign."
+    },
+    "summary": {
+      "fr": "Une méthode pratique pour définir l’offre, répartir le stock, coordonner les réservations et préparer les messages de retrait d’une campagne de Noël en librairie.",
+      "en": "A practical method for defining the offer, allocating stock, coordinating reservations, and preparing collection messages for a Christmas bookshop campaign."
+    },
+    "category": {
+      "fr": "Marketing · Commerce de détail",
+      "en": "Marketing · Retail"
+    },
+    "publishedAt": "2026-12-06",
+    "url": {
+      "fr": "/article-campagne-noel-librairie.html",
+      "en": "/article-campagne-noel-librairie.html"
+    },
+    "status": "published",
+    "image": "/assets/images/campagne-noel-librairie.jpg",
+    "productUrl": {
+      "fr": "https://cdbprojects.com/product.html?id=etsy-4633863816&lang=fr",
+      "en": "https://cdbprojects.com/product.html?id=etsy-4633863816&lang=en"
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "Une campagne de Noël en librairie devient plus simple lorsque toute l’équipe peut expliquer l’offre en une phrase. Précisez ce que le client réserve, le prix, la date limite et le créneau de retrait. Décidez ensuite qui confirme les réservations et où chaque demande sera enregistrée. Vous pourrez alors décliner la même offre en vitrine, par e-mail et sur les réseaux sociaux.",
+          "en": "A Christmas bookshop campaign is easier to run when everyone on the team can explain the offer in one sentence. State what customers are reserving, the price, the deadline, and the collection window. Then decide who confirms reservations and where each request is recorded. You can use those same details in the shop window, email, and social posts."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Prenons le cas fictif de la Librairie du Givre, inspiré du Christmas Business Marketing Kit de CDB Projects. La librairie propose le coffret Récits d’hiver à 48 €, accepte les demandes jusqu’au 17 décembre, dans la limite du stock disponible, et organise les retraits du 18 au 23 décembre, de 10 h à 18 h. Son premier lot compte 36 coffrets. Toute la campagne tient dans ces quelques informations, à condition que l’équipe sache quand confirmer un exemplaire. (Matrice d’offre, diapositives 2, 5 et 8 ; affiches, diapositives 5 et 8.)",
+          "en": "Consider the fictional Librairie du Givre, based on CDB Projects’ Christmas Business Marketing Kit. The shop offers a Winter Stories Box for €48, accepts requests until December 17 while stock lasts, and schedules collection from December 18 to 23, 10 a.m. to 6 p.m. Its first batch contains 36 boxes. The campaign can be explained with these few details, as long as the team knows when a reservation becomes confirmed. (Offer matrix, slides 2, 5, and 8; posters, slides 5 and 8.)"
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "1. Définir l’offre avant de préparer la vitrine",
+          "en": "1. Define the offer before preparing the window"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Écrivez votre offre telle qu’un libraire pourrait la présenter au comptoir : « Le coffret Récits d’hiver coûte 48 €. Vous pouvez demander à le réserver jusqu’au 17 décembre, selon les disponibilités. Une fois votre réservation confirmée, vous pourrez le retirer du 18 au 23 décembre, de 10 h à 18 h. »",
+          "en": "Write the offer as a bookseller might explain it at the counter: “The Winter Stories Box costs €48. You can request a reservation until December 17, subject to availability. Once your reservation is confirmed, you can collect it from December 18 to 23, between 10 a.m. and 6 p.m.”"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Sur votre fiche de préparation, ajoutez le contenu du coffret, la quantité disponible, le coût d’un exemplaire monté et la personne qui valide les demandes. Si le montage mobilise du papier, une boîte ou du temps de préparation, identifiez ces coûts avant de décider combien de coffrets produire.",
+          "en": "On your planning sheet, record what goes in the box, the available quantity, the cost of assembling one box, and the person who approves requests. If assembly uses paper, a box, or staff time, identify those costs before deciding how many boxes to prepare."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La matrice du kit illustre le calcul avec un prix de 48 € et un coût unitaire de 30 €, soit un écart de 18 € lorsque les deux montants sont comparés sur la même base fiscale. Ce montant correspond à ce qui reste après le coût unitaire retenu dans l’exemple, avant les autres frais. En France, si votre offre comprend des livres neufs, vérifiez le prix public fixé par l’éditeur ou l’importateur et les règles applicables si vous envisagez une remise. Les montants du scénario servent à illustrer le calcul.",
+          "en": "The kit’s matrix illustrates the calculation with a €48 price and a €30 unit cost, leaving an €18 difference when both amounts are compared on the same tax basis. This is the amount remaining after the example’s unit cost, before other expenses. In France, if your offer includes new books, check the public price set by the publisher or importer and the rules that apply if you are considering a discount. The scenario’s figures are illustrative."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "2. Répartir le stock et confirmer chaque réservation",
+          "en": "2. Allocate stock and confirm each reservation"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La Librairie du Givre prévoit 20 coffrets pour les demandes au comptoir, 12 pour les demandes par e-mail et 4 en réserve. La publication sociale invite les lecteurs à réserver en librairie ; les demandes qu’elle génère mobilisent donc le stock du comptoir. La matrice montre aussi comment passer à un lot de 12 coffrets, avec 6 au comptoir, 4 par e-mail et 2 en réserve. (Matrice d’offre, diapositives 5 et 6 ; adaptation sociale, diapositive 2.)",
+          "en": "Librairie du Givre allocates 20 boxes to counter requests, 12 to email requests, and 4 to a reserve. Its social post invites readers to reserve in the shop, so requests generated there use the counter allocation. The matrix also shows how to adapt the plan to a batch of 12 boxes: 6 at the counter, 4 by email, and 2 in reserve. (Offer matrix, slides 5 and 6; social adaptation, slide 2.)"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Tenez un registre commun avec la date, le nom ou la référence, le canal, la quantité et le statut. Utilisez quatre statuts simples et convenez de leur effet sur le stock :",
+          "en": "Keep one shared log with the date, name or reference, channel, quantity, and status. Use four simple statuses and agree on how each one affects stock:"
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Demande reçue — l’équipe vérifie la disponibilité.",
+            "Réservation confirmée — l’exemplaire est mis de côté et les modalités de retrait sont envoyées.",
+            "Retiré — l’équipe clôture la réservation.",
+            "En attente — l’équipe recontacte la personne si un exemplaire se libère."
+          ],
+          "en": [
+            "Request received — the team checks availability.",
+            "Reservation confirmed — the item is set aside and collection details are sent.",
+            "Collected — the team closes the reservation.",
+            "Waiting list — the team contacts the customer if an item becomes available."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Si le quota e-mail est atteint alors qu’il reste des exemplaires au comptoir, désignez la personne qui peut réallouer le stock. Quand tous les exemplaires disponibles sont réservés, actualisez la vitrine et la publication sociale, suspendez les rappels programmés et proposez l’inscription sur liste d’attente. Expliquez précisément au client ce qui se passera ensuite.",
+          "en": "If the email allocation is used up while counter stock remains, name the person who can reallocate it. When all available boxes are reserved, update the window display and social post, pause scheduled reminders, and offer a waiting list. Tell customers exactly what will happen next."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "3. Décliner l’annonce en vitrine, par e-mail et sur les réseaux sociaux",
+          "en": "3. Adapt the announcement for the window, email, and social media"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Reprenez partout les mêmes informations sur le coffret, le prix et les dates. Adaptez ensuite l’action au canal : sur l’affiche, orientez vers le comptoir ; dans l’e-mail, invitez le lecteur à répondre si cette boîte est suivie ; sur les réseaux sociaux, indiquez où demander une réservation. Inscrivez les dates et l’action aussi dans le corps de l’e-mail ou la légende de la publication, afin que le lecteur puisse les retrouver sans ouvrir le visuel.",
+          "en": "Use the same box details, price, and dates everywhere, then tailor the action to the channel. The poster can direct people to the counter; the email can invite readers to reply if that inbox is monitored; the social post can say where to request a reservation. Include dates and the next step in the email body or post caption too, so readers can find them without opening the image."
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "10 décembre — Poser l’affiche et envoyer l’annonce par e-mail. Vérifier que les deux supports reprennent le même prix et les mêmes dates de retrait.",
+            "11 décembre — Publier le visuel social et indiquer comment réserver. Vérifier que l’équipe sait où enregistrer les demandes issues de la publication.",
+            "Avant le 17 décembre — Envoyer un rappel uniquement si des coffrets sont encore disponibles ; vérifier le stock juste avant l’envoi.",
+            "Si le stock est épuisé — Actualiser les supports et proposer la liste d’attente. Expliquer dans quel cas la librairie reprendra contact.",
+            "Du 18 au 23 décembre — Communiquer les horaires et préparer les commandes confirmées. Chaque coffret doit être identifiable au comptoir et marqué comme retiré après remise.",
+            "Après le retrait — Préparer un remerciement et, pour les destinataires concernés, une suggestion de lecture. Envoyer les messages promotionnels uniquement aux personnes autorisées à les recevoir."
+          ],
+          "en": [
+            "December 10 — Put up the poster and send the email announcement. Check that both show the same price and collection dates.",
+            "December 11 — Publish the social visual and explain how to reserve. Make sure the team knows where to log requests from the post.",
+            "Before December 17 — Send a reminder only if boxes remain available; check stock immediately before sending.",
+            "If stock sells out — Update the materials and offer a waiting list. Explain when the shop will get back in touch.",
+            "December 18–23 — Share collection hours and prepare confirmed orders. Each box should be identifiable at the counter and marked as collected after handover.",
+            "After collection — Prepare a thank-you message and, for suitable recipients, a reading suggestion. Send promotional messages only to people who may receive them."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Si votre librairie utilise une fiche d’établissement Google, vous pouvez aussi relayer la campagne avec un post et diriger les lecteurs vers la page où ils peuvent effectuer l’action annoncée. Mettez le post à jour si les modalités ou la disponibilité changent.",
+          "en": "If your bookshop uses a Google Business Profile, you can share the campaign in a post and direct readers to the page where they can take the advertised action. Update the post if the terms or availability change."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Passer du plan aux supports avec le Christmas Business Marketing Kit",
+          "en": "Turn the plan into materials with the Christmas Business Marketing Kit"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Le téléchargement réunit, en français et en anglais, des modèles PowerPoint modifiables et leurs PDF d’aperçu. Vous y trouverez des fiches de décision sur l’offre, le stock et le calendrier, des affiches, des en-têtes d’e-mail, un visuel social vertical et des modèles de suivi. Chaque série comprend des maquettes vierges et des exemples remplis. Vous pouvez partir de l’affiche d’annonce pour renseigner votre prix et vos dates, les reporter sur l’en-tête d’e-mail et le visuel social, puis préparer à l’avance les versions de rappel et de retrait. (Le kit comprend 12 modèles PowerPoint par langue et 1 adaptation sociale.)",
+          "en": "The download includes editable PowerPoint templates in French and English, along with PDF previews. It contains decision sheets for the offer, stock, and timeline; posters; email headers; a vertical social visual; and follow-up templates. Each set includes blank layouts and completed examples. Start with the announcement poster, add your price and dates, carry them over to the email header and social visual, then prepare reminder and collection versions in advance. (The kit includes 12 PowerPoint designs per language and one social adaptation.)"
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "4. Préparer les messages de retrait et de suivi",
+          "en": "4. Prepare collection and follow-up messages"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Écrivez la confirmation avant de lancer la campagne. Précisez le coffret mis de côté, le lieu, les jours et les heures de retrait, ainsi que ce que le client doit présenter. Prévoyez aussi une marche à suivre si la personne signale un empêchement ou si le coffret reste au comptoir après la date convenue.",
+          "en": "Write the confirmation before launching the campaign. Name the box set aside, the location, collection days and hours, and what the customer should bring. Also decide what to do if someone reports a problem or the box remains at the counter after the agreed date."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour la liste d’attente, annoncez explicitement la condition de reprise de contact : « Votre demande est enregistrée. Nous vous contacterons si un coffret se libère. » Après les retraits, vous pouvez reprendre l’idée du kit et demander au lecteur par quel récit il a commencé. (Suivi et fidélisation, diapositives 2, 5 et 8.)",
+          "en": "For the waiting list, state clearly when you will get back in touch: “We’ve recorded your request. We’ll contact you if a box becomes available.” After collection, you could use the kit’s follow-up idea and ask readers which story they started with. (Follow-up and loyalty, slides 2, 5, and 8.)"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Gardez les informations de retrait dans un message dédié. En France, une suggestion qui promeut un autre achat relève des règles de prospection. Pour les particuliers, le consentement préalable est la règle générale. Une exception peut s’appliquer aux clients de la même entreprise pour des produits ou services similaires à ceux déjà achetés, avec information et possibilité de s’opposer à la collecte des coordonnées puis à chaque envoi.",
+          "en": "Keep collection details in a dedicated message. In France, a suggestion promoting another purchase falls under marketing rules. For individuals, prior consent is the general rule. An exception may apply to existing customers of the same company when promoting similar products or services, provided they are informed and can object when their contact details are collected and in every message."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Checklist à copier avant le lancement",
+          "en": "A checklist to copy before launch"
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Offre — Je peux expliquer en une phrase ce que contient le coffret, son prix et comment le réserver.",
+            "Stock — J’ai réparti les exemplaires entre les canaux et la réserve. Le total correspond au stock disponible.",
+            "Réservations — L’équipe utilise le même registre et sait à quel moment mettre un exemplaire de côté.",
+            "Supports — L’affiche, l’e-mail et la publication sociale affichent le même prix et les mêmes dates.",
+            "Rupture — Une personne peut actualiser les supports et suspendre les rappels dès que le stock est épuisé.",
+            "Retrait — Les horaires sont vérifiés et l’équipe peut retrouver chaque coffret à partir de la confirmation.",
+            "Suivi — Les messages de liste d’attente, de remerciement et de suggestion de lecture sont prêts, avec leurs destinataires respectifs."
+          ],
+          "en": [
+            "Offer — I can explain in one sentence what the box contains, its price, and how to reserve it.",
+            "Stock — I have allocated items by channel and set aside a reserve; the totals match available stock.",
+            "Reservations — The team uses one shared log and knows when to set an item aside.",
+            "Materials — The poster, email, and social post show the same price and dates.",
+            "Sold out — Someone can update the materials and pause reminders as soon as stock is gone.",
+            "Collection — Hours are confirmed and the team can find each box from its reservation confirmation.",
+            "Follow-up — Waiting-list, thank-you, and reading-suggestion messages are ready for their intended recipients."
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Commencez par une réservation test",
+          "en": "Start with a test reservation"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Avant de poser l’affiche, demandez à un collègue de jouer le rôle d’un client. Faites-lui envoyer une demande, traitez-la dans le registre, puis simulez le retrait. Si l’équipe retrouve le coffret à partir de la confirmation et sait indiquer combien il en reste, vous pouvez lancer la campagne avec un parcours complet.",
+          "en": "Before putting up the poster, ask a colleague to act as a customer. Have them send a request, process it in the log, then simulate collection. If the team can find the box from the confirmation and say how many remain, the campaign is ready to launch."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Le Christmas Business Marketing Kit réunit la matrice de campagne, les affiches, les en-têtes d’e-mail, le visuel social et les messages de suivi à adapter dans PowerPoint. Une fois votre offre et vos dates validées, vous pouvez préparer les supports que vos clients verront.",
+          "en": "The Christmas Business Marketing Kit brings together a campaign matrix, posters, email headers, a social visual, and follow-up messages to adapt in PowerPoint. Once your offer and dates are confirmed, you can prepare the materials customers will see."
+        }
+      },
+      {
+        "type": "cta",
+        "text": {
+          "fr": "Découvrez le Christmas Business Marketing Kit : 12 modèles PowerPoint par langue, des exemples à adapter et une adaptation sociale pour planifier la campagne de Noël de votre librairie.",
+          "en": "Explore the Christmas Business Marketing Kit: 12 PowerPoint designs per language, examples to adapt, and a social adaptation for planning your bookshop’s Christmas campaign."
+        },
+        "button": {
+          "fr": "Découvrir le kit marketing de Noël",
+          "en": "Explore the Christmas Business Marketing Kit"
+        }
+      },
+      {
+        "type": "sources",
+        "title": {
+          "fr": "Sources et références",
+          "en": "Sources and references"
+        },
+        "items": [
+          {
+            "label": {
+              "fr": "Ministère de la Culture — Prix du livre",
+              "en": "French Ministry of Culture — Book pricing"
+            },
+            "url": "https://www.culture.gouv.fr/thematiques/livre-et-lecture/pour-les-professionnels-de-l-economie-du-livre/regulation/prix-du-livre"
+          },
+          {
+            "label": {
+              "fr": "Google — Créer et gérer des posts pour votre fiche d’établissement",
+              "en": "Google — Create and manage posts on your Business Profile"
+            },
+            "url": "https://support.google.com/business/answer/7342169?hl=fr"
+          },
+          {
+            "label": {
+              "fr": "CNIL — Communications électroniques aux prospects et clients : quelles règles respecter ?",
+              "en": "CNIL — Electronic communications with prospects and customers: what rules apply?"
+            },
+            "url": "https://www.cnil.fr/fr/communication-electronique-quelles-regles"
+          }
+        ]
+      }
+    ]
   }
 ]
