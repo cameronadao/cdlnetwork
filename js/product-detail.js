@@ -147,7 +147,7 @@
     if (!product && /^etsy-\d+$/.test(id)) {
       try {
         const listingId = id.slice('etsy-'.length);
-        const response = await fetch(`/api/etsy-products?listing_id=${encodeURIComponent(listingId)}`, {
+        const response = await fetch(`/api/etsy-products?listing_id=${encodeURIComponent(listingId)}&catalog_version=20261206`, {
           headers: { Accept: 'application/json' }
         });
         if (response.ok) {
