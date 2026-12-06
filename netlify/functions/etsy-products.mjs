@@ -13,6 +13,14 @@ const COVER_OVERRIDES = {
     en: '/assets/images/christmas-branding-kit-cover-en.png'
   }
 };
+const GALLERY_OVERRIDES = {
+  '4633927809': {
+    fr: [
+      '/assets/images/christmas-branding-kit-cover-fr.png',
+      '/assets/images/christmas-branding-kit-promo-9x16.png'
+    ]
+  }
+};
 const FASHION_BEAUTY_LISTING_IDS = new Set(['4624836019', '4624733718', '4623813287', '4623387359', '4623375699']);
 const HIDDEN_LISTING_IDS = new Set(['4475628519', '4475159726']);
 const AUDIENCE_OVERRIDES = {
@@ -170,6 +178,7 @@ function normalizeListing(listing) {
   const image = Array.isArray(listing?.images) ? listing.images[0] : null;
   const originalCover = image?.url_fullxfull || image?.url_570xN || '';
   const covers = COVER_OVERRIDES[listingId];
+  const gallery = GALLERY_OVERRIDES[listingId];
   const cover = covers?.en || originalCover;
   if (!/^\d+$/.test(listingId) || !price || !listing.title || !cover || listing.listing_type !== 'download') return null;
   const languageCode = String(listing.language || 'en').toLowerCase().slice(0, 2);
@@ -193,6 +202,7 @@ function normalizeListing(listing) {
     publishedAt: publishedTimestamp ? new Date(publishedTimestamp * 1000).toISOString() : new Date().toISOString(),
     cover,
     ...(covers ? { covers } : {}),
+    ...(gallery ? { gallery } : {}),
     status: 'published',
     purchaseUrl: listingUrl,
     listingTags: Array.isArray(listing.tags) ? listing.tags : [],
