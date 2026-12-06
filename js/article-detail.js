@@ -211,10 +211,13 @@
     const isBeautyPriceListArticle = currentArticle.id === 'carte-tarifs-beaute-reference-unique';
     const isBeautyWelcomePackArticle = currentArticle.id === 'livret-accueil-client-institut-beaute';
     const isBeautyBrandIdentityArticle = currentArticle.id === 'beauty-brand-identity-consistent-touchpoints';
+    const isChristmasCandleArticle = currentArticle.id === 'etiquette-bougie-noel-impression';
     const isChristmasGuideArticle = currentArticle.id === 'noel-sans-stress-methode-organisation';
     if (productLink) {
       productLink.href = t(currentArticle.productUrl);
-      productLink.textContent = isChristmasGuideArticle
+      productLink.textContent = isChristmasCandleArticle
+        ? t({ fr: 'Acheter le Christmas Branding Kit ↗', en: 'Shop the Christmas Branding Kit ↗' })
+        : isChristmasGuideArticle
         ? t({ fr: 'Découvrir le Guide ultime pour un Noël sans stress ↗', en: 'Explore The Ultimate Guide to a Stress-free Christmas ↗' })
         : isAiArticle
         ? t({ fr: 'Découvrir THE AI MARKETING EDGE ↗', en: 'Explore THE AI MARKETING EDGE ↗' })
@@ -244,8 +247,10 @@
     }
     const categoryLink = article.querySelector('.article-detail-end a:last-child');
     if (categoryLink) {
-      categoryLink.href = isChristmasCampaignArticle ? '/shop.html?group=templates-documents' : isChristmasGuideArticle ? '/shop.html?audience=family-niches-market' : (isBeautyInstagramArticle || isBeautyPriceListArticle || isBeautyWelcomePackArticle || isBeautyBrandIdentityArticle) ? '/shop.html?audience=specialists' : isPlrCatalogArticle ? '/shop.html?audience=business-builder' : isTravelBudgetArticle ? '/shop.html?audience=lifestyle-hobbyist' : isFacelessMarketingArticle ? '/shop.html?audience=business-builder' : isAiArticle ? '/shop.html?group=learning-guides' : (isDiscographyArticle || isFamilyHostingArticle || isChefMethodArticle) ? '/shop.html?group=strategy-frameworks' : '/shop.html?group=planning-tracking';
-      categoryLink.textContent = isChristmasCampaignArticle
+      categoryLink.href = (isChristmasCampaignArticle || isChristmasCandleArticle) ? '/shop.html?group=templates-documents' : isChristmasGuideArticle ? '/shop.html?audience=family-niches-market' : (isBeautyInstagramArticle || isBeautyPriceListArticle || isBeautyWelcomePackArticle || isBeautyBrandIdentityArticle) ? '/shop.html?audience=specialists' : isPlrCatalogArticle ? '/shop.html?audience=business-builder' : isTravelBudgetArticle ? '/shop.html?audience=lifestyle-hobbyist' : isFacelessMarketingArticle ? '/shop.html?audience=business-builder' : isAiArticle ? '/shop.html?group=learning-guides' : (isDiscographyArticle || isFamilyHostingArticle || isChefMethodArticle) ? '/shop.html?group=strategy-frameworks' : '/shop.html?group=planning-tracking';
+      categoryLink.textContent = isChristmasCandleArticle
+        ? t({ fr: 'Explorer les templates et documents ↗', en: 'Explore Templates & Documents ↗' })
+        : isChristmasCampaignArticle
         ? t({ fr: 'Explorer les templates et documents ↗', en: 'Explore Templates & Documents ↗' })
         : isChristmasGuideArticle
         ? t({ fr: 'Explorer les ressources pour la famille ↗', en: 'Explore family resources ↗' })

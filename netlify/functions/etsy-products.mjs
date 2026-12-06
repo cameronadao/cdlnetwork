@@ -7,6 +7,10 @@ const COVER_OVERRIDES = {
   '4633863816': {
     fr: '/assets/images/christmas-business-marketing-kit-cover-fr.jpg',
     en: '/assets/images/christmas-business-marketing-kit-cover-en.jpg'
+  },
+  '4633927809': {
+    fr: '/assets/images/christmas-branding-kit-cover-fr.png',
+    en: '/assets/images/christmas-branding-kit-cover-en.png'
   }
 };
 const FASHION_BEAUTY_LISTING_IDS = new Set(['4624836019', '4624733718', '4623813287', '4623387359', '4623375699']);
