@@ -23,18 +23,21 @@ async function supabaseRequest(path, options = {}) {
   return response.status === 204 ? null : response.json();
 }
 
-function emailMarkup(product, links, locale) {
+function emailMarkup(product, links, locale, hasConfirmationPage) {
   const title = escapeHtml(product.translations?.[locale]?.title || product.title);
   const downloads = links.map((link) => `<li><a href="${escapeHtml(link.url)}">${escapeHtml(link.name)}</a></li>`).join('');
+  const renewalFr = hasConfirmationPage ? ' Vous pouvez revenir à la page de confirmation pour en générer de nouveaux si nécessaire.' : '';
+  const renewalEn = hasConfirmationPage ? ' You can return to the confirmation page to generate new links if needed.' : '';
   if (locale === 'fr') {
-    return { subject: `Votre téléchargement : ${title}`, html: `<p>Merci pour votre achat !</p><h1>${title}</h1><p>Vos liens de téléchargement privés expirent dans 24 heures. Vous pouvez revenir à la page de confirmation pour en générer de nouveaux si nécessaire.</p><ul>${downloads}</ul><p>CDB Projects</p>` };
+    return { subject: `Votre téléchargement : ${title}`, html: `<p>Merci pour votre achat !</p><h1>${title}</h1><p>Vos liens de téléchargement privés expirent dans 24 heures.${renewalFr}</p><ul>${downloads}</ul><p>CDB Projects</p>` };
   }
-  return { subject: `Your download: ${title}`, html: `<p>Thank you for your purchase!</p><h1>${title}</h1><p>Your private download links expire in 24 hours. You can return to the confirmation page to generate new links if needed.</p><ul>${downloads}</ul><p>CDB Projects</p>` };
+  return { subject: `Your download: ${title}`, html: `<p>Thank you for your purchase!</p><h1>${title}</h1><p>Your private download links expire in 24 hours.${renewalEn}</p><ul>${downloads}</ul><p>CDB Projects</p>` };
 }
 
 export default async function stripeWebhook(request) {
   if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  const preview = process.env.CONTEXT === 'deploy-preview';
+  const secret = preview ? process.env.STRIPE_WEBHOOK_SECRET_PREVIEW : process.env.STRIPE_WEBHOOK_SECRET;
   if (!secret) return jsonResponse({ error: 'Webhook is not configured.' }, 503);
   const rawBody = await request.text();
   const signature = request.headers.get('stripe-signature') || '';
@@ -42,12 +45,18 @@ export default async function stripeWebhook(request) {
 
   try {
     const event = JSON.parse(rawBody);
+    if (preview && event.livemode !== false) return jsonResponse({ received: true });
     if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event.type)) {
       return jsonResponse({ received: true });
     }
     const session = event.data?.object;
     if (!session || session.payment_status !== 'paid' || session.mode !== 'payment') return jsonResponse({ received: true });
-    const productId = session.metadata?.product_id;
+    const catalogId = session.metadata?.cdb_catalog_id;
+    const classicLink = Boolean(session.payment_link && catalogId);
+    if (classicLink && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
+      return jsonResponse({ received: true });
+    }
+    const productId = classicLink ? catalogId : session.metadata?.product_id;
     const email = session.customer_details?.email;
     if (!productId || !email) throw new Error('Paid session is missing product or customer email.');
 
@@ -66,7 +75,7 @@ export default async function stripeWebhook(request) {
     const [links, products] = await Promise.all([createSignedDownloads(productId), getProducts()]);
     const product = products.find((item) => item.id === productId);
     if (!product) throw new Error(`Product ${productId} was not found.`);
-    const message = emailMarkup(product, links, session.metadata?.locale === 'fr' ? 'fr' : 'en');
+    const message = emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
