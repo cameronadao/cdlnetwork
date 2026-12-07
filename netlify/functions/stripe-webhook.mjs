@@ -55,6 +55,7 @@ export default async function stripeWebhook(request) {
     if (!session || session.payment_status !== 'paid' || session.mode !== 'payment') return jsonResponse({ received: true });
     const catalogId = session.metadata?.cdb_catalog_id;
     const classicLink = Boolean(session.payment_link && catalogId);
+    if (!preview && classicLink && event.livemode !== true) return jsonResponse({ received: true });
     if (preview && !classicLink) return jsonResponse({ received: true });
     if (classicLink && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
       return jsonResponse({ received: true });
@@ -79,7 +80,8 @@ export default async function stripeWebhook(request) {
     const product = products.find((item) => item.id === productId);
     if (!product) throw new Error(`Product ${productId} was not found.`);
     const message = emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
-    if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
+    const sender = classicLink && !preview ? process.env.RESEND_FROM_EMAIL_BIBLE_LIVE : process.env.RESEND_FROM_EMAIL;
+    if (!process.env.RESEND_API_KEY || !sender) {
       throw new Error('Delivery email configuration is incomplete.');
     }
     const response = await fetch('https://api.resend.com/emails', {
@@ -90,7 +92,7 @@ export default async function stripeWebhook(request) {
         'idempotency-key': `cdl-order-${session.id}`
       },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM_EMAIL,
+        from: sender,
         to: [email], subject: message.subject, html: message.html
       })
     });
