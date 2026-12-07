@@ -373,6 +373,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/legal-notice.html?lang=en" />
   </url>
   <url>
+    <loc>https://cdbprojects.com/refund-policy.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/refund-policy.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/refund-policy.html?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/refund-policy.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/refund-policy.html?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/refund-policy.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/refund-policy.html?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/refund-policy.html?lang=en" />
+  </url>
+  <url>
     <loc>https://cdbprojects.com/mobile-terms-of-service.html?lang=en</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/mobile-terms-of-service.html?lang=en" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/mobile-terms-of-service.html?lang=fr" />

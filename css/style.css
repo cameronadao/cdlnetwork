@@ -3596,6 +3596,98 @@ html[lang="fr"] .testimonial-quote-fr {
     color: #999;
 }
 
+.withdrawal-entry,
+.withdrawal-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: 1px solid #d5b078;
+    background: #d5b078;
+    color: #080808 !important;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.withdrawal-entry:hover,
+.withdrawal-submit:hover {
+    background: transparent;
+    color: #f2f2f2 !important;
+}
+
+.withdrawal-form {
+    display: grid;
+    gap: 20px;
+    max-width: 680px;
+    margin-top: 26px;
+    scroll-margin-top: 36px;
+}
+
+.withdrawal-field {
+    display: grid;
+    gap: 8px;
+}
+
+.withdrawal-field label {
+    color: #ddd;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.withdrawal-field input,
+.withdrawal-field textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #393939;
+    border-radius: 2px;
+    background: #111;
+    color: #f2f2f2;
+    font: inherit;
+}
+
+.withdrawal-field input:focus,
+.withdrawal-field textarea:focus {
+    border-color: #d5b078;
+    outline: 2px solid #d5b078;
+    outline-offset: 2px;
+}
+
+.withdrawal-submit:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.withdrawal-status:empty {
+    display: none;
+}
+
+.withdrawal-status.is-success,
+.withdrawal-status.is-error {
+    padding: 14px 16px;
+    border: 1px solid #3e6648;
+    background: #102015;
+    color: #dff0e3;
+}
+
+.withdrawal-status.is-error {
+    border-color: #8b4545;
+    background: #251414;
+    color: #f1dada;
+}
+
+.withdrawal-honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 600px) {
