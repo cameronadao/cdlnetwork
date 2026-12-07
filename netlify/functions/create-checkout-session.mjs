@@ -1,7 +1,43 @@
+import { createHash } from 'node:crypto';
 import {
   getDeliveryAssets, getProductAssets, getProducts, getSiteUrl, getStripeProducts,
   jsonResponse, requiredEnvironment, stripeRequest
 } from './_shared/commerce.mjs';
+
+async function findPaymentLink(reference) {
+  const query = new URLSearchParams({ active: 'true', limit: '100' });
+  while (true) {
+    const page = await stripeRequest(`payment_links?${query}`);
+    const match = page.data.find((link) => link.metadata?.cdb_checkout_reference === reference);
+    if (match || !page.has_more) return match;
+    query.set('starting_after', page.data.at(-1).id);
+  }
+}
+
+async function getPaymentLink(productId, priceId, locale, siteUrl) {
+  const form = new URLSearchParams({
+    'line_items[0][quantity]': '1',
+    'line_items[0][price]': priceId,
+    'managed_payments[enabled]': 'true',
+    'metadata[product_id]': productId,
+    'metadata[locale]': locale,
+    'after_completion[type]': 'redirect',
+    'after_completion[redirect][url]': `${siteUrl}/order-confirmation.html?session_id={CHECKOUT_SESSION_ID}&lang=${locale}`
+  });
+  const reference = createHash('sha256').update(form.toString()).digest('hex');
+  const existing = await findPaymentLink(reference);
+  if (existing) return existing;
+
+  form.set('metadata[cdb_checkout_reference]', reference);
+  return stripeRequest('payment_links', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/x-www-form-urlencoded',
+      'idempotency-key': `cdb-payment-link-${reference}`
+    },
+    body: form
+  });
+}
 
 export default async function createCheckoutSession(request) {
   if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
@@ -34,25 +70,15 @@ export default async function createCheckoutSession(request) {
       return jsonResponse({ error: 'The Stripe price, tax category, or TTC setting does not match the published product.' }, 409);
     }
 
-    const siteUrl = getSiteUrl();
-    const form = new URLSearchParams({
-      mode: 'payment',
-      success_url: `${siteUrl}/order-confirmation.html?session_id={CHECKOUT_SESSION_ID}&lang=${locale}`,
-      cancel_url: `${siteUrl}/product.html?id=${encodeURIComponent(product.id)}`,
-      'line_items[0][quantity]': '1',
-      'line_items[0][price]': stripeProduct.priceId,
-      'managed_payments[enabled]': 'true',
-      'metadata[product_id]': product.id,
-      'metadata[locale]': locale,
-      locale
-    });
+    if (price.type !== 'one_time' || price.custom_unit_amount) {
+      return jsonResponse({ error: 'A fixed one-time Stripe price is required.' }, 409);
+    }
 
-    const session = await stripeRequest('checkout/sessions', {
-      method: 'POST',
-      headers: { 'content-type': 'application/x-www-form-urlencoded' },
-      body: form
-    });
-    return jsonResponse({ url: session.url });
+    const link = await getPaymentLink(product.id, price.id, locale, getSiteUrl());
+    if (!link.active || !link.url || link.livemode !== price.livemode) {
+      throw new Error('Stripe did not return an active payment link for the selected mode.');
+    }
+    return jsonResponse({ url: link.url });
   } catch (error) {
     console.error('Checkout session creation failed:', error);
     return jsonResponse({ error: 'We could not start checkout. Please try again shortly.' }, 500);
