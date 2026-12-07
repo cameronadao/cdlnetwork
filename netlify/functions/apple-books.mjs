@@ -2,8 +2,8 @@ const AUTHOR_ID = 6838908785;
 const LOOKUP_URL = `https://itunes.apple.com/lookup?id=${AUTHOR_ID}&country=fr&entity=ebook&limit=200`;
 
 const DESCRIPTION_OVERRIDES = {
-  '6838908579': 'Un plan de 30 jours pour organiser Noël à votre rythme. En 14 chapitres courts, prenez des décisions sur le budget, les cadeaux, les repas et les traditions, avec des points d’étape de 10 minutes.',
-  '6838911853': 'A 30-day plan for organising Christmas at your own pace. Make decisions about spending, gifts, meals and traditions in 14 short chapters, with 10-minute checkpoints along the way.'
+  '6838908579': 'Un guide de 30 jours pour gérer le budget, les repas et les traditions de Noël.',
+  '6838911853': 'A 30-day guide to Christmas spending, hosting and traditions.'
 };
 
 function toProduct(book) {
