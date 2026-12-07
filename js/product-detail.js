@@ -260,7 +260,20 @@
     const relatedSection = relatedProduct
       ? `<section class="product-related" aria-labelledby="product-related-title"><h2 id="product-related-title">${escapeHtml(locale === 'fr' ? 'Produit similaire' : 'Similar product')}</h2><p>${escapeHtml(locale === 'fr' ? 'Voir aussi' : 'See also')}</p><a href="/product.html?id=${encodeURIComponent(relatedProduct.id)}">${escapeHtml(relatedTitle)} <span aria-hidden="true">↗</span></a></section>`
       : '';
-    target.innerHTML = `<article class="product-detail-layout">${cover}<div class="product-detail-copy"><p class="eyebrow">${escapeHtml(t('CDB Projects · Digital store'))}</p><h1>${title}</h1>${description}${localizedMetadata}${purchaseButton}${relatedSection}</div></article>`;
+    target.innerHTML = `
+      <article class="product-detail-layout">
+        <div class="product-detail-media">
+          ${cover}
+          ${localizedMetadata}
+          ${purchaseButton}
+          ${relatedSection}
+        </div>
+        <div class="product-detail-copy">
+          <p class="eyebrow">${escapeHtml(t('CDB Projects · Digital store'))}</p>
+          <h1>${title}</h1>
+          ${description}
+        </div>
+      </article>`;
     if (galleryImages.length > 1) {
       const gallery = target.querySelector('[data-product-gallery]');
       const image = gallery?.querySelector('[data-gallery-image]');
