@@ -80,7 +80,9 @@ export default async function stripeWebhook(request) {
     const product = products.find((item) => item.id === productId);
     if (!product) throw new Error(`Product ${productId} was not found.`);
     const message = emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
-    const sender = classicLink && !preview ? process.env.RESEND_FROM_EMAIL_BIBLE_LIVE : process.env.RESEND_FROM_EMAIL;
+    const sender = classicLink && !preview
+      ? 'CDB Projects <downloads@transactional.cdbprojects.com>'
+      : process.env.RESEND_FROM_EMAIL;
     if (!process.env.RESEND_API_KEY || !sender) {
       throw new Error('Delivery email configuration is incomplete.');
     }
