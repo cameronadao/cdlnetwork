@@ -156,20 +156,15 @@
     const description = cardDescription ? `<p>${escapeHtml(t(cardDescription))}</p>` : '';
     const displayAudience = Array.isArray(product.audience) ? product.audience[0] : product.audience;
     const category = t(translation.subcategory || product.subcategory || displayAudience || product.productGroup || '');
-    const appleBooksUrl = product.appleBooksId ? product.purchaseUrl : '';
-    const productUrl = appleBooksUrl || `/product.html?id=${encodeURIComponent(product.id)}`;
-    const productLabel = appleBooksUrl
-      ? (locale === 'fr' ? 'Voir sur Apple Books' : 'View on Apple Books')
-      : t('View product');
     const paidPrice = product.isFree !== true && product.price !== undefined && Number(product.price) > 0;
-    const promoActive = !appleBooksUrl && paidPrice && window.CDL_PROMOTION_PRICING?.isActive();
+    const promoActive = !product.appleBooksId && paidPrice && window.CDL_PROMOTION_PRICING?.isActive();
     const regularPrice = product.price !== undefined ? formatPrice(product.price, product.currency) : '';
     const price = product.isFree === true
       ? `<span class=\"catalog-card-price\">${escapeHtml(t('Free'))}</span>`
       : promoActive
         ? `<span class=\"catalog-card-price is-on-sale\"><del class=\"price-original\">${regularPrice}</del><strong class=\"price-sale\">${formatPrice(window.CDL_PROMOTION_PRICING.discountedAmount(product.price), product.currency)}</strong><span class=\"price-discount-badge\">-50%</span></span>`
         : regularPrice ? `<span class=\"catalog-card-price\">${regularPrice}</span>` : '';
-    return `<article class="catalog-card">${cover}<div class="catalog-card-body">${category ? `<p class="catalog-card-category">${escapeHtml(category)}</p>` : ''}<h2>${title}</h2>${description}<div class="catalog-card-footer">${price || '<span></span>'}<a href="${escapeHtml(productUrl)}">${escapeHtml(productLabel)} <span aria-hidden="true">↗</span></a></div></div></article>`;
+    return `<article class="catalog-card">${cover}<div class="catalog-card-body">${category ? `<p class="catalog-card-category">${escapeHtml(category)}</p>` : ''}<h2>${title}</h2>${description}<div class="catalog-card-footer">${price || '<span></span>'}<a href="/product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(t('View product'))} <span aria-hidden="true">↗</span></a></div></div></article>`;
   }
 
   function render(products) {
@@ -304,7 +299,11 @@
       };
       const appleBookIdFromUrl = (value) => String(value || '')
         .match(/^https:\/\/books\.apple\.com\/[^/]+\/book\/(?:[^/?#]+\/)?id(\d+)(?:[/?#]|$)/i)?.[1];
-      const knownAppleBookIds = new Set(sourceProducts.map((product) => appleBookIdFromUrl(product?.purchaseUrl)).filter(Boolean));
+      const knownAppleBookIds = new Set(sourceProducts.flatMap((product) => {
+        const { purchaseUrl } = product || {};
+        const urls = typeof purchaseUrl === 'object' && purchaseUrl ? Object.values(purchaseUrl) : [purchaseUrl];
+        return urls.map(appleBookIdFromUrl).filter(Boolean);
+      }));
       const importedAppleBooks = (Array.isArray(appleBooksPayload.products) ? appleBooksPayload.products : [])
         .filter((product) => appleBookIdFromUrl(product?.purchaseUrl) === product?.appleBooksId
           && !knownAppleBookIds.has(product.appleBooksId));

@@ -22,7 +22,13 @@ function toProduct(book) {
     purchaseUrl: book.trackViewUrl,
     publishedAt: book.releaseDate,
     status: 'published',
-    productGroup: 'Apple Books',
+    description: book.description,
+    author: book.artistName,
+    ...(/\b(?:christmas|noël)\b/i.test(title) ? {
+      audience: 'Family & Niches Market',
+      subcategory: 'HOLIDAYS',
+      productType: 'guidebook'
+    } : {}),
     price,
     currency: book.currency,
     isFree: price === 0
