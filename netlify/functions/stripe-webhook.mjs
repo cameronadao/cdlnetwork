@@ -91,7 +91,15 @@ export default async function stripeWebhook(request) {
         to: [email], subject: message.subject, html: message.html
       })
     });
-    if (!response.ok) throw new Error(`Delivery email could not be sent (${response.status}).`);
+    if (!response.ok) {
+      const problem = await response.json().catch(() => ({}));
+      const name = typeof problem.name === 'string' && /^[a-z_]{1,60}$/.test(problem.name) ? problem.name : 'unknown';
+      const detail = typeof problem.message === 'string' ? problem.message : '';
+      const reason = /only send testing emails/i.test(detail) ? 'test recipient restricted'
+        : /domain is not verified/i.test(detail) ? 'sender domain not verified'
+        : name;
+      throw new Error(`Delivery email could not be sent (${response.status}: ${reason}).`);
+    }
     await supabaseRequest(`orders?stripe_session_id=eq.${encodeURIComponent(session.id)}`, {
       method: 'PATCH', headers: { prefer: 'return=minimal' },
       body: JSON.stringify({ delivered_at: new Date().toISOString() })
