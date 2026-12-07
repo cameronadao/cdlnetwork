@@ -68,7 +68,7 @@ export async function createSignedDownloads(productId) {
   const bucket = encodeURIComponent(process.env.SUPABASE_BUCKET);
   const links = [];
   for (const entry of entries) {
-    const objectPath = entry.path.split('/').map(encodeURIComponent).join('/');
+    const objectPath = entry.path.split('/').map((segment) => encodeURIComponent(segment).replace(/%3A/gi, ':')).join('/');
     const response = await fetch(`${base}/storage/v1/object/sign/${bucket}/${objectPath}`, {
       method: 'POST',
       headers: supabaseAuthHeaders({ 'content-type': 'application/json' }),
