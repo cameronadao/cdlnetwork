@@ -20,7 +20,8 @@ async function supabaseRequest(path, options = {}) {
     headers: supabaseAuthHeaders({ 'content-type': 'application/json', ...(options.headers || {}) })
   });
   if (!response.ok) throw new Error(`Order database request failed (${response.status}).`);
-  return response.status === 204 ? null : response.json();
+  const body = await response.text();
+  return body ? JSON.parse(body) : null;
 }
 
 function emailMarkup(product, links, locale, hasConfirmationPage) {
@@ -36,7 +37,8 @@ function emailMarkup(product, links, locale, hasConfirmationPage) {
 
 export default async function stripeWebhook(request) {
   if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
-  const preview = process.env.CONTEXT === 'deploy-preview';
+  const hostname = new URL(request.url).hostname;
+  const preview = process.env.CONTEXT === 'deploy-preview' || /^[a-z0-9-]+--cdbprojects\.netlify\.app$/i.test(hostname);
   const secret = preview ? process.env.STRIPE_WEBHOOK_SECRET_PREVIEW : process.env.STRIPE_WEBHOOK_SECRET;
   if (!secret) return jsonResponse({ error: 'Webhook is not configured.' }, 503);
   const rawBody = await request.text();
