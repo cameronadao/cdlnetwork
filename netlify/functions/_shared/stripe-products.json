@@ -5,5 +5,12 @@
     "taxCode": "txcd_10302000",
     "taxBehavior": "inclusive",
     "mode": "test"
+  },
+  "christmas-business-marketing-kit": {
+    "priceId": "price_1Ujr8NE2U8puF4rUy3JKjc61",
+    "productId": "prod_VlNuNYRu2ZW6Mp",
+    "taxCode": "txcd_10000000",
+    "taxBehavior": "inclusive",
+    "mode": "test"
   }
 }
