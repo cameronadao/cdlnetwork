@@ -309,7 +309,8 @@ async function stripe(path, fields, idempotencyKey) {
   const data = await response.json();
   if (!response.ok) {
     const code = String(data.error?.code || data.error?.type || 'unknown');
-    throw Object.assign(new Error(`Stripe HTTP ${response.status} (${code})`), { status: response.status });
+    const detail = String(data.error?.message || '').replace(/(?:sk|rk)_(?:live|test)_[a-z0-9_]+/gi, '[redacted]').slice(0, 400);
+    throw Object.assign(new Error(`Stripe HTTP ${response.status} (${code}) on ${path.split('?')[0]}: ${detail}`), { status: response.status });
   }
   return data;
 }
