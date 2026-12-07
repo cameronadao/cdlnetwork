@@ -172,6 +172,18 @@
         console.error('Unable to load the Payhip product:', error);
       }
     }
+    if (!product && /^apple-books-\d+$/.test(id)) {
+      try {
+        const response = await fetch('/api/apple-books', { headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error(`Apple Books returned ${response.status}`);
+        const payload = await response.json();
+        product = Array.isArray(payload.products) ? payload.products.find((item) => item.id === id) : null;
+      } catch (error) {
+        console.error('Unable to load the Apple Books product:', error);
+        showState('Product information unavailable', 'We could not load the product catalogue. Please try again later.');
+        return;
+      }
+    }
     if (!product) {
       showState('Product not found', 'We could not find a product with this identifier.');
       return;
@@ -207,7 +219,11 @@
       ['Category', product.category], ['Format', Array.isArray(product.formats) ? product.formats.join(', ') : product.format],
       ['Author', product.author], ['Language', product.language ? asValues(product.language).map((language) => t(({ en: 'English', fr: 'French' }[String(language).toLowerCase()] || language))).join(', ') : '']
     ].filter(([, value]) => value !== undefined && value !== null && value !== '');
-    const promoActive = product.isFree !== true && Number(product.price) > 0 && window.CDL_PROMOTION_PRICING?.isActive();
+    const purchaseUrls = typeof product.purchaseUrl === 'string'
+      ? [product.purchaseUrl]
+      : Object.values(product.purchaseUrl || {});
+    const usesAppleBooks = purchaseUrls.some((url) => /^https:\/\/books\.apple\.com\//i.test(url));
+    const promoActive = !usesAppleBooks && product.isFree !== true && Number(product.price) > 0 && window.CDL_PROMOTION_PRICING?.isActive();
     const displayedPrice = promoActive
       ? `<span class="product-price-promo"><del class="price-original">${formatPrice(product.price, product.currency)}</del><strong class="price-sale">${formatPrice(window.CDL_PROMOTION_PRICING.discountedAmount(product.price), product.currency)}</strong><span class="price-discount-badge">-50%</span></span>`
       : formatPrice(product.price, product.currency);
@@ -243,7 +259,10 @@
             ? `${purchaseUrl.origin}/buy?link=${encodeURIComponent(productCode)}`
             : purchaseUrl.href;
           const newTabAttributes = isEtsy || isAppleBooks ? ` target="_blank" rel="noopener noreferrer"` : '';
-          purchaseButton = `<a class="product-detail-buy" href="${escapeHtml(checkoutUrl)}"${newTabAttributes}>${escapeHtml(t('Buy now'))}${product.price !== undefined ? ` · ${formatPrice(promoActive ? window.CDL_PROMOTION_PRICING.discountedAmount(product.price) : product.price, product.currency)}` : ''}</a>`;
+          const buttonLabel = isAppleBooks
+            ? (locale === 'fr' ? 'Voir sur Apple Books' : 'View on Apple Books')
+            : t('Buy now');
+          purchaseButton = `<a class="product-detail-buy" href="${escapeHtml(checkoutUrl)}"${newTabAttributes}>${escapeHtml(buttonLabel)}${product.price !== undefined ? ` · ${formatPrice(promoActive ? window.CDL_PROMOTION_PRICING.discountedAmount(product.price) : product.price, product.currency)}` : ''}</a>`;
         }
       } catch (error) {
         console.error('Invalid product purchase URL:', error);

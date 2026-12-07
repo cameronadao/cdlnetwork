@@ -1,0 +1,81 @@
+const AUTHOR_ID = 6838908785;
+const LOOKUP_URL = `https://itunes.apple.com/lookup?id=${AUTHOR_ID}&country=fr&entity=ebook&limit=200`;
+
+const DESCRIPTION_OVERRIDES = {
+  '6838908579': 'Un plan de 30 jours pour organiser Noël à votre rythme. En 14 chapitres courts, prenez des décisions sur le budget, les cadeaux, les repas et les traditions, avec des points d’étape de 10 minutes.',
+  '6838911853': 'A 30-day plan for organising Christmas at your own pace. Make decisions about spending, gifts, meals and traditions in 14 short chapters, with 10-minute checkpoints along the way.'
+};
+
+const SHOP_SUMMARIES = {
+  '6838908579': 'Un guide de 30 jours pour gérer le budget, les repas et les traditions de Noël.',
+  '6838911853': 'A 30-day guide to Christmas spending, hosting and traditions.'
+};
+
+function toProduct(book) {
+  const appleBooksId = String(book.trackId);
+  const title = book.trackName?.trim();
+  const link = /^https:\/\/books\.apple\.com\/fr\/book\/(?:[^/?#]+\/)?id(\d+)(?:[/?#]|$)/i
+    .exec(book.trackViewUrl || '');
+  const releaseTime = Date.parse(book.releaseDate);
+  if (!title || link?.[1] !== appleBooksId || !Number.isFinite(releaseTime) || releaseTime > Date.now()) return null;
+
+  const cover = /^https:\/\/[^/]+\.mzstatic\.com\//i.test(book.artworkUrl100 || '')
+    ? book.artworkUrl100.replace(/\/100x100bb\./, '/600x600bb.')
+    : undefined;
+  const price = typeof book.price === 'number' && book.price >= 0 ? book.price : undefined;
+
+  return {
+    id: `apple-books-${appleBooksId}`,
+    appleBooksId,
+    title,
+    cover,
+    purchaseUrl: book.trackViewUrl,
+    publishedAt: book.releaseDate,
+    status: 'published',
+    description: DESCRIPTION_OVERRIDES[appleBooksId] || book.description,
+    shortDescription: SHOP_SUMMARIES[appleBooksId],
+    author: book.artistName,
+    ...(/\b(?:christmas|noël)\b/i.test(title) ? {
+      audience: 'Family & Niches Market',
+      subcategory: 'HOLIDAYS',
+      productType: 'guidebook'
+    } : {}),
+    price,
+    currency: book.currency,
+    isFree: price === 0
+  };
+}
+
+export default async function handler() {
+  try {
+    const response = await fetch(LOOKUP_URL, {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(6000)
+    });
+    if (!response.ok) throw new Error(`Apple Books returned ${response.status}`);
+    const { results } = await response.json();
+    if (!Array.isArray(results)) throw new Error('Invalid Apple Books response');
+
+    const products = new Map();
+    for (const book of results) {
+      if (book?.kind !== 'ebook' || !book.artistIds?.includes(AUTHOR_ID)) continue;
+      const product = toProduct(book);
+      if (product) products.set(product.appleBooksId, product);
+    }
+
+    return Response.json({ products: [...products.values()] }, {
+      headers: {
+        'cache-control': 'public, max-age=300',
+        'netlify-cdn-cache-control': 'public, s-maxage=3600, stale-while-revalidate=86400'
+      }
+    });
+  } catch (error) {
+    console.error('Unable to load Apple Books:', error);
+    return Response.json({ error: 'Apple Books is temporarily unavailable.' }, {
+      status: 502,
+      headers: { 'cache-control': 'no-store' }
+    });
+  }
+}
+
+export const config = { path: '/api/apple-books', method: 'GET' };
