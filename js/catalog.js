@@ -156,15 +156,20 @@
     const description = cardDescription ? `<p>${escapeHtml(t(cardDescription))}</p>` : '';
     const displayAudience = Array.isArray(product.audience) ? product.audience[0] : product.audience;
     const category = t(translation.subcategory || product.subcategory || displayAudience || product.productGroup || '');
+    const appleBooksUrl = product.appleBooksId ? product.purchaseUrl : '';
+    const productUrl = appleBooksUrl || `/product.html?id=${encodeURIComponent(product.id)}`;
+    const productLabel = appleBooksUrl
+      ? (locale === 'fr' ? 'Voir sur Apple Books' : 'View on Apple Books')
+      : t('View product');
     const paidPrice = product.isFree !== true && product.price !== undefined && Number(product.price) > 0;
-    const promoActive = paidPrice && window.CDL_PROMOTION_PRICING?.isActive();
+    const promoActive = !appleBooksUrl && paidPrice && window.CDL_PROMOTION_PRICING?.isActive();
     const regularPrice = product.price !== undefined ? formatPrice(product.price, product.currency) : '';
     const price = product.isFree === true
       ? `<span class=\"catalog-card-price\">${escapeHtml(t('Free'))}</span>`
       : promoActive
         ? `<span class=\"catalog-card-price is-on-sale\"><del class=\"price-original\">${regularPrice}</del><strong class=\"price-sale\">${formatPrice(window.CDL_PROMOTION_PRICING.discountedAmount(product.price), product.currency)}</strong><span class=\"price-discount-badge\">-50%</span></span>`
         : regularPrice ? `<span class=\"catalog-card-price\">${regularPrice}</span>` : '';
-    return `<article class="catalog-card">${cover}<div class="catalog-card-body">${category ? `<p class="catalog-card-category">${escapeHtml(category)}</p>` : ''}<h2>${title}</h2>${description}<div class="catalog-card-footer">${price || '<span></span>'}<a href="/product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(t('View product'))} <span aria-hidden="true">↗</span></a></div></div></article>`;
+    return `<article class="catalog-card">${cover}<div class="catalog-card-body">${category ? `<p class="catalog-card-category">${escapeHtml(category)}</p>` : ''}<h2>${title}</h2>${description}<div class="catalog-card-footer">${price || '<span></span>'}<a href="${escapeHtml(productUrl)}">${escapeHtml(productLabel)} <span aria-hidden="true">↗</span></a></div></div></article>`;
   }
 
   function render(products) {
@@ -244,19 +249,23 @@
 
   async function init() {
     try {
-      const [productsResponse, productTypesResponse, etsyResponse, payhipResponse] = await Promise.all([
+      const [productsResponse, productTypesResponse, etsyResponse, payhipResponse, appleBooksResponse] = await Promise.all([
         fetch('/data/products.json', { headers: { Accept: 'application/json' } }),
         fetch('/data/product-types.json', { headers: { Accept: 'application/json' } }),
         fetch('/api/etsy-products', { headers: { Accept: 'application/json' } }).catch(() => null),
-        fetch('/api/payhip-products', { headers: { Accept: 'application/json' } }).catch(() => null)
+        fetch('/api/payhip-products', { headers: { Accept: 'application/json' } }).catch(() => null),
+        root.hasAttribute('data-apple-books')
+          ? fetch('/api/apple-books', { headers: { Accept: 'application/json' } }).catch(() => null)
+          : null
       ]);
       if (!productsResponse.ok) throw new Error(`Product data returned ${productsResponse.status}`);
       if (!productTypesResponse.ok) throw new Error(`Product type data returned ${productTypesResponse.status}`);
-      const [sourceProducts, families, etsyPayload, payhipPayload] = await Promise.all([
+      const [sourceProducts, families, etsyPayload, payhipPayload, appleBooksPayload] = await Promise.all([
         productsResponse.json(),
         productTypesResponse.json(),
         etsyResponse?.ok ? etsyResponse.json().catch(() => ({})) : Promise.resolve({}),
-        payhipResponse?.ok ? payhipResponse.json().catch(() => ({})) : Promise.resolve({})
+        payhipResponse?.ok ? payhipResponse.json().catch(() => ({})) : {},
+        appleBooksResponse?.ok ? appleBooksResponse.json().catch(() => ({})) : {}
       ]);
       if (!Array.isArray(sourceProducts)) throw new Error('Product data must be a JSON array');
       if (!Array.isArray(families)) throw new Error('Product type data must be a JSON array');
@@ -293,7 +302,14 @@
           return true;
         });
       };
-      const normalizedProducts = uniqueProducts([...sourceProducts, ...importedProducts, ...importedPayhip]).map((product) => {
+      const appleBookIdFromUrl = (value) => String(value || '')
+        .match(/^https:\/\/books\.apple\.com\/[^/]+\/book\/(?:[^/?#]+\/)?id(\d+)(?:[/?#]|$)/i)?.[1];
+      const knownAppleBookIds = new Set(sourceProducts.map((product) => appleBookIdFromUrl(product?.purchaseUrl)).filter(Boolean));
+      const importedAppleBooks = (Array.isArray(appleBooksPayload.products) ? appleBooksPayload.products : [])
+        .filter((product) => appleBookIdFromUrl(product?.purchaseUrl) === product?.appleBooksId
+          && !knownAppleBookIds.has(product.appleBooksId));
+
+      const normalizedProducts = uniqueProducts([...sourceProducts, ...importedProducts, ...importedPayhip]).concat(importedAppleBooks).map((product) => {
         const listingId = String(product?.etsyListingId || '');
         if (!fashionBeautyProductIds.has(String(product?.id || '')) && !fashionBeautyProductIds.has(`etsy-${listingId}`)) return product;
         const translations = { ...(product.translations || {}) };

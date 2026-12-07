@@ -1,0 +1,64 @@
+const AUTHOR_ID = 6838908785;
+const LOOKUP_URL = `https://itunes.apple.com/lookup?id=${AUTHOR_ID}&country=fr&entity=ebook&limit=200`;
+
+function toProduct(book) {
+  const appleBooksId = String(book.trackId);
+  const title = book.trackName?.trim();
+  const link = /^https:\/\/books\.apple\.com\/fr\/book\/(?:[^/?#]+\/)?id(\d+)(?:[/?#]|$)/i
+    .exec(book.trackViewUrl || '');
+  const releaseTime = Date.parse(book.releaseDate);
+  if (!title || link?.[1] !== appleBooksId || !Number.isFinite(releaseTime) || releaseTime > Date.now()) return null;
+
+  const cover = /^https:\/\/[^/]+\.mzstatic\.com\//i.test(book.artworkUrl100 || '')
+    ? book.artworkUrl100.replace(/\/100x100bb\./, '/600x600bb.')
+    : undefined;
+  const price = typeof book.price === 'number' && book.price >= 0 ? book.price : undefined;
+
+  return {
+    id: `apple-books-${appleBooksId}`,
+    appleBooksId,
+    title,
+    cover,
+    purchaseUrl: book.trackViewUrl,
+    publishedAt: book.releaseDate,
+    status: 'published',
+    productGroup: 'Apple Books',
+    price,
+    currency: book.currency,
+    isFree: price === 0
+  };
+}
+
+export default async function handler() {
+  try {
+    const response = await fetch(LOOKUP_URL, {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(6000)
+    });
+    if (!response.ok) throw new Error(`Apple Books returned ${response.status}`);
+    const { results } = await response.json();
+    if (!Array.isArray(results)) throw new Error('Invalid Apple Books response');
+
+    const products = new Map();
+    for (const book of results) {
+      if (book?.kind !== 'ebook' || !book.artistIds?.includes(AUTHOR_ID)) continue;
+      const product = toProduct(book);
+      if (product) products.set(product.appleBooksId, product);
+    }
+
+    return Response.json({ products: [...products.values()] }, {
+      headers: {
+        'cache-control': 'public, max-age=300',
+        'netlify-cdn-cache-control': 'public, s-maxage=3600, stale-while-revalidate=86400'
+      }
+    });
+  } catch (error) {
+    console.error('Unable to load Apple Books:', error);
+    return Response.json({ error: 'Apple Books is temporarily unavailable.' }, {
+      status: 502,
+      headers: { 'cache-control': 'no-store' }
+    });
+  }
+}
+
+export const config = { path: '/api/apple-books', method: 'GET' };
