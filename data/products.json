@@ -139,6 +139,9 @@
     ],
     "publishedAt": "2026-11-06T10:23:14+01:00",
     "cover": "/assets/images/the-bible-explained-cover.png",
+    "covers": {
+      "fr": "/assets/images/the-bible-explained-cover-fr.jpg"
+    },
     "status": "published",
     "purchaseUrl": "https://buy.stripe.com/3cI7sL6zG91YbDG7Zp4Vy01",
     "translations": {
