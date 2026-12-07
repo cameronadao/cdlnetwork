@@ -20,21 +20,26 @@ async function supabaseRequest(path, options = {}) {
     headers: supabaseAuthHeaders({ 'content-type': 'application/json', ...(options.headers || {}) })
   });
   if (!response.ok) throw new Error(`Order database request failed (${response.status}).`);
-  return response.status === 204 ? null : response.json();
+  const body = await response.text();
+  return body ? JSON.parse(body) : null;
 }
 
-function emailMarkup(product, links, locale) {
+function emailMarkup(product, links, locale, hasConfirmationPage) {
   const title = escapeHtml(product.translations?.[locale]?.title || product.title);
   const downloads = links.map((link) => `<li><a href="${escapeHtml(link.url)}">${escapeHtml(link.name)}</a></li>`).join('');
+  const renewalFr = hasConfirmationPage ? ' Vous pouvez revenir à la page de confirmation pour en générer de nouveaux si nécessaire.' : '';
+  const renewalEn = hasConfirmationPage ? ' You can return to the confirmation page to generate new links if needed.' : '';
   if (locale === 'fr') {
-    return { subject: `Votre téléchargement : ${title}`, html: `<p>Merci pour votre achat !</p><h1>${title}</h1><p>Vos liens de téléchargement privés expirent dans 24 heures. Vous pouvez revenir à la page de confirmation pour en générer de nouveaux si nécessaire.</p><ul>${downloads}</ul><p>CDB Projects</p>` };
+    return { subject: `Votre téléchargement : ${title}`, html: `<p>Merci pour votre achat !</p><h1>${title}</h1><p>Vos liens de téléchargement privés expirent dans 24 heures.${renewalFr}</p><ul>${downloads}</ul><p>CDB Projects</p>` };
   }
-  return { subject: `Your download: ${title}`, html: `<p>Thank you for your purchase!</p><h1>${title}</h1><p>Your private download links expire in 24 hours. You can return to the confirmation page to generate new links if needed.</p><ul>${downloads}</ul><p>CDB Projects</p>` };
+  return { subject: `Your download: ${title}`, html: `<p>Thank you for your purchase!</p><h1>${title}</h1><p>Your private download links expire in 24 hours.${renewalEn}</p><ul>${downloads}</ul><p>CDB Projects</p>` };
 }
 
 export default async function stripeWebhook(request) {
   if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  const hostname = new URL(request.url).hostname;
+  const preview = process.env.CONTEXT === 'deploy-preview' || /^[a-z0-9-]+--cdbprojects\.netlify\.app$/i.test(hostname);
+  const secret = preview ? process.env.STRIPE_WEBHOOK_SECRET_PREVIEW : process.env.STRIPE_WEBHOOK_SECRET;
   if (!secret) return jsonResponse({ error: 'Webhook is not configured.' }, 503);
   const rawBody = await request.text();
   const signature = request.headers.get('stripe-signature') || '';
@@ -42,12 +47,20 @@ export default async function stripeWebhook(request) {
 
   try {
     const event = JSON.parse(rawBody);
+    if (preview && event.livemode !== false) return jsonResponse({ received: true });
     if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event.type)) {
       return jsonResponse({ received: true });
     }
     const session = event.data?.object;
     if (!session || session.payment_status !== 'paid' || session.mode !== 'payment') return jsonResponse({ received: true });
-    const productId = session.metadata?.product_id;
+    const catalogId = session.metadata?.cdb_catalog_id;
+    const classicLink = Boolean(session.payment_link && catalogId);
+    if (!preview && classicLink && event.livemode !== true) return jsonResponse({ received: true });
+    if (preview && !classicLink) return jsonResponse({ received: true });
+    if (classicLink && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
+      return jsonResponse({ received: true });
+    }
+    const productId = classicLink ? catalogId : session.metadata?.product_id;
     const email = session.customer_details?.email;
     if (!productId || !email) throw new Error('Paid session is missing product or customer email.');
 
@@ -66,7 +79,13 @@ export default async function stripeWebhook(request) {
     const [links, products] = await Promise.all([createSignedDownloads(productId), getProducts()]);
     const product = products.find((item) => item.id === productId);
     if (!product) throw new Error(`Product ${productId} was not found.`);
-    const message = emailMarkup(product, links, session.metadata?.locale === 'fr' ? 'fr' : 'en');
+    const message = emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
+    const sender = classicLink && !preview
+      ? 'CDB Projects <downloads@transactional.cdbprojects.com>'
+      : process.env.RESEND_FROM_EMAIL;
+    if (!process.env.RESEND_API_KEY || !sender) {
+      throw new Error('Delivery email configuration is incomplete.');
+    }
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -75,11 +94,19 @@ export default async function stripeWebhook(request) {
         'idempotency-key': `cdl-order-${session.id}`
       },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM_EMAIL,
+        from: sender,
         to: [email], subject: message.subject, html: message.html
       })
     });
-    if (!response.ok) throw new Error(`Delivery email could not be sent (${response.status}).`);
+    if (!response.ok) {
+      const problem = await response.json().catch(() => ({}));
+      const name = typeof problem.name === 'string' && /^[a-z_]{1,60}$/.test(problem.name) ? problem.name : 'unknown';
+      const detail = typeof problem.message === 'string' ? problem.message : '';
+      const reason = /only send testing emails/i.test(detail) ? 'test recipient restricted'
+        : /domain is not verified/i.test(detail) ? 'sender domain not verified'
+        : name;
+      throw new Error(`Delivery email could not be sent (${response.status}: ${reason}).`);
+    }
     await supabaseRequest(`orders?stripe_session_id=eq.${encodeURIComponent(session.id)}`, {
       method: 'PATCH', headers: { prefer: 'return=minimal' },
       body: JSON.stringify({ delivered_at: new Date().toISOString() })

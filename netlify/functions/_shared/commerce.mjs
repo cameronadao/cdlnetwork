@@ -68,14 +68,24 @@ export async function createSignedDownloads(productId) {
   const bucket = encodeURIComponent(process.env.SUPABASE_BUCKET);
   const links = [];
   for (const entry of entries) {
-    const objectPath = entry.path.split('/').map(encodeURIComponent).join('/');
-    const response = await fetch(`${base}/storage/v1/object/sign/${bucket}/${objectPath}`, {
-      method: 'POST',
-      headers: supabaseAuthHeaders({ 'content-type': 'application/json' }),
-      body: JSON.stringify({ expiresIn: 86400 })
-    });
-    if (!response.ok) throw new Error(`Private file signing failed (${response.status}).`);
-    const data = await response.json();
+    const candidates = entry.name.endsWith('.epub') && !entry.path.endsWith('.epub')
+      ? [entry.path, `${entry.path}.epub`]
+      : [entry.path];
+    let response;
+    for (const candidate of candidates) {
+      const objectPath = candidate.split('/').map((segment) => encodeURIComponent(segment).replace(/%3A/gi, ':')).join('/');
+      response = await fetch(`${base}/storage/v1/object/sign/${bucket}/${objectPath}`, {
+        method: 'POST',
+        headers: supabaseAuthHeaders({ 'content-type': 'application/json' }),
+        body: JSON.stringify({ expiresIn: 86400 })
+      });
+      if (response.ok || ![400, 404].includes(response.status)) break;
+    }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const code = String(data.code || data.error || '').replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 60);
+      throw new Error(`Private file signing failed for ${entry.name} (${response.status}${code ? ` ${code}` : ''}).`);
+    }
     const signedUrl = data.signedURL || data.signedUrl;
     if (!signedUrl) throw new Error('Storage did not return a signed download URL.');
     const downloadUrl = /^https?:\/\//i.test(signedUrl)
