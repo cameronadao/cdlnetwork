@@ -830,5 +830,20 @@
         "subcategory": "FASHION & BEAUTY"
       }
     }
+  },
+  {
+    "id": "christmas-business-marketing-kit",
+    "title": "Christmas Business Marketing Kit",
+    "shortDescription": "Lancez une offre de Noël que vos clients peuvent comprendre au comptoir, dans leur boîte mail et sur les réseaux sociaux. Fixez le prix, répartissez votre stock et préparez vos supports à partir des mêmes informations de réservation et de retrait.",
+    "description": "Lancez une offre de Noël que vos clients peuvent comprendre au comptoir, dans leur boîte mail et sur les réseaux sociaux. Fixez le prix, répartissez votre stock et préparez vos supports à partir des mêmes informations de réservation et de retrait.\n\nLe Christmas Business Marketing Kit s’adresse aux librairies, boutiques cadeaux et petites entreprises qui préparent une précommande, un retrait en boutique ou un lancement en quantité limitée.\n\nCe que vous recevez\n- 3 fiches pour décider de l’offre, répartir le stock et planifier les canaux.\n- 3 affiches pour annoncer le lancement, prendre les précommandes et organiser le retrait.\n- 3 bannières d’e-mail pour l’annonce, le rappel et le retrait.\n- 3 modèles de relance pour remercier, suggérer un achat complémentaire ou suivre une liste d’attente.\n- 1 adaptation verticale 4:5 pour les réseaux sociaux.\nLe téléchargement comprend les éditions française et anglaise, soit 10 fichiers PowerPoint modifiables, 10 PDF d’aperçu et les guides de démarrage. Par langue, chaque modèle comporte une version vierge et deux exemples remplis. Les deux exemples suivent une librairie fictive qui lance son coffret avec 36 exemplaires, puis adapte son offre à un lot de 12.\n\nCommencez par la fiche d’offre, puis reportez le prix, les dates et l’action de réservation sur les supports que vous souhaitez utiliser. Les formats papier comprennent l’A4 dans l’édition FR et l’US Letter dans l’édition EN.",
+    "price": 4.9,
+    "currency": "EUR",
+    "formats": [
+      "PPTX",
+      "PDF"
+    ],
+    "status": "published",
+    "cover": "https://i.etsystatic.com/63223209/r/il/1ef954/8993240346/il_fullxfull.8993240346_tgvt.jpg",
+    "checkoutProvider": "stripe"
   }
 ]
