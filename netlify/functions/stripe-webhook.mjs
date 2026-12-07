@@ -57,7 +57,8 @@ export default async function stripeWebhook(request) {
     const classicLink = Boolean(session.payment_link && catalogId);
     if (!preview && classicLink && event.livemode !== true) return jsonResponse({ received: true });
     if (preview && !classicLink) return jsonResponse({ received: true });
-    if (classicLink && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
+    const isKitPreview = preview && catalogId === 'etsy-4633863816';
+    if (classicLink && !isKitPreview && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
       return jsonResponse({ received: true });
     }
     const productId = classicLink ? catalogId : session.metadata?.product_id;
@@ -77,7 +78,9 @@ export default async function stripeWebhook(request) {
     });
 
     const [links, products] = await Promise.all([createSignedDownloads(productId), getProducts()]);
-    const product = products.find((item) => item.id === productId);
+    const product = isKitPreview
+      ? { title: 'Christmas Business Marketing Kit' }
+      : products.find((item) => item.id === productId);
     if (!product) throw new Error(`Product ${productId} was not found.`);
     const message = emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
     const sender = classicLink && !preview
