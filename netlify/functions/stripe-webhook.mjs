@@ -79,6 +79,9 @@ export default async function stripeWebhook(request) {
     const product = products.find((item) => item.id === productId);
     if (!product) throw new Error(`Product ${productId} was not found.`);
     const message = emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
+    if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
+      throw new Error('Delivery email configuration is incomplete.');
+    }
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
