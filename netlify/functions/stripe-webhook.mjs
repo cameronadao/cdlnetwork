@@ -55,6 +55,7 @@ export default async function stripeWebhook(request) {
     if (!session || session.payment_status !== 'paid' || session.mode !== 'payment') return jsonResponse({ received: true });
     const catalogId = session.metadata?.cdb_catalog_id;
     const classicLink = Boolean(session.payment_link && catalogId);
+    if (preview && !classicLink) return jsonResponse({ received: true });
     if (classicLink && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
       return jsonResponse({ received: true });
     }
