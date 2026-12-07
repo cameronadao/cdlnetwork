@@ -1,6 +1,8 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders } from './_shared/commerce.mjs';
 
+const christmasKitPreview = { id: 'etsy-4633863816', title: 'Christmas Business Marketing Kit' };
+
 function isValidSignature(rawBody, header, secret) {
   const parts = header.split(',').map((part) => part.trim().split('='));
   const timestamp = Number(parts.find(([key]) => key === 't')?.[1]);
@@ -57,7 +59,7 @@ export default async function stripeWebhook(request) {
     const classicLink = Boolean(session.payment_link && catalogId);
     if (!preview && classicLink && event.livemode !== true) return jsonResponse({ received: true });
     if (preview && !classicLink) return jsonResponse({ received: true });
-    const isKitPreview = preview && catalogId === 'etsy-4633863816';
+    const isKitPreview = preview && catalogId === christmasKitPreview.id;
     if (classicLink && !isKitPreview && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
       return jsonResponse({ received: true });
     }
@@ -79,7 +81,7 @@ export default async function stripeWebhook(request) {
 
     const [links, products] = await Promise.all([createSignedDownloads(productId), getProducts()]);
     const product = isKitPreview
-      ? { title: 'Christmas Business Marketing Kit' }
+      ? christmasKitPreview
       : products.find((item) => item.id === productId);
     if (!product) throw new Error(`Product ${productId} was not found.`);
     const message = emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
