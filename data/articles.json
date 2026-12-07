@@ -5906,4 +5906,348 @@
       }
     ]
   }
+,
+  {
+    "id": "promotion-noel-coffret-ou-remise",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Coffret ou remise pour votre promotion de Noël ? Comparez la marge avant de choisir",
+      "en": "Christmas Gift Set or Discount? Compare the Margin Before You Choose"
+    },
+    "seoTitle": {
+      "fr": "Promotion de Noël : coffret ou remise, quelle marge ?",
+      "en": "Christmas Promotion: Gift Set or Discount? Compare Your Margin"
+    },
+    "metaDescription": {
+      "fr": "Comparez un coffret et une remise de Noël, calculez le prix plancher de chaque offre et choisissez avec un exemple chiffré et une fiche à remplir.",
+      "en": "Compare a Christmas gift set with a discount, calculate each offer’s price floor, and choose with a worked example and a practical worksheet."
+    },
+    "summary": {
+      "fr": "Comparez un coffret de Noël et une remise sur un même panier, mesurez leur marge par commande et calculez le prix plancher avant d’annoncer votre offre.",
+      "en": "Compare a Christmas gift set and a discount on the same basket, measure the margin per order, and calculate your price floor before announcing the offer."
+    },
+    "category": {
+      "fr": "Marketing · Commerce de détail",
+      "en": "Marketing · Retail"
+    },
+    "publishedAt": "2026-12-07",
+    "url": {
+      "fr": "/article-promotion-noel-coffret-ou-remise.html",
+      "en": "/article-promotion-noel-coffret-ou-remise.html"
+    },
+    "status": "published",
+    "image": "/assets/images/promotion-noel-coffret-ou-remise.jpg",
+    "imageAlt": {
+      "fr": "Un coffret de Noël ouvert contenant une serviette en lin ivoire et un bougeoir en laiton, à côté de fiches de comparaison vierges.",
+      "en": "An open Christmas gift box with an ivory linen towel and brass candle holder beside two blank comparison worksheets."
+    },
+    "productUrl": {
+      "fr": "https://cdbprojects.com/product.html?id=etsy-4633981573&lang=fr",
+      "en": "https://cdbprojects.com/product.html?id=etsy-4633981573&lang=en"
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "Avant d’annoncer votre promotion de Noël, calculez ce que chaque offre vous laisse par commande. Deux offres peuvent atteindre le même taux de marge et rapporter des montants différents. Pour les comparer, partez du même panier et notez trois chiffres : son prix habituel, le prix envisagé pour chaque offre et les coûts variables associés.",
+          "en": "Before announcing a Christmas promotion, calculate what each offer leaves you per order. Two offers can reach the same margin rate yet leave different amounts. To compare them, start with the same basket and note three figures: its regular price, the planned price for each offer, and the related variable costs."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Commencez avec deux articles que vos clients peuvent acheter ensemble. Vous pourrez ensuite décider si vous les présentez en coffret ou si vous appliquez une remise lorsqu’ils sont achetés dans la même commande.",
+          "en": "Start with two items customers might buy together. Then decide whether to present them as a gift set or offer a discount when both are purchased in the same order."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Deux offres à 40 % qui laissent des montants différents",
+          "en": "Two 40% Offers That Leave Different Amounts"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Prenons le cas fictif d’une boutique de décoration. Elle souhaite vendre ensemble une serviette en lin et un bougeoir avec sa chandelle. Le panier de référence vaut 60 € HT. La boutique hésite entre un coffret à 48 € HT et une remise de 25 % sur les deux articles, ramenant le panier à 45 € HT.",
+          "en": "Consider a fictional homewares shop. It wants to sell a linen towel together with a candle holder and candle. The reference basket is €60 before VAT. The shop is weighing a €48 gift set against a 25% discount on the two items, bringing the basket to €45 before VAT."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Comparaison de la marge par commande pour le coffret et la remise",
+          "en": "Per-order margin comparison for the gift set and discount"
+        },
+        "headers": {
+          "fr": ["Par commande", "Coffret de Noël", "Remise de 25 %"],
+          "en": ["Per order", "Christmas gift set", "25% discount"]
+        },
+        "rows": {
+          "fr": [
+            ["Prix de vente HT", "48,00 €", "45,00 €"],
+            ["Coût des articles", "24,00 €", "24,00 €"],
+            ["Emballage", "3,00 €", "1,50 €"],
+            ["Autres frais variables du cas fictif", "1,80 €", "1,50 €"],
+            ["Coûts variables totaux", "28,80 €", "27,00 €"],
+            ["Marge sur coûts variables", "19,20 €", "18,00 €"],
+            ["Taux rapporté au prix de vente HT", "40 %", "40 %"]
+          ],
+          "en": [
+            ["Selling price before VAT", "€48.00", "€45.00"],
+            ["Item costs", "€24.00", "€24.00"],
+            ["Packaging", "€3.00", "€1.50"],
+            ["Other fictional variable costs", "€1.80", "€1.50"],
+            ["Total variable costs", "€28.80", "€27.00"],
+            ["Contribution margin", "€19.20", "€18.00"],
+            ["Margin as a share of selling price", "40%", "40%"]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Le coffret laisse 1,20 € de plus par commande. Si les deux offres génèrent chacune 100 commandes conservées, l’écart atteint 120 € de marge sur coûts variables. Pour égaler la contribution de 100 coffrets, il faudrait au moins 107 commandes remisées, à coûts unitaires et dépenses de campagne comparables. Ce seuil aide à poser la question commerciale : avez-vous une raison de penser que la remise générera ce volume supplémentaire ?",
+          "en": "The gift set leaves €1.20 more per order. If each offer results in 100 kept orders, the difference is €120 in contribution margin. To match the contribution from 100 gift sets, the discounted offer would need at least 107 orders, assuming similar unit costs and campaign spending. That threshold helps frame the commercial question: do you have a reason to expect the discount to generate that extra volume?"
+        }
+      },
+      {
+        "type": "image",
+        "src": {
+          "fr": "/assets/images/christmas-sale-margin-comparison-fr.png",
+          "en": "/assets/images/christmas-sale-margin-comparison-en.png"
+        },
+        "alt": {
+          "fr": "Fiche de calcul comparant un coffret à 48 € HT et une remise de 25 % à 45 € HT : chaque option laisse 40 % de marge, soit 19,20 € contre 18 € par commande.",
+          "en": "A worksheet compares a €48 gift set with a 25% discount at €45: both leave a 40% margin, or €19.20 versus €18 per order."
+        },
+        "caption": {
+          "fr": "À taux de marge identique, le coffret laisse 1,20 € de plus par commande dans ce cas fictif.",
+          "en": "At the same margin rate, the gift set leaves €1.20 more per order in this fictional example."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Calculez le prix plancher de chaque offre",
+          "en": "Calculate the Price Floor for Each Offer"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour chaque version du panier, déduisez les coûts variables du prix de vente HT. Incluez les articles, le conditionnement, les commissions et les frais que la commande déclenche. Puis divisez le montant restant par le prix HT pour obtenir le taux de marge sur coûts variables. Bpifrance Création présente ce même calcul à l’échelle du chiffre d’affaires.",
+          "en": "For each version of the basket, subtract variable costs from the selling price before VAT. Include the items, packaging, commissions, and any fees triggered by the order. Then divide the remaining amount by the pre-tax price to calculate the contribution margin rate. Bpifrance Création presents the same calculation at revenue level."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Si les coûts variables par commande restent stables aux prix que vous envisagez, utilisez cette formule :",
+          "en": "If variable costs per order stay fixed at the prices you are considering, use this formula:"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Prix plancher HT = coûts variables par commande ÷ (1 − taux de marge visé). Pour viser 40 %, divisez le coût par 0,60. Le coffret de l’exemple coûte 28,80 €. Son plancher est donc de 48 € HT. Si des frais de paiement ou une commission évoluent avec le prix, recalculez ces frais sur chaque prix envisagé, puis vérifiez la marge avec le montant exact. Si le plancher tombe entre deux centimes, arrondissez vers le haut et refaites le calcul au prix que vous comptez afficher.",
+          "en": "Price floor before VAT = variable cost per order ÷ (1 − target margin rate). For a 40% target, divide costs by 0.60. The example gift set costs €28.80, so its price floor is €48 before VAT. If payment fees or commissions vary with the price, recalculate them at each proposed price and check the margin using the exact amount. If the floor falls between cent values, round up and recalculate at the price you plan to show."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Le coût d’emballage qui fait changer la décision",
+          "en": "When Packaging Costs Change the Decision"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Supposons que l’emballage cadeau passe de 3 € à 9 € par coffret. Les autres hypothèses restent identiques. Le coût total du coffret atteint 34,80 €. Vendu au prix initial de 48 € HT, il laisse 13,20 €, soit 27,50 % de marge. Pour retrouver les 40 %, il faudrait le vendre 58 € HT.",
+          "en": "Suppose gift packaging rises from €3 to €9 per set while the other assumptions stay the same. Total gift-set costs reach €34.80. At the original €48 pre-tax price, it leaves €13.20, a 27.5% margin. To return to 40%, the set would need to sell for €58 before VAT."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Or la boutique a fixé à 54 € HT le prix maximal qu’elle souhaite proposer pour ce coffret. La remise de 25 % sur le duo devient alors l’option à retenir dans cet exemple. Son prix reste à 45 € HT et sa marge à 18 € par commande. Si vous tenez au coffret, chiffrez d’abord un emballage moins coûteux, puis reprenez le calcul avant de relancer la création des visuels.",
+          "en": "But the shop has set a maximum price of €54 before VAT for the set. In this example, the 25% discount on the pair becomes the option to choose. Its price remains €45 before VAT and its margin remains €18 per order. If you prefer the gift set, first price a less costly package, then redo the calculation before restarting the creative work."
+        }
+      },
+      {
+        "type": "image",
+        "src": {
+          "fr": "/assets/images/christmas-sale-floor-price-fr.png",
+          "en": "/assets/images/christmas-sale-floor-price-en.png"
+        },
+        "alt": {
+          "fr": "Fiche indiquant un prix plancher de 58 € HT pour le coffret, supérieur de 4 € au plafond commercial de 54 € HT.",
+          "en": "A worksheet shows a €58 pre-tax price floor for the gift set, €4 above the shop’s €54 maximum."
+        },
+        "caption": {
+          "fr": "Avec l’emballage plus coûteux, le prix plancher dépasse de 4 € le plafond retenu par la boutique.",
+          "en": "With the higher packaging cost, the price floor is €4 above the shop’s chosen ceiling."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Vérifiez le panier avant de publier les visuels",
+          "en": "Test the Basket Before Publishing Campaign Creative"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une fois l’offre choisie, mettez par écrit le prix à afficher, les articles admissibles, les exclusions, les règles de cumul et l’heure de fin. En France, pour une annonce de réduction de prix relevant de la règle générale, le prix antérieur à indiquer est le plus bas pratiqué au cours des 30 jours précédant l’offre. Vérifiez donc le panier de référence avant de l’utiliser dans une annonce publique.",
+          "en": "Once you have chosen an offer, write down the displayed price, eligible items, exclusions, stacking rules, and end time. In France, under the general rule for announced price reductions, the reference price must be the lowest price charged during the 30 days before the offer. Check the reference basket before using it in a public promotion."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Faites un essai au panier avec les deux articles admissibles. Recommencez avec un seul des deux, puis avec un article exclu, comme une carte cadeau si c’est prévu dans vos conditions. Testez aussi le cumul avec un autre code si votre boutique en propose. Chaque essai doit reproduire exactement la règle annoncée.",
+          "en": "Test the basket with both eligible items. Repeat with just one item, then with an excluded item, such as a gift card if your terms exclude it. Also test whether another code can be combined if your shop offers one. Each test should match the rule you plan to announce."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Vous pouvez alors décliner la campagne en trois temps : l’annonce donne la date, le lancement présente l’offre et ses conditions, et le dernier rappel indique la date et l’heure de clôture. Si vous passez du coffret à la remise, modifiez aussi le panier, le panneau de conditions et le rappel déjà programmé.",
+          "en": "You can then plan the campaign in three steps: the announcement shares the date, the launch presents the offer and its terms, and the final reminder states the closing date and time. If you switch from a gift set to a discount, update the basket, terms panel, and any scheduled reminder too."
+        }
+      },
+      {
+        "type": "imageGroup",
+        "images": {
+          "fr": [
+            { "src": "/assets/images/christmas-sale-campaign-launch-fr.png", "alt": "Visuel d’annonce d’une offre de Noël fictive.", "caption": "1. Annoncer la campagne et donner la date." },
+            { "src": "/assets/images/christmas-sale-campaign-offer-fr.png", "alt": "Visuel fictif présentant un coffret de Noël, son prix et ses conditions.", "caption": "2. Présenter l’offre, son prix et ses conditions." },
+            { "src": "/assets/images/christmas-sale-campaign-deadline-fr.png", "alt": "Visuel fictif de rappel avec la date et l’heure de clôture de la campagne.", "caption": "3. Rappeler la date et l’heure de fin." }
+          ],
+          "en": [
+            { "src": "/assets/images/christmas-sale-campaign-launch-en.png", "alt": "A fictional Christmas promotion announcement visual.", "caption": "1. Announce the campaign and share the date." },
+            { "src": "/assets/images/christmas-sale-campaign-offer-en.png", "alt": "A fictional visual showing a Christmas gift set, its price, and its terms.", "caption": "2. Present the offer, price, and terms." },
+            { "src": "/assets/images/christmas-sale-campaign-deadline-en.png", "alt": "A fictional reminder visual with the campaign’s closing date and time.", "caption": "3. Remind customers when the offer ends." }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "C’est à ce moment que le Christmas Sale Campaign Kit prend le relais. Il contient, par langue, 14 modèles : quatre fiches de calcul manuel, six visuels de campagne, deux panneaux de conditions et deux pages de bilan. Les exemples complétés montrent comment passer des chiffres du coffret au visuel de lancement, puis comment adapter celui-ci quand les coûts changent. Les sources modifiables sont livrées en PPTX, avec des aperçus PDF et un guide. Le téléchargement réunit les éditions française et anglaise.",
+          "en": "That is where the Christmas Sale Campaign Kit can help. Each language edition includes 14 templates: four manual calculation worksheets, six campaign visuals, two terms panels, and two review pages. The completed examples show how to carry the gift-set figures into a launch visual, then adapt it when costs change. Editable source files are provided in PPTX, along with PDF previews and a guide. The download includes French and English editions."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "La fiche à remplir avant votre promotion de Noël",
+          "en": "A Worksheet to Complete Before Your Christmas Promotion"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Recopiez ce tableau pour comparer vos deux options. Gardez-le ensuite pour le bilan de campagne.",
+          "en": "Copy this worksheet to compare your two options. Keep it for your campaign review."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Fiche de comparaison à remplir avant une promotion de Noël",
+          "en": "Comparison worksheet to complete before a Christmas promotion"
+        },
+        "headers": {
+          "fr": ["À renseigner", "Coffret", "Remise"],
+          "en": ["To complete", "Gift set", "Discount"]
+        },
+        "rows": {
+          "fr": [
+            ["Articles admissibles et quantité par panier", "…", "…"],
+            ["Prix du panier de référence HT", "… €", "… €"],
+            ["Prix proposé et coûts variables par commande", "… € / … €", "… € / … €"],
+            ["Marge en euros et taux de marge sur prix HT", "… € / … %", "… € / … %"],
+            ["Prix plancher au taux visé et plafond commercial", "… € / … €", "… € / … €"],
+            ["Commandes conservées prévues × marge par commande", "… €", "… €"],
+            ["Date et heure de clôture, exclusions, cumul", "…", "…"]
+          ],
+          "en": [
+            ["Eligible items and quantity per basket", "…", "…"],
+            ["Reference basket price before VAT", "€…", "€…"],
+            ["Proposed price and variable cost per order", "€… / €…", "€… / €…"],
+            ["Margin in currency and as a share of price", "€… / …%", "€… / …%"],
+            ["Price floor at target margin and price ceiling", "€… / €…", "€… / €…"],
+            ["Expected kept orders × margin per order", "€…", "€…"],
+            ["Closing date and time, exclusions, stacking", "…", "…"]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Sous le tableau, écrivez votre décision en une phrase : « Je retiens ___ à ___ € parce que ___. Si ___ change, je recalcule avant de publier. » Après la campagne, remplacez les prévisions par les commandes conservées, les ventes nettes et les coûts constatés. Notez la dépense publicitaire à part pour voir ce que la campagne a laissé après cette dépense.",
+          "en": "Under the table, write your decision in one sentence: “I choose ___ at €___ because ___. If ___ changes, I will recalculate before publishing.” After the campaign, replace your forecasts with kept orders, net sales, and actual costs. Track advertising spend separately to see what the campaign left after that expense."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Votre prochaine étape",
+          "en": "Your Next Step"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Choisissez deux articles de votre boutique, chiffrez le panier pour chaque offre et inscrivez votre prix plancher. Une fois la décision prise, testez-la dans le panier avec les conditions que vos clients verront.",
+          "en": "Choose two items from your shop, price the basket under each offer, and write down your price floor. Once you have decided, test the basket using the terms your customers will see."
+        }
+      },
+      {
+        "type": "cta",
+        "text": {
+          "fr": "Pour passer de ce premier calcul au lancement, retrouvez dans le Christmas Sale Campaign Kit les fiches à remplir, les visuels d’annonce et de rappel, les panneaux d’exclusions et le bilan de campagne.",
+          "en": "To move from your first calculation to launch, explore the Christmas Sale Campaign Kit for worksheets, announcement and reminder visuals, exclusions panels, and a campaign review."
+        },
+        "button": {
+          "fr": "Acheter le Christmas Sale Campaign Kit",
+          "en": "Get the Christmas Sale Campaign Kit"
+        }
+      },
+      {
+        "type": "sources",
+        "title": {
+          "fr": "Sources et références",
+          "en": "Sources and References"
+        },
+        "items": [
+          {
+            "label": {
+              "fr": "CDB Projects — Christmas Sale Campaign Kit, édition bilingue FR + EN",
+              "en": "CDB Projects — Christmas Sale Campaign Kit, bilingual FR + EN edition"
+            },
+            "url": "https://cdbprojects.com/product.html?id=etsy-4633981573"
+          },
+          {
+            "label": {
+              "fr": "Bpifrance Création — Le seuil de rentabilité : marge sur coûts variables et taux de marge",
+              "en": "Bpifrance Création — Break-even point: contribution margin and margin rate (French resource)"
+            },
+            "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/seuil-rentabilite"
+          },
+          {
+            "label": {
+              "fr": "DGCCRF — Annonces de réduction de prix : ce que vous devez savoir ! (25 août 2026)",
+              "en": "DGCCRF — Price reduction announcements: what you need to know (August 25, 2026; French resource)"
+            },
+            "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/annonces-de-reduction-de-prix-ce-que-vous-devez-savoir"
+          }
+        ]
+      }
+    ]
+  }
 ]

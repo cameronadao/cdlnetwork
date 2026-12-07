@@ -153,6 +153,53 @@
     content.replaceChildren();
     toc.replaceChildren(Object.assign(document.createElement('p'), { textContent: t({ fr: 'Dans cet article', en: 'In this article' }) }));
     currentArticle.sections.forEach((section, index) => {
+      if (section.type === 'image' || section.type === 'imageGroup') {
+        const images = section.type === 'image' ? [section] : (section.images?.[language] || section.images?.en || section.images?.fr || []);
+        const group = document.createElement('div');
+        group.className = section.type === 'imageGroup' ? 'article-detail-image-group' : 'article-detail-figure';
+        images.forEach((item) => {
+          const figure = document.createElement('figure');
+          const image = document.createElement('img');
+          image.src = text(item.src, language);
+          image.alt = text(item.alt, language);
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          figure.append(image);
+          const caption = text(item.caption, language);
+          if (caption) {
+            const figcaption = document.createElement('figcaption');
+            figcaption.textContent = caption;
+            figure.append(figcaption);
+          }
+          group.append(figure);
+        });
+        content.append(group);
+        return;
+      }
+      if (section.type === 'table') {
+        const headers = section.headers?.[language] || section.headers?.en || section.headers?.fr || [];
+        const rows = section.rows?.[language] || section.rows?.en || section.rows?.fr || [];
+        const wrapper = document.createElement('div');
+        wrapper.className = 'article-detail-table-wrap';
+        wrapper.tabIndex = 0;
+        wrapper.setAttribute('role', 'region');
+        wrapper.setAttribute('aria-label', text(section.label, language));
+        const table = document.createElement('table');
+        const thead = document.createElement('thead');
+        const headerRow = document.createElement('tr');
+        headers.forEach((value) => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = value; headerRow.append(th); });
+        thead.append(headerRow);
+        const tbody = document.createElement('tbody');
+        rows.forEach((row) => {
+          const tr = document.createElement('tr');
+          row.forEach((value, index) => { const cell = document.createElement(index === 0 ? 'th' : 'td'); if (index === 0) cell.scope = 'row'; else cell.dataset.label = headers[index] || ''; cell.textContent = value; tr.append(cell); });
+          tbody.append(tr);
+        });
+        table.append(thead, tbody);
+        wrapper.append(table);
+        content.append(wrapper);
+        return;
+      }
       if (section.type === 'relatedProducts') {
         const box = document.createElement('section'); box.className = 'article-detail-related';
         const heading = document.createElement('h2'); heading.textContent = t(section.title); box.append(heading);
