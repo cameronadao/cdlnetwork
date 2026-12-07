@@ -37,12 +37,16 @@ function emailMarkup(product, links, locale, hasConfirmationPage) {
   return { subject: `Your download: ${title}`, html: `<p>Thank you for your purchase!</p><h1>${title}</h1><p>Your private download links expire in 24 hours.${renewalEn}</p><ul>${downloads}</ul><p>CDB Projects</p>` };
 }
 
-function kitDeliveryEmail(product, links) {
+function kitDeliveryEmail(product, links, session) {
   const title = escapeHtml(product.title);
+  const firstName = session.customer_details?.individual_name?.trim().split(/\s+/)[0];
+  const greeting = firstName ? `Bonjour ${escapeHtml(firstName)},` : 'Bonjour,';
+  const orderReference = escapeHtml(session.id);
   const downloads = links.map((link) => `
     <tr><td style="padding:0 0 12px;">
-      <a href="${escapeHtml(link.url)}" style="display:inline-block;background:#080808;border:1px solid #080808;padding:12px 18px;color:#ffffff;font-weight:700;text-decoration:none;">Télécharger le kit (ZIP)</a>
-      <div style="padding-top:6px;color:#505050;font-size:13px;overflow-wrap:anywhere;">${escapeHtml(link.name)}</div>
+      <a href="${escapeHtml(link.url)}" style="display:inline-block;background:#080808;border:1px solid #080808;padding:12px 18px;color:#ffffff;font-weight:700;text-decoration:none;">Télécharger mon produit</a>
+      <p style="margin:12px 0 4px;">Si le bouton ne s’ouvre pas, copiez cette adresse dans votre navigateur.</p>
+      <div style="color:#505050;font-size:13px;word-break:break-all;overflow-wrap:anywhere;">${escapeHtml(link.url)}</div>
     </td></tr>`).join('');
   return {
     subject: `Votre téléchargement : ${product.title}`,
@@ -61,13 +65,13 @@ function kitDeliveryEmail(product, links) {
             <h1 style="margin:0;font-size:30px;line-height:36px;">Votre kit est prêt</h1>
           </td></tr>
           <tr><td style="padding:28px 24px 16px;color:#171816;font-size:16px;line-height:25px;">
-            <p style="margin:0 0 12px;">Merci pour votre achat !</p>
-            <p style="margin:0 0 18px;">Téléchargez votre <strong>${title}</strong> à l’aide du bouton ci-dessous.</p>
+            <p style="margin:0 0 12px;">${greeting}</p>
+            <p style="margin:0 0 18px;">Merci pour votre achat chez <strong>CDB Projects</strong> ! Votre produit numérique <strong>${title}</strong> est prêt. Cliquez sur le bouton ci-dessous pour accéder à vos fichiers.</p>
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${downloads}</table>
-            <p style="margin:0;">Le lien de téléchargement expire dans 24 heures.</p>
+            <p style="margin:0;">Le lien de téléchargement expire dans 24 heures. Nous vous conseillons d’enregistrer vos fichiers sur votre appareil pour les retrouver facilement.</p>
           </td></tr>
           <tr><td style="padding:8px 24px 28px;color:#171816;font-size:14px;line-height:22px;">
-            <p style="margin:0 0 12px;">Besoin d’aide ? Écrivez-nous à <a href="mailto:contact@cdbprojects.com" style="color:#171816;">contact@cdbprojects.com</a>.</p>
+            <p style="margin:0 0 12px;">Vous avez une question ou un souci avec le téléchargement ? Répondez à cet e-mail en indiquant votre numéro de commande <strong style="overflow-wrap:anywhere;word-break:break-all;">${orderReference}</strong>. Nous vous aiderons à accéder à vos fichiers.</p>
             <p style="margin:0 0 8px;">Cordialement,<br><strong>CDB Projects</strong><br><a href="https://cdbprojects.com/" style="color:#171816;">cdbprojects.com</a></p>
             <p style="margin:0 0 12px;font-size:11px;font-weight:700;">CRÉER. CONSTRUIRE. GRANDIR. │ <span lang="en">CREATE. BUILD. GROW.</span></p>
             <a href="https://cdbprojects.com/"><img src="https://cdbprojects.com/assets/images/logo.png" alt="CDB Projects" width="64" height="64" style="display:block;border:0;border-radius:50%;"></a>
@@ -131,7 +135,7 @@ export default async function stripeWebhook(request) {
       : products.find((item) => item.id === productId);
     if (!product) throw new Error(`Product ${productId} was not found.`);
     const message = isKitPreview
-      ? kitDeliveryEmail(product, links)
+      ? kitDeliveryEmail(product, links, session)
       : emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
     const sender = classicLink && !preview
       ? 'CDB Projects <downloads@transactional.cdbprojects.com>'
@@ -148,6 +152,7 @@ export default async function stripeWebhook(request) {
       },
       body: JSON.stringify({
         from: sender,
+        ...(isKitPreview ? { reply_to: 'contact@cdbprojects.com' } : {}),
         to: [email], subject: message.subject, html: message.html
       })
     });
