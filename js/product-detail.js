@@ -223,7 +223,8 @@
       ? [product.purchaseUrl]
       : Object.values(product.purchaseUrl || {});
     const usesAppleBooks = purchaseUrls.some((url) => /^https:\/\/books\.apple\.com\//i.test(url));
-    const promoActive = !usesAppleBooks && product.isFree !== true && Number(product.price) > 0 && window.CDL_PROMOTION_PRICING?.isActive();
+    const usesStripePaymentLink = purchaseUrls.some((url) => /^https:\/\/buy\.stripe\.com\//i.test(url));
+    const promoActive = !usesAppleBooks && !usesStripePaymentLink && product.isFree !== true && Number(product.price) > 0 && window.CDL_PROMOTION_PRICING?.isActive();
     const displayedPrice = promoActive
       ? `<span class="product-price-promo"><del class="price-original">${formatPrice(product.price, product.currency)}</del><strong class="price-sale">${formatPrice(window.CDL_PROMOTION_PRICING.discountedAmount(product.price), product.currency)}</strong><span class="price-discount-badge">-50%</span></span>`
       : formatPrice(product.price, product.currency);
@@ -254,7 +255,8 @@
         const isEtsy = purchaseUrl.protocol === 'https:' && ['etsy.com', 'www.etsy.com'].includes(purchaseUrl.hostname);
         const isAppleBooks = purchaseUrl.protocol === 'https:' && ['books.apple.com', 'itunes.apple.com'].includes(purchaseUrl.hostname);
         const productCode = purchaseUrl.pathname.match(/^\/b\/([A-Za-z0-9]+)\/?$/)?.[1];
-        if (isPayhip || isEtsy || isAppleBooks) {
+        const isStripePaymentLink = purchaseUrl.protocol === 'https:' && purchaseUrl.hostname === 'buy.stripe.com';
+        if (isPayhip || isEtsy || isAppleBooks || isStripePaymentLink) {
           const checkoutUrl = isPayhip && productCode
             ? `${purchaseUrl.origin}/buy?link=${encodeURIComponent(productCode)}`
             : purchaseUrl.href;
