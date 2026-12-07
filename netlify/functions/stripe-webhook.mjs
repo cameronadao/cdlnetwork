@@ -42,7 +42,11 @@ export default async function stripeWebhook(request) {
   const hostname = new URL(request.url).hostname;
   const preview = process.env.CONTEXT === 'deploy-preview' || /^[a-z0-9-]+--cdbprojects\.netlify\.app$/i.test(hostname);
   const secret = preview ? process.env.STRIPE_WEBHOOK_SECRET_PREVIEW : process.env.STRIPE_WEBHOOK_SECRET;
-  if (!secret) return jsonResponse({ error: 'Webhook is not configured.' }, 503);
+  if (!secret) {
+    const variable = preview ? 'STRIPE_WEBHOOK_SECRET_PREVIEW' : 'STRIPE_WEBHOOK_SECRET';
+    console.error(`Stripe webhook signing secret unavailable: ${variable}.`);
+    return jsonResponse({ error: 'Webhook is not configured.' }, 503);
+  }
   const rawBody = await request.text();
   const signature = request.headers.get('stripe-signature') || '';
   if (!isValidSignature(rawBody, signature, secret)) return jsonResponse({ error: 'Invalid Stripe signature.' }, 400);
