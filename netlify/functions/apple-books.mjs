@@ -7,6 +7,11 @@ const REQUESTED_BOOK_TITLES = {
   '6843052713': { en: 'From Library to Catalog', fr: 'De la bibliothèque au catalogue' },
   '6843050582': { en: 'From Library to Catalog', fr: 'De la bibliothèque au catalogue' }
 };
+const REQUESTED_BOOK_LANGUAGES = {
+  '6843301285': 'en',
+  '6843052713': 'en',
+  '6843050582': 'fr'
+};
 
 const DESCRIPTION_OVERRIDES = {
   '6838908579': 'Un plan de 30 jours pour organiser Noël à votre rythme. En 14 chapitres courts, prenez des décisions sur le budget, les cadeaux, les repas et les traditions, avec des points d’étape de 10 minutes.',
@@ -35,6 +40,7 @@ function toProduct(book) {
     id: `apple-books-${appleBooksId}`,
     appleBooksId,
     title,
+    language: REQUESTED_BOOK_LANGUAGES[appleBooksId],
     translations: REQUESTED_BOOK_TITLES[appleBooksId]
       ? Object.fromEntries(Object.entries(REQUESTED_BOOK_TITLES[appleBooksId]).map(([language, localizedTitle]) => [language, { title: localizedTitle }]))
       : undefined,
