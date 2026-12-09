@@ -1,7 +1,13 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders } from './_shared/commerce.mjs';
 
-const christmasKitPreview = { id: 'etsy-4633863816', title: 'Christmas Business Marketing Kit' };
+const previewProducts = {
+  'etsy-4633863816': { title: 'Christmas Business Marketing Kit' },
+  'etsy-4467969354': {
+    title: '400 000 Digital Products',
+    translations: { fr: { title: '400 000 produits digitaux' } }
+  }
+};
 
 function isValidSignature(rawBody, header, secret) {
   const parts = header.split(',').map((part) => part.trim().split('='));
@@ -110,8 +116,8 @@ export default async function stripeWebhook(request) {
     const classicLink = Boolean(session.payment_link && catalogId);
     if (!preview && classicLink && event.livemode !== true) return jsonResponse({ received: true });
     if (preview && !classicLink) return jsonResponse({ received: true });
-    const isKitPreview = preview && catalogId === christmasKitPreview.id;
-    if (classicLink && !isKitPreview && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
+    const previewProduct = preview && Object.hasOwn(previewProducts, catalogId) ? previewProducts[catalogId] : null;
+    if (classicLink && !previewProduct && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
       return jsonResponse({ received: true });
     }
     const productId = classicLink ? catalogId : session.metadata?.product_id;
@@ -131,9 +137,7 @@ export default async function stripeWebhook(request) {
     });
 
     const [links, products] = await Promise.all([createSignedDownloads(productId), getProducts()]);
-    const product = isKitPreview
-      ? christmasKitPreview
-      : products.find((item) => item.id === productId);
+    const product = previewProduct || products.find((item) => item.id === productId);
     if (!product) throw new Error(`Product ${productId} was not found.`);
     const useBrandedEmail = preview && classicLink;
     const message = useBrandedEmail
