@@ -143,7 +143,7 @@
       return;
     }
 
-    let product = products.find((item) => item && item.id === id);
+    let product = products.find((item) => item && (item.id === id || asValues(item.aliasIds).includes(id)));
     if (!product && /^etsy-\d+$/.test(id)) {
       try {
         const listingId = id.slice('etsy-'.length);
@@ -177,7 +177,7 @@
         const response = await fetch('/api/apple-books', { headers: { Accept: 'application/json' } });
         if (!response.ok) throw new Error(`Apple Books returned ${response.status}`);
         const payload = await response.json();
-        product = Array.isArray(payload.products) ? payload.products.find((item) => item.id === id) : null;
+        product = Array.isArray(payload.products) ? payload.products.find((item) => item.id === id || asValues(item.aliasIds).includes(id)) : null;
       } catch (error) {
         console.error('Unable to load the Apple Books product:', error);
         showState('Product information unavailable', 'We could not load the product catalogue. Please try again later.');

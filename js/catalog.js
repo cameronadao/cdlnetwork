@@ -159,10 +159,11 @@
   function card(product) {
     const locale = window.CDL_I18N?.language || 'en';
     const translation = product.translations?.[locale] || {};
-    const title = escapeHtml(t(translation.title || product.title || 'Untitled product'));
+    const rawTitle = translation.title || product.title || 'Untitled product';
+    const title = escapeHtml(t(rawTitle));
     const coverPath = product.covers?.[window.CDL_I18N?.language] || product.cover;
     const cover = coverPath
-      ? `<img class="catalog-card-cover" src="${escapeHtml(coverPath)}" alt="${escapeHtml(t('Cover of {title}', { title: product.title || 'Untitled product' }))}" loading="lazy">`
+      ? `<img class="catalog-card-cover" src="${escapeHtml(coverPath)}" alt="${escapeHtml(t('Cover of {title}', { title: rawTitle }))}" loading="lazy">`
       : '<div class="catalog-card-placeholder" aria-hidden="true">CDB</div>';
     const cardDescription = translation.shortDescription || translation.description || product.shortDescription || product.description;
     const description = cardDescription ? `<p>${escapeHtml(t(cardDescription))}</p>` : '';

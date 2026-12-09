@@ -12,6 +12,8 @@ const REQUESTED_BOOK_LANGUAGES = {
   '6843052713': 'en',
   '6843050582': 'fr'
 };
+const EXCLUDED_BOOK_IDS = new Set(['6843734154']);
+const BILINGUAL_EDITIONS = { english: '6843052713', french: '6843050582' };
 
 const DESCRIPTION_OVERRIDES = {
   '6838908579': 'Un plan de 30 jours pour organiser Noël à votre rythme. En 14 chapitres courts, prenez des décisions sur le budget, les cadeaux, les repas et les traditions, avec des points d’étape de 10 minutes.',
@@ -82,9 +84,27 @@ export default async function handler() {
     const products = new Map();
     for (const book of [...authorBooks, ...requestedBooks]) {
       const appleBooksId = String(book?.trackId || '');
+      if (EXCLUDED_BOOK_IDS.has(appleBooksId)) continue;
       if (book?.kind !== 'ebook' || (!book.artistIds?.includes(AUTHOR_ID) && !REQUESTED_BOOK_IDS.includes(appleBooksId))) continue;
       const product = toProduct(book);
       if (product) products.set(product.appleBooksId, product);
+    }
+
+    const englishEdition = products.get(BILINGUAL_EDITIONS.english);
+    const frenchEdition = products.get(BILINGUAL_EDITIONS.french);
+    if (englishEdition && frenchEdition) {
+      products.set(BILINGUAL_EDITIONS.english, {
+        ...englishEdition,
+        aliasIds: [`apple-books-${BILINGUAL_EDITIONS.french}`],
+        language: ['en', 'fr'],
+        covers: { en: englishEdition.cover, fr: frenchEdition.cover },
+        purchaseUrl: { en: englishEdition.purchaseUrl, fr: frenchEdition.purchaseUrl },
+        translations: {
+          en: { title: englishEdition.title, description: englishEdition.description },
+          fr: { title: frenchEdition.title, description: frenchEdition.description }
+        }
+      });
+      products.delete(BILINGUAL_EDITIONS.french);
     }
 
     return Response.json({ products: [...products.values()] }, {
