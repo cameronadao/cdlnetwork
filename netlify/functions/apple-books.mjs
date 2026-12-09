@@ -1,5 +1,12 @@
 const AUTHOR_ID = 6838908785;
 const LOOKUP_URL = `https://itunes.apple.com/lookup?id=${AUTHOR_ID}&country=fr&entity=ebook&limit=200`;
+const REQUESTED_BOOK_IDS = ['6843301285', '6843052713', '6843050582'];
+const REQUESTED_BOOKS_URL = `https://itunes.apple.com/lookup?id=${REQUESTED_BOOK_IDS.join(',')}&country=fr&entity=ebook`;
+const REQUESTED_BOOK_TITLES = {
+  '6843301285': { en: 'Follow Through', fr: 'Follow Through' },
+  '6843052713': { en: 'From Library to Catalog', fr: 'De la bibliothèque au catalogue' },
+  '6843050582': { en: 'From Library to Catalog', fr: 'De la bibliothèque au catalogue' }
+};
 
 const DESCRIPTION_OVERRIDES = {
   '6838908579': 'Un plan de 30 jours pour organiser Noël à votre rythme. En 14 chapitres courts, prenez des décisions sur le budget, les cadeaux, les repas et les traditions, avec des points d’étape de 10 minutes.',
@@ -28,6 +35,9 @@ function toProduct(book) {
     id: `apple-books-${appleBooksId}`,
     appleBooksId,
     title,
+    translations: REQUESTED_BOOK_TITLES[appleBooksId]
+      ? Object.fromEntries(Object.entries(REQUESTED_BOOK_TITLES[appleBooksId]).map(([language, localizedTitle]) => [language, { title: localizedTitle }]))
+      : undefined,
     cover,
     purchaseUrl: book.trackViewUrl,
     publishedAt: book.releaseDate,
@@ -48,17 +58,25 @@ function toProduct(book) {
 
 export default async function handler() {
   try {
-    const response = await fetch(LOOKUP_URL, {
+    const fetchBooks = async (url) => {
+      const response = await fetch(url, {
       headers: { Accept: 'application/json' },
       signal: AbortSignal.timeout(6000)
-    });
-    if (!response.ok) throw new Error(`Apple Books returned ${response.status}`);
-    const { results } = await response.json();
-    if (!Array.isArray(results)) throw new Error('Invalid Apple Books response');
+      });
+      if (!response.ok) throw new Error(`Apple Books returned ${response.status}`);
+      const { results } = await response.json();
+      if (!Array.isArray(results)) throw new Error('Invalid Apple Books response');
+      return results;
+    };
+    const [authorBooks, requestedBooks] = await Promise.all([
+      fetchBooks(LOOKUP_URL),
+      fetchBooks(REQUESTED_BOOKS_URL)
+    ]);
 
     const products = new Map();
-    for (const book of results) {
-      if (book?.kind !== 'ebook' || !book.artistIds?.includes(AUTHOR_ID)) continue;
+    for (const book of [...authorBooks, ...requestedBooks]) {
+      const appleBooksId = String(book?.trackId || '');
+      if (book?.kind !== 'ebook' || (!book.artistIds?.includes(AUTHOR_ID) && !REQUESTED_BOOK_IDS.includes(appleBooksId))) continue;
       const product = toProduct(book);
       if (product) products.set(product.appleBooksId, product);
     }

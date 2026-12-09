@@ -11,6 +11,7 @@
   const languageSelect = root.querySelector('#language-filter');
   const sortSelect = root.querySelector('#catalog-sort');
   const clearButton = root.querySelector('[data-clear-filters]');
+  const searchInput = root.querySelector('#catalog-search');
   const freeOnly = root.dataset.freeOnly === 'true';
   const expectedGroup = new URLSearchParams(location.search).get('group') || '';
   const expectedProductIds = (root.dataset.productIds || '').split(',').map((id) => id.trim()).filter(Boolean);
@@ -51,6 +52,8 @@
 
   const slug = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const searchNormalize = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const t = (value, replacements) => window.CDL_I18N ? window.CDL_I18N.t(value, replacements) : value;
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -128,6 +131,15 @@
   fillSelect(languageSelect, productLanguages, 'All languages');
 
   function matches(product) {
+    const searchTerm = searchNormalize(searchInput?.value);
+    const localizedFields = Object.values(product.translations || {}).flatMap((translation) => [translation?.title, translation?.shortDescription, translation?.description]);
+    const searchableText = searchNormalize([
+      product.title, product.id, product.subcategory, product.productType,
+      ...asValues(product.audiences || product.audience || product.marketSegments),
+      ...asValues(product.productGroups || product.productGroup || product.group),
+      product.shortDescription, product.description, ...localizedFields
+    ].filter(Boolean).join(' '));
+    const searchMatch = !searchTerm || searchableText.includes(searchTerm);
     const audienceValue = (product.audiences || product.audience || product.marketSegments || []);
     const audienceMatch = !audienceSelect?.value || asValues(audienceValue).some((value) => slug(value) === audienceSelect.value);
     const subcategoryMatch = !subcategorySelect?.value || slug(product.subcategory) === subcategorySelect.value;
@@ -141,7 +153,7 @@
     const groupMatch = !expectedGroup || groups.some((group) => slug(group) === slug(expectedGroup));
     const freeMatch = !freeOnly || product.isFree === true;
     const productIdMatch = !expectedProductIds.length || expectedProductIds.includes(product.id);
-    return audienceMatch && subcategoryMatch && typeMatch && languageMatch && groupMatch && freeMatch && productIdMatch;
+    return searchMatch && audienceMatch && subcategoryMatch && typeMatch && languageMatch && groupMatch && freeMatch && productIdMatch;
   }
 
   function card(product) {
@@ -340,9 +352,11 @@
         render(products);
       });
       [subcategorySelect, typeSelect, languageSelect, sortSelect].forEach((select) => select?.addEventListener('change', () => { currentPage = 1; render(products); }));
+      searchInput?.addEventListener('input', () => { currentPage = 1; render(products); });
       clearButton?.addEventListener('click', () => {
         currentPage = 1;
         [audienceSelect, typeSelect, languageSelect].forEach((select) => { if (select) select.value = ''; });
+        if (searchInput) searchInput.value = '';
         fillSubcategorySelect();
         if (sortSelect) sortSelect.value = 'newest';
         render(products);
