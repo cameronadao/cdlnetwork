@@ -174,7 +174,7 @@
     }
     if (!product && /^apple-books-\d+$/.test(id)) {
       try {
-        const response = await fetch('/api/apple-books', { headers: { Accept: 'application/json' } });
+        const response = await fetch('/api/apple-books?catalog_version=20261209', { headers: { Accept: 'application/json' } });
         if (!response.ok) throw new Error(`Apple Books returned ${response.status}`);
         const payload = await response.json();
         product = Array.isArray(payload.products) ? payload.products.find((item) => item.id === id || asValues(item.aliasIds).includes(id)) : null;

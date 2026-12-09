@@ -263,7 +263,7 @@
         fetch('/api/etsy-products', { headers: { Accept: 'application/json' } }).catch(() => null),
         fetch('/api/payhip-products', { headers: { Accept: 'application/json' } }).catch(() => null),
         root.hasAttribute('data-apple-books')
-          ? fetch('/api/apple-books', { headers: { Accept: 'application/json' } }).catch(() => null)
+          ? fetch('/api/apple-books?catalog_version=20261209', { headers: { Accept: 'application/json' } }).catch(() => null)
           : null
       ]);
       if (!productsResponse.ok) throw new Error(`Product data returned ${productsResponse.status}`);
