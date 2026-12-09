@@ -37,19 +37,20 @@ function emailMarkup(product, links, locale, hasConfirmationPage) {
   return { subject: `Your download: ${title}`, html: `<p>Thank you for your purchase!</p><h1>${title}</h1><p>Your private download links expire in 24 hours.${renewalEn}</p><ul>${downloads}</ul><p>CDB Projects</p>` };
 }
 
-function kitDeliveryEmail(product, links, session) {
-  const title = escapeHtml(product.title);
+function brandedDeliveryEmail(product, links, session) {
+  const title = escapeHtml(product.translations?.fr?.title || product.title);
+  const multipleFiles = links.length > 1;
   const firstName = session.customer_details?.individual_name?.trim().split(/\s+/)[0];
   const greeting = firstName ? `Bonjour ${escapeHtml(firstName)},` : 'Bonjour,';
   const orderReference = escapeHtml(session.id);
   const downloads = links.map((link) => `
     <tr><td style="padding:0 0 12px;">
-      <a href="${escapeHtml(link.url)}" style="display:inline-block;background:#080808;border:1px solid #080808;padding:12px 18px;color:#ffffff;font-weight:700;text-decoration:none;">Télécharger mon produit</a>
+      <a href="${escapeHtml(link.url)}" style="display:inline-block;background:#080808;border:1px solid #080808;padding:12px 18px;color:#ffffff;font-weight:700;text-decoration:none;">${multipleFiles ? `Télécharger ${escapeHtml(link.name)}` : 'Télécharger mon produit'}</a>
       <p style="margin:12px 0 4px;">Si le bouton ne s’ouvre pas, copiez cette adresse dans votre navigateur.</p>
       <div style="color:#505050;font-size:13px;word-break:break-all;overflow-wrap:anywhere;">${escapeHtml(link.url)}</div>
     </td></tr>`).join('');
   return {
-    subject: `Votre téléchargement : ${product.title}`,
+    subject: `Votre téléchargement : ${product.translations?.fr?.title || product.title}`,
     html: `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CDB Projects</title></head>
     <body style="margin:0;padding:0;background:#f5f5f5;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f5f5f5"><tr><td align="center" style="padding:24px 12px;">
@@ -62,13 +63,13 @@ function kitDeliveryEmail(product, links, session) {
             </tr></table>
           </td></tr>
           <tr><td bgcolor="#080808" style="padding:24px;color:#ffffff;">
-            <h1 style="margin:0;font-size:30px;line-height:36px;">Votre kit est prêt</h1>
+            <h1 style="margin:0;font-size:30px;line-height:36px;">Votre produit est prêt</h1>
           </td></tr>
           <tr><td style="padding:28px 24px 16px;color:#171816;font-size:16px;line-height:25px;">
             <p style="margin:0 0 12px;">${greeting}</p>
             <p style="margin:0 0 18px;">Merci pour votre achat chez <strong>CDB Projects</strong> ! Votre produit numérique <strong>${title}</strong> est prêt. Cliquez sur le bouton ci-dessous pour accéder à vos fichiers.</p>
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${downloads}</table>
-            <p style="margin:0;">Le lien de téléchargement expire dans 24 heures. Nous vous conseillons d’enregistrer vos fichiers sur votre appareil pour les retrouver facilement.</p>
+            <p style="margin:0;">${multipleFiles ? 'Les liens de téléchargement expirent dans 24 heures.' : 'Le lien de téléchargement expire dans 24 heures.'} Nous vous conseillons d’enregistrer vos fichiers sur votre appareil pour les retrouver facilement.</p>
           </td></tr>
           <tr><td style="padding:8px 24px 28px;color:#171816;font-size:14px;line-height:22px;">
             <p style="margin:0 0 12px;">Vous avez une question ou un souci avec le téléchargement ? Répondez à cet e-mail en indiquant votre numéro de commande <strong style="overflow-wrap:anywhere;word-break:break-all;">${orderReference}</strong>. Nous vous aiderons à accéder à vos fichiers.</p>
@@ -134,8 +135,9 @@ export default async function stripeWebhook(request) {
       ? christmasKitPreview
       : products.find((item) => item.id === productId);
     if (!product) throw new Error(`Product ${productId} was not found.`);
-    const message = isKitPreview
-      ? kitDeliveryEmail(product, links, session)
+    const useBrandedEmail = preview && classicLink;
+    const message = useBrandedEmail
+      ? brandedDeliveryEmail(product, links, session)
       : emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
     const sender = classicLink && !preview
       ? 'CDB Projects <downloads@transactional.cdbprojects.com>'
@@ -152,7 +154,7 @@ export default async function stripeWebhook(request) {
       },
       body: JSON.stringify({
         from: sender,
-        ...(isKitPreview ? { reply_to: 'contact@cdbprojects.com' } : {}),
+        ...(useBrandedEmail ? { reply_to: 'contact@cdbprojects.com' } : {}),
         to: [email], subject: message.subject, html: message.html
       })
     });
