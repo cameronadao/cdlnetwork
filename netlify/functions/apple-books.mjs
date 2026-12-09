@@ -13,7 +13,16 @@ const REQUESTED_BOOK_LANGUAGES = {
   '6843050582': 'fr'
 };
 const EXCLUDED_BOOK_IDS = new Set(['6843734154']);
-const BILINGUAL_EDITIONS = { english: '6843052713', french: '6843050582' };
+// Add each future translated Apple Books pair here; the product page selects
+// its copy and purchase link from the visitor's active language.
+const BILINGUAL_WORKS = [
+  { english: '6843052713', french: '6843050582' }
+];
+
+function localizedStorefrontUrl(url, language) {
+  const storefront = language === 'en' ? 'us' : language === 'fr' ? 'fr' : '';
+  return storefront ? String(url || '').replace(/^(https:\/\/books\.apple\.com\/)\w+(?=\/)/i, `$1${storefront}`) : url;
+}
 
 const DESCRIPTION_OVERRIDES = {
   '6838908579': 'Un plan de 30 jours pour organiser Noël à votre rythme. En 14 chapitres courts, prenez des décisions sur le budget, les cadeaux, les repas et les traditions, avec des points d’étape de 10 minutes.',
@@ -47,7 +56,7 @@ function toProduct(book) {
       ? Object.fromEntries(Object.entries(REQUESTED_BOOK_TITLES[appleBooksId]).map(([language, localizedTitle]) => [language, { title: localizedTitle }]))
       : undefined,
     cover,
-    purchaseUrl: book.trackViewUrl,
+    purchaseUrl: localizedStorefrontUrl(book.trackViewUrl, REQUESTED_BOOK_LANGUAGES[appleBooksId]),
     publishedAt: book.releaseDate,
     status: 'published',
     description: DESCRIPTION_OVERRIDES[appleBooksId] || book.description,
@@ -90,12 +99,13 @@ export default async function handler() {
       if (product) products.set(product.appleBooksId, product);
     }
 
-    const englishEdition = products.get(BILINGUAL_EDITIONS.english);
-    const frenchEdition = products.get(BILINGUAL_EDITIONS.french);
-    if (englishEdition && frenchEdition) {
-      products.set(BILINGUAL_EDITIONS.english, {
+    for (const work of BILINGUAL_WORKS) {
+      const englishEdition = products.get(work.english);
+      const frenchEdition = products.get(work.french);
+      if (!englishEdition || !frenchEdition) continue;
+      products.set(work.english, {
         ...englishEdition,
-        aliasIds: [`apple-books-${BILINGUAL_EDITIONS.french}`],
+        aliasIds: [`apple-books-${work.french}`],
         language: ['en', 'fr'],
         covers: { en: englishEdition.cover, fr: frenchEdition.cover },
         purchaseUrl: { en: englishEdition.purchaseUrl, fr: frenchEdition.purchaseUrl },
@@ -104,7 +114,7 @@ export default async function handler() {
           fr: { title: frenchEdition.title, description: frenchEdition.description }
         }
       });
-      products.delete(BILINGUAL_EDITIONS.french);
+      products.delete(work.french);
     }
 
     return Response.json({ products: [...products.values()] }, {

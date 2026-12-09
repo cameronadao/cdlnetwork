@@ -188,6 +188,11 @@
       showState('Product not found', 'We could not find a product with this identifier.');
       return;
     }
+    if (id !== product.id && asValues(product.aliasIds).includes(id)) {
+      const canonicalUrl = new URL(window.location.href);
+      canonicalUrl.searchParams.set('id', product.id);
+      window.history.replaceState({}, '', `${canonicalUrl.pathname}${canonicalUrl.search}${canonicalUrl.hash}`);
+    }
     if (product.status !== 'published') {
       showState('Product not published', 'This product is not currently available to the public.');
       return;
