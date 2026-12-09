@@ -318,8 +318,14 @@
         return urls.map(appleBookIdFromUrl).filter(Boolean);
       }));
       const importedAppleBooks = (Array.isArray(appleBooksPayload.products) ? appleBooksPayload.products : [])
-        .filter((product) => appleBookIdFromUrl(product?.purchaseUrl) === product?.appleBooksId
-          && !knownAppleBookIds.has(product.appleBooksId));
+        .filter((product) => {
+          const purchaseUrl = product?.purchaseUrl;
+          const urls = typeof purchaseUrl === 'object' && purchaseUrl ? Object.values(purchaseUrl) : [purchaseUrl];
+          const editionIds = [String(product?.appleBooksId || ''), ...asValues(product?.aliasIds)
+            .map((id) => String(id).match(/^apple-books-(\d+)$/)?.[1]).filter(Boolean)];
+          const hasMatchingEdition = urls.some((url) => editionIds.includes(appleBookIdFromUrl(url)));
+          return hasMatchingEdition && !editionIds.some((id) => knownAppleBookIds.has(id));
+        });
 
       const normalizedProducts = uniqueProducts([...sourceProducts, ...importedProducts, ...importedPayhip]).concat(importedAppleBooks).map((product) => {
         const listingId = String(product?.etsyListingId || '');
