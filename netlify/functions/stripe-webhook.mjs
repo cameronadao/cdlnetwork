@@ -72,7 +72,7 @@ function kitDeliveryEmail(product, links, session) {
           </td></tr>
           <tr><td style="padding:8px 24px 28px;color:#171816;font-size:14px;line-height:22px;">
             <p style="margin:0 0 12px;">Vous avez une question ou un souci avec le téléchargement ? Répondez à cet e-mail en indiquant votre numéro de commande <strong style="overflow-wrap:anywhere;word-break:break-all;">${orderReference}</strong>. Nous vous aiderons à accéder à vos fichiers.</p>
-            <p style="margin:0 0 8px;">Cordialement,<br><strong>CDB Projects</strong><br><a href="https://cdbprojects.com/" style="color:#171816;">cdbprojects.com</a></p>
+            <p style="margin:0 0 8px;">Cordialement,<br><strong>CDB Projects</strong><br><a href="https://cdbprojects.com/" style="color:#171816;">cdbprojects.com</a><br><a href="tel:+33767468194" style="color:#171816;">+33 7 67 46 81 94</a></p>
             <p style="margin:0 0 12px;font-size:11px;font-weight:700;">CRÉER. CONSTRUIRE. GRANDIR. │ <span lang="en">CREATE. BUILD. GROW.</span></p>
             <a href="https://cdbprojects.com/"><img src="https://cdbprojects.com/assets/images/logo.png" alt="CDB Projects" width="64" height="64" style="display:block;border:0;border-radius:50%;"></a>
           </td></tr>
