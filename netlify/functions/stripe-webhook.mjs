@@ -35,6 +35,53 @@ function emailMarkup(product, links, locale, hasConfirmationPage) {
   return { subject: `Your download: ${title}`, html: `<p>Thank you for your purchase!</p><h1>${title}</h1><p>Your private download links expire in 24 hours.${renewalEn}</p><ul>${downloads}</ul><p>CDB Projects</p>` };
 }
 
+function brandedDeliveryEmail(product, links, session) {
+  const title = escapeHtml(product.translations?.fr?.title || product.title);
+  const multipleFiles = links.length > 1;
+  const firstName = session.customer_details?.individual_name?.trim().split(/\s+/)[0];
+  const greeting = firstName ? `Bonjour ${escapeHtml(firstName)},` : 'Bonjour,';
+  const orderReference = escapeHtml(session.id);
+  const downloads = links.map((link) => `
+    <tr><td style="padding:0 0 12px;">
+      <a href="${escapeHtml(link.url)}" style="display:inline-block;background:#080808;border:1px solid #080808;padding:12px 18px;color:#ffffff;font-weight:700;text-decoration:none;">${multipleFiles ? `Télécharger ${escapeHtml(link.name)}` : 'Télécharger mon produit'}</a>
+      <p style="margin:12px 0 4px;">Si le bouton ne s’ouvre pas, copiez cette adresse dans votre navigateur.</p>
+      <div style="color:#505050;font-size:13px;word-break:break-all;overflow-wrap:anywhere;">${escapeHtml(link.url)}</div>
+    </td></tr>`).join('');
+  return {
+    subject: `Votre téléchargement : ${product.translations?.fr?.title || product.title}`,
+    html: `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CDB Projects</title></head>
+    <body style="margin:0;padding:0;background:#f5f5f5;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f5f5f5"><tr><td align="center" style="padding:24px 12px;">
+        <!--[if mso]><table role="presentation" width="620"><tr><td><![endif]-->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:620px;border:1px solid #e5e5e5;font-family:Arial,sans-serif;">
+          <tr><td bgcolor="#080808" style="padding:22px 24px;border-bottom:1px solid #414141;">
+            <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+              <td width="42" style="padding-right:12px;"><img src="https://cdbprojects.com/assets/images/logo-black.png" width="42" height="42" alt="" style="display:block;border:0;border-radius:50%;background:#ffffff;"></td>
+              <td style="font:700 17px/22px Arial,sans-serif;"><a href="https://cdbprojects.com/" style="color:#ffffff;text-decoration:none;">CDB Projects</a></td>
+            </tr></table>
+          </td></tr>
+          <tr><td bgcolor="#080808" style="padding:24px;color:#ffffff;">
+            <h1 style="margin:0;font-size:30px;line-height:36px;">Votre produit est prêt</h1>
+          </td></tr>
+          <tr><td style="padding:28px 24px 16px;color:#171816;font-size:16px;line-height:25px;">
+            <p style="margin:0 0 12px;">${greeting}</p>
+            <p style="margin:0 0 18px;">Merci pour votre achat chez <strong>CDB Projects</strong> ! Votre produit numérique <strong>${title}</strong> est prêt. Cliquez sur le bouton ci-dessous pour accéder à vos fichiers.</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${downloads}</table>
+            <p style="margin:0;">${multipleFiles ? 'Les liens de téléchargement expirent dans 24 heures.' : 'Le lien de téléchargement expire dans 24 heures.'} Nous vous conseillons d’enregistrer vos fichiers sur votre appareil pour les retrouver facilement.</p>
+          </td></tr>
+          <tr><td style="padding:8px 24px 28px;color:#171816;font-size:14px;line-height:22px;">
+            <p style="margin:0 0 12px;">Vous avez une question ou un souci avec le téléchargement ? Répondez à cet e-mail en indiquant votre numéro de commande <strong style="overflow-wrap:anywhere;word-break:break-all;">${orderReference}</strong>. Nous vous aiderons à accéder à vos fichiers.</p>
+            <p style="margin:0 0 8px;">Cordialement,<br><strong>CDB Projects</strong><br><a href="https://cdbprojects.com/" style="color:#171816;">cdbprojects.com</a><br><a href="tel:+33767468194" style="color:#171816;">+33 7 67 46 81 94</a></p>
+            <p style="margin:0 0 12px;font-size:11px;font-weight:700;">CRÉER. CONSTRUIRE. GRANDIR. │ <span lang="en">CREATE. BUILD. GROW.</span></p>
+            <a href="https://cdbprojects.com/"><img src="https://cdbprojects.com/assets/images/logo.png" alt="CDB Projects" width="64" height="64" style="display:block;border:0;border-radius:50%;"></a>
+          </td></tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td></tr></table>
+    </body></html>`
+  };
+}
+
 export default async function stripeWebhook(request) {
   if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
   const hostname = new URL(request.url).hostname;
@@ -57,7 +104,8 @@ export default async function stripeWebhook(request) {
     const classicLink = Boolean(session.payment_link && catalogId);
     if (!preview && classicLink && event.livemode !== true) return jsonResponse({ received: true });
     if (preview && !classicLink) return jsonResponse({ received: true });
-    if (classicLink && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
+    const isJuniorExplorer = classicLink && catalogId === 'the-ultimate-junior-explorer-collection';
+    if (classicLink && !isJuniorExplorer && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
       return jsonResponse({ received: true });
     }
     const productId = classicLink ? catalogId : session.metadata?.product_id;
@@ -79,7 +127,9 @@ export default async function stripeWebhook(request) {
     const [links, products] = await Promise.all([createSignedDownloads(productId), getProducts()]);
     const product = products.find((item) => item.id === productId);
     if (!product) throw new Error(`Product ${productId} was not found.`);
-    const message = emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
+    const message = isJuniorExplorer
+      ? brandedDeliveryEmail(product, links, session)
+      : emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
     const sender = classicLink && !preview
       ? 'CDB Projects <downloads@transactional.cdbprojects.com>'
       : process.env.RESEND_FROM_EMAIL;
