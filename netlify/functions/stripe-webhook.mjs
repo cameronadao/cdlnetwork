@@ -2,6 +2,12 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders } from './_shared/commerce.mjs';
 
 const previewProducts = {
+  "etsy-4555854693": { title: "Bible Study Cheat Sheet" },
+  "digitals-planners-journals-canva-templates": { title: "Spiritual Planners" },
+  "the-ultimate-junior-explorer-collection": { title: "The Ultimate Junior Explorer Collection" },
+  "beauty-business-studio-complete-template-collection": { title: "Beauty Business Studio" },
+  "beauty-academy-workbook-template-bundle": { title: "Beauty Academy Workbook" },
+  "etsy-4623387359": { title: "Beauty Client Welcome Pack" },
   "etsy-4479266755": { title: "Weekly Wellness Tracker" },
   "etsy-4542956167": { title: "Video That Converts" },
   "etsy-4554772054": { title: "The Scripture Compass Workbook" },
