@@ -66,8 +66,7 @@ export async function createSignedDownloads(productId) {
 
   const base = process.env.SUPABASE_URL.replace(/\/$/, '');
   const bucket = encodeURIComponent(process.env.SUPABASE_BUCKET);
-  const links = [];
-  for (const entry of entries) {
+  const signEntry = async (entry) => {
     const candidates = entry.name.endsWith('.epub') && !entry.path.endsWith('.epub')
       ? [entry.path, `${entry.path}.epub`]
       : [entry.path];
@@ -91,7 +90,14 @@ export async function createSignedDownloads(productId) {
     const downloadUrl = /^https?:\/\//i.test(signedUrl)
       ? signedUrl
       : `${base}/storage/v1${signedUrl.startsWith('/') ? signedUrl : `/${signedUrl}`}`;
-    links.push({ name: entry.name, url: downloadUrl });
+    return { name: entry.name, url: downloadUrl };
+  };
+
+  const links = [];
+  const batchSize = 8;
+  for (let offset = 0; offset < entries.length; offset += batchSize) {
+    const batch = entries.slice(offset, offset + batchSize);
+    links.push(...await Promise.all(batch.map(signEntry)));
   }
   return links;
 }
