@@ -126,6 +126,30 @@
     </div>
   </main>
 
+
+  <div class="free-download-modal" id="free-download-modal" hidden>
+    <button class="free-download-backdrop" type="button" data-free-download-close aria-label="Close download form"></button>
+    <section class="free-download-panel" role="dialog" aria-modal="true" aria-labelledby="free-download-heading" tabindex="-1">
+      <button class="free-download-close" type="button" data-free-download-close aria-label="Close">×</button>
+      <p class="eyebrow" data-free-download-eyebrow>Free digital resource</p>
+      <h2 id="free-download-heading" data-free-download-heading>Get your free download</h2>
+      <p data-free-download-intro>Enter your first name and email address to access the file.</p>
+      <form name="free-download-gate" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-free-download-form>
+        <input type="hidden" name="form-name" value="free-download-gate">
+        <input type="hidden" name="product-id" value="">
+        <input type="hidden" name="language" value="">
+        <p class="free-download-honeypot" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label for="free-download-first-name" data-free-download-name-label>First name</label>
+        <input id="free-download-first-name" name="first-name" type="text" autocomplete="given-name" required>
+        <label for="free-download-email" data-free-download-email-label>Email address</label>
+        <input id="free-download-email" name="email" type="email" autocomplete="email" required>
+        <p class="free-download-privacy" data-free-download-privacy>We use these details to process your download request. No marketing subscription is created. <a href="/privacy-policy.html?lang=en">Privacy policy</a>.</p>
+        <button class="product-detail-buy" type="submit" data-free-download-submit>Continue to download</button>
+        <p class="free-download-status" role="status" aria-live="polite" data-free-download-status></p>
+      </form>
+    </section>
+  </div>
+
   <div class="contact-modal" id="contact-modal" hidden>
     <button class="contact-modal-backdrop" type="button" data-contact-modal-close aria-label="Close contact form"></button>
     <section class="contact-modal-panel" role="dialog" aria-modal="true" aria-labelledby="contact-modal-heading" tabindex="-1">

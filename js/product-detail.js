@@ -242,7 +242,9 @@
         const downloadUrl = new URL(requestedDownloadPath, window.location.origin);
         if (downloadUrl.origin === window.location.origin && downloadUrl.pathname.startsWith('/assets/downloads/')) {
           const fileName = downloadUrl.pathname.split('/').pop() || 'download.pdf';
-          purchaseButton = `<a class="product-detail-buy" href="${escapeHtml(downloadUrl.pathname)}" download="${escapeHtml(fileName)}">${escapeHtml(locale === 'fr' ? 'Télécharger gratuitement' : 'Download for free')} ↧</a>`;
+          purchaseButton = product.isFree === true
+            ? `<button class="product-detail-buy" type="button" data-free-download data-download-url="${escapeHtml(downloadUrl.pathname)}" data-download-name="${escapeHtml(fileName)}">${escapeHtml(locale === 'fr' ? 'Télécharger gratuitement' : 'Download for free')} ↧</button>`
+            : `<a class="product-detail-buy" href="${escapeHtml(downloadUrl.pathname)}" download="${escapeHtml(fileName)}">${escapeHtml(locale === 'fr' ? 'Télécharger' : 'Download')} ↧</a>`;
         }
       } catch (error) {
         console.error('Invalid product download URL:', error);
@@ -300,6 +302,72 @@
           ${description}
         </div>
       </article>`;
+    const freeDownloadButton = target.querySelector('[data-free-download]');
+    if (freeDownloadButton) {
+      const modal = document.getElementById('free-download-modal');
+      const panel = modal?.querySelector('.free-download-panel');
+      const form = modal?.querySelector('[data-free-download-form]');
+      const status = modal?.querySelector('[data-free-download-status]');
+      const downloadCopy = locale === 'fr' ? {
+        eyebrow: 'Ressource numérique gratuite', heading: 'Recevoir le téléchargement gratuit', intro: 'Indiquez votre prénom et votre adresse e-mail pour accéder au fichier.',
+        name: 'Prénom', email: 'Adresse e-mail', submit: 'Continuer vers le téléchargement', close: 'Fermer',
+        privacy: 'Ces informations servent à traiter votre demande de téléchargement. Aucune inscription marketing ne sera créée.',
+        ready: 'Votre demande a été enregistrée. Le téléchargement démarre.', error: 'Le formulaire n’a pas pu être envoyé. Vérifiez votre connexion puis réessayez.'
+      } : {
+        eyebrow: 'Free digital resource', heading: 'Get your free download', intro: 'Enter your first name and email address to access the file.',
+        name: 'First name', email: 'Email address', submit: 'Continue to download', close: 'Close',
+        privacy: 'We use these details to process your download request. No marketing subscription is created.',
+        ready: 'Your request was recorded. Your download is starting.', error: 'The form could not be submitted. Check your connection and try again.'
+      };
+      if (modal && form) {
+        modal.querySelector('[data-free-download-eyebrow]').textContent = downloadCopy.eyebrow;
+        modal.querySelector('[data-free-download-heading]').textContent = downloadCopy.heading;
+        modal.querySelector('[data-free-download-intro]').textContent = downloadCopy.intro;
+        modal.querySelector('[data-free-download-name-label]').textContent = downloadCopy.name;
+        modal.querySelector('[data-free-download-email-label]').textContent = downloadCopy.email;
+        modal.querySelector('[data-free-download-submit]').textContent = downloadCopy.submit;
+        modal.querySelectorAll('[data-free-download-close]').forEach((button) => button.setAttribute('aria-label', downloadCopy.close));
+        const privacy = modal.querySelector('[data-free-download-privacy]');
+        const privacyLink = locale === 'fr' ? '/privacy-policy.html?lang=fr' : '/privacy-policy.html?lang=en';
+        privacy.innerHTML = `${escapeHtml(downloadCopy.privacy)} <a href="${privacyLink}">${escapeHtml(locale === 'fr' ? 'Politique de confidentialité' : 'Privacy policy')}</a>.`;
+        form.elements['product-id'].value = product.id;
+        form.elements.language.value = locale;
+        let lastFocus;
+        const closeModal = () => { modal.hidden = true; document.body.classList.remove('free-download-open'); lastFocus?.focus(); };
+        freeDownloadButton.addEventListener('click', () => {
+          lastFocus = freeDownloadButton;
+          status.textContent = '';
+          form.reset();
+          form.elements['form-name'].value = 'free-download-gate';
+          form.elements['product-id'].value = product.id;
+          form.elements.language.value = locale;
+          modal.hidden = false;
+          document.body.classList.add('free-download-open');
+          panel.focus();
+        });
+        modal.querySelectorAll('[data-free-download-close]').forEach((button) => button.addEventListener('click', closeModal));
+        modal.onkeydown = (event) => { if (event.key === 'Escape') closeModal(); };
+        form.onsubmit = async (event) => {
+          event.preventDefault();
+          const submit = form.querySelector('[type="submit"]');
+          submit.disabled = true;
+          status.textContent = '';
+          try {
+            const response = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+            if (!response.ok) throw new Error(`Form submission returned ${response.status}`);
+            status.textContent = downloadCopy.ready;
+            const link = document.createElement('a');
+            link.href = freeDownloadButton.dataset.downloadUrl;
+            link.download = freeDownloadButton.dataset.downloadName || 'download';
+            document.body.append(link); link.click(); link.remove();
+            window.setTimeout(closeModal, 1200);
+          } catch (error) {
+            console.error('Unable to submit the free download form:', error);
+            status.textContent = downloadCopy.error;
+          } finally { submit.disabled = false; }
+        };
+      }
+    }
     if (galleryImages.length > 1) {
       const gallery = target.querySelector('[data-product-gallery]');
       const image = gallery?.querySelector('[data-gallery-image]');
