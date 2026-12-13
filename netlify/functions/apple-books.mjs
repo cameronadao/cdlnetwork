@@ -16,7 +16,8 @@ const EXCLUDED_BOOK_IDS = new Set(['6843734154']);
 // Add each future translated Apple Books pair here; the product page selects
 // its copy and purchase link from the visitor's active language.
 const BILINGUAL_WORKS = [
-  { english: '6843052713', french: '6843050582' }
+  { english: '6843052713', french: '6843050582' },
+  { english: '6838911853', french: '6838908579' }
 ];
 
 function localizedStorefrontUrl(url, language) {
@@ -108,7 +109,10 @@ export default async function handler() {
         aliasIds: [`apple-books-${work.french}`],
         language: ['en', 'fr'],
         covers: { en: englishEdition.cover, fr: frenchEdition.cover },
-        purchaseUrl: { en: englishEdition.purchaseUrl, fr: frenchEdition.purchaseUrl },
+        purchaseUrl: {
+          en: localizedStorefrontUrl(englishEdition.purchaseUrl, 'en'),
+          fr: localizedStorefrontUrl(frenchEdition.purchaseUrl, 'fr')
+        },
         translations: {
           en: { title: englishEdition.title, description: englishEdition.description },
           fr: { title: frenchEdition.title, description: frenchEdition.description }
