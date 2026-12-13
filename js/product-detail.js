@@ -326,7 +326,7 @@
         modal.querySelector('[data-free-download-name-label]').textContent = downloadCopy.name;
         modal.querySelector('[data-free-download-email-label]').textContent = downloadCopy.email;
         modal.querySelector('[data-free-download-submit]').textContent = downloadCopy.submit;
-        modal.querySelector('[data-free-download-close]').setAttribute('aria-label', downloadCopy.close);
+        modal.querySelectorAll('[data-free-download-close]').forEach((button) => button.setAttribute('aria-label', downloadCopy.close));
         const privacy = modal.querySelector('[data-free-download-privacy]');
         const privacyLink = locale === 'fr' ? '/privacy-policy.html?lang=fr' : '/privacy-policy.html?lang=en';
         privacy.innerHTML = `${escapeHtml(downloadCopy.privacy)} <a href="${privacyLink}">${escapeHtml(locale === 'fr' ? 'Politique de confidentialité' : 'Privacy policy')}</a>.`;
