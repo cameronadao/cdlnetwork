@@ -6345,3 +6345,25 @@ html[lang="en"] .newsletter-form details[lang="fr"] { display: none; }
         margin: 0 auto;
     }
 }
+
+
+/* Free download request dialog */
+.free-download-modal[hidden] { display: none !important; }
+.free-download-modal { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 20px; }
+.free-download-backdrop { position: absolute; inset: 0; border: 0; background: rgba(0,0,0,.78); cursor: pointer; }
+.free-download-panel { position: relative; z-index: 1; width: min(100%, 480px); max-height: min(90vh, 760px); overflow-y: auto; padding: clamp(24px, 5vw, 40px); border: 1px solid #49433a; background: #111; color: #f4f4f4; box-shadow: 0 24px 80px rgba(0,0,0,.55); }
+.free-download-panel h2 { margin: 12px 42px 12px 0; font: 700 clamp(25px, 5vw, 34px)/1.15 var(--font-heading, Manrope, sans-serif); }
+.free-download-panel > p:not(.eyebrow) { color: #b6b6b6; line-height: 1.6; }
+.free-download-close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 1px solid #444; background: transparent; color: #fff; font-size: 26px; cursor: pointer; }
+.free-download-panel form { display: grid; gap: 10px; margin-top: 24px; }
+.free-download-panel label { color: #eee; font-size: 14px; font-weight: 600; }
+.free-download-panel input:not([type="hidden"]) { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #555; border-radius: 2px; background: #1b1b1b; color: #fff; font: inherit; }
+.free-download-panel input:focus-visible, .free-download-close:focus-visible, .free-download-backdrop:focus-visible { outline: 2px solid #d7b979; outline-offset: 3px; }
+.free-download-privacy { margin: 8px 0 0; color: #aaa; font-size: 12px; line-height: 1.6; }
+.free-download-privacy a { color: #d7b979; }
+.free-download-panel [type="submit"] { margin-top: 6px; cursor: pointer; }
+.free-download-panel [type="submit"]:disabled { opacity: .65; cursor: wait; }
+.free-download-status { min-height: 1.4em; margin: 0; color: #d7b979; font-size: 13px; }
+.free-download-honeypot { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+body.free-download-open { overflow: hidden; }
+@media (max-width: 520px) { .free-download-modal { padding: 12px; } .free-download-panel { padding: 24px 20px; } }
