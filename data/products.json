@@ -214,7 +214,10 @@
     "productFamily": "learning-guides",
     "productType": "guidebook",
     "audience": "Digital Creators",
-    "language": "en",
+    "language": [
+      "en",
+      "fr"
+    ],
     "price": 14.99,
     "currency": "EUR",
     "formats": [
@@ -224,43 +227,30 @@
     "publishedAt": "2026-11-06T20:38:15+01:00",
     "cover": "/assets/images/faceless-marketing-instagram-cover.png",
     "status": "published",
-    "purchaseUrl": "https://payhip.com/buy?link=RgzFi",
+    "purchaseUrl": {
+      "en": "https://payhip.com/buy?link=RgzFi",
+      "fr": "https://payhip.com/buy?link=UAiKP"
+    },
     "translations": {
-      "fr": {
+      "en": {
         "title": "Faceless Marketing & Faceless Instagram eBook and Template",
         "shortDescription": "You don't have to show your face to make your fortune.",
+        "description": "Build a Profitable Brand Without Showing Your Face: The Ultimate Guide to Anonymous Social Media Growth, Content Creation, and Passive Income\n\n**You don't have to show your face to make your fortune.**\n\nThink you need to be an influencer to succeed online? Think again. Some of the most profitable digital brands are built by creators you've never seen.\n\n**Faceless Marketing** is the complete blueprint for building a thriving online business from the shadows. No camera. No selfies. Just smart strategy and scalable systems.\n\n**Here's what you'll discover inside:**\n\n- **Niche Selection:** How to find profitable, low-competition niches perfect for faceless content.\n- **Content Creation:** The exact types of content that go viral without showing a face—stock footage, animations, text-on-screen, aesthetic visuals, and more.\n- **Visual Sourcing:** How to ethically source high-quality stock footage, images, and audio without copyright issues.\n- **Monetization Strategies:** Proven ways to turn your anonymous audience into passive income—affiliate marketing, digital products, brand deals, and ad revenue.\n- **Platform Mastery:** Tactics tailored for TikTok, Instagram Reels, YouTube Shorts, and Pinterest.\n- **Automation and Outsourcing:** How to systemize your workflow and build a hands-off income machine.\n\n**Perfect for:**\n\n- Introverts who value their privacy\n- Creators who hate being on camera\n- Entrepreneurs building scalable, anonymous brands\n- Anyone who wants passive income without the spotlight",
         "subcategory": "SOCIAL MEDIA & NETWORKING"
-      }
-    }
-  },
-  {
-    "id": "marketing-sans-visage-faceless-instagram-ebook-template-fr",
-    "title": "Marketing Sans Visage & Faceless Instagram eBook and Template",
-    "shortDescription": "Créer une marque rentable sans montrer son visage : le guide ultime pour développer ses réseaux sociaux anonymement, créer du contenu et générer des revenus passifs",
-    "description": "Créer une marque rentable sans montrer son visage : le guide ultime pour développer ses réseaux sociaux anonymement, créer du contenu et générer des revenus passifs\n\n## Pas besoin de montrer votre visage pour faire fortune.\n\nVous pensez qu’il faut être influenceur pour réussir en ligne ? Détrompez-vous. Certaines des marques numériques les plus rentables sont créées par des personnes que vous n’avez jamais vues.\n\n**Le marketing sans visage** est le plan complet pour bâtir une entreprise en ligne florissante dans l’anonymat. Pas de caméra. Pas de selfies. Juste une stratégie réfléchie et des systèmes évolutifs.\n\n## Voici ce que vous découvrirez :\n\n- **Choix de niche :** comment trouver des niches rentables et peu concurrentielles, idéales pour créer du contenu sans montrer son visage.\n- **Création de contenu :** les types de contenus qui deviennent viraux sans montrer son visage : vidéos d’archives, animations, textes à l’écran, visuels esthétiques et bien plus.\n- **Ressources visuelles :** comment trouver légalement des vidéos, images et fichiers audio de qualité, sans problème de droits d’auteur.\n- **Stratégies de monétisation :** des méthodes éprouvées pour transformer une audience anonyme en revenus passifs : marketing d’affiliation, produits numériques, partenariats de marque et revenus publicitaires.\n- **Maîtrise des plateformes :** des stratégies adaptées à TikTok, Instagram Reels, YouTube Shorts et Pinterest.\n- **Automatisation et externalisation :** comment organiser votre flux de travail et bâtir une source de revenus qui fonctionne avec un minimum d’intervention.\n\n## Idéal pour :\n\n- Les personnes introverties qui tiennent à leur vie privée\n- Les créateurs qui n’aiment pas apparaître à l’écran\n- Les entrepreneurs qui bâtissent des marques anonymes et évolutives\n- Toute personne qui souhaite générer des revenus passifs sans être sous les projecteurs",
-    "category": "Learning & Guides",
-    "subcategory": "SOCIAL MEDIA & NETWORKING",
-    "productGroup": "Learning & Guides",
-    "productFamily": "learning-guides",
-    "productType": "guidebook",
-    "audience": "Digital Creators",
-    "language": "fr",
-    "price": 14.99,
-    "currency": "EUR",
-    "formats": [
-      "EPUB",
-      "PDF"
-    ],
-    "publishedAt": "2026-11-06T21:18:42+01:00",
-    "cover": "/assets/images/marketing-sans-visage-cover.png",
-    "status": "published",
-    "purchaseUrl": "https://payhip.com/buy?link=UAiKP",
-    "translations": {
+      },
       "fr": {
-        "title": "Marketing Sans Visage & Faceless Instagram eBook and Template",
+        "title": "Marketing sans visage : guide Instagram",
         "shortDescription": "Créer une marque rentable sans montrer son visage : le guide ultime pour développer ses réseaux sociaux anonymement, créer du contenu et générer des revenus passifs",
+        "description": "Créer une marque rentable sans montrer son visage : le guide ultime pour développer ses réseaux sociaux anonymement, créer du contenu et générer des revenus passifs\n\n## Pas besoin de montrer votre visage pour faire fortune.\n\nVous pensez qu’il faut être influenceur pour réussir en ligne ? Détrompez-vous. Certaines des marques numériques les plus rentables sont créées par des personnes que vous n’avez jamais vues.\n\n**Le marketing sans visage** est le plan complet pour bâtir une entreprise en ligne florissante dans l’anonymat. Pas de caméra. Pas de selfies. Juste une stratégie réfléchie et des systèmes évolutifs.\n\n## Voici ce que vous découvrirez :\n\n- **Choix de niche :** comment trouver des niches rentables et peu concurrentielles, idéales pour créer du contenu sans montrer son visage.\n- **Création de contenu :** les types de contenus qui deviennent viraux sans montrer son visage : vidéos d’archives, animations, textes à l’écran, visuels esthétiques et bien plus.\n- **Ressources visuelles :** comment trouver légalement des vidéos, images et fichiers audio de qualité, sans problème de droits d’auteur.\n- **Stratégies de monétisation :** des méthodes éprouvées pour transformer une audience anonyme en revenus passifs : marketing d’affiliation, produits numériques, partenariats de marque et revenus publicitaires.\n- **Maîtrise des plateformes :** des stratégies adaptées à TikTok, Instagram Reels, YouTube Shorts et Pinterest.\n- **Automatisation et externalisation :** comment organiser votre flux de travail et bâtir une source de revenus qui fonctionne avec un minimum d’intervention.\n\n## Idéal pour :\n\n- Les personnes introverties qui tiennent à leur vie privée\n- Les créateurs qui n’aiment pas apparaître à l’écran\n- Les entrepreneurs qui bâtissent des marques anonymes et évolutives\n- Toute personne qui souhaite générer des revenus passifs sans être sous les projecteurs",
         "subcategory": "SOCIAL MEDIA & NETWORKING"
       }
+    },
+    "aliasIds": [
+      "marketing-sans-visage-faceless-instagram-ebook-template-fr"
+    ],
+    "covers": {
+      "en": "/assets/images/faceless-marketing-instagram-cover.png",
+      "fr": "/assets/images/marketing-sans-visage-cover.png"
     }
   },
   {
@@ -289,12 +279,18 @@
       "fr": "/assets/images/lart-du-premier-rendez-vous-cover-fr.png"
     },
     "status": "published",
-    "purchaseUrl": "https://payhip.com/buy?link=R7wHG",
+    "purchaseUrl": {
+      "en": "https://payhip.com/buy?link=R7wHG",
+      "fr": "https://www.etsy.com/listing/4467528404"
+    },
     "translations": {
       "fr": {
         "title": "L’Art du Premier Rendez-vous : Le Guide Masterclass"
       }
-    }
+    },
+    "aliasIds": [
+      "etsy-4467528404"
+    ]
   },
   {
     "id": "the-resonance-blueprint",
@@ -305,7 +301,10 @@
     "productFamily": "strategy-frameworks",
     "productType": "blueprint",
     "audience": "Love & Relationships",
-    "language": "en",
+    "language": [
+      "en",
+      "fr"
+    ],
     "price": 9.99,
     "currency": "EUR",
     "formats": [
@@ -315,8 +314,19 @@
     "publishedAt": "2026-11-06T22:24:19+01:00",
     "cover": "/assets/images/the-resonance-blueprint-cover.png",
     "status": "published",
-    "purchaseUrl": "https://payhip.com/buy?link=s59kM",
-    "translations": {}
+    "purchaseUrl": {
+      "en": "https://payhip.com/buy?link=s59kM",
+      "fr": "https://www.etsy.com/listing/4467516257"
+    },
+    "translations": {
+      "fr": {
+        "title": "Le Blueprint de la résonance",
+        "shortDescription": "Une méthode pratique pour créer une communication plus claire et plus marquante."
+      }
+    },
+    "aliasIds": [
+      "etsy-4467516257"
+    ]
   },
   {
     "id": "cdl-master-library-400000-digital-products",
@@ -345,8 +355,29 @@
       "fr": "/assets/images/cdl-master-library-cover-fr.png"
     },
     "status": "published",
-    "purchaseUrl": "https://payhip.com/buy?link=CloX2",
-    "translations": {}
+    "purchaseUrl": {
+      "en": "https://www.etsy.com/listing/4467969354",
+      "fr": "https://www.etsy.com/listing/4467531808"
+    },
+    "translations": {
+      "en": {
+        "title": "CDL Master Library: 400,000+ Digital Products",
+        "shortDescription": "A large digital resource library covering 25+ popular niches.",
+        "description": "Why build from scratch when you can own the vault? The CDL Master Library is the ultimate \"Business-in-a-Box,\" giving you instant access to over 400,000 premium digital assets across 25+ high-demand niches.\n\nWhether you are looking for E-books, Canva Planners, Faceless Videos, or Mindset Trainings, everything is here and ready to be monetized.\n\nWhat’s Inside the Vault:\n\n- ✅ **400,000+ Digital Products**: E-books, Video Courses, Graphics, and Templates.\n- ✅ **Full Resell Rights (MRR & PLR)**: Rebrand them, claim them as your own, and keep 100% of every sale.\n- ✅ **Massive Niche Variety**: Business, Health, Tech, Lifestyle, Parenting, and more.\n- ✅ **Lifetime Access**: Secure cloud hosting with instant, one-click downloads.\n\n**Stop trading time for content creation.** Use these professional resources to fuel your Instagram, launch your store, and start generating passive income today.",
+        "subcategory": "PLR & PRINT ON DEMAND"
+      },
+      "fr": {
+        "title": "Bibliothèque CDL : plus de 400 000 produits numériques",
+        "shortDescription": "Une vaste bibliothèque de ressources numériques couvrant plus de 25 niches.",
+        "description": "La bibliothèque numérique CDL réunit plus de 400 000 ressources dans plus de 25 niches : livres numériques, modèles Canva, vidéos sans visage, formations et bien plus. Accédez à une vaste collection de contenus prêts à personnaliser et à utiliser pour vos projets numériques.\n\nLa bibliothèque comprend des ressources sur les affaires, la santé, la technologie, le mode de vie, la parentalité et d’autres thèmes.",
+        "subcategory": "PLR & PRINT ON DEMAND"
+      }
+    },
+    "aliasIds": [
+      "etsy-4467969354",
+      "etsy-4467531808"
+    ],
+    "payhipProductKey": "CloX2"
   },
   {
     "id": "the-ultimate-junior-explorer-collection",
