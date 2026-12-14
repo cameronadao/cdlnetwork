@@ -661,7 +661,7 @@
       if (!Array.isArray(families)) throw new Error('Product type data must be a JSON array');
       const knownListingIds = new Set(sourceProducts.flatMap((product) => [
         ...asValues(product?.etsyListingId).map(String),
-        ...asValues(product?.aliasIds).map((id) => String(id).match(/^etsy-(\\d+)$/)?.[1]).filter(Boolean)
+        ...asValues(product?.aliasIds).map((id) => String(id).match(/^etsy-(\d+)$/)?.[1]).filter(Boolean)
       ]).filter(Boolean));
       const importedProducts = (Array.isArray(etsyPayload.products) ? etsyPayload.products : [])
         .filter((product) => !knownListingIds.has(String(product?.etsyListingId || '')));

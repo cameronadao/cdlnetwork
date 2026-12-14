@@ -279,12 +279,18 @@
       "fr": "/assets/images/lart-du-premier-rendez-vous-cover-fr.png"
     },
     "status": "published",
-    "purchaseUrl": "https://payhip.com/buy?link=R7wHG",
+    "purchaseUrl": {
+      "en": "https://payhip.com/buy?link=R7wHG",
+      "fr": "https://www.etsy.com/listing/4467528404"
+    },
     "translations": {
       "fr": {
         "title": "L’Art du Premier Rendez-vous : Le Guide Masterclass"
       }
-    }
+    },
+    "aliasIds": [
+      "etsy-4467528404"
+    ]
   },
   {
     "id": "the-resonance-blueprint",
@@ -295,7 +301,10 @@
     "productFamily": "strategy-frameworks",
     "productType": "blueprint",
     "audience": "Love & Relationships",
-    "language": "en",
+    "language": [
+      "en",
+      "fr"
+    ],
     "price": 9.99,
     "currency": "EUR",
     "formats": [
@@ -305,8 +314,19 @@
     "publishedAt": "2026-11-06T22:24:19+01:00",
     "cover": "/assets/images/the-resonance-blueprint-cover.png",
     "status": "published",
-    "purchaseUrl": "https://payhip.com/buy?link=s59kM",
-    "translations": {}
+    "purchaseUrl": {
+      "en": "https://payhip.com/buy?link=s59kM",
+      "fr": "https://www.etsy.com/listing/4467516257"
+    },
+    "translations": {
+      "fr": {
+        "title": "Le Blueprint de la résonance",
+        "shortDescription": "Une méthode pratique pour créer une communication plus claire et plus marquante."
+      }
+    },
+    "aliasIds": [
+      "etsy-4467516257"
+    ]
   },
   {
     "id": "cdl-master-library-400000-digital-products",
