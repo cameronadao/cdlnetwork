@@ -87,21 +87,30 @@ async function supabaseRequest(path, options = {}) {
   return body ? JSON.parse(body) : null;
 }
 
-function emailMarkup(product, links, locale, hasConfirmationPage) {
+function deliveryFirstName(session) {
+  const firstName = session.custom_fields?.find((field) => field.key === 'first_name' && field.type === 'text')?.text?.value;
+  return firstName?.trim() || session.customer_details?.individual_name?.trim().split(/\s+/)[0];
+}
+
+function emailMarkup(product, links, locale, hasConfirmationPage, session) {
+  const firstName = deliveryFirstName(session);
+  const greeting = firstName
+    ? `<p>${locale === 'fr' ? 'Bonjour' : 'Hello'} ${escapeHtml(firstName)},</p>`
+    : '';
   const title = escapeHtml(product.translations?.[locale]?.title || product.title);
   const downloads = links.map((link) => `<li><a href="${escapeHtml(link.url)}">${escapeHtml(link.name)}</a></li>`).join('');
   const renewalFr = hasConfirmationPage ? ' Vous pouvez revenir à la page de confirmation pour en générer de nouveaux si nécessaire.' : '';
   const renewalEn = hasConfirmationPage ? ' You can return to the confirmation page to generate new links if needed.' : '';
   if (locale === 'fr') {
-    return { subject: `Votre téléchargement : ${title}`, html: `<p>Merci pour votre achat !</p><h1>${title}</h1><p>Vos liens de téléchargement privés expirent dans 24 heures.${renewalFr}</p><ul>${downloads}</ul><p>CDB Projects</p>` };
+    return { subject: `Votre téléchargement : ${title}`, html: `${greeting}<p>Merci pour votre achat !</p><h1>${title}</h1><p>Vos liens de téléchargement privés expirent dans 24 heures.${renewalFr}</p><ul>${downloads}</ul><p>CDB Projects</p>` };
   }
-  return { subject: `Your download: ${title}`, html: `<p>Thank you for your purchase!</p><h1>${title}</h1><p>Your private download links expire in 24 hours.${renewalEn}</p><ul>${downloads}</ul><p>CDB Projects</p>` };
+  return { subject: `Your download: ${title}`, html: `${greeting}<p>Thank you for your purchase!</p><h1>${title}</h1><p>Your private download links expire in 24 hours.${renewalEn}</p><ul>${downloads}</ul><p>CDB Projects</p>` };
 }
 
 function brandedDeliveryEmail(product, links, session) {
   const title = escapeHtml(product.translations?.fr?.title || product.title);
   const multipleFiles = links.length > 1;
-  const firstName = session.customer_details?.individual_name?.trim().split(/\s+/)[0];
+  const firstName = deliveryFirstName(session);
   const greeting = firstName ? `Bonjour ${escapeHtml(firstName)},` : 'Bonjour,';
   const orderReference = escapeHtml(session.id);
   const downloads = links.map((link) => `
@@ -195,7 +204,7 @@ export default async function stripeWebhook(request) {
     if (!product) throw new Error(`Product ${productId} was not found.`);
     const message = isJuniorExplorer || stripeDeliveryProduct
       ? brandedDeliveryEmail(product, links, session)
-      : emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
+      : emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink, session);
     const sender = classicLink && !preview
       ? 'CDB Projects <downloads@transactional.cdbprojects.com>'
       : process.env.RESEND_FROM_EMAIL;
