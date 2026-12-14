@@ -1,6 +1,69 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders } from './_shared/commerce.mjs';
 
+const stripeDeliveryProducts = {
+  "etsy-4633981573": {
+    "title": "Christmas Sale Campaign Kit"
+  },
+  "etsy-4633927809": {
+    "title": "Christmas Branding Kit"
+  },
+  "etsy-4633863816": {
+    "title": "Christmas Business Marketing Kit"
+  },
+  "etsy-4626092201": {
+    "title": "Business Startup Kit"
+  },
+  "etsy-4624836019": {
+    "title": "Beauty Booking Policy Kit"
+  },
+  "beauty-business-templates-bundle-150": {
+    "title": "Beauty Business Starter Bundle"
+  },
+  "beauty-business-studio-complete-template-collection": {
+    "title": "Beauty Business Studio"
+  },
+  "beauty-academy-workbook-template-bundle": {
+    "title": "Beauty Academy Workbook"
+  },
+  "beauty-instagram-kit-160-templates-fr-en": {
+    "title": "Beauty Instagram Kit"
+  },
+  "vacation-planner-pro-digital-excel": {
+    "title": "Vacation Planner Pro"
+  },
+  "the-thanksgiving-method": {
+    "title": "The Thanksgiving Method"
+  },
+  "the-chefs-method": {
+    "title": "The Chef’s Method"
+  },
+  "michael-jackson-songs-context-truth": {
+    "title": "Michael Jackson — Songs, Context, Truth"
+  },
+  "the-power-of-affirmative-prayer-complete-guide-co-creating-reality": {
+    "title": "The Power of Affirmative Prayer"
+  },
+  "the-resonance-blueprint": {
+    "title": "The Resonance Blueprint"
+  },
+  "the-art-of-the-first-date-masterclass-guide": {
+    "title": "The Art of the First Date"
+  },
+  "digitals-planners-journals-canva-templates": {
+    "title": "Spiritual Planners"
+  },
+  "walking-with-jesus-through-lent-46-day-devotional-ash-wednesday-resurrection-sunday": {
+    "title": "Walking with Jesus Through Lent"
+  },
+  "etsy-4542956167": {
+    "title": "Video That Converts"
+  },
+  "etsy-4479266755": {
+    "title": "Weekly Wellness Tracker"
+  }
+};
+
 function isValidSignature(rawBody, header, secret) {
   const parts = header.split(',').map((part) => part.trim().split('='));
   const timestamp = Number(parts.find(([key]) => key === 't')?.[1]);
@@ -104,8 +167,11 @@ export default async function stripeWebhook(request) {
     const classicLink = Boolean(session.payment_link && catalogId);
     if (!preview && classicLink && event.livemode !== true) return jsonResponse({ received: true });
     if (preview && !classicLink) return jsonResponse({ received: true });
+    const stripeDeliveryProduct = classicLink && Object.hasOwn(stripeDeliveryProducts, catalogId)
+      ? stripeDeliveryProducts[catalogId]
+      : null;
     const isJuniorExplorer = classicLink && catalogId === 'the-ultimate-junior-explorer-collection';
-    if (classicLink && !isJuniorExplorer && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
+    if (classicLink && !stripeDeliveryProduct && !isJuniorExplorer && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
       return jsonResponse({ received: true });
     }
     const productId = classicLink ? catalogId : session.metadata?.product_id;
@@ -125,9 +191,9 @@ export default async function stripeWebhook(request) {
     });
 
     const [links, products] = await Promise.all([createSignedDownloads(productId), getProducts()]);
-    const product = products.find((item) => item.id === productId);
+    const product = products.find((item) => item.id === productId) || stripeDeliveryProduct;
     if (!product) throw new Error(`Product ${productId} was not found.`);
-    const message = isJuniorExplorer
+    const message = isJuniorExplorer || stripeDeliveryProduct
       ? brandedDeliveryEmail(product, links, session)
       : emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink);
     const sender = classicLink && !preview
