@@ -61,6 +61,18 @@
     flushList();
     return blocks.join('');
   };
+  const christmasSaleProductIds = new Set([
+    'etsy-4633981573',
+    'etsy-4633927809',
+    'etsy-4633863816',
+    'ultimate-guide-stress-free-christmas',
+    'apple-books-6838911853'
+  ]);
+  const discountedPrice = (amount) => {
+    const value = Number(amount);
+    return Number.isFinite(value) && value > 0 ? Math.round(value * 50) / 100 : value;
+  };
+
   const formatPrice = (amount, currency) => {
     const numericAmount = Number(amount);
     if (!Number.isFinite(numericAmount) || !currency) return escapeHtml(amount);
@@ -255,9 +267,9 @@
       : Object.values(product.purchaseUrl || {});
     const usesAppleBooks = purchaseUrls.some((url) => /^https:\/\/books\.apple\.com\//i.test(url));
     const usesStripePaymentLink = purchaseUrls.some((url) => /^https:\/\/buy\.stripe\.com\//i.test(url));
-    const promoActive = !usesAppleBooks && !usesStripePaymentLink && product.isFree !== true && Number(product.price) > 0 && window.CDL_PROMOTION_PRICING?.isActive();
+    const promoActive = christmasSaleProductIds.has(product.id) && product.isFree !== true && Number(product.price) > 0;
     const displayedPrice = promoActive
-      ? `<span class="product-price-promo"><del class="price-original">${formatPrice(product.price, product.currency)}</del><strong class="price-sale">${formatPrice(window.CDL_PROMOTION_PRICING.discountedAmount(product.price), product.currency)}</strong><span class="price-discount-badge">-50%</span></span>`
+      ? `<span class="product-price-promo"><del class="price-original">${formatPrice(product.price, product.currency)}</del><strong class="price-sale">${formatPrice(discountedPrice(product.price), product.currency)}</strong><span class="price-discount-badge">-50%</span></span>`
       : formatPrice(product.price, product.currency);
     let purchaseButton = '';
     const requestedDownloadPath = typeof product.downloadUrl === 'string'
@@ -277,7 +289,7 @@
       }
     }
     if (!purchaseButton && product.checkoutProvider === 'stripe') {
-      purchaseButton = `<button class="product-detail-buy" type="button" data-stripe-checkout data-product-id="${escapeHtml(product.id)}">${escapeHtml(t('Buy now'))}${product.price !== undefined ? ` · ${formatPrice(promoActive ? window.CDL_PROMOTION_PRICING.discountedAmount(product.price) : product.price, product.currency)}` : ''}</button><p class="checkout-status" data-checkout-status role="status" aria-live="polite"></p>`;
+      purchaseButton = `<button class="product-detail-buy" type="button" data-stripe-checkout data-product-id="${escapeHtml(product.id)}">${escapeHtml(t('Buy now'))}${product.price !== undefined ? ` · ${formatPrice(promoActive ? discountedPrice(product.price) : product.price, product.currency)}` : ''}</button><p class="checkout-status" data-checkout-status role="status" aria-live="polite"></p>`;
     } else if (!purchaseButton && product.purchaseUrl) {
       try {
         const requestedPurchaseUrl = typeof product.purchaseUrl === 'string'
@@ -297,7 +309,7 @@
           const buttonLabel = isAppleBooks
             ? (locale === 'fr' ? 'Voir sur Apple Books' : 'View on Apple Books')
             : t('Buy now');
-          purchaseButton = `<a class="product-detail-buy" href="${escapeHtml(checkoutUrl)}"${newTabAttributes}>${escapeHtml(buttonLabel)}${product.price !== undefined ? ` · ${formatPrice(promoActive ? window.CDL_PROMOTION_PRICING.discountedAmount(product.price) : product.price, product.currency)}` : ''}</a>`;
+          purchaseButton = `<a class="product-detail-buy" href="${escapeHtml(checkoutUrl)}"${newTabAttributes}>${escapeHtml(buttonLabel)}${product.price !== undefined ? ` · ${formatPrice(promoActive ? discountedPrice(product.price) : product.price, product.currency)}` : ''}</a>`;
         }
       } catch (error) {
         console.error('Invalid product purchase URL:', error);
@@ -428,7 +440,7 @@
       startTimer();
     }
     document.title = `${t(rawTitle)} | CDB Projects`;
-    const schemaPrice = promoActive ? window.CDL_PROMOTION_PRICING.discountedAmount(product.price) : product.price;
+    const schemaPrice = promoActive ? discountedPrice(product.price) : product.price;
     updateProductMetadata(product, t(rawTitle), plainDescription, coverPath, schemaPrice);
   }
 
