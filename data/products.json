@@ -335,8 +335,29 @@
       "fr": "/assets/images/cdl-master-library-cover-fr.png"
     },
     "status": "published",
-    "purchaseUrl": "https://payhip.com/buy?link=CloX2",
-    "translations": {}
+    "purchaseUrl": {
+      "en": "https://www.etsy.com/listing/4467969354",
+      "fr": "https://www.etsy.com/listing/4467531808"
+    },
+    "translations": {
+      "en": {
+        "title": "CDL Master Library: 400,000+ Digital Products",
+        "shortDescription": "A large digital resource library covering 25+ popular niches.",
+        "description": "Why build from scratch when you can own the vault? The CDL Master Library is the ultimate \"Business-in-a-Box,\" giving you instant access to over 400,000 premium digital assets across 25+ high-demand niches.\n\nWhether you are looking for E-books, Canva Planners, Faceless Videos, or Mindset Trainings, everything is here and ready to be monetized.\n\nWhat’s Inside the Vault:\n\n- ✅ **400,000+ Digital Products**: E-books, Video Courses, Graphics, and Templates.\n- ✅ **Full Resell Rights (MRR & PLR)**: Rebrand them, claim them as your own, and keep 100% of every sale.\n- ✅ **Massive Niche Variety**: Business, Health, Tech, Lifestyle, Parenting, and more.\n- ✅ **Lifetime Access**: Secure cloud hosting with instant, one-click downloads.\n\n**Stop trading time for content creation.** Use these professional resources to fuel your Instagram, launch your store, and start generating passive income today.",
+        "subcategory": "PLR & PRINT ON DEMAND"
+      },
+      "fr": {
+        "title": "Bibliothèque CDL : plus de 400 000 produits numériques",
+        "shortDescription": "Une vaste bibliothèque de ressources numériques couvrant plus de 25 niches.",
+        "description": "La bibliothèque numérique CDL réunit plus de 400 000 ressources dans plus de 25 niches : livres numériques, modèles Canva, vidéos sans visage, formations et bien plus. Accédez à une vaste collection de contenus prêts à personnaliser et à utiliser pour vos projets numériques.\n\nLa bibliothèque comprend des ressources sur les affaires, la santé, la technologie, le mode de vie, la parentalité et d’autres thèmes.",
+        "subcategory": "PLR & PRINT ON DEMAND"
+      }
+    },
+    "aliasIds": [
+      "etsy-4467969354",
+      "etsy-4467531808"
+    ],
+    "payhipProductKey": "CloX2"
   },
   {
     "id": "the-ultimate-junior-explorer-collection",
