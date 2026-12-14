@@ -44,6 +44,27 @@ window.CDL_PROMOTION_PRICING = Object.freeze({
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+    // Announce the Christmas sale across every page using the shared site script.
+    if (!document.querySelector("[data-christmas-sale-banner]")) {
+        const saleBanner = document.createElement("aside");
+        saleBanner.className = "christmas-sale-banner";
+        saleBanner.dataset.christmasSaleBanner = "";
+        saleBanner.setAttribute("role", "status");
+        saleBanner.setAttribute("aria-live", "polite");
+        const renderSaleBanner = () => {
+            const language = window.CDL_I18N?.language || document.documentElement.lang || "en";
+            saleBanner.innerHTML = language === "fr"
+                ? '<span class="christmas-sale-copy">-50 % sur tous les produits de Noël</span><span class="christmas-sale-code">Code : <strong>NOEL</strong></span>'
+                : '<span class="christmas-sale-copy">50% off all Christmas products</span><span class="christmas-sale-code">Code: <strong>CHRISTMAS</strong></span>';
+        };
+        renderSaleBanner();
+        const header = document.querySelector(".header");
+        if (header) header.insertAdjacentElement("afterend", saleBanner);
+        else document.body.prepend(saleBanner);
+        document.addEventListener("cdl:languagechange", renderSaleBanner);
+    }
+
+
     // Add the OnTourWithCam page to the shared navigation on every site page.
     const primaryNav = document.querySelector(".nav-menu");
     if (primaryNav && !primaryNav.querySelector('[data-ontourwithcam-link]')) {
