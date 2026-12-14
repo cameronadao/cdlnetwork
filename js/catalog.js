@@ -530,6 +530,18 @@
     return searchMatch && audienceMatch && subcategoryMatch && typeMatch && languageMatch && groupMatch && freeMatch && productIdMatch;
   }
 
+  const christmasSaleProductIds = new Set([
+    'etsy-4633981573',
+    'etsy-4633927809',
+    'etsy-4633863816',
+    'ultimate-guide-stress-free-christmas',
+    'apple-books-6838911853'
+  ]);
+  const discountedPrice = (amount) => {
+    const value = Number(amount);
+    return Number.isFinite(value) && value > 0 ? Math.round(value * 50) / 100 : value;
+  };
+
   function card(product) {
     const locale = window.CDL_I18N?.language || 'en';
     const translation = { ...(product.translations?.[locale] || {}), ...(localizedCardCopy[product.id]?.[locale] || {}) };
@@ -544,12 +556,12 @@
     const displayAudience = Array.isArray(product.audience) ? product.audience[0] : product.audience;
     const category = t(translation.subcategory || product.subcategory || displayAudience || product.productGroup || '');
     const paidPrice = product.isFree !== true && product.price !== undefined && Number(product.price) > 0;
-    const promoActive = !product.appleBooksId && paidPrice && window.CDL_PROMOTION_PRICING?.isActive();
+    const promoActive = christmasSaleProductIds.has(product.id) && paidPrice;
     const regularPrice = product.price !== undefined ? formatPrice(product.price, product.currency) : '';
     const price = product.isFree === true
       ? `<span class=\"catalog-card-price\">${escapeHtml(t('Free'))}</span>`
       : promoActive
-        ? `<span class=\"catalog-card-price is-on-sale\"><del class=\"price-original\">${regularPrice}</del><strong class=\"price-sale\">${formatPrice(window.CDL_PROMOTION_PRICING.discountedAmount(product.price), product.currency)}</strong><span class=\"price-discount-badge\">-50%</span></span>`
+        ? `<span class=\"catalog-card-price is-on-sale\"><del class=\"price-original\">${regularPrice}</del><strong class=\"price-sale\">${formatPrice(discountedPrice(product.price), product.currency)}</strong><span class=\"price-discount-badge\">-50%</span></span>`
         : regularPrice ? `<span class=\"catalog-card-price\">${regularPrice}</span>` : '';
     return `<article class="catalog-card">${cover}<div class="catalog-card-body">${category ? `<p class="catalog-card-category">${escapeHtml(category)}</p>` : ''}<h2>${title}</h2>${description}<div class="catalog-card-footer">${price || '<span></span>'}<a href="/product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(t('View product'))} <span aria-hidden="true">↗</span></a></div></div></article>`;
   }
