@@ -242,11 +242,13 @@
   "etsy-4633863816": {
     "en": {
       "title": "Christmas Business Marketing Kit for Shops",
-      "shortDescription": "Plan a holiday offer and coordinate preorders, in-store pickup and campaign materials."
+      "shortDescription": "Plan a holiday offer and coordinate preorders, in-store pickup and campaign materials.",
+      "subcategory": "HOLIDAYS"
     },
     "fr": {
       "title": "Kit marketing de Noël pour boutique",
-      "shortDescription": "Préparez une offre de Noël, les précommandes, le retrait et vos supports de campagne."
+      "shortDescription": "Préparez une offre de Noël, les précommandes, le retrait et vos supports de campagne.",
+      "subcategory": "HOLIDAYS"
     }
   },
   "etsy-4467969354": {
@@ -621,7 +623,15 @@
   }
 
   document.addEventListener('cdl:languagechange', () => {
+    const selectedAudience = audienceSelect?.value || '';
+    const selectedSubcategory = subcategorySelect?.value || '';
     const selectedType = typeSelect?.value || '';
+    const selectedLanguage = languageSelect?.value || '';
+    fillSelect(audienceSelect, audiences, 'All audiences');
+    if (audienceSelect) audienceSelect.value = selectedAudience;
+    fillSubcategorySelect(selectedAudience, selectedSubcategory);
+    fillSelect(languageSelect, productLanguages, 'All languages');
+    if (languageSelect) languageSelect.value = selectedLanguage;
     fillProductTypeSelect();
     if (typeSelect) typeSelect.value = selectedType;
     if (catalogProducts) render(catalogProducts);
