@@ -894,3 +894,51 @@ document.addEventListener("DOMContentLoaded", () => {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initValentineBanner, { once: true });
     else initValentineBanner();
 })();
+
+/* Spirituality promotion, February 9 through March 28, 2027, Paris time. */
+window.CDB_SPIRITUALITY_SALE = Object.freeze({
+    isActive() {
+        const now = Date.now();
+        return now >= Date.parse("2027-02-09T00:00:00+01:00") &&
+            now < Date.parse("2027-03-29T00:00:00+02:00");
+    },
+    appliesTo(product) {
+        const values = [product?.audience, product?.audiences, product?.marketSegments, product?.category, product?.subcategory];
+        return values.flat(Infinity).some(value => String(value || "").trim().toLowerCase() === "spirituality");
+    },
+    discountedAmount(amount) {
+        const value = Number(amount);
+        return Number.isFinite(value) && value > 0 ? Math.round(value * 50) / 100 : value;
+    }
+});
+(() => {
+    function initSpiritualityBanner() {
+        let banner = null;
+        function update() {
+            if (!window.CDB_SPIRITUALITY_SALE.isActive()) {
+                if (banner) { banner.remove(); banner = null; }
+                return;
+            }
+            const french = (window.CDL_I18N?.language || document.documentElement.lang) === "fr";
+            if (!banner) {
+                banner = document.createElement("aside");
+                banner.className = "spirituality-sale-banner";
+                const header = document.querySelector(".header");
+                if (header) header.insertAdjacentElement("afterend", banner);
+                else document.body.prepend(banner);
+            }
+            const lang = french ? "fr" : "en";
+            if (banner.dataset.language !== lang) {
+                banner.dataset.language = lang;
+                banner.innerHTML = french
+                    ? '<strong>−50 % sur tous les produits Spiritualité</strong><span>Du 9 février au 28 mars 2027 inclus</span>'
+                    : '<strong>50% off all Spirituality products</strong><span>February 9 through March 28, 2027</span>';
+            }
+        }
+        update();
+        document.addEventListener("cdl:languagechange", update);
+        window.setInterval(update, 30000);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initSpiritualityBanner, { once: true });
+    else initSpiritualityBanner();
+})();
