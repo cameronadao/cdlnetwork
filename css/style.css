@@ -6413,36 +6413,22 @@ body.free-download-open { overflow: hidden; }
         font-size: 12px;
     }
 }
-
 .christmas-sale-timer {
-    display: inline-block;
-    min-width: 13ch;
-    padding: 3px 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+}
+.christmas-sale-timer-unit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 3px 5px;
     border: 1px solid #d5ad78;
     border-radius: 4px;
     color: #fffaf0;
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-
-/* Individual panels in the Christmas announcement. */
-.christmas-sale-banner {
-    gap: 8px;
-}
-.christmas-sale-banner > span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 34px;
-    padding: 6px 12px;
-    border: 1px solid #d5ad78;
-    border-radius: 5px;
-}
-.christmas-sale-code strong {
-    border: 0;
-    padding: 0;
-}
-@media (max-width: 600px) {
-    .christmas-sale-banner { gap: 6px; }
-    .christmas-sale-banner > span { min-height: 30px; padding: 5px 8px; }
 }
