@@ -49,19 +49,47 @@ document.addEventListener("DOMContentLoaded", () => {
         const saleBanner = document.createElement("aside");
         saleBanner.className = "christmas-sale-banner";
         saleBanner.dataset.christmasSaleBanner = "";
-        saleBanner.setAttribute("role", "status");
-        saleBanner.setAttribute("aria-live", "polite");
+        const saleEndsAt = Date.parse("2026-12-27T00:00:00+01:00");
+        const updateTimer = () => {
+            const remaining = Math.max(0, saleEndsAt - Date.now());
+            saleBanner.hidden = remaining === 0;
+            if (!remaining) {
+                saleBanner.style.display = "none";
+                return false;
+            }
+            const seconds = Math.ceil(remaining / 1000);
+            const days = Math.floor(seconds / 86400);
+            const hours = Math.floor(seconds / 3600) % 24;
+            const minutes = Math.floor(seconds / 60) % 60;
+            const pad = value => String(value).padStart(2, "0");
+            const timer = saleBanner.querySelector(".christmas-sale-timer");
+            if (timer) timer.textContent = days + " j " + pad(hours) + " h " + pad(minutes) + " min " + pad(seconds % 60) + " s";
+            if (timer && (window.CDL_I18N?.language || document.documentElement.lang) !== "fr") {
+                timer.textContent = days + " d " + pad(hours) + " h " + pad(minutes) + " m " + pad(seconds % 60) + " s";
+            }
+            return true;
+        };
         const renderSaleBanner = () => {
             const language = window.CDL_I18N?.language || document.documentElement.lang || "en";
             saleBanner.innerHTML = language === "fr"
-                ? '<span class="christmas-sale-copy">-50 % sur tous les produits de Noël</span><span class="christmas-sale-code">Code : <strong>NOEL</strong></span>'
-                : '<span class="christmas-sale-copy">50% off all Christmas products</span><span class="christmas-sale-code">Code: <strong>CHRISTMAS</strong></span>';
+                ? '<span class="christmas-sale-copy">-50 % sur tous les produits de Noël</span><span class="christmas-sale-code">Code : <strong>NOEL</strong></span><span>Jusqu’au 26 décembre 2026 inclus</span><span class="christmas-sale-timer" aria-hidden="true"></span>'
+                : '<span class="christmas-sale-copy">50% off all Christmas products</span><span class="christmas-sale-code">Code: <strong>CHRISTMAS</strong></span><span>Through December 26, 2026</span><span class="christmas-sale-timer" aria-hidden="true"></span>';
+            updateTimer();
         };
         renderSaleBanner();
         const header = document.querySelector(".header");
         if (header) header.insertAdjacentElement("afterend", saleBanner);
         else document.body.prepend(saleBanner);
         document.addEventListener("cdl:languagechange", renderSaleBanner);
+        if (Date.now() < saleEndsAt) {
+            const timerId = window.setInterval(() => {
+                if (!updateTimer()) {
+                    window.clearInterval(timerId);
+                    document.removeEventListener("cdl:languagechange", renderSaleBanner);
+                }
+            }, 1000);
+        }
+
     }
 
 
