@@ -6413,3 +6413,14 @@ body.free-download-open { overflow: hidden; }
         font-size: 12px;
     }
 }
+
+.christmas-sale-timer {
+    display: inline-block;
+    min-width: 13ch;
+    padding: 3px 9px;
+    border: 1px solid #d5ad78;
+    border-radius: 4px;
+    color: #fffaf0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
