@@ -6424,3 +6424,25 @@ body.free-download-open { overflow: hidden; }
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
+
+/* Individual panels in the Christmas announcement. */
+.christmas-sale-banner {
+    gap: 8px;
+}
+.christmas-sale-banner > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 6px 12px;
+    border: 1px solid #d5ad78;
+    border-radius: 5px;
+}
+.christmas-sale-code strong {
+    border: 0;
+    padding: 0;
+}
+@media (max-width: 600px) {
+    .christmas-sale-banner { gap: 6px; }
+    .christmas-sale-banner > span { min-height: 30px; padding: 5px 8px; }
+}
