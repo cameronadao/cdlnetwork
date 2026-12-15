@@ -65,8 +65,7 @@
     'etsy-4633981573',
     'etsy-4633927809',
     'etsy-4633863816',
-    'ultimate-guide-stress-free-christmas',
-    'apple-books-6838911853'
+    'ultimate-guide-stress-free-christmas'
   ]);
   const discountedPrice = (amount) => {
     const value = Number(amount);
