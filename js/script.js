@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const units = [[days, french ? "J" : "D"], [pad(hours), "H"],
                     [pad(minutes), "M"], [pad(seconds % 60), "S"]];
                 timer.innerHTML = units.map(([value, unit]) =>
-                    '<span class="christmas-sale-timer-unit">' + value + ' ' + unit + '</span>'
+                    '<span class="christmas-sale-timer-unit"><span class="christmas-sale-unit-label">' + unit + '</span><span class="christmas-sale-unit-value">' + value + '</span></span>'
                 ).join("");
             }
             return true;
