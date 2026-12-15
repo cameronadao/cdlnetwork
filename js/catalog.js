@@ -555,7 +555,7 @@
     const displayAudience = Array.isArray(product.audience) ? product.audience[0] : product.audience;
     const category = t(translation.subcategory || product.subcategory || displayAudience || product.productGroup || '');
     const paidPrice = product.isFree !== true && product.price !== undefined && Number(product.price) > 0;
-    const promoActive = christmasSaleProductIds.has(product.id) && paidPrice;
+    const promoActive = (christmasSaleProductIds.has(product.id) || (window.CDB_SPIRITUALITY_SALE?.isActive() && window.CDB_SPIRITUALITY_SALE.appliesTo(product))) && paidPrice;
     const regularPrice = product.price !== undefined ? formatPrice(product.price, product.currency) : '';
     const price = product.isFree === true
       ? `<span class=\"catalog-card-price\">${escapeHtml(t('Free'))}</span>`

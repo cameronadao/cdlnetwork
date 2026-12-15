@@ -266,7 +266,7 @@
       : Object.values(product.purchaseUrl || {});
     const usesAppleBooks = purchaseUrls.some((url) => /^https:\/\/books\.apple\.com\//i.test(url));
     const usesStripePaymentLink = purchaseUrls.some((url) => /^https:\/\/buy\.stripe\.com\//i.test(url));
-    const promoActive = christmasSaleProductIds.has(product.id) && product.isFree !== true && Number(product.price) > 0;
+    const promoActive = (christmasSaleProductIds.has(product.id) || (window.CDB_SPIRITUALITY_SALE?.isActive() && window.CDB_SPIRITUALITY_SALE.appliesTo(product))) && product.isFree !== true && Number(product.price) > 0;
     const displayedPrice = promoActive
       ? `<span class="product-price-promo"><del class="price-original">${formatPrice(product.price, product.currency)}</del><strong class="price-sale">${formatPrice(discountedPrice(product.price), product.currency)}</strong><span class="price-discount-badge">-50%</span></span>`
       : formatPrice(product.price, product.currency);
