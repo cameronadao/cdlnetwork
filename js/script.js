@@ -695,3 +695,123 @@ document.addEventListener("DOMContentLoaded", () => {
         }, true);
     });
 });
+
+/* Seasonal decoration, scheduled in Paris time. */
+(() => {
+    const calendar = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Paris', month: 'numeric', day: 'numeric'
+    });
+    function season() {
+        const parts = Object.fromEntries(calendar.formatToParts(new Date()).map(p => [p.type, p.value]));
+        const month = Number(parts.month), day = Number(parts.day);
+        if (month === 12 && day <= 26) return 'snow';
+        if (month === 1 && day === 1) return 'fireworks';
+        if (month === 2 && day === 14) return 'hearts';
+        return '';
+    }
+    function init() {
+        if (window.__cdbSeasonalDecoration) return;
+        window.__cdbSeasonalDecoration = true;
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let canvas, ctx, mode = '', frame = 0, last = 0, burst = 0;
+        let width = 0, height = 0, particles = [];
+        function resize() {
+            if (!canvas) return;
+            width = window.innerWidth;
+            height = window.innerHeight;
+            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(width * ratio);
+            canvas.height = Math.round(height * ratio);
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        }
+        function falling() {
+            return {
+                x: Math.random() * width, y: Math.random() * height,
+                size: mode === 'snow' ? 1 + Math.random() * 2.5 : 10 + Math.random() * 13,
+                speed: 15 + Math.random() * 30, phase: Math.random() * Math.PI * 2
+            };
+        }
+        function explode() {
+            const x = width * (0.12 + Math.random() * 0.76);
+            const y = height * (0.12 + Math.random() * 0.35);
+            const hue = [38, 345, 205, 275][Math.floor(Math.random() * 4)];
+            for (let i = 0; i < 38; i++) {
+                const angle = Math.PI * 2 * i / 38;
+                const speed = 35 + Math.random() * 70;
+                particles.push({x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+                    life: 0.8 + Math.random() * 0.7, hue});
+            }
+        }
+        function drawHeart(x, y, s) {
+            ctx.beginPath();
+            ctx.moveTo(x, y + s * 0.8);
+            ctx.bezierCurveTo(x - s * 1.5, y - s * 0.1, x - s * 0.6, y - s, x, y - s * 0.35);
+            ctx.bezierCurveTo(x + s * 0.6, y - s, x + s * 1.5, y - s * 0.1, x, y + s * 0.8);
+            ctx.fill();
+        }
+        function tick(time) {
+            frame = requestAnimationFrame(tick);
+            if (time - last < 33) return;
+            const dt = last ? Math.min((time - last) / 1000, 0.08) : 0.033;
+            last = time;
+            ctx.clearRect(0, 0, width, height);
+            if (mode === 'fireworks') {
+                burst -= dt;
+                if (burst <= 0) { explode(); burst = 1.2 + Math.random() * 1.2; }
+                particles = particles.filter(p => p.life > 0);
+                for (const p of particles) {
+                    p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt;
+                    p.vx *= 0.98; p.vy += 38 * dt;
+                    ctx.fillStyle = 'hsla(' + p.hue + ',90%,65%,' + Math.min(0.8, p.life * 0.65) + ')';
+                    ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+                }
+            } else {
+                for (const p of particles) {
+                    p.y += p.speed * dt;
+                    p.x += Math.sin(time / 900 + p.phase) * 12 * dt;
+                    if (p.y > height + 25) { p.y = -25; p.x = Math.random() * width; }
+                    if (mode === 'snow') {
+                        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+                        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+                    } else {
+                        ctx.fillStyle = 'rgba(220,35,55,0.7)';
+                        drawHeart(p.x, p.y, p.size);
+                    }
+                }
+            }
+        }
+        function stop() {
+            if (frame) cancelAnimationFrame(frame);
+            frame = 0; last = 0;
+            if (canvas) canvas.remove();
+            canvas = null; ctx = null; particles = []; mode = '';
+        }
+        function refresh() {
+            const next = motion.matches || document.hidden ? '' : season();
+            if (next === mode) return;
+            stop();
+            if (!next) return;
+            mode = next;
+            canvas = document.createElement('canvas');
+            canvas.setAttribute('aria-hidden', 'true');
+            canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9990;';
+            ctx = canvas.getContext('2d');
+            if (!ctx) { stop(); return; }
+            document.body.appendChild(canvas);
+            resize();
+            if (mode !== 'fireworks') {
+                const count = mode === 'snow' ? Math.min(90, Math.ceil(width / 15)) : 18;
+                particles = Array.from({length: count}, falling);
+            }
+            burst = 0;
+            frame = requestAnimationFrame(tick);
+        }
+        window.addEventListener('resize', resize);
+        document.addEventListener('visibilitychange', refresh);
+        motion.addEventListener('change', refresh);
+        window.setInterval(refresh, 30000);
+        refresh();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+    else init();
+})();
