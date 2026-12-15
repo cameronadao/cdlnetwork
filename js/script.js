@@ -847,3 +847,50 @@ document.addEventListener("DOMContentLoaded", () => {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
     else init();
 })();
+
+/* Valentine announcement, February 1 through 15 in Paris time. */
+(() => {
+    const yearFormatter = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", year: "numeric" });
+    function initValentineBanner() {
+        let banner = null;
+        function update() {
+            const now = Date.now();
+            const year = yearFormatter.format(new Date(now));
+            const start = Date.parse(year + "-02-01T00:00:00+01:00");
+            const end = Date.parse(year + "-02-16T00:00:00+01:00");
+            if (now < start || now >= end) {
+                if (banner) { banner.remove(); banner = null; }
+                return;
+            }
+            const french = (window.CDL_I18N?.language || document.documentElement.lang) === "fr";
+            if (!banner) {
+                banner = document.createElement("aside");
+                banner.className = "valentine-sale-banner";
+                const header = document.querySelector(".header");
+                if (header) header.insertAdjacentElement("afterend", banner);
+                else document.body.prepend(banner);
+            }
+            const seconds = Math.ceil((end - now) / 1000);
+            const pad = n => String(n).padStart(2, "0");
+            const units = [[Math.floor(seconds / 86400), french ? "J" : "D"],
+                [pad(Math.floor(seconds / 3600) % 24), "H"],
+                [pad(Math.floor(seconds / 60) % 60), "M"], [pad(seconds % 60), "S"]];
+            const language = french ? "fr" : "en";
+            if (banner.dataset.language !== language) {
+                banner.dataset.language = language;
+                banner.innerHTML = french
+                    ? '<span class="valentine-sale-copy">−50 % sur les produits Amour et relations</span><span>Du 1er au 15 février inclus</span><span class="christmas-sale-timer" aria-hidden="true"></span>'
+                    : '<span class="valentine-sale-copy">50% off Love &amp; Relationships products</span><span>February 1–15 inclusive</span><span class="christmas-sale-timer" aria-hidden="true"></span>';
+            }
+            banner.querySelector(".christmas-sale-timer").innerHTML = units.map(([value, unit]) =>
+                '<span class="christmas-sale-timer-unit"><span class="christmas-sale-unit-label">' + unit +
+                '</span><span class="christmas-sale-unit-value">' + value + '</span></span>'
+            ).join("");
+        }
+        update();
+        document.addEventListener("cdl:languagechange", update);
+        window.setInterval(update, 1000);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initValentineBanner, { once: true });
+    else initValentineBanner();
+})();
