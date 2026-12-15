@@ -63,9 +63,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const minutes = Math.floor(seconds / 60) % 60;
             const pad = value => String(value).padStart(2, "0");
             const timer = saleBanner.querySelector(".christmas-sale-timer");
-            if (timer) timer.textContent = days + " j " + pad(hours) + " h " + pad(minutes) + " min " + pad(seconds % 60) + " s";
-            if (timer && (window.CDL_I18N?.language || document.documentElement.lang) !== "fr") {
-                timer.textContent = days + " d " + pad(hours) + " h " + pad(minutes) + " m " + pad(seconds % 60) + " s";
+            if (timer) {
+                const french = (window.CDL_I18N?.language || document.documentElement.lang) === "fr";
+                const units = [[days, french ? "J" : "D"], [pad(hours), "H"],
+                    [pad(minutes), "M"], [pad(seconds % 60), "S"]];
+                timer.innerHTML = units.map(([value, unit]) =>
+                    '<span class="christmas-sale-timer-unit">' + value + ' ' + unit + '</span>'
+                ).join("");
             }
             return true;
         };
