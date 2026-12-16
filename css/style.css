@@ -6520,3 +6520,7 @@ body.free-download-open { overflow: hidden; }
 @media(max-width:600px){.discovery-heading{align-items:start;flex-direction:column}.discovery-feature-grid,.directory-grid{grid-template-columns:1fr}.directory-jumps a{white-space:normal}}
 
 @media(max-width:900px){.header .nav-menu .offer-nav-link{color:#e4c78d!important;text-decoration-color:#e4c78d}}
+
+.directory-heading-link { color: inherit; text-decoration: none; }
+.directory-heading-link:hover, .directory-heading-link:focus-visible { text-decoration: underline; text-underline-offset: .18em; }
+.directory-heading-link span[aria-hidden] { font-size: .65em; vertical-align: .12em; }
