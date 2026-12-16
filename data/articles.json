@@ -107,6 +107,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Construire votre budget sur douze mois"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Créez deux colonnes, lancement et fonctionnement. Dans la première, inscrivez le design, les pages, les formulaires et la préparation des contenus. Dans la seconde, notez domaine, hébergement, outils et suivi. Demandez quels montants sont facturés une seule fois et quelles dépenses sont récurrentes. Gardez une ligne pour les options que vous pourriez décider d’ajouter."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Ce que couvrent les prix affichés"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La grille CDB Projects distingue une vitrine Essentiel de trois pages à 990 € et une Signature de cinq pages à 1 290 €. La première adapte une mise en page existante, la seconde comprend une proposition de design pour l’accueil et une prise en main de 45 minutes. Les textes et images sont fournis par le client sauf indication au devis. Les frais externes sont précisés selon le projet."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Exemple de devis comparable"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour une boutique fictive de douze produits, ne partez pas du tarif vitrine. La boutique Essentielle est proposée dès 1 690 € pour dix produits, trois catégories, un moyen de paiement et une zone de livraison. Demandez le coût des deux fiches supplémentaires et des fonctions particulières. La grille indique une option de 190 € pour dix fiches à partir de contenus préparés."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Préparer les questions avant signature"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Précisez qui achète le nom de domaine, détient les accès et rédige les textes. Faites inscrire le nombre de séries de corrections, les critères de validation et les délais de réponse attendus. Pour un calendrier de réservation, la configuration et l’intégration sont proposées dès 350 €, avec frais d’outil et de paiement séparés selon le devis."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Décider pour 2027"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Les prix sont ceux de la grille consultée en décembre 2026. Pour un lancement en 2027, demandez un devis daté et sa durée de validité. Ne déduisez pas un délai de livraison du prix seul. Préparez une date de lancement, une personne chargée des validations et une marge pour les contenus manquants."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Le tarif inclut-il le nom de domaine ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La grille précise que les frais de domaine, hébergement et outils sont définis au devis. Demandez qui les paie et à quelle fréquence."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Puis-je prévoir une réservation ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La configuration et l’intégration sont proposées dès 350 €. Les acomptes sont sur devis et les frais des outils et paiements restent à prévoir."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -159,6 +249,12 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "CDB Projects — grille tarifaire 01"
+            },
+            "url": "https://cdbprojects.com/pricing/CDL-01-Conception-web-FR.pdf"
+          },
           {
             "label": {
               "fr": "Tarifs CDB Projects — prestations web"
@@ -283,6 +379,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Rédiger un brief que chaque candidat peut chiffrer"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Décrivez votre activité en trois phrases, puis listez les pages, les visiteurs et l’action attendue. Ajoutez vos contraintes de calendrier et de budget. Joignez deux exemples en précisant ce qui vous plaît dans chacun. Envoyez exactement le même brief aux candidats afin de comparer les réponses sur une base commune."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Examiner une réalisation en conditions réelles"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ouvrez un exemple sur téléphone et ordinateur. Vérifiez le menu, les liens, le formulaire et le chemin vers l’offre. Demandez au prestataire ce qu’il a conçu et ce que le client avait fourni. Une réalisation réussie pour un autre métier donne des indices sur la méthode, sans garantir que votre périmètre sera identique."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Lire les lignes du devis"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Cherchez les livrables, les révisions, les conditions de publication et la propriété des accès. Demandez qui corrige les textes et qui installe les outils externes. Chez CDB Projects, une page courte rédigée est proposée à 90 € dans la grille de landing page. Vérifiez si cette option est nécessaire avant de comparer les montants."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Tester la collaboration"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Demandez comment transmettre vos retours et qui valide les étapes. Préparez un exemple de modification après validation et demandez comment elle serait chiffrée. Identifiez la personne qui assurera le suivi. Conservez les réponses dans le dossier du projet pour éviter les malentendus au démarrage."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Choisir avec une grille simple"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Attribuez à chaque critère la mention satisfait, à préciser ou absent. Comparez d’abord le périmètre et les responsabilités, puis le budget complet. Si deux offres restent proches, privilégiez celle dont les conditions de livraison et de reprise sont les plus claires pour votre équipe."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Comment comparer deux propositions très différentes ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ramenez-les à la même liste de livrables. Demandez le prix des éléments absents et vérifiez les droits d’accès avant de comparer les totaux."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Faut-il demander un portfolio ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Oui, demandez des exemples pertinents et le rôle exact du prestataire. Testez les parcours publics et vérifiez les conditions de collaboration proposées."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -335,6 +521,12 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "CDB Projects — grille tarifaire 01"
+            },
+            "url": "https://cdbprojects.com/pricing/CDL-01-Conception-web-FR.pdf"
+          },
           {
             "label": {
               "fr": "CDB Projects — création de site vitrine"
@@ -459,6 +651,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Distinguer le besoin de la technologie"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Un site sur mesure peut être construit avec un thème WordPress spécifique ou avec une architecture indépendante du CMS. Commencez par compter les personnes qui publieront et les contenus modifiés. Demandez une démonstration de la tâche la plus fréquente, par exemple ajouter une réalisation ou changer un tarif."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Comparer les responsabilités techniques"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "WordPress nécessite un hébergement compatible. Les mises à jour et sauvegardes doivent être organisées selon les composants utilisés. Pour un site statique, prévoyez également la gestion des déploiements, des formulaires et des accès. Demandez qui intervient lorsqu’un outil tiers change ou qu’une publication échoue."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Chiffrer un scénario de changement"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Imaginez que vous ajoutez une page chaque mois. Demandez le coût d’une modification réalisée par votre équipe et celui d’une intervention externe. Incluez hébergement, extensions payantes et assistance. Notez le temps de formation nécessaire. Ce scénario donne une comparaison plus utile que le seul coût initial."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Préparer la sortie"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Demandez comment exporter les textes, images et données. Identifiez le détenteur du domaine, les accès administrateurs et le format des sauvegardes. Une reprise doit être organisée avant le lancement. Si une fonctionnalité dépend d’une extension, notez son éditeur et les conditions de licence."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Décider selon votre fonctionnement"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une équipe qui publie souvent peut apprécier une interface d’édition. Une vitrine rarement modifiée peut fonctionner avec une solution plus légère si la maintenance est organisée. Faites valider le scénario retenu par la personne qui gérera réellement le site après sa mise en ligne."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "WordPress exclut-il le sur-mesure ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Non. Un thème ou des fonctionnalités peuvent être développés pour votre projet. Demandez comment les mises à jour seront prises en charge."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Quelle solution coûte le moins cher ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Cela dépend du périmètre et du suivi. Comparez les coûts sur une même durée, avec les mêmes fonctions et responsabilités."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -511,6 +793,18 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "CDB Projects — grille tarifaire 05"
+            },
+            "url": "https://cdbprojects.com/pricing/CDL-05-Maintenance-FR.pdf"
+          },
+          {
+            "label": {
+              "fr": "Google Search Central — migration de site"
+            },
+            "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes"
+          },
           {
             "label": {
               "fr": "WordPress.org — Hosting WordPress"
@@ -635,6 +929,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Définir une vitrine minimale"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Écrivez votre public, vos prestations et la prochaine action souhaitée. Une page d’accueil explique l’activité, une page présente les services et une page permet de contacter l’entreprise. Ajoutez un portfolio si vous disposez de réalisations diffusables. Chaque page doit répondre à une question concrète de vos prospects."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Préparer les contenus"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour chaque prestation, rassemblez le résultat attendu, les étapes, les contraintes et la manière de demander un devis. Choisissez des photos que vous pouvez utiliser. Si vous exercez en zone locale, précisez la zone réellement desservie et vos modalités de déplacement. Faites relire vos textes par une personne extérieure."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Vérifier les obligations françaises"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Service Public détaille les mentions à afficher selon le statut de l’éditeur et les informations relatives à l’hébergeur. Vérifiez aussi les règles applicables aux formulaires et aux traceurs. Si vous vendez en ligne, examinez les obligations propres au commerce électronique. Faites adapter les informations à votre activité et à votre situation."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Tester le contact sur téléphone"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Envoyez une demande depuis un téléphone et vérifiez sa réception. Contrôlez les messages d’erreur, les liens et la lisibilité des boutons. Si vous utilisez un calendrier externe, vérifiez la disponibilité et le retour vers votre site. Préparez une adresse de contact alternative en cas de panne."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Préparer le lancement"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La grille CDB Projects propose une vitrine trois pages à 990 € et cinq pages à 1 290 €. Les frais externes et contenus sont à préciser au devis. Avant publication, validez les accès au domaine, les textes et la procédure de modification. Notez une date pour revoir les demandes reçues."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Un site est-il nécessairement une boutique ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une vitrine présente les prestations et permet le contact. Si vous encaissez en ligne, examinez les obligations et fonctions propres à la vente à distance."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Que publier si je débute ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Présentez vos compétences et votre méthode. Utilisez des exemples personnels clairement identifiés et évitez d’inventer des références clients."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -687,6 +1071,18 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "CDB Projects — grille tarifaire 01"
+            },
+            "url": "https://cdbprojects.com/pricing/CDL-01-Conception-web-FR.pdf"
+          },
+          {
+            "label": {
+              "fr": "CNIL — règles de prospection électronique"
+            },
+            "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
+          },
           {
             "label": {
               "fr": "Service Public — mentions obligatoires sur un site internet"
@@ -811,6 +1207,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Identifier la formule adaptée"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La grille CDB Projects indique 49 € par mois pour un site simple avec vérification du site et du formulaire et jusqu’à 30 minutes de petites modifications. La formule avec administration est à 89 € avec suivi des mises à jour et sauvegardes si la plateforme le permet, et jusqu’à 45 minutes de modifications."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Comprendre la maintenance boutique"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La formule boutique est indiquée à 149 € par mois, avec vérification du panier, du paiement et des options de sauvegarde ou d’export de la plateforme. Elle inclut jusqu’à 90 minutes de petites modifications. Vérifiez au devis les accès nécessaires, les outils externes et le traitement des incidents urgents."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Calculer le coût complet"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Sur douze mois, les montants de base représentent 588 €, 1 068 € ou 1 788 €. Une intervention ponctuelle est affichée à 70 € par heure avec un minimum de deux heures. La vérification avant reprise est à 150 €. Ajoutez les abonnements et évolutions hors forfait à votre propre budget."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Prévoir une mise à jour sûre"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour WordPress, la documentation recommande de préparer une sauvegarde avant une mise à jour. Identifiez les composants concernés, vérifiez les formulaires et testez les fonctions importantes après intervention. Sur une boutique, contrôlez le panier et la confirmation de commande avec une méthode de test adaptée à votre plateforme."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Suivre le service chaque mois"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Demandez un compte rendu indiquant les contrôles réalisés, les modifications consommées et les actions restantes. Précisez le canal de signalement et les délais de réponse convenus. Une refonte ou une nouvelle intégration doit faire l’objet d’un périmètre séparé si elle dépasse les petites modifications prévues."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Une sauvegarde suffit-elle ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Vérifiez aussi la possibilité de restauration et les accès. Les contrôles de formulaire et de paiement restent nécessaires selon votre installation."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Comment gérer une nouvelle fonctionnalité ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Décrivez son besoin et demandez un devis séparé. Les minutes de petites modifications ne couvrent pas nécessairement une évolution importante."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -863,6 +1349,18 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "CDB Projects — grille tarifaire 05"
+            },
+            "url": "https://cdbprojects.com/pricing/CDL-05-Maintenance-FR.pdf"
+          },
+          {
+            "label": {
+              "fr": "WordPress — mise à jour et sauvegarde"
+            },
+            "url": "https://wordpress.org/documentation/article/updating-wordpress/"
+          },
           {
             "label": {
               "fr": "CDB Projects — tarifs de maintenance"
@@ -987,6 +1485,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Comparer les formats de production"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La grille CDB Projects distingue la vidéo courte de 10 à 20 secondes dès 119 €, la publicité de 20 à 30 secondes dès 249 € et la présentation avec avatar jusqu’à 60 secondes dès 149 €. Une vidéo explicative de 45 à 60 secondes démarre à 349 €. Les prix d’entrée couvrent une production simple et un format de livraison."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Écrire le scénario avant de chiffrer"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour une publicité de 25 secondes, préparez une accroche, une démonstration et une action finale. Écrivez le texte exact à l’écran et les caractéristiques à montrer. Une marque de thé pourrait ouvrir sur le sachet, montrer la préparation puis inviter à découvrir la gamme. Faites valider ces éléments avant la génération."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Séparer les coûts supplémentaires"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Demandez le coût des ratios supplémentaires, de la voix, des scènes complexes et des retouches dépassant le périmètre. La grille indique que les projets complexes ou exigeant une forte fidélité au produit sont sur devis. Le budget de diffusion publicitaire et la gestion des campagnes doivent être mentionnés spécifiquement."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Préparer les droits et les validations"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Fournissez les références que vous êtes autorisé à utiliser. Précisez les pays, canaux et durées de diffusion afin de vérifier les licences. Demandez les droits sur les voix et musiques. Les fichiers sources modifiables et la publication nécessitent une mention au devis selon la grille du studio."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Comparer deux devis"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Exemple fictif, deux devis de 249 € et 320 €. Le second inclut un recadrage et une correction supplémentaire. Demandez le prix de ces mêmes éléments au premier prestataire. Comparez ensuite le coût à périmètre égal et notez les éléments exclus. Le montant le plus bas ne suffit pas pour décider."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Le prix de 119 € correspond-il à une publicité ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La grille distingue la vidéo courte dès 119 € de la publicité de 20 à 30 secondes dès 249 €. Faites préciser le format retenu."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Une voix est-elle incluse ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Les éléments sonores et leurs droits dépendent du format et du devis. La vidéo avec avatar mentionne une voix synthétique, à confirmer selon le projet."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -1039,6 +1627,12 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "CDB Projects — grille tarifaire 07"
+            },
+            "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+          },
           {
             "label": {
               "fr": "CDB Projects — prestations de contenu IA"
@@ -1163,6 +1757,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Préparer un dossier de références"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Photographiez le produit de face, de côté et sous un angle qui montre son volume. Joignez les dimensions, une photo nette de l’étiquette et les couleurs de référence. Identifiez les détails qui doivent rester exacts, comme une fermeture, une inscription ou une texture. Conservez les fichiers originaux avant toute retouche."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Choisir entre trois types de visuels"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Un fond généré autour d’une photo existante peut préserver le produit original. Une scène entièrement générée offre davantage de liberté mais demande un contrôle plus important. Une photographie réelle reste utile pour les détails techniques. Décidez du rôle de chaque image dans la fiche et dans la campagne."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Rédiger un brief de décor"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Décrivez le support final, la position du produit, la lumière et les objets autorisés. Pour une bougie, demandez par exemple une table en bois, une lumière latérale douce et une place libre pour un titre. Précisez que le texte de l’étiquette doit rester conforme à la référence."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Valider à taille réelle"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Comparez la scène au produit physique ou à sa photo originale. Vérifiez le nombre d’éléments, la couleur, les proportions et les ombres. Affichez ensuite l’image à la taille de la fiche sur téléphone. Si une inscription devient illisible, utilisez une vue rapprochée réelle."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Comprendre le prix et les limites"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La grille CDB Projects indique une photographie produit IA dès 79 € à partir de références fournies. Le visuel IA professionnel démarre à 39 € et le pack de cinq visuels est affiché à 149 €. Une forte exigence de fidélité ou une production complexe peut nécessiter un devis spécifique."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Puis-je utiliser une seule photo ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une photo nette peut suffire pour certains cadrages. Des vues supplémentaires aident à contrôler les côtés et les détails invisibles."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Que faire si le logo change ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Revenir à la référence originale, remplacer la zone si possible et contrôler le rendu. Pour une inscription déterminante, privilégiez une vue réelle."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -1215,6 +1899,12 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "CDB Projects — grille tarifaire 07"
+            },
+            "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+          },
           {
             "label": {
               "fr": "Adobe — arrière-plans générés pour la photographie produit"
@@ -1339,6 +2029,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Partir d’un objectif commercial"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Choisissez une action mesurable, comme consulter une fiche ou envoyer une demande. Décrivez le public et la question qu’il se pose avant l’achat. Préparez une liste de caractéristiques vérifiées. Une accroche générée doit rester compatible avec ces faits et avec les conditions réelles de l’offre."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Préparer une matrice de contenus"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour chaque canal, notez format, message, destination et date. Une publication sociale peut présenter un bénéfice, une vidéo peut montrer l’usage et une page peut détailler les caractéristiques. Réutilisez le message central tout en adaptant la longueur et le cadrage au contexte de lecture."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Conserver une validation humaine"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Relisez les textes, vérifiez les noms, prix et promesses, puis comparez les visuels aux références. Faites approuver la version finale par la personne responsable de la marque. Conservez les sources et les versions pour retrouver rapidement une erreur après diffusion."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Protéger les données et les personnes"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Évitez d’envoyer des données clients ou des images identifiantes à un outil sans examiner les conditions applicables. Vérifiez les règles de prospection avant d’utiliser une liste email. La CNIL distingue notamment les situations de particuliers et de professionnels. Documentez les autorisations relatives aux images et aux voix."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Mesurer sans surinterpréter"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Suivez les visites et les actions correspondant à votre objectif sur une période définie. Comparez les résultats avec les dépenses, le public et la date de diffusion. La grille CDB Projects propose une campagne créative IA dès 590 €, comprenant trois visuels et deux vidéos courtes sous une direction artistique commune."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Faut-il automatiser la publication ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Commencez par valider les contenus et les droits. Si vous souhaitez programmer les publications, définissez qui contrôle le calendrier et les réponses."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Quel indicateur choisir ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Choisissez celui lié à votre objectif, par exemple les demandes reçues. Gardez une période et une méthode de mesure cohérentes."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -1393,6 +2173,18 @@
         "items": [
           {
             "label": {
+              "fr": "CDB Projects — grille tarifaire 07"
+            },
+            "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+          },
+          {
+            "label": {
+              "fr": "CNIL — règles de prospection électronique"
+            },
+            "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
+          },
+          {
+            "label": {
               "fr": "CNIL — solutions de mesure d’audience"
             },
             "url": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"
@@ -1436,7 +2228,7 @@
       "en": "/article-mannequin-virtuel-boutique.html?lang=fr"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/photographie-produit-ia?lang=fr"
+      "fr": "https://cdbprojects.com/mannequin-virtuel-ia?lang=fr"
     },
     "status": "published",
     "sections": [
@@ -1515,6 +2307,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Définir ce que représente le mannequin"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Distinguez un avatar qui présente un produit, une silhouette de mode et une photographie produit en décor virtuel. Ces usages demandent des références et des validations différentes. La grille CDB Projects décrit la vidéo avec avatar et la photographie produit. Un mannequin de mode avec essayage précis demande un cadrage spécifique au devis."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Préparer les références du vêtement"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Rassemblez les vues de face et de dos, les mesures et les détails de couture. Indiquez la taille représentée et les éléments qui ne doivent pas changer. Une image générée peut modifier la coupe apparente. Pour une fiche de vente, conservez des photos réelles permettant de vérifier le produit."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Définir une scène cohérente"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Choisissez une posture simple, un fond et un éclairage adaptés à la collection. Précisez le cadrage et le canal de diffusion. Si vous souhaitez reproduire l’apparence d’une personne identifiable, vérifiez les autorisations nécessaires. Ne présentez pas un personnage synthétique comme un client réel."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Contrôler la fidélité"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Comparez les manches, coutures, motifs et proportions à la référence. Vérifiez les mains et les zones où le vêtement se superpose au corps. Si la scène déforme le produit, corrigez-la ou remplacez-la par une photographie. Les mesures réelles restent importantes pour choisir une taille."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Choisir une prestation adaptée"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La grille indique une vidéo avec avatar virtuel dès 149 €, jusqu’à 60 secondes avec script court, voix synthétique et sous-titres simples. La photographie produit IA démarre à 79 €. Aucun prix distinct n’y est indiqué pour l’essayage de mode virtuel. Décrivez ce besoin au devis pour confirmer sa faisabilité et son prix."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Un mannequin virtuel garantit-il la taille ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une scène générée ne prouve pas l’ajustement réel. Publiez les mesures du vêtement et des vues fiables pour aider les clients à choisir."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Le tarif avatar couvre-t-il un essayage ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Le tarif dès 149 € concerne une présentation vidéo avec avatar. Un essayage de mode demande une étude spécifique au devis."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -1558,7 +2440,7 @@
           "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
         },
         "button": {
-          "fr": "Voir les prestations de visuels IA"
+          "fr": "Explorer le mannequin virtuel IA"
         }
       },
       {
@@ -1567,6 +2449,18 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "CDB Projects — grille tarifaire 07"
+            },
+            "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+          },
+          {
+            "label": {
+              "fr": "Commission européenne — transparence du règlement IA"
+            },
+            "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+          },
           {
             "label": {
               "fr": "CNIL — hypertrucage et image des personnes"
@@ -1691,6 +2585,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Identifier les gains possibles"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "L’IA peut faciliter l’exploration de décors et de variantes avant une campagne. Elle ne dispense pas de préparer les références ni de contrôler les résultats. Comparez le temps de préparation, de génération, de correction et de validation avec votre méthode habituelle. Notez les coûts réellement engagés."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Repérer les risques créatifs"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Un visuel peut altérer un logo, une étiquette ou la taille apparente du produit. Une voix synthétique peut donner une impression de témoignage. Vérifiez les droits sur les références et évitez les affirmations trompeuses. Google Ads demande des annonces claires et honnêtes sur l’offre."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Vérifier la transparence applicable"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Dans l’Union européenne, l’article 50 du règlement sur l’IA prévoit des obligations de transparence selon le rôle et la nature du contenu. La Commission détaille notamment les hypertrucages. Examinez votre cas avec les règles applicables et les conditions du canal de diffusion. Conservez la décision de validation."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Organiser une comparaison utile"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Préparez deux variantes en conservant autant que possible le même public, le même prix et la même période. Définissez à l’avance votre indicateur principal. Si la variante A obtient 40 clics sur 1 000 impressions et B 50 sur 1 000, les taux sont de 4 % et 5 %. Examinez aussi les commandes et les dépenses."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Décider après le test"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Évaluez la fidélité des créations, le coût de production et les résultats commerciaux séparément. Un test court ou un faible volume peut rester peu concluant. Documentez les limites observées et gardez les versions validées. Pour une campagne complexe, demandez un devis détaillant les scènes, formats et corrections."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Faut-il signaler un contenu généré ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Les obligations dépendent du rôle, du contenu et du contexte. Consultez les indications de la Commission sur l’article 50 et les règles de la plateforme."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Comment comparer deux créations ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Fixez une période, un public et un budget comparables. Examinez clics, commandes et dépenses avant de conclure."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -1743,6 +2727,18 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "CDB Projects — grille tarifaire 07"
+            },
+            "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+          },
+          {
+            "label": {
+              "fr": "Commission européenne — transparence du règlement IA"
+            },
+            "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+          },
           {
             "label": {
               "fr": "Google Ads — règles relatives aux déclarations trompeuses"
@@ -1867,6 +2863,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Chercher selon le support final"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Dans Canva, commencez par le type de document que vous souhaitez produire, par exemple une présentation ou une publication. Comparez les modèles selon leur structure, leur lisibilité et leur adaptation à votre contenu. Un modèle séduisant peut demander une refonte si les zones de texte ne correspondent pas à votre usage."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Évaluer un lot vendu ailleurs"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Lisez le détail des fichiers livrés, des dimensions et de la méthode d’accès. Vérifiez si vous recevez un lien de modèle Canva ou un simple PDF. Demandez si les éléments sont modifiables et si des ressources payantes sont utilisées. Conservez la fiche et les conditions au moment de l’achat."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Vérifier la licence"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Canva précise les conditions d’utilisation de ses contenus dans les produits vendus. Les éléments intégrés et le type de distribution peuvent changer les conditions. Consultez la documentation officielle et la licence du vendeur avant de revendre ou partager un modèle. Une licence d’utilisation ne donne pas automatiquement tous les droits de redistribution."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Adapter sans perdre la cohérence"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Créez une copie, remplacez les couleurs et les textes, puis contrôlez les marges. Testez le modèle avec votre titre le plus long. Exportez un exemplaire dans le format prévu et vérifiez-le sur téléphone. Gardez une version originale pour pouvoir repartir d’une base propre."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Exemple de sélection"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour un planner hebdomadaire, vérifiez que les jours et tâches sont modifiables et que le format correspond à votre écran ou à votre impression. Le catalogue CDB Projects présente un lot de plus de trente planners et journaux numériques Canva. Consultez la fiche pour vérifier format, accès et conditions."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Un PDF est-il modifiable dans Canva ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Un PDF et un lien de modèle sont des livrables différents. Vérifiez la méthode de livraison et les possibilités d’édition avant achat."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Puis-je revendre un modèle ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Cela dépend des droits sur le modèle et des conditions applicables aux éléments utilisés. Consultez la licence du vendeur et les règles Canva."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -1919,6 +3005,12 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "Canva — partager un lien de modèle"
+            },
+            "url": "https://www.canva.com/help/share-template-link/"
+          },
           {
             "label": {
               "fr": "Canva — créer des produits destinés à la vente"
@@ -2043,6 +3135,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Lister les tâches du premier mois"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Décrivez comment un prospect découvrira votre offre, vous contactera et recevra une réponse. Associez chaque tâche à un outil et à une personne responsable. Ajoutez le coût mensuel et les données utilisées. Cette liste révèle les outils manquants et ceux qui font double emploi."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Choisir un site et un suivi"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une vitrine présente les offres et un formulaire collecte les demandes. Un tableau de suivi peut suffire au départ si le volume reste modeste. Prévoyez des colonnes date, besoin, statut et prochaine action. Limitez les accès aux personnes qui en ont besoin."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Créer les supports de lancement"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Préparez une présentation courte, une image et un lien de destination. Un modèle visuel peut accélérer les adaptations. Vérifiez les droits sur les images et les conditions des outils. N’ajoutez un abonnement qu’après avoir identifié la tâche qu’il remplace."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Vérifier les obligations"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "En France, Service Public détaille les mentions obligatoires des sites professionnels. Vérifiez les informations de l’éditeur et de l’hébergeur ainsi que les règles applicables aux données et traceurs. Si vous vendez directement, examinez aussi les obligations propres au commerce en ligne."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Faire un test de bout en bout"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Demandez à une personne de trouver une offre, remplir le formulaire et vérifier la réponse. Notez le temps, les erreurs et les questions. Testez ensuite l’export de votre tableau de suivi. Attribuez une date à chaque correction et prévoyez une revue après le lancement."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Faut-il plusieurs outils pour commencer ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Choisissez d’abord un outil pour chaque tâche indispensable. Une vitrine, un formulaire et un suivi simple peuvent constituer une première base."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Comment réduire les abonnements ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Notez leur coût, leur fréquence d’usage et leur responsable. Supprimez les doublons après avoir vérifié l’export des données nécessaires."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -2095,6 +3277,12 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "CNIL — règles de prospection électronique"
+            },
+            "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
+          },
           {
             "label": {
               "fr": "Service Public — mentions obligatoires sur un site professionnel"
@@ -2219,6 +3407,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Valider la demande avant de produire"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Décrivez votre lecteur, sa tâche et le résultat qu’il veut obtenir. Parlez à quelques personnes concernées et demandez comment elles résolvent le problème aujourd’hui. Relevez les obstacles récurrents. Une promesse précise aide à délimiter le fichier et à éviter un guide trop général."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Définir un premier livrable"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Écrivez le sommaire et créez une page d’exemple. Pour un guide, ajoutez une procédure et une checklist utilisable. Pour un modèle, fournissez un exemple rempli et une version vierge. Vérifiez les droits sur les textes, images et polices avant de diffuser le fichier."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Calculer un prix de départ"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Estimez le temps de création, les frais fixes, les frais par vente et le support. Exemple fictif, 120 € de création et 3 € de marge par vente donnent 40 ventes pour couvrir la création. Si la marge descend à 2 €, il en faut 60. Les ventes futures restent incertaines."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Préparer une fiche claire"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Indiquez le contenu, le format, la langue, les prérequis et les modalités d’accès. Montrez un aperçu représentatif. Vérifiez les obligations de vente à distance applicables, notamment les informations précontractuelles et les règles concernant le contenu numérique. Faites valider vos conditions selon votre situation."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Tester avant ouverture"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Effectuez une commande de test sur votre plateforme. Vérifiez le paiement, le message reçu, le téléchargement et la lisibilité du fichier. Préparez une réponse aux problèmes d’accès. Après lancement, suivez les visites et ventes par canal pour identifier les questions à clarifier."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Comment choisir le premier sujet ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Choisissez une tâche précise que votre public réalise régulièrement. Vérifiez le besoin par des échanges avant de produire un catalogue entier."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Comment calculer le seuil de couverture ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Divisez le coût fixe par la marge par vente après frais variables, puis arrondissez au nombre entier supérieur. Réévaluez les frais et le support."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -2271,6 +3549,12 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "CDB Projects — grille tarifaire 03"
+            },
+            "url": "https://cdbprojects.com/pricing/CDL-03-E-commerce-FR.pdf"
+          },
           {
             "label": {
               "fr": "Service Public — règles du commerce en ligne"
@@ -2395,6 +3679,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Cartographier la commande"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Dessinez les étapes depuis la fiche jusqu’au fichier reçu. Identifiez la plateforme de paiement, le système d’envoi et l’endroit où les fichiers sont stockés. Notez qui peut accéder aux fichiers et aux données clients. Décidez comment traiter un lien expiré ou une adresse erronée."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Attendre la confirmation appropriée"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Stripe indique que la page de retour ne suffit pas à garantir la livraison. Avec Checkout, traitez les événements serveur correspondant au paiement, y compris les confirmations différées si votre configuration les accepte. Vérifiez l’état avant de donner accès au fichier et associez l’accès à une référence de commande."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Éviter les doublons"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une notification peut être reçue plusieurs fois. Conservez l’identifiant de commande et l’état de livraison. Avant un nouvel envoi, vérifiez si l’accès a déjà été créé. Journalisez les incidents utiles au support sans conserver de données superflues. Préparez une procédure de renvoi contrôlée."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Tester les cas d’échec"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Simulez un paiement réussi, refusé et différé. Testez un email non reçu, un lien expiré et un fichier inaccessible sur téléphone. Pour chaque cas, notez le message affiché et la personne chargée du support. Vérifiez que le client peut retrouver les informations de sa commande."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Préparer le cadre de vente"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Décrivez l’édition, le format et les conditions d’accès avant paiement. En France, les règles de rétractation du contenu numérique dépendent notamment des conditions de commencement de fourniture. Consultez Service Public et faites adapter le parcours et les confirmations à votre situation."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Que faire si le client ne reçoit rien ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Retrouvez la commande et vérifiez son paiement et son adresse. Renvoyez un accès selon votre procédure après contrôle, puis consignez l’incident."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Quand livrer après un paiement différé ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Attendez la confirmation appropriée de l’état du paiement. Configurez les notifications serveur et testez ce scénario avant ouverture."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -2447,6 +3821,12 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "Service Public — commerce en ligne"
+            },
+            "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23455"
+          },
           {
             "label": {
               "fr": "Stripe — événements de paiement Checkout"
@@ -2571,6 +3951,96 @@
       {
         "type": "h2",
         "text": {
+          "fr": "Choisir les supports prioritaires"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Identifiez le parcours de votre client, de la découverte à la commande. Préparez une fiche ou page de destination, un visuel de présentation et un moyen de contact. Ajoutez un email ou une publication sociale si ce canal correspond à votre public. Chaque support doit avoir un objectif clair."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Écrire le message central"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Résumez le produit, son public et une caractéristique vérifiable. Par exemple, une bougie de 180 g parfumée au cèdre peut être présentée avec son poids et ses notes réellement annoncées. Évitez les promesses non documentées. Réutilisez les mêmes informations sur tous les supports."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Préparer les déclinaisons"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Créez une fiche de référence avec couleurs, typographies, images et ton. Pour le téléphone, vérifiez le cadrage d’une publication verticale. Dans l’email, utilisez un lien principal vers la fiche. Pour une présentation, privilégiez une idée par diapositive et vérifiez la lecture à petite taille."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Planifier les validations"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Dans un tableau, associez à chaque support un responsable, une date et un statut. Vérifiez prix, disponibilité, orthographe et destination des liens avant publication. Pour la prospection électronique, consultez les règles de la CNIL selon votre public et prévoyez les mécanismes requis."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Choisir un kit et mesurer"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Un kit peut fournir des bases à personnaliser. Vérifiez les formats et les éléments inclus avant achat. La grille CDB Projects décrit aussi une campagne IA dès 590 €, avec trois visuels et deux vidéos courtes. Après diffusion, comparez les visites et actions à votre objectif initial."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Quel support préparer en premier ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Commencez par la destination de l’offre et les informations nécessaires à la décision. Les publications et emails doivent renvoyer vers cette destination."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Comment réutiliser un visuel ?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Adaptez son cadrage au canal et vérifiez que le texte reste lisible sur téléphone. Contrôlez les droits et la cohérence du message."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
           "fr": "Erreur à éviter"
         }
       },
@@ -2623,6 +4093,18 @@
           "fr": "Sources et références"
         },
         "items": [
+          {
+            "label": {
+              "fr": "CDB Projects — grille tarifaire 07"
+            },
+            "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+          },
+          {
+            "label": {
+              "fr": "CNIL — règles de prospection électronique"
+            },
+            "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
+          },
           {
             "label": {
               "fr": "Canva Design School — créer des modèles réutilisables"
