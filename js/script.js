@@ -97,6 +97,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+    // Make the service directory reachable from every shared navigation.
+    const offerNav = document.querySelector(".nav-menu");
+    if (offerNav && !offerNav.querySelector("[data-offer-directory-link]")) {
+        const link = document.createElement("a");
+        link.href = "/prestations";
+        link.className = "nav-link offer-nav-link";
+        link.dataset.offerDirectoryLink = "";
+        link.innerHTML = '<span data-home-lang="fr">Prestations</span><span data-home-lang="en">Services</span>';
+        const firstLink = offerNav.querySelector(":scope > .nav-link");
+        if (firstLink) firstLink.insertAdjacentElement("afterend", link);
+        else offerNav.prepend(link);
+    }
+
     // Add the OnTourWithCam page to the shared navigation on every site page.
     const primaryNav = document.querySelector(".nav-menu");
     if (primaryNav && !primaryNav.querySelector('[data-ontourwithcam-link]')) {
