@@ -1,0 +1,1 @@
+(() => {const node=document.getElementById('offer-meta');if(!node)return;const data=JSON.parse(node.textContent);function update(){const lang=document.documentElement.lang==='en'?'en':'fr';const m=data[lang];document.title=m.title;document.querySelector('meta[name="description"]').content=m.description;}document.addEventListener('cdl:languagechange',update);update();})();
