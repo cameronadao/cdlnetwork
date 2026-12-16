@@ -130,7 +130,7 @@
   };
 
   function translateTextNode(node) {
-    if (!node?.parentElement || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE'].includes(node.parentElement.tagName)) return;
+    if (!node?.parentElement || node.parentElement.closest('[data-service-copy]') || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE'].includes(node.parentElement.tagName)) return;
     const current = node.nodeValue;
     if (!originalText.has(node) || (translatedText.has(node) && current !== translatedText.get(node))) {
       originalText.set(node, current);
