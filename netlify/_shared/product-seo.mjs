@@ -112,8 +112,12 @@ export async function resolveProduct(id, origin, fetcher = fetch) {
   const path = feedPath(id);
   if (!path) return null;
   try {
-    const response = await fetcher(new URL(path, origin), {
-      headers: {Accept:'application/json'}, redirect:'error', signal:AbortSignal.timeout(3000)
+    // Etsy secrets are production-only on this project. A Deploy Preview can
+    // verify the same public, read-only catalogue response without adding secrets.
+    const usePublicEtsy = path.startsWith('/api/etsy-products?') &&
+      /^https:\/\/(?:deploy-preview-\d+|[a-f0-9]{24})--cdbprojects\.netlify\.app$/.test(origin);
+    const response = await fetcher(new URL(path, usePublicEtsy ? ORIGIN : origin), {
+      headers: {Accept:'application/json'}, redirect:'error', signal:AbortSignal.timeout(5000)
     });
     if (!response.ok) return null;
     const {products} = await response.json();

@@ -65,6 +65,15 @@ test('Etsy, Payhip and Apple resolve through existing read-only feeds including 
   assert.equal(await resolveProduct('apple-books-bad','https://preview.example',()=>assert.fail('unexpected fetch')),null);
   assert.equal((await resolveProduct(id,'https://preview.example',()=>assert.fail('unexpected fetch'))).id,id);
 });
+test('Netlify preview Etsy reads the public production feed without credentials', async()=>{
+  const item=await resolveProduct('etsy-123','https://deploy-preview-49--cdbprojects.netlify.app',async(url,options)=>{
+    assert.equal(url.origin,'https://cdbprojects.com');
+    assert.equal(url.searchParams.get('listing_id'),'123');
+    assert.equal(options.headers.Authorization,undefined);
+    return Response.json({products:[{id:'etsy-123'}]});
+  });
+  assert.equal(item.id,'etsy-123');
+});
 test('other routes and ambiguous query parameters are untouched',async()=>{
   for(const url of [root, root+'?id=another&lang=fr',path(id,'fr')+'&lang=en',path(id,'en')+'&id=other',path(id,'fr',root.replace('product','shop'))])
     assert.equal(await handle(new Request(url),{next:()=>assert.fail('unexpected intervention')}),undefined);
