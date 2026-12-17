@@ -2,6 +2,25 @@
   const video = document.getElementById('story-video-player');
   const sound = document.getElementById('story-video-sound');
   if (!video || !sound) return;
+  const screen = document.getElementById('story-video-fullscreen');
+  const panel = video.closest('[data-fullscreen-on-entry]');
+  if (screen && panel) {
+    const enter = () => {
+      if (panel.requestFullscreen) {
+        const request = panel.requestFullscreen({ navigationUI: 'hide' });
+        if (request && request.catch) request.catch(() => {});
+      } else if (video.webkitEnterFullscreen) {
+        try { video.webkitEnterFullscreen(); } catch (_) {}
+      }
+    };
+    screen.hidden = !(panel.requestFullscreen || video.webkitEnterFullscreen);
+    screen.addEventListener('click', enter);
+    document.addEventListener('fullscreenchange', () => {
+      screen.hidden = Boolean(document.fullscreenElement);
+    });
+    // Browsers normally require a user gesture for fullscreen.
+    enter();
+  }
   const updateSound = () => { sound.hidden = !video.muted && video.volume > 0; };
   video.addEventListener('volumechange', updateSound);
   sound.addEventListener('click', () => {
