@@ -9,3 +9,9 @@
 .story-video:fullscreen{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;height:100%;margin:0;padding:12px;background:#080808}
 .story-video:fullscreen video{width:100%;height:0;flex:1;min-height:0;aspect-ratio:auto;object-fit:contain;border:0}
 .story-video:fullscreen .story-video-caption{width:100%;flex:0 0 auto}
+
+/* Fill the available browser viewport on the story page. */
+.story-page:has([data-fullscreen-on-entry]){padding-top:0}
+.story-page .story-video[data-fullscreen-on-entry]{width:100vw;max-width:none;margin:0 0 24px calc(50% - 50vw);background:#080808}
+.story-page .story-video[data-fullscreen-on-entry] video{width:100%;height:calc(100vh - var(--story-header-height,80px));height:calc(100dvh - var(--story-header-height,80px));aspect-ratio:auto;object-fit:contain;border:0}
+.story-page .story-video[data-fullscreen-on-entry] .story-video-caption{display:none}

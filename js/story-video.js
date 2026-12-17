@@ -1,34 +1,36 @@
 (() => {
   const video = document.getElementById('story-video-player');
   const sound = document.getElementById('story-video-sound');
-  if (!video || !sound) return;
-  const screen = document.getElementById('story-video-fullscreen');
+  if (!video) return;
   const panel = video.closest('[data-fullscreen-on-entry]');
-  if (screen && panel) {
-    const enter = () => {
-      if (panel.requestFullscreen) {
-        const request = panel.requestFullscreen({ navigationUI: 'hide' });
-        if (request && request.catch) request.catch(() => {});
-      } else if (video.webkitEnterFullscreen) {
-        try { video.webkitEnterFullscreen(); } catch (_) {}
-      }
-    };
-    screen.hidden = !(panel.requestFullscreen || video.webkitEnterFullscreen);
-    screen.addEventListener('click', enter);
-    document.addEventListener('fullscreenchange', () => {
-      screen.hidden = Boolean(document.fullscreenElement);
-    });
-    // Browsers normally require a user gesture for fullscreen.
-    enter();
+  if (panel) {
+    const story = panel.closest('.story-page');
+    const header = document.querySelector('.header');
+    if (story && header) {
+      const resize = () => story.style.setProperty('--story-header-height', header.getBoundingClientRect().height + 'px');
+      resize();
+      window.addEventListener('resize', resize);
+      if ('ResizeObserver' in window) new ResizeObserver(resize).observe(header);
+    }
+    if (panel.requestFullscreen) {
+      const request = panel.requestFullscreen({ navigationUI: 'hide' });
+      if (request && request.catch) request.catch(() => {});
+    } else if (video.webkitEnterFullscreen) {
+      try { video.webkitEnterFullscreen(); } catch (_) {}
+    }
   }
-  const updateSound = () => { sound.hidden = !video.muted && video.volume > 0; };
-  video.addEventListener('volumechange', updateSound);
-  sound.addEventListener('click', () => {
-    video.muted = false;
-    video.volume = 1;
-    video.play().catch(() => {});
-    updateSound();
-  });
+  const updateSound = () => {
+    if (sound) sound.hidden = !video.muted && video.volume > 0;
+  };
+  if (sound) {
+    video.addEventListener('volumechange', updateSound);
+    sound.addEventListener('click', () => {
+      video.muted = false;
+      video.volume = 1;
+      video.play().catch(() => {});
+      updateSound();
+    });
+  }
   const start = () => {
     video.muted = false;
     video.play().then(updateSound).catch(() => {
