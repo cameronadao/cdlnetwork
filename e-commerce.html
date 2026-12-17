@@ -39,6 +39,16 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Bespoke E-commerce &amp; Online Store Design | CDB Projects">
     <meta name="twitter:description" content="Launch a store built for your catalog and checkout needs. Explore the CDB Projects shop and book a 30-minute consultation for a bespoke project.">
+    <script>
+      // The shared language switch translates text nodes but not initial head attributes.
+      (() => {
+        const tags = [...document.querySelectorAll('meta[name="description"], meta[property="og:title"], meta[property="og:description"], meta[name="twitter:title"], meta[name="twitter:description"]')];
+        const originals = tags.map(tag => [tag, tag.content]);
+        document.addEventListener('cdl:languagechange', () => {
+          originals.forEach(([tag, source]) => { tag.content = window.CDL_I18N.t(source); });
+        });
+      })();
+    </script>
     <meta name="twitter:image" content="https://cdbprojects.com/assets/images/logo-black.png">
     <script>
         (function(w,d,s,r,n){w.TrustpilotObject=n;w[n]=w[n]||function(){(w[n].q=w[n].q||[]).push(arguments)};
