@@ -58,3 +58,11 @@ test('preview, missing credentials and Stripe failures never create a purchase',
   const r=await setup(...args).verify(req());assert.equal(r.status,status);assert.deepEqual(await r.json(),{purchase:null});
  }
 });
+
+test('custom primary domain works when platform omits build-time context',async()=>{
+ const environment={...env}; delete environment.CONTEXT;
+ const {verify,calls}=setup(session,200,environment);
+ assert.equal((await verify(req())).status,200);
+ assert.equal((await verify(req({url:'https://demo.netlify.app'+fn}))).status,404);
+ assert.equal(calls.length,1);
+});

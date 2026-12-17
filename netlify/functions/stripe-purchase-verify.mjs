@@ -36,7 +36,9 @@ function hasConsent(cookie,now){
 }
 export function buildVerifier({environment=process.env,call=fetch,now=Date.now}={}){
   return async function verify(request){
-    if(environment.CONTEXT!=='production'||new URL(request.url).origin!==SITE)
+    // The canonical production domain is authoritative. Netlify build-time
+    // CONTEXT is not always injected into a running function.
+    if((environment.CONTEXT&&environment.CONTEXT!=='production')||new URL(request.url).origin!==SITE)
       return json({purchase:null},404);
     if(request.method!=='POST')return json({purchase:null},405);
     if(request.headers.get('origin')!==SITE||
