@@ -103,7 +103,7 @@
   let userDataChoiceId = 0;
 
   function addUserDataChoices() {
-    document.querySelectorAll('form[name="project-inquiry"]').forEach((form) => {
+    document.querySelectorAll('form[name="project-inquiry"]:not([data-cdb-confirmed-lead])').forEach((form) => {
       if (form.querySelector('[data-cdl-user-data-consent]')) return;
       const email = form.querySelector('input[type="email"][name="email"]');
       if (!email) return;
@@ -130,6 +130,7 @@
     document.addEventListener('submit', (event) => {
       const form = event.target;
       if (!(form instanceof HTMLFormElement) || form.name !== 'project-inquiry') return;
+      if (form.hasAttribute('data-cdb-confirmed-lead')) return;
       const choice = form.querySelector('[data-cdl-user-data-consent]');
       const consent = readConsent();
       const email = form.querySelector('input[type="email"][name="email"]')?.value.trim().toLowerCase();

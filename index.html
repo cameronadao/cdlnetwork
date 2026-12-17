@@ -52,6 +52,7 @@
 
     <link rel="stylesheet" href="/css/cookie-consent.css">
     <script src="/js/cookie-consent.js" defer></script>
+    <script src="/js/project-inquiry-confirmed.js" defer></script>
     <meta name="facebook-domain-verification" content="jseadxibwrf7vgoossq3y6d8bsg6xm" />
     <link rel="canonical" href="https://cdbprojects.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cdbprojects.com/#organization", "name": "CDB Projects", "url": "https://cdbprojects.com/", "logo": "https://cdbprojects.com/assets/images/logo-black.png"}, {"@type": "WebSite", "@id": "https://cdbprojects.com/#website", "url": "https://cdbprojects.com/", "name": "CDB Projects", "publisher": {"@id": "https://cdbprojects.com/#organization"}, "inLanguage": ["en", "fr"]}]}</script>
@@ -997,6 +998,8 @@
     <form
         name="project-inquiry"
         method="POST"
+        action="/project-inquiry-confirmation"
+        data-cdb-confirmed-lead="home_contact"
         data-netlify="true"
         netlify-honeypot="bot-field"
         class="project-form"
@@ -1085,6 +1088,7 @@
         </button>
 
         <p class="form-required-note">* Required fields</p>
+        <p data-cdb-inquiry-status role="status" aria-live="polite" tabindex="-1" hidden></p>
 
     </form>
 </div>
