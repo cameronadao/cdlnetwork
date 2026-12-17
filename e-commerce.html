@@ -29,6 +29,7 @@
 
     <link rel="stylesheet" href="/css/cookie-consent.css">
     <script src="/js/cookie-consent.js" defer></script>
+    <script src="/js/project-inquiry-confirmed.js" defer></script>
     <link rel="canonical" href="https://cdbprojects.com/e-commerce.html">
     <meta property="og:title" content="Bespoke E-commerce &amp; Online Store Design | CDB Projects">
     <meta property="og:description" content="Launch a store built for your catalog and checkout needs. Explore the CDB Projects shop and book a 30-minute consultation for a bespoke project.">
@@ -156,6 +157,8 @@
     <form
         name="project-inquiry"
         method="POST"
+        action="/project-inquiry-confirmation"
+        data-cdb-confirmed-lead="ecommerce_modal"
         data-netlify="true"
         netlify-honeypot="bot-field"
         class="project-form"
@@ -244,6 +247,7 @@
         </button>
 
         <p class="form-required-note">* Required fields</p>
+        <p data-cdb-inquiry-status role="status" aria-live="polite" tabindex="-1" hidden></p>
 
     </form></div></div>
     </section>
