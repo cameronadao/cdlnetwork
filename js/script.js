@@ -955,3 +955,12 @@ window.CDB_SPIRITUALITY_SALE = Object.freeze({
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initSpiritualityBanner, { once: true });
     else initSpiritualityBanner();
 })();
+
+
+// Load the seasonal decoration on pages using the shared site script.
+if (!document.querySelector('script[data-cdb-santa-loader]')) {
+    const loader = document.createElement('script');
+    loader.src = '/js/santa.js';
+    loader.dataset.cdbSantaLoader = '';
+    document.head.appendChild(loader);
+}

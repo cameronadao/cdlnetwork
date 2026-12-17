@@ -1,0 +1,7 @@
+.cdb-santa-decoration{position:fixed;left:0;bottom:8%;width:clamp(125px,18vw,235px);pointer-events:none;z-index:9991;animation:cdb-santa-cross 18s linear infinite;will-change:transform}
+.cdb-santa-decoration svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 4px rgb(0 0 0 / 25%));animation:cdb-santa-bob 1.2s ease-in-out infinite alternate}
+.cdb-santa-wave{transform-origin:160px 59px;animation:cdb-santa-wave .65s ease-in-out infinite alternate}
+@keyframes cdb-santa-cross{0%{transform:translateX(-110%)}75%,100%{transform:translateX(calc(100vw + 20px))}}
+@keyframes cdb-santa-bob{from{transform:translateY(-5px) rotate(-2deg)}to{transform:translateY(5px) rotate(2deg)}}
+@keyframes cdb-santa-wave{from{transform:rotate(-12deg)}to{transform:rotate(15deg)}}
+@media(prefers-reduced-motion:reduce){.cdb-santa-decoration{left:auto;right:12px;bottom:12px;width:95px;animation:none;will-change:auto}.cdb-santa-decoration svg,.cdb-santa-wave{animation:none}}
