@@ -28,7 +28,7 @@ for (const lang of ['fr','en']) {
     assert.equal(response.headers.get('content-encoding'), null);
     assert.equal(response.headers.get('x-robots-tag'), null);
     assert.equal(response.headers.get('netlify-cdn-cache-control'),'no-store');
-    assert.ok(text.includes('<html lang="'+lang+'">'));
+    assert.ok(text.includes('<html lang="'+lang+'" data-cdb-guide-seo>'));
     assert.ok(text.includes('<title>'+meta.title+' | CDB Projects</title>'));
     assert.ok(text.includes('<h1>'+meta.title+'</h1>'));
     assert.ok(text.includes('content="'+meta.shortDescription+'"'));

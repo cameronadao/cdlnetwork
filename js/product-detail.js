@@ -111,7 +111,9 @@
   }
 
   function updateProductMetadata(product, title, description, coverPath, price) {
-    const canonicalPage = new URL('/product.html', window.location.origin);
+    const guidePilot = product.id === 'ultimate-guide-stress-free-christmas'
+      && document.documentElement.hasAttribute('data-cdb-guide-seo');
+    const canonicalPage = new URL('/product.html', guidePilot ? 'https://cdbprojects.com' : window.location.origin);
     canonicalPage.searchParams.set('id', product.id);
     const supportedLanguages = [...new Set([
       ...(Array.isArray(product.language) ? product.language : [product.language]),

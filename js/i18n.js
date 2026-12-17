@@ -38,7 +38,11 @@
 
   function canonicalLocaleUrl(nextLanguage = language) {
     const current = new URL(window.location.href);
-    const canonical = new URL(current.pathname === '/index.html' ? '/' : current.pathname, window.location.origin);
+    const guidePilot = current.pathname === '/product.html'
+      && current.searchParams.get('id') === 'ultimate-guide-stress-free-christmas'
+      && document.documentElement.hasAttribute('data-cdb-guide-seo');
+    const canonical = new URL(current.pathname === '/index.html' ? '/' : current.pathname,
+      guidePilot ? 'https://cdbprojects.com' : window.location.origin);
     if (canonical.pathname.endsWith('/product.html') || canonical.pathname === '/product.html') {
       const productId = current.searchParams.get('id');
       if (productId) canonical.searchParams.set('id', productId);

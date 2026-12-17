@@ -56,7 +56,7 @@ export function renderGuide(html, lang) {
     <div class="product-detail-description"><p>${esc(item.description)}</p></div>
     <a href="${esc(relative)}" hreflang="${other}" lang="${other}">${label.switch}</a>
   </div></article>`;
-  return html.replace('<html lang="en">', `<html lang="${lang}">`)
+  return html.replace('<html lang="en">', `<html lang="${lang}" data-cdb-guide-seo>`)
     .replace(headTitle, () => `<title>${esc(title)}</title>\n  ${head}`)
     .replace(headDescription, () => `<meta name="description" content="${esc(item.shortDescription)}">`)
     .replace('← Back to digital products</a>', () => `← ${label.back}</a>`)
