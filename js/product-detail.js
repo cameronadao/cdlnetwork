@@ -111,19 +111,24 @@
   }
 
   function updateProductMetadata(product, title, description, coverPath, price) {
-    const guidePilot = product.id === 'ultimate-guide-stress-free-christmas'
-      && document.documentElement.hasAttribute('data-cdb-guide-seo');
-    const canonicalPage = new URL('/product.html', guidePilot ? 'https://cdbprojects.com' : window.location.origin);
+    const serverProduct = document.documentElement.dataset.cdbProductSeoId === product.id;
+    const canonicalPage = new URL('/product.html', window.location.origin);
     canonicalPage.searchParams.set('id', product.id);
     const supportedLanguages = [...new Set([
       ...(Array.isArray(product.language) ? product.language : [product.language]),
-      ...Object.keys(product.translations || {})
+      ...Object.entries(product.translations || {})
+        .filter(([, text]) => text?.title || text?.description || text?.shortDescription)
+        .map(([lang]) => lang)
     ].filter((value) => value === 'en' || value === 'fr'))];
-    window.CDL_I18N?.setSeoLanguages(supportedLanguages.length ? supportedLanguages : ['en']);
-    canonicalPage.searchParams.set('lang', window.CDL_I18N?.language || 'en');
-    const canonicalUrl = canonicalPage.href;
-    const image = coverPath ? new URL(coverPath, window.location.origin).href : new URL('/assets/images/logo-black.png', window.location.origin).href;
-    const summary = String(product.shortDescription || description || '').replace(/[#*_`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
+    window.CDL_I18N?.setSeoLanguages(serverProduct ? supportedLanguages : supportedLanguages.length ? supportedLanguages : ['en']);
+    const lang = window.CDL_I18N?.language || 'en';
+    canonicalPage.searchParams.set('lang', lang);
+    const canonicalUrl = serverProduct && window.CDL_I18N?.seoUrl ? window.CDL_I18N.seoUrl() : canonicalPage.href;
+    const imageOrigin = serverProduct ? 'https://cdbprojects.com' : window.location.origin;
+    const image = coverPath ? new URL(coverPath, imageOrigin).href : new URL('/assets/images/logo-black.png', imageOrigin).href;
+    const localized = product.translations?.[lang];
+    const summary = String(localized?.shortDescription || localized?.description || product.shortDescription || description || '')
+      .replace(/<[^>]*>/g, ' ').replace(/[#*_`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
     const canonical = document.head.querySelector('link[rel="canonical"]') || document.head.appendChild(document.createElement('link'));
     canonical.rel = 'canonical';
     canonical.href = canonicalUrl;

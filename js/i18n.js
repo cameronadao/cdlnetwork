@@ -34,20 +34,21 @@
     }
   }
 
-  let seoLanguages = ['en', 'fr'];
+  const serverProductId = document.documentElement.dataset.cdbProductSeoId;
+  const serverLocales = (document.documentElement.dataset.cdbProductSeoLanguages || '').split(',').filter(l => l === 'fr' || l === 'en');
+  let seoLanguages = serverProductId ? serverLocales : ['en', 'fr'];
 
   function canonicalLocaleUrl(nextLanguage = language) {
     const current = new URL(window.location.href);
-    const guidePilot = current.pathname === '/product.html'
-      && current.searchParams.get('id') === 'ultimate-guide-stress-free-christmas'
-      && document.documentElement.hasAttribute('data-cdb-guide-seo');
+    const serverProduct = current.pathname === '/product.html' && Boolean(serverProductId);
     const canonical = new URL(current.pathname === '/index.html' ? '/' : current.pathname,
-      guidePilot ? 'https://cdbprojects.com' : window.location.origin);
-    if (canonical.pathname.endsWith('/product.html') || canonical.pathname === '/product.html') {
-      const productId = current.searchParams.get('id');
+      serverProduct ? 'https://cdbprojects.com' : window.location.origin);
+    if (canonical.pathname === '/product.html') {
+      const productId = serverProduct ? serverProductId : current.searchParams.get('id');
       if (productId) canonical.searchParams.set('id', productId);
     }
-    canonical.searchParams.set('lang', nextLanguage);
+    const fallback = seoLanguages.includes('en') ? 'en' : seoLanguages[0] || 'en';
+    canonical.searchParams.set('lang', serverProduct && !seoLanguages.includes(nextLanguage) ? fallback : nextLanguage);
     return canonical;
   }
 
@@ -95,14 +96,15 @@
       }
     }
     let defaultLink = document.head.querySelector('link[rel="alternate"][hreflang="x-default"]');
-    if (seoLanguages.includes('en')) {
+    const defaultLocale = seoLanguages.includes('en') ? 'en' : serverProductId ? seoLanguages[0] : null;
+    if (defaultLocale) {
       if (!defaultLink) {
         defaultLink = document.createElement('link');
         defaultLink.rel = 'alternate';
         defaultLink.hreflang = 'x-default';
         document.head.append(defaultLink);
       }
-      defaultLink.href = canonicalLocaleUrl('en').href;
+      defaultLink.href = canonicalLocaleUrl(defaultLocale).href;
     } else if (defaultLink) {
       defaultLink.remove();
     }
@@ -251,9 +253,10 @@
       return result;
     },
     setLanguage,
+    seoUrl: () => canonicalLocaleUrl().href,
     setSeoLanguages(values) {
       const supported = [...new Set((values || []).filter((value) => value === 'en' || value === 'fr'))];
-      seoLanguages = supported.length ? supported : [language];
+      seoLanguages = supported.length || serverProductId ? supported : [language];
       syncLocaleSeo();
     }
   };

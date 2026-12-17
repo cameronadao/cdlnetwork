@@ -4,5 +4,5 @@
   included_files = ["data/products.json", "netlify/functions/_shared/delivery-assets.json", "netlify/functions/_shared/stripe-products.json"]
 
 [[edge_functions]]
-  function = "christmas-guide-seo"
+  function = "product-seo"
   path = "/product.html"
