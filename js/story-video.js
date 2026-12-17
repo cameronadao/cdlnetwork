@@ -19,5 +19,25 @@
       video.play().catch(() => {});
     });
   };
-  start();
+  if (video.hasAttribute('data-play-when-visible') && 'IntersectionObserver' in window) {
+    let started = false;
+    let resume = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+        if (!started) {
+          started = true;
+          start();
+        } else if (resume) {
+          resume = false;
+          video.play().catch(() => {});
+        }
+      } else if (started && !entry.isIntersecting && !video.paused) {
+        resume = true;
+        video.pause();
+      }
+    }, { threshold: [0, 0.4] });
+    observer.observe(video);
+  } else {
+    start();
+  }
 })();
