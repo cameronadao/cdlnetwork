@@ -874,4 +874,5 @@
 <url><loc>https://cdbprojects.com/prestations?lang=en</loc><xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/prestations?lang=fr"/><xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/prestations?lang=en"/></url>
   <url><loc>https://cdbprojects.com/notre-histoire?lang=fr</loc><xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/notre-histoire?lang=fr" /><xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/notre-histoire?lang=en" /></url>
   <url><loc>https://cdbprojects.com/notre-histoire?lang=en</loc><xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/notre-histoire?lang=fr" /><xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/notre-histoire?lang=en" /></url>
+  <url><loc>https://cdbprojects.com/business-development</loc></url>
 </urlset>
