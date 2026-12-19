@@ -319,6 +319,9 @@ export default async function(req,context){
  }else{
  const x=cdbCalc(a)
  doc={...x,lines:x.lines.map(l=>({...l,rate:cdbRates[l.index]})),lang:a.lang==='EN'?'EN':'FR',client:clean(a.client,300),email:r.email,address:clean(a.address,500),scope:clean(a.scope,4000),terms:clean(a.terms,4000),until:clean(a.until,10)}
+ const synced=syncTerms(doc.terms,x.net,doc.lang==='EN')
+ doc.termsTemplate=synced.template
+ if(doc.terms)doc.terms=synced.value
  if(a.scope?.length>4000||a.terms?.length>4000||a.address?.length>500||a.client?.length>300)return fail('Texte trop long pour le document.',400)
  if(!doc.scope||!doc.terms||!doc.client||!doc.address||!/^\d{4}-\d\d-\d\d$/.test(doc.until)||doc.until<date)return fail('Complète le client, son adresse, la mission, les conditions et la validité.',400)
  }
@@ -392,22 +395,35 @@ export default async function(req,context){
 }
 
 const cdbRates=[[0,"Site vitrine Essentiel","Essential website",990,"","",0],[0,"Site vitrine Signature","Signature website",1290,"","",0],[0,"Configuration et intégration de la réservation en ligne","Online booking setup",350,"","min",0],[0,"Création graphique","Graphic design",150,"","",0],[0,"Logo Essentiel","Essential logo",290,"","",0],[0,"Identité visuelle","Visual identity",690,"","",0],[0,"Page supplémentaire sur un modèle existant","Extra page using existing layout",120,"","",0],[0,"Page supplémentaire avec une nouvelle mise en page","Extra page with new layout",190,"","",0],[0,"Rédaction d’une page courte","Short page copywriting",90,"","",0],[0,"Configuration des acomptes en ligne","Online deposit setup",0,"","custom",0],[1,"Landing Express","Express landing page",350,"","",0],[1,"Landing Campagne","Campaign landing page",590,"","",0],[1,"Configuration et intégration de la réservation en ligne","Online booking setup",350,"","min",0],[1,"Rédaction d’une page courte","Short page copywriting",90,"","",0],[1,"Configuration des acomptes en ligne","Online deposit setup",0,"","custom",0],[2,"Vente de fichiers numériques","Digital file sales setup",390,"","",0],[2,"Boutique Essentielle","Essential store",1690,"","min",0],[2,"Boutique Développement","Growth store",2290,"","min",0],[2,"Template numérique personnalisé","Custom digital template",290,"","",0],[2,"Guide numérique","Digital guide",490,"","",0],[2,"Tableau de bord","Dashboard",590,"","min",0],[2,"Ajout de 10 fiches produits","10 additional product listings",190,"","",0],[3,"Refonte ciblée","Targeted redesign",890,"","",0],[3,"Refonte avec changement de plateforme","Redesign with platform migration",1490,"","",0],[3,"Page supplémentaire sur un modèle existant","Extra page using existing layout",120,"","",0],[3,"Page supplémentaire avec une nouvelle mise en page","Extra page with new layout",190,"","",0],[3,"Rédaction d’une page courte","Short page copywriting",90,"","",0],[4,"Maintenance site simple","Basic site maintenance",49,"m","",0],[4,"Maintenance site avec espace d’administration","CMS website maintenance",89,"m","",0],[4,"Maintenance boutique","Store maintenance",149,"m","",0],[4,"Intervention ponctuelle","One-off support (2 h minimum)",70,"h","",0],[4,"Vérification avant reprise en maintenance","Pre-maintenance review",150,"","",0],[5,"Présence Express","Express presence",350,"","",0],[5,"Lancement Campagne","Campaign launch",590,"","",0],[5,"Vitrine Professionnelle","Professional website",1290,"","",0],[5,"Lancement Clé en Main","Turnkey launch",0,"","custom",0],[5,"Commerce & Marque · Projet sur mesure","Bespoke commerce and branding",0,"","custom",0],[6,"Visuel IA professionnel","Professional AI visual",39,"","min",0],[6,"Pack de 5 visuels IA","5 AI visuals",149,"","",0],[6,"Photographie produit IA","AI product photography",79,"","min",0],[6,"Vidéo courte IA","Short AI video",119,"","min",0],[6,"Vidéo publicitaire IA","AI ad video",249,"","min",0],[6,"Vidéo avec avatar IA","AI avatar video",149,"","min",0],[6,"Vidéo produit IA","AI product video",199,"","min",0],[6,"Vidéo explicative IA","AI explainer video",349,"","min",0],[6,"Campagne créative IA","Creative AI campaign",590,"","min",0],[6,"AI Starter","AI Starter",199,"m","",0],[6,"AI Growth","AI Growth",449,"m","",0],[6,"AI Business","AI Business",899,"m","",0],[6,"AI Studio Premium","AI Studio Premium",1790,"m","min",0],[7,"Lancement · 20 prospects","Launch · 20 prospects",199,"m","",15],[7,"Développement · 30 prospects","Development · 30 prospects",350,"m","",12],[7,"Croissance · 50 prospects","Growth · 50 prospects",590,"m","",10],[7,"Renfort · 80 prospects","Reinforcement · 80 prospects",990,"m","",8],[7,"Prospection · jour","Outreach · day",225,"","",-75],[7,"Prospection · 5 jours","Outreach · 5 days",1000,"","",-75],[7,"Prospection · 20 jours","Outreach · 20 days",3800,"","",-75],[7,"Closing · jour","Closing · day",250,"","",5],[7,"Closing · 5 jours","Closing · 5 days",1150,"","",5],[7,"Closing · 20 jours","Closing · 20 days",4400,"","",5],[7,"Cycle complet · jour","Full cycle · day",275,"","",8],[7,"Cycle complet · 5 jours","Full cycle · 5 days",1250,"","",8],[7,"Cycle complet · 20 jours","Full cycle · 20 days",4800,"","",8],[7,"Relance de devis · 10 jours","Quote follow-up · 10 days",149,"","",5],[7,"Premiers contacts · 2 semaines","First contacts · 2 weeks",249,"","",-75],[7,"Multicanal · 3 semaines","Multichannel · 3 weeks",590,"","",-75],[7,"Closing · 30 jours","Closing · 30 days",790,"","",5],[7,"Cycle complet · 30 jours","Full cycle · 30 days",1490,"","",8]]
-function cdbCalc(input){
+export function syncTerms(text,net,en){
+ const amount=(net/100).toLocaleString(en?'en-GB':'fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'
+ // Only migrate explicit fixed-total wording. Leave hourly rates, penalties and expenses alone.
+ const template=text.replace(/((?:le montant forfaitaire de la prestation est fixé à|total ponctuel HT|montant total HT|the total fixed fee is|one-off total excluding tax)\s*[:·]?\s*)[\d][\d \u00a0\u202f.,]*\s*€/gi,'$1{{total}}')
+ const value=template.includes('{{total}}')?template.replaceAll('{{total}}',amount):(en?'One-off total excluding tax · ':'Total ponctuel HT · ')+amount+'\n'+template
+ return {template,value}
+}
+export function cdbCalc(input){
  const pct=n=>Number.isFinite(n)&&n>=0&&n<=100
- if(!pct(input.discount)||!pct(input.deposit)||!Array.isArray(input.lines)||!input.lines.length||input.lines.length>30)throw Error('Vérifie les pourcentages et les lignes du devis.')
+ const mode=input.discountMode??'percent'
+ if(!['percent','fixed'].includes(mode)||!Number.isFinite(input.discount)||input.discount<0||Math.abs(input.discount*100-Math.round(input.discount*100))>1e-6||mode==='percent'&&!pct(input.discount)||!pct(input.deposit)||!Array.isArray(input.lines)||!input.lines.length||input.lines.length>30)throw Error('Vérifie les pourcentages et les lignes du devis.')
  let fixed=0,monthly=0,variable=0
- const lines=input.lines.map(({index,qty,price})=>{
+ const lines=input.lines.map(({index,qty,price,label=''})=>{
  const rate=cdbRates[index]
  if(!Number.isInteger(index)||!rate||!Number.isInteger(qty)||qty<(rate[4]==='h'?2:1)||qty>999||!Number.isFinite(price)||price<=0||price>1000000||price<rate[3])throw Error('Vérifie le prix minimum, la quantité et les tarifs sur mesure.')
  const cents=Math.round(price*100),sub=cents*qty
  if(rate[4]==='m')monthly+=sub
  else fixed+=sub
  if(rate[6])variable++
- return {index,qty,price:cents/100,sub}
+ if(typeof label!=='string'||label.length>120)throw Error('Désignation limitée à 120 caractères.')
+ return {index,qty,price:cents/100,sub,label:label.trim()}
  })
  if(variable>1)throw Error('Une seule formule à commission par devis.')
- const rebate=Math.round(fixed*input.discount/100),net=fixed-rebate,advance=Math.round(net*input.deposit/100)
- return {lines,discount:input.discount,deposit:input.deposit,fixed,monthly,rebate,net,advance,balance:net-advance}
+ const rebate=mode==='fixed'?Math.round(input.discount*100):Math.round(fixed*Math.round(input.discount*100)/10000)
+ if(rebate>fixed)throw Error('La remise dépasse le total ponctuel.')
+ const net=fixed-rebate,advance=Math.round(net*input.deposit/100)
+ const discountLabel=String(input.discountLabel??'').trim()
+ if(discountLabel.length>70)throw Error('Libellé de remise limité à 70 caractères.')
+ return {lines,discountMode:mode,discountLabel,discount:input.discount,deposit:input.deposit,fixed,monthly,rebate,net,advance,balance:net-advance}
 }
 
 const chars={'€':128,'’':146,'‘':145,'“':147,'”':148,'–':150,'—':151,'…':133,'œ':156,'Œ':140,'•':149}
@@ -454,24 +470,71 @@ export function pdfDoc(d){
  y+=12;room(62);rect(38,y-15,519,23,green)
  ;[t('Prestation','Service'),t('Qté','Qty'),t('Prix unitaire','Unit price'),t('Montant','Amount')].forEach((s,i)=>print([46,312,356,460][i],y,s,10,true,'1 1 1'));y+=28
  for(let l of d.lines){
- let a=l.rate,desc=a[en?2:1]+(a[4]==='m'?t(' / mois',' / month'):a[4]==='h'?' / h':'')
- room(70);print(312,y,l.qty);print(356,y,m(Math.round(l.price*100)));print(460,y,m(l.sub),10,true)
- para(desc,10,true,ink,40)
+ let a=l.rate,desc=l.label||a[en?2:1]+(a[4]==='m'?t(' / mois',' / month'):a[4]==='h'?' / h':'')
+ room(85);print(312,y,l.qty);print(356,y,m(Math.round(l.price*100)));print(460,y,m(l.sub),10,true)
+ para(desc,10,true,ink,32)
  if(a[6])para(a[6]<0?t('+ 75 € par premier RDV qualifié tenu par entreprise ou organisme','+ €75 per first qualified meeting held per organisation'):' + '+a[6]+t(' % des ventes attribuées et encaissées HT','% on attributed net sales collected excl. tax'),9,false,green)
  rect(38,y-4,519,1,'0.9 0.9 0.9');y+=12
  }
  room(132)
  function total(s,v,b=false){if(b){rect(219,y-13,338,18,'0.96 0.96 0.96');rect(219,y-13,2,18,gold)}print(225,y,s,10,b);print(437,y,m(v),11,true,green);y+=19}
- if(d.rebate){total(t('Sous-total','Subtotal'),d.fixed);total(t('Remise sur le ponctuel','One-off discount')+' ('+d.discount+' %)',-d.rebate)}
+ if(d.rebate){total(t('Sous-total','Subtotal'),d.fixed);const label=d.discountLabel||t('Remise commerciale','Commercial discount')+(d.discountMode==='fixed'?'':' ('+String(d.discount).replace('.',en?'.':',')+' %)')
+ if(label.length>34){room(36);print(38,y,label,9,true);print(437,y,m(-d.rebate),11,true,green);y+=19}else total(label,-d.rebate)}
  total(t('Total ponctuel','One-off total'),d.net,true)
  if(d.invoice){room(65);total(d.invoice.part==='advance'?t('Acompte TEST','TEST deposit'):t('Solde TEST','TEST balance'),d.invoice.cents,true);para(t('Hors mensualités et commissions','Excludes monthly fees and commissions'))}
  else if(d.advance){total(t('Acompte','Deposit')+' ('+d.deposit+' %)',d.advance);total(t('Solde','Balance'),d.balance)}
  if(d.monthly)total(t('En supplément par mois','Additional monthly fee'),d.monthly,true)
  para(t('TVA non applicable, art. 293 B du CGI.','VAT not applicable under Article 293 B of the French Tax Code.'),9,false,muted)
  if(d.lines.some(l=>l.rate[6]))para(t('Commission en supplément. RDV avec décideur et besoin confirmé, hors reports et absences. Pour les pourcentages, seul le premier contrat signé pendant la mission ou dans les 90 jours suivants est retenu, sur les encaissements HT des 12 premiers mois nets des remboursements, hors renouvellements.','Commission extra. Meetings require a decision maker and a confirmed need. No-shows and postponements excluded. Percentage applies only to the first contract signed during the assignment or within 90 days thereafter, on the first 12 months of receipts net of tax and refunds, excluding renewals.'),9)
- y+=16;room(46);para(t('Mission et calendrier','Scope and schedule'),12,true,green);para(d.scope)
- y+=10;room(46);para(t('Conditions','Terms'),12,true,green);para(d.terms)
- if(d.clauses){y+=8;para(d.clauses)}
+ // Layout text in blocks before drawing. Lists move as a unit when they fit on a page.
+ function blocks(text,list=false){
+  let out=[]
+  for(let raw of text.split(/\r?\n/)){
+   let line=raw.trim()
+   if(!line)continue
+   const heading=/^(mission|livrables|deliverables|calendrier( prévisionnel)?|schedule|conditions de paiement|durée de la prestation|frais éventuels|payment terms|phase \d+.*)$/i.test(line)
+   if(heading)list=/^(livrables|deliverables)$/i.test(line)
+   const bullet=!heading&&(list||/^[-•*]\s+/.test(line))
+   if(bullet)line=line.replace(/^[-•*]\s+/,'')
+   const rows=[]
+   while(line.length>86){
+    let n=line.lastIndexOf(' ',86);if(n<12)n=86
+    rows.push(line.slice(0,n));line=line.slice(n).trimStart()
+   }
+   rows.push(line)
+   out.push({heading,bullet,rows,height:rows.length*13+(heading?7:2)})
+  }
+  return out
+ }
+ function section(title,text,last=false,list=false){
+  const parts=blocks(text,list)
+  const height=parts.reduce((sum,b)=>sum+b.height,0)+(last&&!d.invoice?82:0)+38
+  if(height<=645)room(height)
+  room(65);y+=14;para(title,12,true,green)
+  for(let [i,b] of parts.entries()){
+   let keep=b.height
+   if(b.bullet&&!parts[i-1]?.bullet){
+    for(let k=i+1;parts[k]?.bullet;k++)keep+=parts[k].height
+   }
+   if(b.heading)keep+=parts[i+1]?.height||0
+   if(last&&!d.invoice&&i===parts.length-1)keep+=82
+   room(keep<=645?keep:Math.min(b.height,60))
+   y+=b.heading?7:2
+   for(let [j,line] of b.rows.entries()){
+    room(13)
+    if(b.bullet&&!j)print(40,y,'•',10,true)
+    print(b.bullet?54:38,y,line,10,b.heading);y+=13
+   }
+  }
+ }
+ const split=d.scope.search(/^(?:Livrables|Deliverables)\s*$/im)
+ if(split>0){
+  section(t('Mission','Scope'),d.scope.slice(0,split).replace(/^Mission\s*\n/i,''))
+  const rest=d.scope.slice(split).replace(/^(Livrables|Deliverables)\s*\n/i,'')
+  if(y>300&&blocks(rest).reduce((n,b)=>n+b.height,0)<610)start()
+  section(t('Livrables et calendrier','Deliverables and schedule'),rest,false,true)
+ }else section(t('Mission et calendrier','Scope and schedule'),d.scope)
+ section(t('Conditions','Terms'),d.terms+(d.clauses?'\n'+d.clauses:''),true)
  if(!d.invoice){room(82);y+=18;print(38,y,t('Prestataire · date et signature','Provider · date and signature'),10,true);print(315,y,t('Client · date et signature','Client · date and signature'),10,true)}
  pages.push(ops)
  let obj=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(5+2*i)+' 0 R').join(' ')+'] >>',...['Helvetica','Helvetica-Bold'].map(n=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+n+' /Encoding /WinAnsiEncoding >>')]
