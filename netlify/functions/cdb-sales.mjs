@@ -146,6 +146,23 @@ export default async function(req,context){
  const result=await device(db,a)
  return result?reply(result):fail('Abonnement indisponible sur cet appareil.',400)
  }
+ if(a.action==='calendar'){
+ if(!env.CAL_API_KEY||!Number.isSafeInteger(a.start)||!Number.isSafeInteger(a.end)||a.end<=a.start||a.end-a.start>32*86400000)return fail()
+ try{
+ const params=new URLSearchParams({afterStart:new Date(a.start-1).toISOString(),beforeEnd:new Date(a.end+86400000).toISOString(),limit:'100'})
+ const items=[]
+ for(let page=0;page<6;page++){
+ const v=await remote('https://api.cal.com/v2/bookings?'+params,{Authorization:'Bearer '+env.CAL_API_KEY,'cal-api-version':'2026-05-01'})
+ for(const x of v.data){
+ const at=Date.parse(x.start)
+ if(at>=a.start&&at<a.end&&!/cancel|reject|rescheduled/i.test(x.status))items.push({at,end:Date.parse(x.end),title:x.title,emails:(x.attendees||[]).map(t=>t.email),pending:/pending|unconfirmed/i.test(x.status)})
+ }
+ if(!v.pagination?.nextCursor)return reply({items})
+ params.set('cursor',v.pagination.nextCursor)
+ }
+ return reply({items,partial:true})
+ }catch{return fail('Cal.com indisponible. Seules les relances sont affichées.',502)}
+ }
  if(a.action==='zoConnect')return zoConnect(db,a.code)
  if(a.action==='sessionCheck')return reply({ok:true})
  if(a.action==='logout'){await db.delete(session);return reply({ok:true},200,'')}

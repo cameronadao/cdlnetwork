@@ -126,7 +126,7 @@ function qualify(box,row,report=false){
  return {fields,reset(x){r=x||{};for(const k in fields)fields[k].value=r[k]||'';preview()},patch(){return Object.fromEntries(Object.entries(formValues(fields)).filter(([k,v])=>v!==(r[k]||'')))}}
 }
 
-const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets']
+const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier']
 let view=selected?3:0
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
 const total=rs=>money(rs.reduce((s,r)=>s+(r.amount||0),0))
@@ -153,7 +153,7 @@ const mobileTabs=[
  [0,'Accueil','M3 10 L12 3 21 10 V21 H15 V14 H9 V21 H3 Z'],
  [3,'Dossiers','M2 5 H9 L12 8 H22 V20 H2 Z M2 11 H22'],
  [4,'Relances','M5 17 H19 L18 14 V9 A6 6 0 0 0 6 9 V14 Z M10 20 Q12 23 14 20'],
- [7,'Notes','M5 3 H19 V21 H5 Z M9 8 H15 M9 12 H15 M9 16 H12'],
+ [9,'Calendrier','M3 5 H21 V21 H3 Z M3 10 H21 M8 3 V7 M16 3 V7'],
  [-1,'Plus','M4 12 H5 M11.5 12 H12.5 M19 12 H20']
 ]
 function dock(){
@@ -170,6 +170,60 @@ function dock(){
  tabs.forEach((s,i)=>{if(!mobileTabs.some(([j])=>j===i))add($('moreLinks'),'button',s,i===view?'':'alt').onclick=()=>{$('more').close();go(i)}})
  $('dismiss').onclick=()=>$('more').close()
 }
+let agendaDate=new Date(),agendaOnlyDay=false
+function calendarPanel(p,rs){
+ const root=add(p,'section','','calendarBox')
+ const bar=add(root,'div','','spread'),heading=add(bar,'h2',''),controls=add(bar,'div','','flex')
+ const fmt=(d,options)=>new Date(d).toLocaleDateString('fr-FR',options)
+ const hour=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})
+ const label=d=>fmt(d,{weekday:'long',day:'numeric',month:'long'})
+ const items=rs.filter(r=>active(r)&&r.due).map(r=>({at:Number(r.due),title:r.next||'Relance commerciale',r}))
+ const y=agendaDate.getFullYear(),m=agendaDate.getMonth(),first=new Date(y,m,1),end=new Date(y,m+1,1)
+ heading.textContent=fmt(first,{month:'long',year:'numeric'})
+ function change(d){agendaDate=d;agendaOnlyDay=false;root.remove();calendarPanel(p,rs)}
+ for(const [txt,fn,access] of [['‹',()=>change(new Date(y,m-1,1)),'Mois précédent'],['Aujourd’hui',()=>change(new Date())],['›',()=>change(end),'Mois suivant'],['↻',()=>change(agendaDate),'Actualiser le calendrier']]){
+ const b=add(controls,'button',txt,'alt');b.onclick=fn;if(access)b.setAttribute('aria-label',access)
+ }
+ const status=add(root,'p','Chargement de Cal.com…')
+ const layout=add(root,'div','','calLayout'),left=add(layout,'div'),grid=add(left,'div','','calGrid'),list=add(layout,'div','','calList')
+ add(left,'small','● Rendez-vous Cal.com   •   ◆ Relances CRM · '+Intl.DateTimeFormat().resolvedOptions().timeZone)
+ function draw(){
+ grid.replaceChildren();list.replaceChildren()
+ const events=items.filter(x=>x.at>=+first&&x.at<+end).sort((a,b)=>a.at-b.at)
+ for(const s of ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'])add(grid,'small',s)
+ for(let i=0;i<(first.getDay()+6)%7;i++)add(grid,'span')
+ for(let n=1;n<=new Date(y,m+1,0).getDate();n++){
+ const d=new Date(y,m,n),daily=events.filter(x=>new Date(x.at).getDate()===n)
+ const b=add(grid,'button',String(n),agendaOnlyDay&&n===agendaDate.getDate()?'current':'alt')
+ if(d.toDateString()===new Date().toDateString())b.setAttribute('aria-current','date')
+ b.setAttribute('aria-label',label(d)+' · '+daily.length+' événements')
+ add(b,'span',(daily.some(x=>!x.r)?'●':'')+(daily.some(x=>x.r)?'◆':''))
+ b.onclick=()=>{agendaDate=d;agendaOnlyDay=true;draw()}
+ }
+ const sub=add(list,'div','','spread')
+ add(sub,'strong',agendaOnlyDay?label(agendaDate):'Tout le mois · '+events.length)
+ if(agendaOnlyDay)add(sub,'button','Tout le mois','alt').onclick=()=>{agendaOnlyDay=false;draw()}
+ const visible=events.filter(x=>!agendaOnlyDay||new Date(x.at).getDate()===agendaDate.getDate())
+ if(!visible.length)add(list,'p','Aucun événement à afficher.')
+ let next
+ for(const x of visible){
+ const contacts=x.r?[x.r]:rs.filter(r=>r.email&&x.emails.some(e=>e?.toLowerCase()===r.email.toLowerCase()))
+ const row=add(list,'div','','calRow')
+ if(!next&&x.at>=Date.now())next=row
+ add(row,'small',(x.r?'◆ ':'● ')+label(x.at)+(x.r?(x.at<Date.now()?' · En retard':''):' · '+hour(x.at)+(x.end?' – '+hour(x.end):''))+(x.pending?' · À confirmer':''))
+ add(row,'strong',x.title||'Rendez-vous')
+ for(const r of contacts)add(row,'button',r.name||r.email||'Ouvrir le dossier','alt').onclick=()=>show(r)
+ }
+ if(next&&!agendaOnlyDay)list.scrollTop=Math.max(0,next.offsetTop-48)
+ }
+ draw()
+ if(!connections.Cal){status.textContent='Cal.com à connecter · Relances uniquement';return}
+ api('calendar',{start:+first,end:+end}).then(v=>{
+ if(!root.isConnected)return
+ items.push(...v.items);status.textContent=v.partial?'Liste Cal.com partielle':v.items.length+' rendez-vous Cal.com · '+items.filter(x=>x.r&&x.at>=+first&&x.at<+end).length+' relance(s)'
+ draw()
+ }).catch(e=>status.textContent=e.message)
+}
 function render(){
  $('mobileAlerts').hidden=view!==0
  dock()
@@ -185,6 +239,7 @@ function render(){
  if(!arr.length)add(g,'small',empty)
  arr.forEach(r=>card(g,r));return g
  }
+ if(view===9)calendarPanel(p,rs)
  if(view===7)reportsPanel(p)
  if(view===8)projectPanel(p,rs)
  if(view===0){
