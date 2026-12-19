@@ -129,10 +129,10 @@ function qualify(box,row,report=false){
  return {fields,reset(x){r=x||{};for(const k in fields)fields[k].value=r[k]||'';preview()},patch(){return Object.fromEntries(Object.entries(formValues(fields)).filter(([k,v])=>v!==(r[k]||'')))}}
 }
 
-const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures','Corbeille']
+const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures','Corbeille','Facturation']
 let view=selected?3:0
 // Navigation regroupée par logique métier (barre latérale sur grand écran, menu « Plus » sur mobile).
-const navGroups=[['Pilotage',[0,4,9]],['Commercial',[1,2,3,10]],['Suivi client',[7,8]],['Documents',[5,11]],['Administration',[6,12]]]
+const navGroups=[['Pilotage',[0,4,9]],['Commercial',[1,2,3,10]],['Suivi client',[7,8]],['Documents',[5,11,13]],['Administration',[6,12]]]
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
 const total=rs=>money(rs.reduce((s,r)=>s+(r.amount||0),0))
 const company=r=>r.company??r.answers.find(([k])=>/^(entreprise|company|société)/i.test(k))?.[1]??''
@@ -310,6 +310,7 @@ function render(){
  if(view===7)reportsPanel(p)
  if(view===8)projectPanel(p,rs)
  if(view===12)trashPanel(p)
+ if(view===13)billingPanel(p,rs)
  if(view===0){
  focusStrip(p,rs,deals,due)
  outlook(p,rs,deals)
@@ -445,7 +446,7 @@ setInterval(incoming,60000)
 document.addEventListener('visibilitychange',incoming)
 let apolloReady=false
 async function load(){
- let result=await api('list');zoConfigured=result.zoReady;connections=result.services||{};apolloReady=!!result.apolloReady;data=result.rows.filter(r=>!r.deleted);for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
+ let result=await api('list');testKeyReady=!!result.billingReady;zoConfigured=result.zoReady;connections=result.services||{};apolloReady=!!result.apolloReady;data=result.rows.filter(r=>!r.deleted);for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
  $('auth').hidden=true;$('board').hidden=false;$('exit').hidden=false
  $('summary').textContent=data.filter(active).length+' en cours · '+data.filter(late).length+' à relancer · '+data.length+' au total'
  $('links').replaceChildren()
@@ -983,22 +984,92 @@ function documents(root,r){
  })
  }
  }
- if(q&&['Signé','Terminé'].includes(r.stage)){
- add(root,'h3','Paiement ponctuel Stripe')
- for(let part of ['advance','balance']){
- if(!q[part])continue
- let payment=r.payments?.[q.ref+'-'+part],create=!payment||payment.status==='expired'
- let p=add(root,'div','','memo')
- add(p,'p',(part==='advance'?'Acompte':'Solde')+' · '+money(q[part]/100)+' · '+({open:'En attente',paid:'Payé',expired:'Expiré',complete:'En traitement'}[payment?.status]||'À créer'))
- if(payment?.url)bind(add(p,'button','Copier le lien','alt'),async()=>{await navigator.clipboard.writeText(payment.url);say('Lien copié.')})
- if(payment?.status!=='paid')bind(add(p,'button',create?'Créer le lien Stripe réel':'Vérifier le règlement'),async()=>{
- if(create&&!confirm('Créer une session Stripe réelle de '+money(q[part]/100)+' pour '+r.email+' sans envoyer de message ?'))return
- await api('payment',{id:r.id,revision:r.revision||0,part,ref:q.ref,create});await load()
- })
+ if(Object.keys(r.payments||{}).length){
+  add(root,'h3','Paiements réels · historique')
+  add(root,'small','Dernier état enregistré, sans actualisation en mode test.')
+  for(const [ref,payment] of Object.entries(r.payments)){
+   const state=({paid:'Payé',open:'En attente',expired:'Expiré',complete:'En traitement'})[payment.status]||'À vérifier'
+   add(root,'p',ref+' · '+money(payment.cents/100)+' · '+state)
+  }
  }
+ if(q&&q.net>0&&billingStages.includes(r.stage)&&!r.archived)billingDetail(root,r,q)
+}
+const billingStages=['Devis accepté','Contrat envoyé','Signé','Terminé']
+const billingDay=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'})
+let testKeyReady=false,syncingBills=false,lastBillCheck=0
+function billingDetail(root,r,q){
+ add(root,'h3','Facturation ponctuelle · TEST')
+ add(root,'small','Simulation sans valeur comptable. Mensualités et commissions exclues. Aucun envoi.')
+ if(!testKeyReady)add(root,'p','Aperçus disponibles. Liens désactivés tant que la clé Stripe TEST dédiée est absente.')
+ for(const part of ['advance','balance']){
+  if(!q[part])continue
+  const bill=r.testBilling?.[q.ref+'-'+part], box=add(root,'div','','memo')
+  const args={id:r.id,revision:r.revision||0,part,ref:q.ref}
+  const label=part==='advance'?'Acompte':q.advance?'Solde':'Total'
+  add(box,'b',label+' · '+money(q[part]/100))
+  if(!bill){
+   const due=ctrl(box,'Échéance TEST');due.type='date';due.min=billingDay();due.required=true
+   bind(add(box,'button','Préparer la facture TEST'),async()=>{
+    if(!due.reportValidity())return
+    await api('testInvoice',{...args,due:due.value});await load()
+   })
+   continue
+  }
+  add(box,'p',bill.number+' · '+billLabel(bill)+' · Échéance '+bill.due)
+  const bar=add(box,'div','','flex')
+  bind(add(bar,'button','Aperçu PDF','alt'),async()=>pdfModal(bill.number,async()=>(await api('testPdf',args)).pdf))
+  if(bill.status==='paid'||!testKeyReady)continue
+  if(!['Signé','Terminé'].includes(r.stage)){add(box,'small','Lien disponible après signature.');continue}
+  if(part==='balance'&&q.advance&&r.testBilling[q.ref+'-advance']?.status!=='paid'){add(box,'small','Acompte TEST à régler en premier.');continue}
+  if(bill.url)bind(add(bar,'button','Copier le lien TEST','alt'),async()=>{await navigator.clipboard.writeText(bill.url);say('Lien TEST copié.')})
+  const create=['draft','expired'].includes(bill.status)
+  bind(add(bar,'button',create?'Créer le lien TEST':'Vérifier sur Stripe'),async()=>{
+   if(create&&!confirm('Créer un lien Stripe TEST de '+money(bill.cents/100)+' sans envoi ?'))return
+   await api('testCheckout',{...args,create});await load()
+  })
  }
 }
-
+function billLabel(b){
+ return ({draft:'Préparée',open:'En attente',paid:'Réglée en test',expired:'Lien expiré',complete:'Traitement en cours'})[b.status]
+}
+function billingPanel(p,rs){
+ const entries=rs.filter(r=>!r.archived&&billingStages.includes(r.stage)).flatMap(r=>{
+  const q=r.docs?.find(d=>d.kind==='Devis')
+  return Object.values(r.testBilling||{}).filter(b=>b.ref===q?.ref).map(b=>({r,b}))
+ }).sort((a,b)=>a.b.due.localeCompare(b.b.due))
+ const today=billingDay(),paid=b=>b.status==='paid',lateBill=b=>['open','expired'].includes(b.status)&&b.due<today
+ add(p,'p','TEST · Simulations uniquement, sans envoi ni effet sur les encaissements réels.')
+ const grid=add(p,'div','','tiles')
+ for(const [name,match] of [['Réglé en test',paid],['Reste à payer',b=>!paid(b)&&b.status!=='draft'],['Dont en retard',lateBill],['À préparer pour paiement',b=>b.status==='draft']]){
+  const cell=add(grid,'div','','memo')
+  add(cell,'small',name);add(cell,'h2',money(entries.reduce((s,{b})=>s+(match(b)?b.cents:0),0)/100))
+ }
+ add(p,'h2','Échéances et relances internes')
+ if(!entries.length)add(p,'p','Prépare une facture depuis les documents d’un dossier avec devis accepté.')
+ for(const {r,b} of entries){
+  const row=add(p,'button',company(r)||r.name||r.email,'card')
+  add(row,'small',b.number+' · '+money(b.cents/100)+' · '+billLabel(b))
+  add(row,'small',(lateBill(b)?'À relancer depuis le ':'Échéance ')+b.due,lateBill(b)?'late':'')
+  row.onclick=()=>show(r)
+ }
+ const ready=rs.filter(r=>!r.archived&&billingStages.includes(r.stage)&&r.docs?.find(d=>d.kind==='Devis')?.net>0)
+ if(ready.length){add(p,'h2','Dossiers facturables');for(const r of ready)card(p,r)}
+ const pending=entries.filter(({b,r})=>['open','complete'].includes(b.status)&&['Signé','Terminé'].includes(r.stage))
+ if(!pending.length||!testKeyReady||syncingBills||Date.now()-lastBillCheck<60000)return
+ syncingBills=true;lastBillCheck=Date.now()
+ const info=add(p,'p','Vérification des règlements TEST…')
+ ;(async()=>{
+  let failed=0
+  try{
+   for(const {r,b} of pending){
+    if(view!==13)break
+    try{await api('testCheckout',{id:r.id,revision:r.revision||0,ref:b.ref,part:b.part,create:false})}catch{failed++}
+   }
+   if(view===13)await load()
+   if(failed)say('Certaines sessions TEST restent à vérifier.','error')
+  }catch{info.textContent='Actualisation impossible.'}finally{syncingBills=false}
+ })()
+}
 let pushReg,deviceSub
 function pushState(text,active=false,canStart=false){
  $('alertState').textContent=text
