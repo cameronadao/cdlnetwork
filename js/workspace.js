@@ -723,22 +723,35 @@ $('review').onclose=()=>{URL.revokeObjectURL(blobURL);draft=null;$('pdf').remove
 $('approve').onclick=async()=>{if(!draft)return;$('approve').disabled=true;$('cancel').disabled=true
  try{await api('approve',{...draft,confirm:true});$('review').close();say('Document transmis au service d’envoi.');await load()}catch(e){$('error').textContent=e.message;say(e.message)}finally{$('approve').disabled=false;$('cancel').disabled=false}}
 const cdbRates=[[0,"Site vitrine Essentiel","Essential website",990,"","",0],[0,"Site vitrine Signature","Signature website",1290,"","",0],[0,"Configuration et intégration de la réservation en ligne","Online booking setup",350,"","min",0],[0,"Création graphique","Graphic design",150,"","",0],[0,"Logo Essentiel","Essential logo",290,"","",0],[0,"Identité visuelle","Visual identity",690,"","",0],[0,"Page supplémentaire sur un modèle existant","Extra page using existing layout",120,"","",0],[0,"Page supplémentaire avec une nouvelle mise en page","Extra page with new layout",190,"","",0],[0,"Rédaction d’une page courte","Short page copywriting",90,"","",0],[0,"Configuration des acomptes en ligne","Online deposit setup",0,"","custom",0],[1,"Landing Express","Express landing page",350,"","",0],[1,"Landing Campagne","Campaign landing page",590,"","",0],[1,"Configuration et intégration de la réservation en ligne","Online booking setup",350,"","min",0],[1,"Rédaction d’une page courte","Short page copywriting",90,"","",0],[1,"Configuration des acomptes en ligne","Online deposit setup",0,"","custom",0],[2,"Vente de fichiers numériques","Digital file sales setup",390,"","",0],[2,"Boutique Essentielle","Essential store",1690,"","min",0],[2,"Boutique Développement","Growth store",2290,"","min",0],[2,"Template numérique personnalisé","Custom digital template",290,"","",0],[2,"Guide numérique","Digital guide",490,"","",0],[2,"Tableau de bord","Dashboard",590,"","min",0],[2,"Ajout de 10 fiches produits","10 additional product listings",190,"","",0],[3,"Refonte ciblée","Targeted redesign",890,"","",0],[3,"Refonte avec changement de plateforme","Redesign with platform migration",1490,"","",0],[3,"Page supplémentaire sur un modèle existant","Extra page using existing layout",120,"","",0],[3,"Page supplémentaire avec une nouvelle mise en page","Extra page with new layout",190,"","",0],[3,"Rédaction d’une page courte","Short page copywriting",90,"","",0],[4,"Maintenance site simple","Basic site maintenance",49,"m","",0],[4,"Maintenance site avec espace d’administration","CMS website maintenance",89,"m","",0],[4,"Maintenance boutique","Store maintenance",149,"m","",0],[4,"Intervention ponctuelle","One-off support (2 h minimum)",70,"h","",0],[4,"Vérification avant reprise en maintenance","Pre-maintenance review",150,"","",0],[5,"Présence Express","Express presence",350,"","",0],[5,"Lancement Campagne","Campaign launch",590,"","",0],[5,"Vitrine Professionnelle","Professional website",1290,"","",0],[5,"Lancement Clé en Main","Turnkey launch",0,"","custom",0],[5,"Commerce & Marque · Projet sur mesure","Bespoke commerce and branding",0,"","custom",0],[6,"Visuel IA professionnel","Professional AI visual",39,"","min",0],[6,"Pack de 5 visuels IA","5 AI visuals",149,"","",0],[6,"Photographie produit IA","AI product photography",79,"","min",0],[6,"Vidéo courte IA","Short AI video",119,"","min",0],[6,"Vidéo publicitaire IA","AI ad video",249,"","min",0],[6,"Vidéo avec avatar IA","AI avatar video",149,"","min",0],[6,"Vidéo produit IA","AI product video",199,"","min",0],[6,"Vidéo explicative IA","AI explainer video",349,"","min",0],[6,"Campagne créative IA","Creative AI campaign",590,"","min",0],[6,"AI Starter","AI Starter",199,"m","",0],[6,"AI Growth","AI Growth",449,"m","",0],[6,"AI Business","AI Business",899,"m","",0],[6,"AI Studio Premium","AI Studio Premium",1790,"m","min",0],[7,"Lancement · 20 prospects","Launch · 20 prospects",199,"m","",15],[7,"Développement · 30 prospects","Development · 30 prospects",350,"m","",12],[7,"Croissance · 50 prospects","Growth · 50 prospects",590,"m","",10],[7,"Renfort · 80 prospects","Reinforcement · 80 prospects",990,"m","",8],[7,"Prospection · jour","Outreach · day",225,"","",-75],[7,"Prospection · 5 jours","Outreach · 5 days",1000,"","",-75],[7,"Prospection · 20 jours","Outreach · 20 days",3800,"","",-75],[7,"Closing · jour","Closing · day",250,"","",5],[7,"Closing · 5 jours","Closing · 5 days",1150,"","",5],[7,"Closing · 20 jours","Closing · 20 days",4400,"","",5],[7,"Cycle complet · jour","Full cycle · day",275,"","",8],[7,"Cycle complet · 5 jours","Full cycle · 5 days",1250,"","",8],[7,"Cycle complet · 20 jours","Full cycle · 20 days",4800,"","",8],[7,"Relance de devis · 10 jours","Quote follow-up · 10 days",149,"","",5],[7,"Premiers contacts · 2 semaines","First contacts · 2 weeks",249,"","",-75],[7,"Multicanal · 3 semaines","Multichannel · 3 weeks",590,"","",-75],[7,"Closing · 30 jours","Closing · 30 days",790,"","",5],[7,"Cycle complet · 30 jours","Full cycle · 30 days",1490,"","",8]]
+function syncTerms(text,net,en){
+ const amount=(net/100).toLocaleString(en?'en-GB':'fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'
+ // Only migrate explicit fixed-total wording. Leave hourly rates, penalties and expenses alone.
+ const template=text.replace(/((?:le montant forfaitaire de la prestation est fixé à|total ponctuel HT|montant total HT|the total fixed fee is|one-off total excluding tax)\s*[:·]?\s*)[\d][\d \u00a0\u202f.,]*\s*€/gi,'$1{{total}}')
+ const value=template.includes('{{total}}')?template.replaceAll('{{total}}',amount):(en?'One-off total excluding tax · ':'Total ponctuel HT · ')+amount+'\n'+template
+ return {template,value}
+}
 function cdbCalc(input){
  const pct=n=>Number.isFinite(n)&&n>=0&&n<=100
- if(!pct(input.discount)||!pct(input.deposit)||!Array.isArray(input.lines)||!input.lines.length||input.lines.length>30)throw Error('Vérifie les pourcentages et les lignes du devis.')
+ const mode=input.discountMode??'percent'
+ if(!['percent','fixed'].includes(mode)||!Number.isFinite(input.discount)||input.discount<0||Math.abs(input.discount*100-Math.round(input.discount*100))>1e-6||mode==='percent'&&!pct(input.discount)||!pct(input.deposit)||!Array.isArray(input.lines)||!input.lines.length||input.lines.length>30)throw Error('Vérifie les pourcentages et les lignes du devis.')
  let fixed=0,monthly=0,variable=0
- const lines=input.lines.map(({index,qty,price})=>{
+ const lines=input.lines.map(({index,qty,price,label=''})=>{
  const rate=cdbRates[index]
  if(!Number.isInteger(index)||!rate||!Number.isInteger(qty)||qty<(rate[4]==='h'?2:1)||qty>999||!Number.isFinite(price)||price<=0||price>1000000||price<rate[3])throw Error('Vérifie le prix minimum, la quantité et les tarifs sur mesure.')
  const cents=Math.round(price*100),sub=cents*qty
  if(rate[4]==='m')monthly+=sub
  else fixed+=sub
  if(rate[6])variable++
- return {index,qty,price:cents/100,sub}
+ if(typeof label!=='string'||label.length>120)throw Error('Désignation limitée à 120 caractères.')
+ return {index,qty,price:cents/100,sub,label:label.trim()}
  })
  if(variable>1)throw Error('Une seule formule à commission par devis.')
- const rebate=Math.round(fixed*input.discount/100),net=fixed-rebate,advance=Math.round(net*input.deposit/100)
- return {lines,discount:input.discount,deposit:input.deposit,fixed,monthly,rebate,net,advance,balance:net-advance}
+ const rebate=mode==='fixed'?Math.round(input.discount*100):Math.round(fixed*Math.round(input.discount*100)/10000)
+ if(rebate>fixed)throw Error('La remise dépasse le total ponctuel.')
+ const net=fixed-rebate,advance=Math.round(net*input.deposit/100)
+ const discountLabel=String(input.discountLabel??'').trim()
+ if(discountLabel.length>70)throw Error('Libellé de remise limité à 70 caractères.')
+ return {lines,discountMode:mode,discountLabel,discount:input.discount,deposit:input.deposit,fixed,monthly,rebate,net,advance,balance:net-advance}
 }
 function ctrl(p,title,tag='input',v=''){
  const label=add(p,'label',title),e=add(label,tag,'')
@@ -871,7 +884,13 @@ function buildEditor(r,prev){
  let rows=add(m,'div',''),lines=[]
  let more=add(m,'button','＋ Ajouter une prestation','alt')
  pair=add(m,'div','','pair')
- let discount=ctrl(pair,'Remise sur le ponctuel (%)','input',prev?.discount??0),deposit=ctrl(pair,'Acompte sur le net ponctuel (%)','input',prev?.deposit??0)
+ const mode=ctrl(pair,'Type de remise','select')
+ opt(mode,'Montant fixe (€)','fixed');opt(mode,'Pourcentage (%)','percent')
+ mode.value=prev?.discountMode||'percent'
+ const discountLabel=ctrl(pair,'Libellé de remise (facultatif)','input',prev?.discountLabel||'')
+ discountLabel.maxLength=70
+ shortcuts(pair,[['Première collaboration',1]],()=>{discountLabel.value=lang.value==='EN'?'Commercial discount – First collaboration':'Remise commerciale – Première collaboration'})
+ let discount=ctrl(pair,'Remise sur le ponctuel','input',prev?.discount??0),deposit=ctrl(pair,'Acompte sur le net ponctuel (%)','input',prev?.deposit??0)
  for(let e of [discount,deposit]){e.type='number';e.min=0;e.max=100;e.step='0.01'}
  let summary=add(m,'div','','memo')
  for(const [input,ns] of [[discount,[0,5,10,15,20]],[deposit,[0,30,40,50,100]]]){
@@ -879,8 +898,17 @@ function buildEditor(r,prev){
  group.append(input.parentElement)
  shortcuts(group,ns.map(n=>[n+' %',n]),n=>{input.value=n;calc()})
  }
- function values(){return {discount:discount.valueAsNumber,deposit:deposit.valueAsNumber,lines:lines.map(({item,qty,price})=>({index:Number(item.value),qty:qty.valueAsNumber,price:price.valueAsNumber}))}}
- function calc(){try{const x=cdbCalc(values());summary.textContent='Ponctuel net '+money(x.net/100)+' · Remise '+money(x.rebate/100)+' · Acompte '+money(x.advance/100)+' · Solde '+money(x.balance/100)+' · Mensuel '+money(x.monthly/100)}catch(e){summary.textContent=e.message}}
+ const discountButtons=discount.parentElement.parentElement.querySelector('.shortcuts')
+ function updateMode(){
+  discountButtons.hidden=mode.value==='fixed'
+  discountButtons.style.display=discountButtons.hidden?'none':''
+  if(discountButtons.hidden)discount.removeAttribute('max');else discount.max=100
+  discount.setAttribute('aria-label',discountButtons.hidden?'Remise en euros':'Remise en pourcentage')
+ }
+ mode.onchange=()=>{discount.value=0;updateMode();calc()};updateMode()
+ function values(){return {discountMode:mode.value,discountLabel:discountLabel.value,discount:discount.valueAsNumber,deposit:deposit.valueAsNumber,lines:lines.map(({item,qty,price,label})=>({label:label.value,index:Number(item.value),qty:qty.valueAsNumber,price:price.valueAsNumber}))}}
+ let previewTermsReady=false
+ function calc(){try{const x=cdbCalc(values());if(previewTermsReady)refreshTerms(x);summary.textContent='Ponctuel net '+money(x.net/100)+' · Remise '+money(x.rebate/100)+' · Acompte '+money(x.advance/100)+' · Solde '+money(x.balance/100)+' · Mensuel '+money(x.monthly/100)}catch(e){if(previewTermsReady)previewTerms.textContent='';summary.textContent=e.message}}
  function line(index=-1,group=-1,saved){
  let wrap=add(rows,'div','','memo'),p=add(wrap,'div','','pair')
  let cat=ctrl(p,'Grille','select'),item=ctrl(p,'Prestation','select')
@@ -889,9 +917,11 @@ function buildEditor(r,prev){
  p=add(wrap,'div','','pair')
  let qty=ctrl(p,'Quantité'),price=ctrl(p,'Prix unitaire HT (€)')
  qty.type=price.type='number';price.step='0.01'
- let info=add(wrap,'p',''),row={item,qty,price};lines.push(row)
+ const label=ctrl(wrap,'Désignation personnalisée (facultatif)','input')
+ label.maxLength=120
+ let info=add(wrap,'p',''),row={item,qty,price,label};lines.push(row)
  function change(){
- let a=cdbRates[+item.value];qty.min=a?.[4]==='h'?2:1;qty.value=qty.min;price.min=a?.[3]||0;price.value=a?.[3]||''
+ let a=cdbRates[+item.value];label.value='';label.placeholder=a?.[lang.value==='EN'?2:1]||'';qty.min=a?.[4]==='h'?2:1;qty.value=qty.min;price.min=a?.[3]||0;price.value=a?.[3]||''
  info.textContent=a?[(a[5]==='min'?'À partir de '+money(a[3]):a[5]==='custom'?'Prix à définir':'Tarif '+money(a[3])),a[4]==='m'?'par mois':a[4]==='h'?'par heure, minimum 2 h':'',a[6]>0?'+ '+a[6]+' % sur encaissements attribués':a[6]<0?'+ 75 € par RDV qualifié tenu':''].filter(Boolean).join(' · '):'Choisis une prestation.'
  calc()
  }
@@ -904,12 +934,42 @@ function buildEditor(r,prev){
  }
  row.translate=()=>options(+item.value);cat.onchange=()=>{options(-1);change()};item.onchange=change
  options(index);change()
- if(saved){qty.value=saved.qty;price.value=saved.price}
+ if(saved){label.value=saved.label||'';qty.value=saved.qty;price.value=saved.price}
  add(wrap,'button','Retirer','alt').onclick=()=>{lines=lines.filter(x=>x!==row);wrap.remove();calc()};calc()
  }
  if(prev)prev.lines.forEach(l=>line(l.index,-1,l));else line(pick.index,pick.group)
  more.onclick=()=>line();m.oninput=calc;lang.onchange=()=>lines.forEach(x=>x.translate())
- let scope=ctrl(m,'Mission, livrables et calendrier','textarea',prev?.scope||request),terms=ctrl(m,'Conditions de paiement, durée et frais éventuels','textarea',prev?.terms||'')
+ const malt=/\bmalt\b/i.test(r.source||'')
+ const defaultTerms=()=>lang.value==='EN'?(malt?'Payment via Malt under the agreed terms.':'Payment according to the agreed schedule.'):(malt?'Paiement via Malt selon les modalités convenues.':'Règlement selon l’échéancier convenu.')
+ const scope=ctrl(m,'Mission, livrables et calendrier','textarea',prev?.scope||request)
+ const templates=[
+ ['Créer le site et intégrer les pages validées','Build the site and integrate approved pages'],
+ ['Créer la page de destination et vérifier le formulaire','Build the landing page and test the form'],
+ ['Configurer la boutique et tester le parcours de commande','Configure the store and test checkout'],
+ ['Analyser le site et reprendre les pages convenues','Review the site and update agreed pages'],
+ ['Vérifier le site et réaliser les interventions convenues','Check the site and perform agreed maintenance'],
+ ['Réaliser les prestations du forfait choisi','Deliver the selected package'],
+ ['Créer et réviser les contenus prévus au brief','Create and review content against the brief'],
+ ['Cadrer les cibles et les actions commerciales','Define target accounts and sales activities']]
+ shortcuts(m,[['Insérer le modèle de mission',1]],()=>{
+  const text=[...new Set(lines.map(l=>templates[cdbRates[+l.item.value]?.[0]]?.[lang.value==='EN'?1:0]).filter(Boolean))]
+  if(!text.length)return say('Sélectionne une prestation.','error')
+  scope.value+=(scope.value?'\n':'')+'Mission\n'+text.map(v=>'• '+v).join('\n')+(lang.value==='EN'?'\nDeliverables\n• \nSchedule\n':'\nLivrables\n• \nCalendrier prévisionnel\n')
+ })
+ const terms=ctrl(m,'Conditions de paiement, durée et frais éventuels','textarea',prev?.termsTemplate||prev?.terms||defaultTerms())
+ const previewTerms=add(m,'pre','');previewTermsReady=true
+ add(m,'small','Le montant ponctuel est calculé automatiquement. Utilise {{total}} pour le placer dans une phrase. Vérifie les conditions proposées.')
+ shortcuts(m,[['Insérer le montant',1],['Conditions '+(malt?'Malt':'directes'),2]],n=>{
+  if(n===1)terms.setRangeText('{{total}}',terms.selectionStart,terms.selectionEnd,'end')
+  else if(!terms.value||confirm('Remplacer les conditions actuelles ?'))terms.value=defaultTerms()
+  calc()
+ })
+ const translate=lang.onchange
+ lang.onchange=()=>{translate();if(!prev&&[defaultTerms(),'Payment via Malt under the agreed terms.','Payment according to the agreed schedule.','Paiement via Malt selon les modalités convenues.','Règlement selon l’échéancier convenu.'].includes(terms.value))terms.value=defaultTerms();calc()}
+ function refreshTerms(x){
+  previewTerms.textContent=syncTerms(terms.value,x.net,lang.value==='EN').value
+ }
+ calc()
  add(m,'small','Les textes libres doivent être rédigés dans la langue retenue. La création met à jour le montant du dossier sans envoyer de message.')
  let issue=add(m,'p','')
  const fields=()=>{let x=values();cdbCalc(x);return {...x,lang:lang.value,client:client.value,address:address.value,scope:scope.value,terms:terms.value,until:until.value,kind:'Devis'}}
