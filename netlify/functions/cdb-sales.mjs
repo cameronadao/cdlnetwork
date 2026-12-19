@@ -2,9 +2,9 @@ import {forms,store,hash,random,get,normalize,owner,mail,notify,rows} from './_s
 const reply=(x,status=200,cookie)=>Response.json(x,{status,headers:{'Cache-Control':'private, no-store',...(cookie?{'Set-Cookie':'__Host-cdbsales='+cookie+'; Max-Age='+(cookie?28800:0)+'; Secure; HttpOnly; SameSite=Strict; Path=/'}:{})}})
 const fail=(error='Accès refusé',status=403)=>reply({error},status)
 const host='https://cdbprojects.com'
-export default async function(req){
+export default async function(req,context){
  const url=new URL(req.url)
- if(req.method!=='POST'||url.origin!==host||process.env.CONTEXT!=='production')return fail()
+ if(req.method!=='POST'||url.origin!==host||context?.deploy?.context!=='production'||context.deploy.published!==true)return fail()
  try{
  const db=store(),now=Date.now(),hook=url.searchParams.get('hook')
  if(hook){
