@@ -47,11 +47,26 @@ export default async function(req,context){
  await db.setJSON('hooks/'+hash(token),{i:a.i})
  return reply({url:host+'/.netlify/functions/cdb-sales?hook='+token})
  }
+ const clean=(v,n=180)=>String(v??'').trim().slice(0,n)
+ if(a.action==='create'){
+ const name=clean(a.name),email=clean(a.email,254),id=random()
+ if(!name||!email.match(/^[^\s,;<>@]+@[^\s,;<>@]+\.[^\s,;<>@]+$/))return fail('Vérifie le nom et l’adresse mail.',400)
+ await db.setJSON('lead/'+id,{id,name,email,form:'Saisie manuelle',company:clean(a.company),phone:clean(a.phone,50),service:clean(a.service),source:clean(a.source),priority:'À qualifier',answers:[],score:null,created:now,stage:'Nouveau',due:null,notes:'',sent:[],revision:1},{onlyIfNew:true})
+ return reply({id})
+ }
  if(!/^[a-f0-9]{64}$/.test(a.id))return fail()
  const key='lead/'+a.id,entry=await db.getWithMetadata(key,{type:'json'})
  if(!entry)return fail('Demande introuvable',404)
  const r=entry.data
+ if(a.revision!=null&&a.revision!==(r.revision||0))return fail('Fiche modifiée. Actualise avant de continuer.',409)
+ const before=r.stage
+ let log=''
  if(a.action==='save'){
+ if(a.amount!=null&&(!Number.isFinite(a.amount)||a.amount<0||a.amount>1e9))return fail('Montant incorrect',400)
+ if('amount' in a)r.amount=a.amount==null?null:Math.round(a.amount*100)/100
+ for(const k of ['company','phone','source','service','next'])if(k in a)r[k]=clean(a[k])
+ log=clean(a.log,1200)
+ if(log)log=clean(a.channel,25)+' · '+log
  if(!['Nouveau','Contacté','Devis envoyé','Devis accepté','Contrat envoyé','Signé','Terminé','Perdu','Test'].includes(a.stage))return fail()
  r.stage=a.stage;r.notes=String(a.notes||'').slice(0,6000);r.due=Number.isFinite(a.due)&&a.due>0?a.due:null
  }else if(a.action==='approve'){
@@ -65,6 +80,8 @@ export default async function(req,context){
  await db.setJSON('sent/'+fingerprint,receipt)
  r.sent.push(receipt);r.stage=a.kind+' envoyé';r.due=now+72*3600000
  }else return fail()
+ r.revision=(r.revision||0)+1
+ r.history=[{at:now,text:[before!==r.stage?before+' → '+r.stage:'',log].filter(Boolean).join(' · ')||'Suivi mis à jour'},...(r.history||[])].slice(0,200)
  if(!(await db.setJSON(key,r,{onlyIfMatch:entry.etag})).modified)return fail('Fiche modifiée en parallèle. Actualise et vérifie avant tout nouvel envoi.',409)
  return reply({ok:true})
  }catch{return fail('Opération non confirmée. Vérifie le suivi avant de réessayer.',502)}
