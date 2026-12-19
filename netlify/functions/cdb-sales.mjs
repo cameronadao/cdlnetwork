@@ -1,3 +1,4 @@
+import {invoice,checkout,ready as billingReady} from './_shared/test-billing.mjs'
 import {createHash,createCipheriv,createDecipheriv,randomBytes} from 'node:crypto'
 import {device,alertLead} from './_shared/crm-push.mjs'
 import {forms,store,prospectStore,hash,random,get,normalize,owner,base,mail,notify,rows} from './_shared/pipeline.mjs'
@@ -198,7 +199,7 @@ export default async function(req,context){
  const x=body.results?.[0]
  return x?.ok?reply({ok:true}):fail(x?.error||body.error||'Opération refusée.',x?.status||status)
  }
- if(a.action==='list')return reply({zoReady:zoReady(),services:services(await zoCredentials(db)),apolloReady:!!process.env.APOLLO_API_KEY,rows:await rows(db),forms:forms.map(([slug,,name])=>({slug,name}))})
+ if(a.action==='list')return reply({billingReady:billingReady(process.env.CDB_STRIPE_TEST_KEY),zoReady:zoReady(),services:services(await zoCredentials(db)),apolloReady:!!process.env.APOLLO_API_KEY,rows:await rows(db),forms:forms.map(([slug,,name])=>({slug,name}))})
  if(a.action==='hook'&&Number.isInteger(a.i)&&forms[a.i]){
  const key='integration/'+a.i
  await db.setJSON(key,{token:random()},{onlyIfNew:true})
@@ -334,28 +335,28 @@ export default async function(req,context){
  log='PDF créé · '+ref
  if(!contract&&r.stage==='Devis envoyé'){r.stage='Contacté';delete r.cadence;r.due=null}
  }else if(a.action==='payment'){
- const q=r.docs?.find(x=>x.kind==='Devis')
- if(!q||!['Signé','Terminé'].includes(r.stage)||!['advance','balance'].includes(a.part)||a.ref!==q.ref||!q[a.part]||!process.env.STRIPE_SECRET_KEY?.match(/^(sk|rk)_live_/))return fail('Vérifie le contrat signé, le montant et la configuration Stripe.')
- const k=q.ref+'-'+a.part
- r.payments??={}
- const old=r.payments[k],url='https://api.stripe.com/v1/checkout/sessions',headers={Authorization:'Bearer '+process.env.STRIPE_SECRET_KEY}
- let s
- if(old){
- const result=await fetch(url+'/'+encodeURIComponent(old.id),{headers})
- if(!result.ok)return fail('Lecture Stripe indisponible.')
- s=await result.json()
+ return fail('Paiement réel désactivé dans le CRM.',403)
+ }else if(['testInvoice','testPdf','testCheckout'].includes(a.action)){
+ if(a.revision!==(r.revision||0))return fail('Actualise le dossier.',409)
+ let x
+ try{x=a.action==='testCheckout'?await checkout(r,a,now,process.env.CDB_STRIPE_TEST_KEY):invoice(r,a,now)}
+ catch(e){return fail(e.message,400)}
+ const index=x.ref+'-'+x.part,old=r.testBilling?.[index]
+ if(a.action==='testPdf'){
+ if(!old)return fail('Facture TEST absente.',404)
+ const q=r.docs.find(d=>d.kind==='Devis'&&d.ref===x.ref)
+ const source=await get(db,'doc/'+r.id+'/'+q.key)
+ if(!source?.doc||source.doc.ref!==q.ref)return fail('Devis source indisponible.',404)
+ return reply({pdf:pdfDoc({...source.doc,kind:'Facture TEST',ref:x.number,parent:x.ref,date:x.date,invoice:x})})
  }
- if((!s||s.status==='expired')&&a.create===true){
- if(a.part==='balance'&&q.advance&&r.payments[q.ref+'-advance']?.status!=='paid')return fail('Vérifie le règlement de l’acompte avant le solde.')
- const body=new URLSearchParams({mode:'payment',success_url:host+'/',cancel_url:host+'/',customer_email:r.email,'metadata[cdb_quote]':q.ref,'metadata[cdb_part]':a.part,'line_items[0][price_data][currency]':'eur','line_items[0][quantity]':'1','line_items[0][price_data][unit_amount]':String(q[a.part]),'line_items[0][price_data][product_data][name]':'CDB Projects · '+q.ref+' · '+(a.part==='advance'?'Acompte / Deposit':'Solde / Balance')})
- const result=await fetch(url,{method:'POST',headers:{...headers,'Idempotency-Key':hash(k+(old?.id||''))},body})
- if(!result.ok)return fail('Création Stripe non confirmée.')
- s=await result.json()
+ if(old===x)return reply({ok:true})
+ r.testBilling??={}
+ r.testBilling[index]=x
+ log='TEST · '+x.number+' · '+x.status
+ if(old?.status===x.status){
+ if(!(await db.setJSON(key,r,{onlyIfMatch:entry.etag})).modified)return fail('Actualise le dossier.',409)
+ return reply({ok:true})
  }
- if(!s||s.amount_total!==q[a.part]||s.currency!=='eur'||s.metadata?.cdb_quote!==q.ref||s.metadata?.cdb_part!==a.part)return fail('Vérification Stripe impossible.')
- const status=s.payment_status==='paid'?'paid':s.status
- r.payments[k]={id:s.id,status,url:status==='open'?s.url:null,cents:s.amount_total}
- log='Stripe · '+k+' · '+status
  }else if(a.action==='save'){
  if(r.cadence&&(a.stage!==r.stage||Math.floor(a.due/60000)!==Math.floor(r.due/60000))){if(a.stage!==r.stage&&Math.floor(a.due/60000)===Math.floor(r.due/60000))a.due=null;delete r.cadence}
  if(a.amount!=null&&(!Number.isFinite(a.amount)||a.amount<0||a.amount>1e9))return fail('Montant incorrect',400)
@@ -430,7 +431,7 @@ export function pdfDoc(d){
  ops+='q 76 0 0 52 36 769 cm /Mark Do Q\n'
  rect(131,22,1,48,gold)
  print(151,36,'CDB PROJECTS    /    '+d.lang,9,true,gold)
- print(151,65,d.kind==='Contrat'?t('Contrat de prestation','Service agreement'):t('Devis','Quote'),18,true,'1 1 1')
+ print(151,65,d.invoice?t('Facture TEST','TEST invoice'):d.kind==='Contrat'?t('Contrat de prestation','Service agreement'):t('Devis','Quote'),18,true,'1 1 1')
  print(383,38,d.ref,10,true,'1 1 1');print(383,62,d.date,10,false,'0.8 0.8 0.8')
  rect(0,90,595,2,gold)
  rect(38,787,519,1,gold);print(38,807,'CDB Projects    /    contact@cdbprojects.com    /    cdbprojects.com',9,false,muted);print(510,807,'P. '+(pages.length+1),9,true);y=118
@@ -447,7 +448,8 @@ export function pdfDoc(d){
  y+=10;para(t('CLIENT','CLIENT'),9,true,green);para(d.client,11,true,ink,65);para(d.email);para(d.address)
  if(d.parent)para(t('Devis accepté ','Accepted quote ')+d.parent,10,true)
  if(d.type)para(d.type==='recurring'?t('Contrat récurrent · mensualités prévues au devis','Recurring agreement · monthly fees as quoted'):t('Contrat ponctuel','One-off agreement'),10,false,muted)
- if(d.start)para(t('Date de début ','Start date ')+d.start,10,false,muted)
+ if(d.invoice){para(t('Simulation sans valeur comptable','Simulation only'),11,true);para(t('Échéance ','Due ')+d.invoice.due)}
+ else if(d.start)para(t('Date de début ','Start date ')+d.start,10,false,muted)
  else para(t('Valable jusqu’au ','Valid until ')+d.until,10,true)
  y+=12;room(62);rect(38,y-15,519,23,green)
  ;[t('Prestation','Service'),t('Qté','Qty'),t('Prix unitaire','Unit price'),t('Montant','Amount')].forEach((s,i)=>print([46,312,356,460][i],y,s,10,true,'1 1 1'));y+=28
@@ -462,14 +464,15 @@ export function pdfDoc(d){
  function total(s,v,b=false){if(b){rect(219,y-13,338,18,'0.96 0.96 0.96');rect(219,y-13,2,18,gold)}print(225,y,s,10,b);print(437,y,m(v),11,true,green);y+=19}
  if(d.rebate){total(t('Sous-total','Subtotal'),d.fixed);total(t('Remise sur le ponctuel','One-off discount')+' ('+d.discount+' %)',-d.rebate)}
  total(t('Total ponctuel','One-off total'),d.net,true)
- if(d.advance){total(t('Acompte','Deposit')+' ('+d.deposit+' %)',d.advance);total(t('Solde','Balance'),d.balance)}
+ if(d.invoice){room(65);total(d.invoice.part==='advance'?t('Acompte TEST','TEST deposit'):t('Solde TEST','TEST balance'),d.invoice.cents,true);para(t('Hors mensualités et commissions','Excludes monthly fees and commissions'))}
+ else if(d.advance){total(t('Acompte','Deposit')+' ('+d.deposit+' %)',d.advance);total(t('Solde','Balance'),d.balance)}
  if(d.monthly)total(t('En supplément par mois','Additional monthly fee'),d.monthly,true)
  para(t('TVA non applicable, art. 293 B du CGI.','VAT not applicable under Article 293 B of the French Tax Code.'),9,false,muted)
  if(d.lines.some(l=>l.rate[6]))para(t('Commission en supplément. RDV avec décideur et besoin confirmé, hors reports et absences. Pour les pourcentages, seul le premier contrat signé pendant la mission ou dans les 90 jours suivants est retenu, sur les encaissements HT des 12 premiers mois nets des remboursements, hors renouvellements.','Commission extra. Meetings require a decision maker and a confirmed need. No-shows and postponements excluded. Percentage applies only to the first contract signed during the assignment or within 90 days thereafter, on the first 12 months of receipts net of tax and refunds, excluding renewals.'),9)
  y+=16;room(46);para(t('Mission et calendrier','Scope and schedule'),12,true,green);para(d.scope)
  y+=10;room(46);para(t('Conditions','Terms'),12,true,green);para(d.terms)
  if(d.clauses){y+=8;para(d.clauses)}
- room(82);y+=18;print(38,y,t('Prestataire · date et signature','Provider · date and signature'),10,true);print(315,y,t('Client · date et signature','Client · date and signature'),10,true)
+ if(!d.invoice){room(82);y+=18;print(38,y,t('Prestataire · date et signature','Provider · date and signature'),10,true);print(315,y,t('Client · date et signature','Client · date and signature'),10,true)}
  pages.push(ops)
  let obj=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(5+2*i)+' 0 R').join(' ')+'] >>',...['Helvetica','Helvetica-Bold'].map(n=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+n+' /Encoding /WinAnsiEncoding >>')]
  pages.forEach((s,i)=>obj.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Mark '+(5+pages.length*2)+' 0 R >> /Font << /R 3 0 R /B 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>','<< /Length '+s.length+' >>\nstream\n'+s+'endstream'))
