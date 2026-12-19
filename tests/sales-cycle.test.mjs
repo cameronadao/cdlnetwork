@@ -29,6 +29,8 @@ test('Cycle : 13 étapes déduites des faits enregistrés',()=>{
  assert.equal(at({stage:'Terminé',docs:[K,Q],monthly:49}),'Client fidélisé')
  assert.equal(C.phase({stage:'Test'}).test,true)
  assert.ok(C.phase({stage:'Devis accepté',docs:[Q]}).next.includes('contrat'))
+ const p=C.phase({stage:'Contacté',docs:[Q],next:'Planifier un rendez-vous'})
+ assert.match(p.next,/envoyer/,'la recommandation suit le cycle');assert.equal(p.note,'Planifier un rendez-vous','la note manuelle reste visible')
 })
 
 test('Chronologie : événements commerciaux triés, sans doublon',()=>{
