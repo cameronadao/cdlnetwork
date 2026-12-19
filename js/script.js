@@ -964,3 +964,31 @@ if (!document.querySelector('script[data-cdb-santa-loader]')) {
     loader.dataset.cdbSantaLoader = '';
     document.head.appendChild(loader);
 }
+
+;(()=>{
+ function place(){
+ const path=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')
+ const fr=document.documentElement.lang.startsWith('fr')
+ const footer=[...document.querySelectorAll('.footer-column')].find(e=>e.querySelector('a[href*="privacy-policy"]'))
+ function add(root,slug,label){
+   if(!root || root.querySelector('[data-cdb-link="'+slug+'"]'))return
+   const a=document.createElement('a')
+   a.href='/'+slug;a.target='_blank';a.rel='noopener noreferrer';a.dataset.cdbLink=slug
+   a.textContent=label+' ↗';root.append(a)
+ }
+ add(footer,'partenariat',fr?'Partenariat':'Partnership')
+ add(footer,'support',fr?'Assistance':'Support')
+ if(!/^\/(prestations|pricing\/tarifs|web-design|landing-page|e-commerce|website-redesign|maintenance|ai-content|business-development|creation-site-vitrine|creation-site-ecommerce|site-internet-independant|refonte-site-internet|maintenance-site-internet|creation-landing-page|creation-site-internet-essonne|video-publicitaire-ia|photographie-produit-ia|visuels-publicitaires-ia|services-ia|mannequin-virtuel-ia|ugc-ia)$/.test(path))return
+ const main=document.querySelector('main')||document.querySelector('footer')?.parentElement
+ if(!main||document.getElementById('cdb-actions'))return
+ const row=document.createElement('nav');row.id='cdb-actions';row.ariaLabel=fr?'Votre projet':'Your project'
+ row.style.cssText='display:flex;gap:14px;justify-content:center;flex-wrap:wrap;background:#101010;padding:32px 5%'
+ add(row,fr?'devis':'quote',fr?'Demander un devis':'Request a quote')
+ if(/web-design|website-redesign|maintenance|creation-site|refonte/.test(path))add(row,'audit',fr?'Demander un audit':'Request an audit')
+ if(/maintenance/.test(path))add(row,'support',fr?'Demander une assistance':'Get support')
+ for(const a of row.children)a.style.cssText='color:white;border:1px solid #888;padding:14px 22px;font:600 15px var(--font-body,sans-serif);border-radius:4px'
+ if(main.tagName==='MAIN')main.append(row);else document.querySelector('footer').before(row)
+ }
+ window.addEventListener('load',place)
+ new MutationObserver(()=>{document.querySelectorAll('[data-cdb-link],#cdb-actions').forEach(e=>e.remove());place()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+})()

@@ -6,3 +6,6 @@
 [[edge_functions]]
   function = "product-seo"
   path = "/product.html"
+
+[functions."cdb-reminders"]
+  schedule = "7,37 * * * *"

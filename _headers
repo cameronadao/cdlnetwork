@@ -13,3 +13,8 @@
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
   Content-Security-Policy: default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' https://*.google-analytics.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+
+/workspace*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: DENY
