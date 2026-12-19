@@ -75,7 +75,7 @@ async function api(action,values={}){
  const r=await fetch('/.netlify/functions/cdb-sales',{method:'POST',headers:{'Content-Type':'application/json','X-CDB':'workspace'},body:JSON.stringify({action,...values})})
  if(r.status===401){document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('auth').hidden=false;$('board').hidden=true;$('exit').hidden=true}
  const body=await r.json()
- if(!r.ok)throw Error(body.error)
+ if(!r.ok){const e=Error(body.error);e.status=r.status;e.body=body;throw e}
  return body
 }
 function bind(el,fn){el.onclick=async()=>{el.disabled=true;say('');try{await fn()}catch(err){say(err.message)}finally{el.disabled=false}}}
@@ -126,7 +126,7 @@ function qualify(box,row,report=false){
  return {fields,reset(x){r=x||{};for(const k in fields)fields[k].value=r[k]||'';preview()},patch(){return Object.fromEntries(Object.entries(formValues(fields)).filter(([k,v])=>v!==(r[k]||'')))}}
 }
 
-const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier']
+const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection']
 let view=selected?3:0
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
 const total=rs=>money(rs.reduce((s,r)=>s+(r.amount||0),0))
@@ -240,6 +240,7 @@ function render(){
  arr.forEach(r=>card(g,r));return g
  }
  if(view===9)calendarPanel(p,rs)
+ if(view===10)prospectionPanel(p)
  if(view===7)reportsPanel(p)
  if(view===8)projectPanel(p,rs)
  if(view===0){
@@ -369,7 +370,7 @@ async function incoming(){
  if(!batch.length)return
  data.unshift(...batch)
  if(view===3)list()
- else if(![2,7].includes(view)&&!document.querySelector('dialog[open]'))render()
+ else if(![2,7,10].includes(view)&&!document.querySelector('dialog[open]'))render()
  say(batch.length===1?'Nouveau dossier reçu · '+batch[0].form:batch.length+' nouveaux dossiers reçus')
  }catch{}finally{checking=false}
 }
