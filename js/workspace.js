@@ -386,7 +386,7 @@ function meeting(root,r){
 
  for(const key of ['Cal','Zoho']){
  const section=add(box,'div','','firm')
- add(section,'strong',key==='Cal'?'Cal.com · rendez-vous':'Zoho Mail · échanges récents')
+ add(section,'strong',key==='Cal'?'Cal.com · rendez-vous à venir, passés et annulés':'Zoho Mail · échanges récents')
  if(!connections[key]||!ok){add(section,'p',!connections[key]?'Connexion à configurer':'Dossier réel avec e-mail requis');continue}
  const button=add(section,'button','Actualiser','alt'),output=add(section,'div')
  bind(button,async()=>{
