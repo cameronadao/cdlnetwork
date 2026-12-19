@@ -1,3 +1,4 @@
+import {updatePlan} from './_shared/day-plan.mjs'
 import {invoice,checkout,ready as billingReady} from './_shared/test-billing.mjs'
 import {createHash,createCipheriv,createDecipheriv,randomBytes} from 'node:crypto'
 import {device,alertLead} from './_shared/crm-push.mjs'
@@ -280,9 +281,13 @@ export default async function(req,context){
  r.revision=(r.revision||0)+1
  if(!(await db.setJSON(key,r,{onlyIfMatch:entry.etag})).modified)return fail('Conflit de modification. Actualise la fiche.',409)
  return reply({revision:r.revision,priority:r.priority,initialPriority:r.initialPriority})
+ }else if(a.action==='dayPlan'){
+ log=updatePlan(r,a,now)
+ if(!log)return fail('Actualise le dossier et vérifie son étape.',409)
  }else if(a.action==='project'){
  if(!Array.isArray(a.tasks)||a.tasks.length>100||a.tasks.some(t=>!clean(t.title)))return fail('Nomme chaque livrable (100 maximum).',400)
  r.tasks=a.tasks.map(t=>({title:clean(t.title),date:clean(t.date,10),state:clean(t.state,30)}))
+ if(r.project!=='Livré'&&a.project==='Livré')r.dayPlan={delivery:now}
  r.project=clean(a.project,60);r.plan=clean(a.plan,40);r.renewal=clean(a.renewal,10)
  log='Projet · '+r.project
  }else if(a.action==='report'){
@@ -368,6 +373,8 @@ export default async function(req,context){
  log=clean(a.log,1200)
  if(log)log=clean(a.channel,25)+' · '+log
  if(!['Nouveau','Contacté','Devis envoyé','Devis accepté','Contrat envoyé','Signé','Terminé','Perdu','Test'].includes(a.stage))return fail()
+ if(a.stage!==r.stage&&a.stage==='Contacté')r.dayPlan={start:now}
+ if(a.stage!==r.stage&&a.stage==='Terminé'&&r.project!=='Livré')r.dayPlan={delivery:now}
  r.stage=a.stage;r.notes=String(a.notes||'').slice(0,6000);r.due=Number.isFinite(a.due)&&a.due>0?a.due:null
  }else if(a.action==='approve'){
  if(!['Devis','Contrat'].includes(a.kind)||a.confirm!==true||a.to!==r.email||!/^\S+@[^\s,;]+\.[^\s,;]+$/.test(r.email)||/[,;<>]/.test(r.email)||!a.pdf?.startsWith('JVBERi0')||a.pdf.length>4200000||!a.text?.trim()||a.text.length>6000)return fail('Document ou destinataire invalide')
