@@ -130,6 +130,7 @@ function dock(){
  $('dismiss').onclick=()=>$('more').close()
 }
 function render(){
+ $('mobileAlerts').hidden=view!==0
  dock()
  let p=$('panel');p.replaceChildren();$('tabs').replaceChildren()
  tabs.forEach((s,i)=>add($('tabs'),'button',s,i===view?'current':'').onclick=()=>go(i))
@@ -602,5 +603,49 @@ function documents(root,r){
  }
  }
 }
+
+let pushReg,deviceSub
+function pushState(text,active=false,canStart=false){
+ $('alertState').textContent=text
+ $('enableAlerts').hidden=!canStart
+ $('testAlerts').hidden=!active
+ $('disableAlerts').hidden=!active&&!deviceSub
+}
+async function inspectAlerts(){
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ if(ios&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)return pushState('Sur iPhone, ajoute ce CRM à l’écran d’accueil depuis Safari, puis ouvre son icône CDB CRM.')
+ if(!('serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window))return pushState('Notifications indisponibles ici. Sur iPhone, utilise l’app installée avec iOS 16.4 ou plus récent.')
+ if(Notification.permission==='denied')return pushState('Autorise les notifications dans les réglages de cet appareil, puis rouvre le CRM.')
+ pushState('Vérification de cet appareil…')
+ try{
+ pushReg=await navigator.serviceWorker.register('/crm-notifications.js',{scope:'/workspace'})
+ await navigator.serviceWorker.ready
+ deviceSub=await pushReg.pushManager.getSubscription()
+ const active=deviceSub&&(await api('pushStatus',{subscription:deviceSub.toJSON()})).active
+ pushState(active?'Actives sur cet appareil':'Inactives sur cet appareil',!!active,!active)
+ }catch(e){pushState('Vérification impossible. Ferme et rouvre ce panneau pour réessayer.')}
+}
+$('mobileAlerts').ontoggle=()=>{if($('mobileAlerts').open)inspectAlerts()}
+bind($('enableAlerts'),async()=>{
+ const permission=await Notification.requestPermission()
+ if(permission!=='granted')return pushState('Autorisation non accordée. Vérifie les réglages de notifications.',false,permission==='default')
+ const {publicKey}=await api('pushKey')
+ const raw=publicKey.replace(/-/g,'+').replace(/_/g,'/')
+ const key=Uint8Array.from(atob(raw.padEnd(Math.ceil(raw.length/4)*4,'=')),x=>x.charCodeAt(0))
+ deviceSub=await pushReg.pushManager.getSubscription()||await pushReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
+ await api('pushOn',{subscription:deviceSub.toJSON()})
+ pushState('Actives sur cet appareil. Tu peux envoyer un test.',true)
+})
+bind($('testAlerts'),async()=>{
+ const {sent}=await api('pushTest',{subscription:deviceSub.toJSON()})
+ if(!sent)await inspectAlerts()
+ $('alertState').textContent=sent?'Test transmis. Vérifie les notifications de cet appareil.':'Test non transmis. Vérifie les autorisations et réessaie.'
+})
+bind($('disableAlerts'),async()=>{
+ await api('pushOff',{subscription:deviceSub.toJSON()})
+ await deviceSub.unsubscribe()
+ deviceSub=null
+ pushState('Désactivées sur cet appareil',false,true)
+})
 
 load().catch(e=>{if(e.message!=='Connexion requise')say(e.message)})

@@ -1,3 +1,4 @@
+import {device,alertLead} from './_shared/crm-push.mjs'
 import {forms,store,hash,random,get,normalize,owner,mail,notify,rows} from './_shared/pipeline.mjs'
 const reply=(x,status=200,cookie,lifetime=28800)=>Response.json(x,{status,headers:{'Cache-Control':'private, no-store',...(cookie!==undefined?{'Set-Cookie':'__Host-cdbsales='+cookie+'; Max-Age='+(cookie?lifetime:0)+'; Secure; HttpOnly; SameSite=Strict; Path=/'}:{})}})
 const fail=(error='Accès refusé',status=403)=>reply({error},status)
@@ -16,7 +17,10 @@ export default async function(req,context){
  if(!row)return fail('Réponse incomplète',400)
  const k='lead/'+row.id
  const saved=await db.setJSON(k,row,{onlyIfNew:true})
- if(saved.modified&&row.form.startsWith('Devis'))await notify(db,row).catch(()=>console.warn('Alerte différée'))
+ if(saved.modified)await Promise.all([
+ alertLead(db,row).catch(()=>console.warn('Alerte mobile indisponible')),
+ row.form.startsWith('Devis')?notify(db,row).catch(()=>console.warn('Alerte différée')):null
+ ])
  return reply({ok:true})
  }
  if(req.headers.get('origin')!==host||req.headers.get('x-cdb')!=='workspace')return fail()
@@ -39,6 +43,10 @@ export default async function(req,context){
  }
  const session='session/'+hash((req.headers.get('cookie')||'').match(/(?:^|; *)__Host-cdbsales=([a-f0-9]{64})/)?.[1]||'')
  if(!((await get(db,session))?.until>now))return fail('Connexion requise',401)
+ if(['pushKey','pushOn','pushOff','pushStatus','pushTest'].includes(a.action)){
+ const result=await device(db,a)
+ return result?reply(result):fail('Abonnement indisponible sur cet appareil.',400)
+ }
  if(a.action==='sessionCheck')return reply({ok:true})
  if(a.action==='logout'){await db.delete(session);return reply({ok:true},200,'')}
  if(a.action==='incoming'){
