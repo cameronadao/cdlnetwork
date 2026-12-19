@@ -85,7 +85,8 @@ bind($('verify'),async()=>{await api('verify',{code:$('code').value,remember:$('
 $('code').onkeydown=e=>{if(e.key==='Enter')$('verify').click()}
 bind($('exit'),async()=>{autoBrief=false;await api('logout');for(let k of Object.keys(sessionStorage))if(k.startsWith('cdb-edit:'))sessionStorage.removeItem(k);location.replace('/workspace')})
 bind($('sync'),()=>load())
-const active=r=>!['Terminé','Perdu','Test'].includes(r.stage),late=r=>active(r)&&r.due&&r.due<=Date.now()
+// Actif = hors clôture, hors archive et hors corbeille (pipeline, relances, prévisions, calendrier).
+const active=r=>CDBData.inPipeline(r),late=r=>active(r)&&r.due&&r.due<=Date.now()
 const criteria={
  qualification:['Qualification',['À préciser','À qualifier','Chaud','Prioritaire','À suivre','Non intéressé']],
  budgetFit:['Budget',['Compatible','À confirmer','Insuffisant']],
@@ -126,7 +127,7 @@ function qualify(box,row,report=false){
  return {fields,reset(x){r=x||{};for(const k in fields)fields[k].value=r[k]||'';preview()},patch(){return Object.fromEntries(Object.entries(formValues(fields)).filter(([k,v])=>v!==(r[k]||'')))}}
 }
 
-const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures']
+const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures','Corbeille']
 let view=selected?3:0
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
 const total=rs=>money(rs.reduce((s,r)=>s+(r.amount||0),0))
@@ -140,13 +141,14 @@ const order=(a,b)=>(a.due||Infinity)-(b.due||Infinity)||b.created-a.created
 function go(i){if(i===3&&matchMedia('(max-width:750px)').matches){$('records').classList.remove('focused');if(selected){selected='';history.replaceState(null,'',location.pathname)}}view=i;render();window.scrollTo(0,0)}
 function show(r){
  $('qualFilter').value=''
- $('filter').value=r.stage==='Test'?'Tests':'Toutes';$('search').value='';go(3);selected=r.id;history.replaceState(null,'','#'+r.id);list();detail(r)
+ $('filter').value=r.stage==='Test'?'Tests':'Toutes';$('scope').value=r.archived?'Archivés':'Actifs';$('search').value='';go(3);selected=r.id;history.replaceState(null,'','#'+r.id);list();detail(r)
 }
 function card(p,r,info){
  let b=add(p,'button',r.name||r.email||r.form,'card')
  add(b,'small',[company(r),service(r)||r.form,r.amount==null?'':money(r.amount)].filter(Boolean).join(' · '))
  add(b,'small',info||[r.stage,rank(r)].join(' · '))
  if(r.due&&active(r))add(b,'small',(r.next||'Relancer')+' · '+date(r.due),late(r)?'late':'')
+ if(r.archived)add(b,'small','Archivé')
  b.onclick=()=>show(r)
 }
 const mobileTabs=[
@@ -244,6 +246,7 @@ function render(){
  if(view===11)signaturesPanel(p)
  if(view===7)reportsPanel(p)
  if(view===8)projectPanel(p,rs)
+ if(view===12)trashPanel(p)
  if(view===0){
  outlook(p,rs,deals)
  let tiles=add(p,'div','','tiles')
@@ -279,7 +282,7 @@ function render(){
  let g=add(p,'div','','pair');group(g,'À traiter',due.filter(late));group(g,'À venir',due.filter(r=>!late(r)));group(p,'Sans échéance',deals.filter(r=>!r.due))
  }else if(view===5){
  let g=add(p,'div','','pair');group(g,'Devis à préparer',deals.filter(r=>stages.indexOf(r.stage)<2));group(g,'Contrats à préparer',deals.filter(r=>r.stage==='Devis accepté'))
- group(p,'Versions enregistrées',rs.filter(r=>r.docs?.length));if(data.some(r=>r.quoteBin?.length))group(p,'Corbeille des devis',data.filter(r=>r.quoteBin?.length))
+ group(p,'Versions enregistrées',rs.filter(r=>r.docs?.length));if(data.some(r=>r.quoteBin?.length))group(p,'Corbeille des documents',data.filter(r=>r.quoteBin?.length))
  let sent=add(p,'section','');add(sent,'h2','Historique des envois')
  let entries=rs.flatMap(r=>r.sent.map(x=>({r,x}))).sort((a,b)=>b.x.at-a.x.at)
  if(!entries.length)add(sent,'small','Aucun document envoyé.')
@@ -379,7 +382,7 @@ setInterval(incoming,60000)
 document.addEventListener('visibilitychange',incoming)
 let apolloReady=false
 async function load(){
- let result=await api('list');zoConfigured=result.zoReady;connections=result.services||{};apolloReady=!!result.apolloReady;data=result.rows;for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
+ let result=await api('list');zoConfigured=result.zoReady;connections=result.services||{};apolloReady=!!result.apolloReady;data=result.rows.filter(r=>!r.deleted);for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
  $('auth').hidden=true;$('board').hidden=false;$('exit').hidden=false
  $('summary').textContent=data.filter(active).length+' en cours · '+data.filter(late).length+' à relancer · '+data.length+' au total'
  $('links').replaceChildren()
@@ -389,15 +392,34 @@ async function load(){
  })
  render();let row=data.find(r=>r.id===selected);if(row)detail(row)
 }
+const leadSel=new Set()
 function list(){
- const q=$('search').value.toLowerCase(),f=$('filter').value
- const rows=data.filter(r=>(!$('qualFilter').value||$('qualFilter').value===r.priority)&&(f==='Toutes'||(f==='Tests'?r.stage==='Test':f==='À relancer'?late(r):active(r)))&&[r.name,r.email,company(r),service(r),phone(r),r.source,r.notes,r.form,r.priority,r.stage,...r.answers.flat()].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.due||Infinity)-(b.due||Infinity)||b.created-a.created)
- $('items').replaceChildren()
+ const q=$('search').value.toLowerCase(),f=$('filter').value,scope=$('scope').value
+ const rows=data.filter(r=>CDBData.inScope(r,scope)&&(!$('qualFilter').value||$('qualFilter').value===r.priority)&&(f==='Toutes'||(f==='Tests'?r.stage==='Test':f==='À relancer'?late(r):!['Terminé','Perdu','Test'].includes(r.stage)))&&[r.name,r.email,company(r),service(r),phone(r),r.source,r.notes,r.form,r.priority,r.stage,...r.answers.flat()].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.due||Infinity)-(b.due||Infinity)||b.created-a.created)
+ for(const id of [...leadSel])if(!data.some(r=>r.id===id))leadSel.delete(id)
+ $('items').replaceChildren();leadBulk(rows)
  if(!rows.length)add($('items'),'p','Aucune demande dans cette vue.')
- for(const r of rows){let b=add($('items'),'button',r.name||r.email||r.form,selected===r.id?'current':'');add(b,'small',r.form+' · '+rank(r));add(b,'small',r.stage+' · '+date(r.due),late(r)?'late':'');b.onclick=()=>{selected=r.id;history.replaceState(null,'','#'+r.id);list();detail(r)}}
+ for(const r of rows){
+ const line=add($('items'),'div','','dmPick'),c=add(line,'input','');c.type='checkbox';c.checked=leadSel.has(r.id);c.setAttribute('aria-label','Sélectionner '+(r.name||r.email||r.form))
+ c.onchange=()=>{c.checked?leadSel.add(r.id):leadSel.delete(r.id);leadBulk(rows)}
+ let b=add(line,'button',r.name||r.email||r.form,selected===r.id?'current':'');add(b,'small',r.form+' · '+rank(r));add(b,'small',r.stage+' · '+date(r.due)+(r.archived?' · Archivé':''),late(r)?'late':'');b.onclick=()=>{selected=r.id;history.replaceState(null,'','#'+r.id);list();detail(r)}}
+}
+// Sélection explicite : uniquement la liste affichée, jamais d'autres filtres ou pages.
+function leadBulk(rows){
+ const bar=$('bulk');bar.replaceChildren()
+ const chosen=data.filter(r=>leadSel.has(r.id))
+ const all=add(bar,'label','','prCheck'),c=add(all,'input','');c.type='checkbox';c.checked=rows.length>0&&rows.every(r=>leadSel.has(r.id));all.append(' Liste affichée ('+rows.length+')')
+ c.onchange=()=>{for(const r of rows)c.checked?leadSel.add(r.id):leadSel.delete(r.id);list()}
+ add(bar,'small',chosen.length+' sélectionné(s)')
+ if(!chosen.length)return
+ const run=(label,op,cls='alt')=>bind(add(bar,'button',label,cls),async()=>{if(await dmAct(op,chosen.map(dmLead),()=>load())){leadSel.clear();list()}})
+ if(chosen.some(r=>!r.archived))run('Archiver','archive')
+ if(chosen.some(r=>r.archived))run('Désarchiver','unarchive')
+ run('Supprimer','trash','trash')
+ add(bar,'button','Désélectionner','alt').onclick=()=>{leadSel.clear();list()}
 }
 $('qualFilter').onchange=list;criteria.qualification[1].forEach(v=>opt($('qualFilter'),v,v))
-$('filter').onchange=list;$('search').oninput=list
+$('filter').onchange=list;$('search').oninput=list;$('scope').onchange=list
 let zoConfigured=false,connections={},autoBrief=false
 const briefed=new Set()
 function outlook(p,rs,deals){
@@ -510,7 +532,10 @@ function detail(r){
  $('records').classList.add('focused')
  add(root,'button','← Tous les dossiers','alt backList').onclick=()=>{selected='';history.replaceState(null,'',location.pathname);go(3)}
  if(view===3&&matchMedia('(max-width:750px)').matches)window.scrollTo(0,0)
- add(root,'span',rank(r),'badge');add(root,'h2',r.name||r.form);add(root,'p',r.email);add(root,'small',r.form+' · '+date(r.created))
+ const top=add(root,'div','','spread');add(top,'span',rank(r),'badge')
+ dmLeadMenu(top,r,{onEdit:()=>$('dmEditAnchor')?.scrollIntoView({behavior:'smooth',block:'start'})})
+ if(r.archived)add(root,'p','Dossier archivé le '+date(r.archived.at)+' · consultable, exclu des vues actives, des prévisions et des relances automatiques.','dmWarn')
+ add(root,'h2',r.name||r.form);add(root,'p',r.email);add(root,'small',r.form+' · '+date(r.created))
  enrichPanel(root,r)
  signatureSection(root,r)
  meeting(root,r)
@@ -520,6 +545,7 @@ function detail(r){
  let d=add(root,'details','');add(d,'summary','Réponses complètes');for(const [k,v] of r.answers){add(d,'b',k);add(d,'pre',v)}
  const field=(tag,label)=>{let l=add(root,'label',label),input=add(root,tag,'');input.setAttribute('aria-label',label);return input}
  const extra={}
+ add(root,'span','').id='dmEditAnchor'
  for(let [key,label,value] of [['company','Entreprise',company(r)],['phone','Téléphone',phone(r)],['source','Origine du contact',r.source??(r.form==='Saisie manuelle'?r.form:'Fillout')],['service','Prestation',service(r)],['next','Prochaine action',r.next]]){
  if(presets[key]){extra[key]=menu(root,label,key,value);continue}
  let e=extra[key]=field('input',label);e.value=value||'';e.maxLength=180
@@ -630,7 +656,11 @@ function projectEdit(root,r){
  let title=menu(row,'Livrable','task',x.title||''),date=ctrl(row,'Date cible','input',x.date||'');date.type='date';quickDates(row,date)
  let state=ctrl(row,'Statut du livrable','select')
  for(let s of ['Prévu','En cours','À valider','Validé','Livré','Annulé'])opt(state,s,s)
- state.value=x.state||'Prévu';tasks.push({title,state,date})
+ state.value=x.state||'Prévu'
+ const entry={title,state,date};tasks.push(entry)
+ const tb=add(row,'div','','flex')
+ add(tb,'button','Dupliquer','alt').onclick=()=>task({title:title.value,date:'',state:'Prévu'})
+ add(tb,'button','Retirer','trash').onclick=()=>{if(!confirm('Retirer ce livrable ? Le retrait est appliqué à l’enregistrement du projet.'))return;row.remove();tasks.splice(tasks.indexOf(entry),1)}
  }
  for(let x of r.tasks||[])task(x)
  add(d,'button','Ajouter un livrable','alt').onclick=()=>task()
@@ -641,7 +671,7 @@ function projectEdit(root,r){
 }
 function reportCard(p,r,x,link){
  const box=add(p,'div','','memo')
- add(box,'small',date(x.when)+' · '+x.channel+' · '+(r.name||r.email||r.form))
+ const top=add(box,'div','','spread');add(top,'small',date(x.when)+' · '+x.channel+' · '+(r.name||r.email||r.form)+(x.edited?' · modifié le '+date(x.edited):''));dmReportMenu(top,r,x)
  add(box,'h3',x.subject);if(x.people)add(box,'small',x.people)
  add(box,'pre',x.body)
  if(x.priority)add(box,'small',[x.priority,...Object.entries(x.assessment||{}).filter(([k,v])=>k!=='qualification'&&v).map(([k,v])=>criteria[k][0]+' · '+v)].join(' / '))
@@ -764,7 +794,7 @@ function documents(root,r){
  const docs=r.docs||[],q=docs.find(d=>d.kind==='Devis')
  const locked=['Devis accepté','Contrat envoyé','Signé','Terminé'].includes(r.stage)||docs.some(v=>v.kind==='Contrat')||Object.keys(r.payments||{}).length
  function moveButton(p,d,restore){
- const action=restore?'Restaurer':'Supprimer le devis'
+ const action=restore?'Restaurer':d.kind==='Contrat'?'Supprimer le contrat':'Supprimer le devis'
  bind(add(p,'button',action,restore?'alt':'trash'),async()=>{
  if(!restore&&!confirm('Déplacer '+d.ref+' dans la corbeille ? Le dossier et ses comptes rendus seront conservés.'))return
  await api(restore?'restoreQuote':'trashQuote',{id:r.id,revision:r.revision||0,ref:d.ref})
@@ -772,8 +802,8 @@ function documents(root,r){
  })
  }
  if(r.quoteBin?.length){
- let bin=add(root,'details','');add(bin,'summary','Corbeille des devis · '+r.quoteBin.length)
- for(const d of r.quoteBin){let line=add(bin,'div','','memo');add(line,'b',d.ref+' · '+money(d.net/100));if(!locked)moveButton(line,d,true);else add(line,'small','Restauration verrouillée sur ce dossier engagé.')}
+ let bin=add(root,'details','');add(bin,'summary','Corbeille des documents · '+r.quoteBin.length)
+ for(const d of r.quoteBin){let line=add(bin,'div','','memo');add(line,'b',d.ref+' · '+money(d.net/100));if(d.kind==='Contrat'?r.stage==='Devis accepté'&&!Object.keys(r.payments||{}).length:!locked)moveButton(line,d,true);else add(line,'small','Restauration verrouillée sur ce dossier engagé.')}
  }
  const getDoc=d=>api('version',{id:r.id,ref:d.ref})
  if(!['Devis accepté','Contrat envoyé','Signé','Terminé'].includes(r.stage)){
@@ -818,6 +848,9 @@ function documents(root,r){
  })
  bind(add(bar,'button','Télécharger','alt'),async()=>{let {pdf}=await getDoc(d),link=document.createElement('a');link.download=d.ref+'.pdf';link.href='data:application/pdf;base64,'+pdf;link.click()})
  if(!locked&&d.kind==='Devis'&&!r.sent.some(v=>v.ref===d.ref)&&!(d===docs[0]&&r.stage==='Devis envoyé'))moveButton(bar,d,false)
+ if(d.kind==='Contrat'&&r.stage==='Devis accepté'&&!r.sent.some(v=>v.ref===d.ref)&&!Object.keys(r.payments||{}).length)moveButton(bar,d,false)
+ // Duplication : nouveau brouillon prérempli, nouvelle référence attribuée à la génération.
+ if(d.kind==='Devis'&&!['Devis accepté','Contrat envoyé','Signé','Terminé'].includes(r.stage))bind(add(bar,'button','Dupliquer en brouillon','alt'),async()=>buildEditor(r,(await getDoc(d)).doc))
  if(d===docs[0]&&r.stage!=='Test'&&r.email&&(d.kind!=='Contrat'||r.stage==='Devis accepté')){
  let msg=ctrl(block,'Message au client','textarea',d.lang==='EN'?'Hello,\n\nPlease find attached our '+(d.kind==='Devis'?'quote':'agreement')+' '+d.ref+'.\n\nCDB Projects':'Bonjour,\n\nVous trouverez en pièce jointe notre '+d.kind.toLowerCase()+' '+d.ref+'.\n\nCDB Projects')
  bind(add(block,'button','Vérifier avant envoi'),async()=>{

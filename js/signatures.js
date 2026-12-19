@@ -68,7 +68,8 @@ function signRender(box){
  bind(add(add(bar,'div','','flex'),'button','Actualiser','alt'),signRefresh)
  const nav=add(box,'div','','prTabs');nav.setAttribute('role','tablist')
  signTabs.forEach((t,i)=>{const b=add(nav,'button',t,i===signState.tab?'':'alt');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(i===signState.tab));b.onclick=()=>{signState.tab=i;signRender(box)}})
- const body=add(box,'div'),items=v.items.filter(x=>x.phase!=='discarded')
+ dmScope(bar,signState.scope||'Actifs',x=>{signState.scope=x;signRender(box)},'Demandes affichées')
+ const body=add(box,'div'),items=v.items.filter(x=>x.phase!=='discarded'&&CDBData.inScope(x,signState.scope||'Actifs'))
  const cat=CDBSign.category
  if(signState.tab===0)signOverview(body,v)
  else if(signState.tab===1){signPrepare(body,signState.lead,signState.ref);signState.lead=signState.ref=null;signList(body,items.filter(x=>['Préparé','Brouillon','À réconcilier'].includes(cat(x))),'Aucune demande en préparation.');signLegacy(body,v.legacy)}
@@ -165,7 +166,9 @@ function signList(p,items,empty){
 }
 function signCard(p,x,after=signRefresh){
  const c=add(p,'section','','memo'),s=x.remote?.status,cat=CDBSign.category(x)
- const head=add(c,'div','','spread');add(head,'b',x.title);add(head,'span',(x.mode==='test'?'TEST · ':'RÉEL · ')+cat,'badge')
+ const head=add(c,'div','','spread');add(head,'b',x.title);add(head,'span',(x.mode==='test'?'TEST · ':'RÉEL · ')+cat+(x.archived?' · Archivée':''),'badge')
+ // Archivage et suppression locaux : aucun appel SignWell, quota et preuves inchangés.
+ dmMenu(head,CDBData.envelopeActions(x).map(a=>[CDBData.LABELS[a],()=>dmAct(a,[{type:'envelope',id:x.id,revision:x.revision||0}],after),a==='trash'?'trash':'alt']))
  const lead=(typeof data!=='undefined'?data:[]).find(r=>r.id===x.lead)
  add(c,'small',[lead?'Dossier '+(lead.name||lead.email):'Dossier lié',x.client?.company].filter(Boolean).join(' · '))
  add(c,'small','Signataires : '+x.signers.map(s=>s.name+' <'+s.email+'>').join(x.order?' → ':', '))

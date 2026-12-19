@@ -197,7 +197,8 @@ export async function handleSignatures(a,deps){
   if(a.action==='sigOverview'){
    const q=await quotaState(db,now,envVars)
    const {blobs}=await db.list({prefix:'sw/env/'})
-   let items=(await Promise.all(blobs.map(b=>get(db,b.key)))).filter(Boolean)
+   // Demandes placées dans la corbeille du CRM : visibles uniquement dans la Corbeille.
+   let items=(await Promise.all(blobs.map(b=>get(db,b.key)))).filter(x=>x&&!x.deleted)
    if(a.lead!=null){if(!leadOk(a.lead))return fail('Dossier invalide.');items=items.filter(x=>x.lead===a.lead)}
    const notes=(await db.list({prefix:'sw/notice/'})).blobs.map(b=>b.key).sort().reverse().slice(0,LIMITS.notices)
    const conn=await get(db,'sw/conn')
@@ -257,6 +258,7 @@ export async function handleSignatures(a,deps){
    if(prior)return ok({item:summary(prior),reused:true})
    const lead=await get(db,'lead/'+a.lead)
    if(!lead)return fail('Dossier introuvable.',404)
+   if(lead.deleted||lead.archived)return fail('Dossier archivé ou dans la corbeille. Restaure-le avant de préparer une signature.',409)
    const mode=a.mode==='live'?'live':'test'
    if(mode==='live'&&lead.stage==='Test')return fail('Un dossier de test reste en mode test.')
    const refs=Array.isArray(a.docs)?a.docs:[],extras=Array.isArray(a.extras)?a.extras:[]
@@ -291,6 +293,8 @@ export async function handleSignatures(a,deps){
   }
   if(!actions.has(a.action))return fail('Action inconnue.')
   const x0=await loadEnv(db,a.id)
+  if(x0.deleted&&a.action!=='sigDownload')return fail('Demande dans la corbeille du CRM. Restaure-la avant toute action.',409)
+  if(a.action==='sigCreate'){const l=await get(db,'lead/'+x0.lead);if(l?.deleted||l?.archived)return fail('Dossier archivé ou dans la corbeille : création SignWell bloquée.',409)}
   if(a.action==='sigCreate'){
    if(a.confirm!==true)return fail('Confirmation requise.')
    if(!configured)return fail('SIGNWELL_API_KEY absente.',503)

@@ -42,6 +42,8 @@ export function normLinkedin(v){
 }
 export const normText=v=>str(v,300).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
  .replace(/\b(sas|sasu|sarl|eurl|sa|sci|scop|inc|ltd|llc|gmbh|corp|co|the|groupe|group)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim()
+// Marqueur de suppression définitive : empreinte de l'identifiant Apollo (aucune donnée personnelle conservée).
+export const tombHash=id=>createHash('sha256').update('cdb-tomb:'+id).digest('hex')
 const linkedinUrl=v=>{const n=normLinkedin(v);return n?'https://www.'+n:''}
 function webUrl(v){
  let s=str(v,300)
@@ -127,13 +129,15 @@ function applyIncoming(kind,rec,item){
  return changed
 }
 // Fusionne un lot dans la liste (modifiée en place). Retourne les compteurs de l'opération.
-export function mergeBatch(kind,list,raws,{source,now,strict=false,firstLine=1}){
+export function mergeBatch(kind,list,raws,{source,now,strict=false,firstLine=1,tomb=null}){
  const ix=buildIndex(kind,list),seen=new Set()
  const c={fetched:raws.length,created:0,updated:0,unchanged:0,duplicates:0,errors:0,messages:[]}
  raws.forEach((raw,i)=>{
   const line=Number.isInteger(raw?.line)?raw.line:firstLine+i
   const item=cleanItem(kind,raw||{}),why=invalid(kind,raw,item,strict)
   if(why){c.errors++;if(c.messages.length<20)c.messages.push((source==='Apollo'?'Élément ':'Ligne ')+line+' : '+why);return}
+  // Fiche supprimée définitivement dans le CRM : la synchronisation Apollo ne la recrée pas (réimport CSV explicite possible).
+  if(source==='Apollo'&&tomb?.size&&[item.apolloId].some(id=>id&&tomb.has(tombHash(id)))){c.ignored=(c.ignored||0)+1;return}
   const strong=strongMatches(kind,ix,item)
   let target=strong[0]
   // Deux identifiants Apollo différents pour une même clé secondaire : validation manuelle.
@@ -165,13 +169,13 @@ export function mergeBatch(kind,list,raws,{source,now,strict=false,firstLine=1})
 
 // ---------- Stockage ----------
 const listKey=kind=>'list/'+kind
-async function read(pdb,kind){
+export async function read(pdb,kind){
  const e=await pdb.getWithMetadata(listKey(kind),{type:'json'})
  return {list:Array.isArray(e?.data?.items)?e.data.items:[],etag:e?.etag}
 }
 export class Conflict extends Error{}
 // Lecture-modification-écriture protégée par etag, rejouée si une autre écriture est passée entre-temps.
-async function mutate(pdb,kind,fn){
+export async function mutate(pdb,kind,fn){
  for(let i=0;i<5;i++){
   const {list,etag}=await read(pdb,kind)
   const out=fn(list)
@@ -195,7 +199,7 @@ async function saveRun(pdb,run){
  throw new Conflict()
 }
 async function findRun(pdb,id){return typeof id==='string'&&localKey.test(id)?(await runs(pdb)).list.find(x=>x.id===id):null}
-const totals=(run,c)=>{for(const k of ['fetched','created','updated','unchanged','duplicates','errors'])run[k]=(run[k]||0)+(c[k]||0);run.messages=[...(run.messages||[]),...(c.messages||[])].slice(0,20)}
+const totals=(run,c)=>{for(const k of ['fetched','created','updated','unchanged','duplicates','errors','ignored'])run[k]=(run[k]||0)+(c[k]||0);run.messages=[...(run.messages||[]),...(c.messages||[])].slice(0,20)}
 const label={contacts:'contacts',accounts:'entreprises'}
 
 // ---------- Actions ----------
@@ -228,7 +232,8 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    await saveRun(pdb,run)
    return no(run.messages.at(-1),status===429?429:502,{runId:run.id,retryAfter:e?.retryAfter||null,run})
   }
-  const c=result.items.length?await mutate(pdb,kind,list=>mergeBatch(kind,list,result.items,{source:'Apollo',now})):{fetched:0}
+  const tomb=result.items.length?new Set((await pdb.get('meta/tomb-'+kind,{type:'json'}))?.ids||[]):null
+  const c=result.items.length?await mutate(pdb,kind,list=>mergeBatch(kind,list,result.items,{source:'Apollo',now,tomb})):{fetched:0}
   totals(run,c)
   run.page=a.page;run.updatedAt=now;run.totalEntries=result.totalEntries
   const more=result.items.length>0&&a.page<result.totalPages
@@ -268,7 +273,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    const byId=new Map(list.map(r=>[r.id,r])),res={updated:0,conflicts:0,revisions:{}}
    for(const {id,revision} of a.items){
     const r=byId.get(id)
-    if(!r||revision!==(r.rev||0)){res.conflicts++;continue}
+    if(!r||r.deleted||revision!==(r.rev||0)){res.conflicts++;continue}
     if(a.status!=null&&r.status!=='Converti')r.status=a.status
     if(a.notes!=null)r.notes=str(a.notes,LIMITS.notes)
     if(fields.length){
@@ -295,7 +300,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
   if(!KINDS.includes(kind)||!['merge','distinct'].includes(a.decision)||!localKey.test(a.id)||!localKey.test(a.target)||a.id===a.target)return no('Décision invalide.')
   const out=await mutate(pdb,kind,list=>{
    const src=list.find(r=>r.id===a.id),dst=list.find(r=>r.id===a.target)
-   if(!src||!dst||a.revision!==(src.rev||0))return {conflict:true,skipWrite:true}
+   if(!src||!dst||src.deleted||dst.deleted||a.revision!==(src.rev||0))return {conflict:true,skipWrite:true}
    if(a.decision==='distinct'){
     src.notDup=[...new Set([...(src.notDup||[]),dst.id])];dst.notDup=[...new Set([...(dst.notDup||[]),src.id])]
     src.review=(src.review||[]).filter(x=>x!==dst.id);dst.review=(dst.review||[]).filter(x=>x!==src.id)
@@ -328,16 +333,18 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
   const {list}=await read(pdb,'contacts')
   const p=list.find(r=>r.id===a.id)
   if(!p)return no('Prospect introuvable.',404)
+  if(p.deleted)return no('Prospect dans la corbeille. Restaure-le avant de le convertir.',409)
   if(a.revision!==(p.rev||0))return no('Fiche modifiée entre-temps. Actualise avant de convertir.',409)
   if(p.leadId)return no('Prospect déjà converti.',409,{leadId:p.leadId})
   const name=str(fullName(p)),email=normEmail(p.email)
   if(!name||!email)return no('Le CRM exige un nom et une adresse e-mail valide. Complète la fiche avant de convertir.')
   let leadId
   if(a.mode==='link'){
-   if(!leadKey.test(a.leadId)||!(await sales.get('lead/'+a.leadId,{type:'json'})))return no('Dossier introuvable.',404)
+   const target=leadKey.test(a.leadId)?await sales.get('lead/'+a.leadId,{type:'json'}):null
+   if(!target||target.deleted)return no('Dossier introuvable ou dans la corbeille.',404)
    leadId=a.leadId
   }else{
-   const existing=(await leads()).filter(r=>r.stage!=='Test'&&normEmail(r.email)===email)
+   const existing=(await leads()).filter(r=>r.stage!=='Test'&&!r.deleted&&normEmail(r.email)===email)
    if(existing.length&&a.allowDuplicate!==true)return no('Un dossier existe déjà avec cette adresse e-mail.',409,{duplicate:true,leadId:existing[0].id,leadName:existing[0].name||existing[0].email})
    // Identifiant déterministe : un double clic ou une nouvelle tentative ne crée pas de second dossier.
    leadId=createHash('sha256').update('cdb-prospect:'+p.id).digest('hex')

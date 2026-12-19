@@ -4,6 +4,7 @@ import {forms,store,prospectStore,hash,random,get,normalize,owner,base,mail,noti
 import {apolloSearch} from './_shared/apollo.mjs'
 import {actions as prospectActions,handleProspecting} from './_shared/prospecting.mjs'
 import {actions as signActions,handleSignatures} from './_shared/signatures.mjs'
+import {actions as dataActions,handleData} from './_shared/data-management.mjs'
 const reply=(x,status=200,cookie,lifetime=28800)=>Response.json(x,{status,headers:{'Cache-Control':'private, no-store',...(cookie!==undefined?{'Set-Cookie':'__Host-cdbsales='+cookie+'; Max-Age='+(cookie?lifetime:0)+'; Secure; HttpOnly; SameSite=Strict; Path=/'}:{})}})
 const fail=(error='Accès refusé',status=403)=>reply({error},status)
 const criteria={
@@ -174,7 +175,7 @@ export default async function(req,context){
  const known=new Set(a.known)
  const {blobs}=await db.list({prefix:'lead/'})
  const fresh=blobs.filter(b=>!known.has(b.key.slice(5))).slice(0,30)
- return reply({rows:(await Promise.all(fresh.map(b=>get(db,b.key)))).filter(Boolean)})
+ return reply({rows:(await Promise.all(fresh.map(b=>get(db,b.key)))).filter(r=>r&&!r.deleted)})
  }
  if(prospectActions.has(a.action)){
  const [body,status]=await handleProspecting(a,{sales:db,pdb:prospectStore(),now,apolloReady:!!env.APOLLO_API_KEY,search:(kind,page)=>apolloSearch(kind,page),leads:()=>rows(db)})
@@ -185,6 +186,17 @@ export default async function(req,context){
  const alert=(kind,text,x)=>mail(owner,'CDB Workspace · Signature · '+text,[text,x?.lead?base+'#'+x.lead:base].join('\n'),'sw-'+kind+'-'+(x?.id||'')+'-'+(x?.remote?.status||''))
  const [body,status]=await handleSignatures(a,{db,now,alert})
  return reply(body,status)
+ }
+ // Archivage, corbeille, restauration, suppression définitive et duplication : module central, actions locales uniquement.
+ if(dataActions.has(a.action)){
+ const [body,status]=await handleData(a,{db,pdb:prospectStore(),now})
+ return reply(body,status)
+ }
+ // Anciennes actions de la corbeille des devis : même mécanisme central (protections identiques).
+ if(['trashQuote','restoreQuote'].includes(a.action)){
+ const [body,status]=await handleData({action:a.action==='trashQuote'?'dmTrash':'dmRestore',items:[{type:'doc',lead:a.id,ref:a.ref,revision:a.revision}]},{db,pdb:prospectStore(),now})
+ const x=body.results?.[0]
+ return x?.ok?reply({ok:true}):fail(x?.error||body.error||'Opération refusée.',x?.status||status)
  }
  if(a.action==='list')return reply({zoReady:zoReady(),services:services(await zoCredentials(db)),apolloReady:!!process.env.APOLLO_API_KEY,rows:await rows(db),forms:forms.map(([slug,,name])=>({slug,name}))})
  if(a.action==='hook'&&Number.isInteger(a.i)&&forms[a.i]){
@@ -210,6 +222,8 @@ export default async function(req,context){
  if(!entry)return fail('Demande introuvable',404)
  const r=entry.data
  if(a.revision!=null&&a.revision!==(r.revision||0))return fail('Fiche modifiée. Actualise avant de continuer.',409)
+ if(r.deleted&&a.action!=='version')return fail('Dossier dans la corbeille. Restaure-le avant toute modification.',409)
+ if(r.archived&&['approve','payment','generate','channel','briefAI','apolloPreview'].includes(a.action))return fail('Dossier archivé. Désarchive-le avant cette action.',409)
  const before=r.stage
  let log=''
  if(['channel','briefAI'].includes(a.action)){
@@ -265,25 +279,6 @@ export default async function(req,context){
  r.revision=(r.revision||0)+1
  if(!(await db.setJSON(key,r,{onlyIfMatch:entry.etag})).modified)return fail('Conflit de modification. Actualise la fiche.',409)
  return reply({revision:r.revision,priority:r.priority,initialPriority:r.initialPriority})
- }else if(['trashQuote','restoreQuote'].includes(a.action)){
- if(a.revision!==(r.revision||0))return fail('Actualise le dossier.',409)
- const trash=a.action==='trashQuote',docs=r.docs||[],bin=r.quoteBin||[]
- const d=(trash?docs:bin).find(v=>v.kind==='Devis'&&v.ref===a.ref)
- if(!d)return fail('Version introuvable.',404)
- if(['Devis accepté','Contrat envoyé','Signé','Terminé'].includes(r.stage)||docs.some(v=>v.kind==='Contrat')||Object.keys(r.payments||{}).length)return fail('Dossier engagé. Les versions sont protégées.')
- if(trash){
- const saved=await get(db,'doc/'+r.id+'/'+d.key)
- if(!saved||r.sent.some(v=>v.ref===d.ref)||await get(db,'sent/'+hash(r.id+'Devis'+saved.pdf))||(r.stage==='Devis envoyé'&&docs[0]===d))return fail('Cette version est protégée.')
- }
- const old=docs[0]
- r.docs=trash?docs.filter(v=>v!==d):[...docs,d].sort((a,b)=>b.at-a.at||Number(b.ref.split('-V').pop())-Number(a.ref.split('-V').pop()))
- r.quoteBin=trash?[d,...bin]:bin.filter(v=>v!==d)
- const latest=r.docs[0]
- if(old!==latest){
- if(!old||r.amount===old.net/100)r.amount=latest?latest.net/100:(r.beforeQuote?.amount??null)
- if(!old||r.monthly===old.monthly/100)r.monthly=latest?latest.monthly/100:(r.beforeQuote?.monthly??0)
- }
- log=(trash?'Devis déplacé dans la corbeille · ':'Devis restauré · ')+d.ref
  }else if(a.action==='project'){
  if(!Array.isArray(a.tasks)||a.tasks.length>100||a.tasks.some(t=>!clean(t.title)))return fail('Nomme chaque livrable (100 maximum).',400)
  r.tasks=a.tasks.map(t=>({title:clean(t.title),date:clean(t.date,10),state:clean(t.state,30)}))
@@ -308,7 +303,8 @@ export default async function(req,context){
  }else if(a.action==='generate'){
  const contract=a.kind==='Contrat',versions=r.docs||[],parent=versions.find(x=>x.kind==='Devis')
  if(!contract&&a.kind!=='Devis'||contract&&(!parent||parent.ref!==a.parent||r.stage!=='Devis accepté')||!contract&&['Contrat envoyé','Signé','Terminé','Devis accepté'].includes(r.stage))return fail('Vérifie l’étape et la dernière version du devis.')
- const n=1+[...versions,...(r.quoteBin||[])].filter(v=>v.kind===a.kind).length
+ // Les versions supprimées définitivement restent comptées : une référence n'est jamais réattribuée.
+ const n=1+[...versions,...(r.quoteBin||[])].filter(v=>v.kind===a.kind).length+(r.voidRefs?.[a.kind]||0)
  const ref=(contract?'CTR':'DEV')+'-'+new Date(r.created).getFullYear()+'-'+r.id.slice(0,10).toUpperCase()+'-V'+n
  const date=new Date(now).toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'})
  let doc,pdf
