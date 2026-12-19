@@ -311,8 +311,10 @@ export default async function(req,context){
  try{
  if(contract){
  const original=await get(db,'doc/'+r.id+'/'+parent.key)
- doc={...original.doc,parent:parent.ref,clauses:clean(a.clauses,10000)}
+ doc={...original.doc,parent:parent.ref,clauses:clean(a.clauses,10000),type:a.recurring===true?'recurring':'oneoff',start:clean(a.start,10)}
  if(a.clauses?.length>10000||!doc.clauses)return fail('Complète les clauses du contrat.',400)
+ if(doc.start&&!/^\d{4}-\d\d-\d\d$/.test(doc.start))return fail('Date de début invalide.',400)
+ if(doc.type==='recurring'&&!doc.monthly)return fail('Un contrat récurrent suppose une mensualité dans le devis accepté.',400)
  }else{
  const x=cdbCalc(a)
  doc={...x,lines:x.lines.map(l=>({...l,rate:cdbRates[l.index]})),lang:a.lang==='EN'?'EN':'FR',client:clean(a.client,300),email:r.email,address:clean(a.address,500),scope:clean(a.scope,4000),terms:clean(a.terms,4000),until:clean(a.until,10)}
@@ -322,6 +324,8 @@ export default async function(req,context){
  Object.assign(doc,{kind:a.kind,date,ref})
  pdf=pdfDoc(doc)
  }catch(e){return fail(e.message,400)}
+ // Aperçu : PDF calculé et renvoyé sans rien enregistrer ni envoyer.
+ if(a.preview===true)return reply({pdf,ref})
  const docKey=random()
  await db.setJSON('doc/'+r.id+'/'+docKey,{pdf,doc},{onlyIfNew:true})
  if(!versions.length)r.beforeQuote={amount:r.amount??null,monthly:r.monthly??0}
@@ -375,12 +379,14 @@ export default async function(req,context){
  const messageId=await mail(r.email,subject,a.text,fingerprint,[{filename:'CDB-'+a.kind+'.pdf',content:a.pdf}])
  const receipt={key:fingerprint,kind:a.kind,ref:a.ref||null,at:now,messageId,to:r.email}
  await db.setJSON('sent/'+fingerprint,receipt)
- r.sent.push(receipt);r.stage=a.kind+' envoyé';r.due=now+72*3600000;r.cadence={start:now,index:0,stage:r.stage}
+ // Relances internes : devis à J+3, J+7, J+14 ; contrat en attente de signature à J+2, J+5.
+ const days=a.kind==='Contrat'?[2,5]:[3,7,14]
+ r.sent.push(receipt);r.stage=a.kind+' envoyé';r.due=now+days[0]*86400000;r.cadence={start:now,index:0,stage:r.stage,days}
  }else return fail()
  r.revision=(r.revision||0)+1
  r.history=[{at:now,text:[before!==r.stage?before+' → '+r.stage:'',log].filter(Boolean).join(' · ')||'Suivi mis à jour'},...(r.history||[])].slice(0,200)
  if(!(await db.setJSON(key,r,{onlyIfMatch:entry.etag})).modified)return fail('Fiche modifiée en parallèle. Actualise et vérifie avant tout nouvel envoi.',409)
- return reply({ok:true})
+ return reply(a.action==='generate'?{ok:true,ref:r.docs[0].ref}:{ok:true})
  }catch{return fail('Opération non confirmée. Vérifie le suivi avant de réessayer.',502)}
 }
 
@@ -440,6 +446,8 @@ export function pdfDoc(d){
  para('30 rue des Prés-Saint-Martin, 91600 Savigny-sur-Orge, France',9,false,muted)
  y+=10;para(t('CLIENT','CLIENT'),9,true,green);para(d.client,11,true,ink,65);para(d.email);para(d.address)
  if(d.parent)para(t('Devis accepté ','Accepted quote ')+d.parent,10,true)
+ if(d.type)para(d.type==='recurring'?t('Contrat récurrent · mensualités prévues au devis','Recurring agreement · monthly fees as quoted'):t('Contrat ponctuel','One-off agreement'),10,false,muted)
+ if(d.start)para(t('Date de début ','Start date ')+d.start,10,false,muted)
  else para(t('Valable jusqu’au ','Valid until ')+d.until,10,true)
  y+=12;room(62);rect(38,y-15,519,23,green)
  ;[t('Prestation','Service'),t('Qté','Qty'),t('Prix unitaire','Unit price'),t('Montant','Amount')].forEach((s,i)=>print([46,312,356,460][i],y,s,10,true,'1 1 1'));y+=28

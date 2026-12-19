@@ -13,7 +13,7 @@ export default async function(req,context){
  if(!x||x.archived||x.deleted||x.due!==row.due||x.stage!==row.stage)continue
  await notify(db,x,true)
  if(x.cadence?.stage===x.stage){
- const days=[3,7,14][++x.cadence.index]
+ const days=(Array.isArray(x.cadence.days)?x.cadence.days:x.stage==='Contrat envoyé'?[2,5]:[3,7,14])[++x.cadence.index]
  x.due=days?x.cadence.start+days*86400000:null
  if(!days)delete x.cadence
  x.revision=(x.revision||0)+1
