@@ -83,7 +83,7 @@ function add(parent,tag,text,cls=''){let e=document.createElement(tag);e.classNa
 bind($('login'),async()=>{await api('login');say('Code envoyé. Il reste valable dix minutes.')})
 bind($('verify'),async()=>{await api('verify',{code:$('code').value,remember:$('remember').checked});$('code').value='';await load()})
 $('code').onkeydown=e=>{if(e.key==='Enter')$('verify').click()}
-bind($('exit'),async()=>{await api('logout');for(let k of Object.keys(sessionStorage))if(k.startsWith('cdb-edit:'))sessionStorage.removeItem(k);location.replace('/workspace')})
+bind($('exit'),async()=>{autoBrief=false;await api('logout');for(let k of Object.keys(sessionStorage))if(k.startsWith('cdb-edit:'))sessionStorage.removeItem(k);location.replace('/workspace')})
 bind($('sync'),()=>load())
 const active=r=>!['Terminé','Perdu','Test'].includes(r.stage),late=r=>active(r)&&r.due&&r.due<=Date.now()
 const criteria={
@@ -188,6 +188,7 @@ function render(){
  if(view===7)reportsPanel(p)
  if(view===8)projectPanel(p,rs)
  if(view===0){
+ outlook(p,rs,deals)
  let tiles=add(p,'div','','tiles')
  for(let [name,num,i] of [['Potentiel estimé',total(deals),1],['Signé ou terminé',total(rs.filter(won)),3],['Contacts',new Set(rs.map(identity)).size,2],['Relances dues',rs.filter(late).length,4]]){
  let b=add(tiles,'button',name);add(b,'strong',num);b.onclick=()=>{if(i===3){$('filter').value='Toutes';$('search').value=''}go(i)}
@@ -321,7 +322,7 @@ setInterval(incoming,60000)
 document.addEventListener('visibilitychange',incoming)
 let apolloReady=false
 async function load(){
- let result=await api('list');apolloReady=!!result.apolloReady;data=result.rows;for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
+ let result=await api('list');connections=result.services||{};apolloReady=!!result.apolloReady;data=result.rows;for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
  $('auth').hidden=true;$('board').hidden=false;$('exit').hidden=false
  $('summary').textContent=data.filter(active).length+' en cours · '+data.filter(late).length+' à relancer · '+data.length+' au total'
  $('links').replaceChildren()
@@ -340,6 +341,78 @@ function list(){
 }
 $('qualFilter').onchange=list;criteria.qualification[1].forEach(v=>opt($('qualFilter'),v,v))
 $('filter').onchange=list;$('search').oninput=list
+let connections={},autoBrief=false
+const briefed=new Set()
+function outlook(p,rs,deals){
+ const d=add(p,'details','','enrich')
+ const weights={'Nouveau':10,'Contacté':25,'Devis envoyé':50,'Devis accepté':85,'Contrat envoyé':90}
+ const forecast=deals.reduce((s,r)=>s+(Number(r.amount)||0)*(weights[r.stage]||0)/100,0)
+ const closed=rs.filter(r=>won(r)||r.stage==='Perdu'),signed=closed.filter(won)
+ add(d,'summary','Prévision pondérée · '+money(forecast)+' HT')
+ add(d,'p','Opportunités ouvertes uniquement, sans échéance de vente. Pondérations indicatives par étape, hors récurrence future. Les montants manquants comptent pour zéro.')
+ for(const [stage,w] of Object.entries(weights)){
+ const group=deals.filter(r=>r.stage===stage)
+ add(d,'p',stage+' · '+group.length+' dossiers · '+total(group)+' × '+w+' % = '+money(group.reduce((s,r)=>s+Number(r.amount||0),0)*w/100))
+ }
+ add(d,'strong',closed.length?'Taux de gain sur dossiers clos · '+Math.round(100*signed.length/closed.length)+' % ('+signed.length+'/'+closed.length+')':'Aucun dossier clos')
+ add(d,'p','Signé ou terminé · '+total(signed)+' HT. Les encaissements sont suivis séparément.')
+ const box=add(p,'details','','enrich');add(box,'summary','Connexions · '+Object.values(connections).filter(Boolean).length+' sur 5 configurées')
+ const setup={Zoho:'ZOHO_DC (eu ou com selon le compte), ZOHO_ACCOUNT_ID, ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET, ZOHO_REFRESH_TOKEN · ZohoMail.messages.READ',Cal:'CAL_API_KEY · lecture des réservations',SignWell:'SIGNWELL_API_KEY',OpenAI:'OPENAI_API_KEY',Apollo:'APOLLO_API_KEY'}
+ for(let key of Object.keys(connections).sort())add(box,'p',key+' · '+(connections[key]?'Accès renseigné':'À configurer dans Netlify · '+setup[key]))
+ if(connections.OpenAI&&connections.Cal){
+ const opt=ctrl(box,'Préparer automatiquement les rendez-vous à l’ouverture des échanges dans cet onglet')
+ opt.type='checkbox';opt.checked=autoBrief
+ opt.onchange=()=>{autoBrief=opt.checked&&confirm('Pour chaque rendez-vous à venir consulté dans cet onglet, transmettre à OpenAI la prestation, le montant, l’étape, la prochaine action et des extraits des trois derniers comptes rendus potentiellement identifiants ? Un appel facturable par dossier et créneau jusqu’au rechargement.');opt.checked=autoBrief}
+ }
+}
+function meeting(root,r){
+ const box=add(root,'details','','enrich')
+ add(box,'summary','Échanges et préparation du rendez-vous')
+ const ask=(action,params)=>api(action,{id:r.id,revision:r.revision||0,...params})
+ const ok=r.stage!=='Test'&&r.email
+ let prepare=null
+
+ for(const key of ['Cal','Zoho']){
+ const section=add(box,'div','','firm')
+ add(section,'strong',key==='Cal'?'Cal.com · rendez-vous':'Zoho Mail · échanges récents')
+ if(!connections[key]||!ok){add(section,'p',!connections[key]?'Connexion à configurer':'Dossier réel avec e-mail requis');continue}
+ const button=add(section,'button','Actualiser','alt'),output=add(section,'div')
+ bind(button,async()=>{
+ const {items}=await ask('channel',{channel:key})
+ output.replaceChildren()
+ const next=key==='Cal'&&items.filter(x=>x.status==='À venir'&&x.at>Date.now()).sort((a,b)=>a.at-b.at)[0]
+ if(next&&prepare&&autoBrief&&box.isConnected&&!briefed.has(r.id+next.at)){briefed.add(r.id+next.at);await prepare()}
+ add(output,'small',date(Date.now())+' · '+items.length+' résultat(s) pour cet e-mail')
+ for(const x of items){const line=add(output,'details');add(line,'summary',date(x.at)+' · '+x.status+' · '+x.subject);if(x.summary)add(line,'p',x.summary)}
+ })
+ box.addEventListener('toggle',()=>{if(box.open)button.click()},{once:true})
+ }
+ add(box,'h3','Préparation du rendez-vous')
+ add(box,'p',[service(r)||r.form,r.stage,r.amount!=null?money(r.amount)+' HT':'Budget à préciser'].join(' · '))
+ const last=r.reports?.[0]
+ if(last)add(box,'p','Dernier échange · '+date(last.when)+' · '+last.subject+' — '+(last.decisions||last.body||'').slice(0,420))
+ add(box,'p','Prochaine action · '+(r.next||last?.next||'Confirmer le besoin, le budget et la date cible.'))
+ if(connections.OpenAI&&ok){
+ const result=add(box,'pre')
+ prepare=async()=>{result.textContent=(await ask('briefAI',{confirm:true})).brief}
+ bind(add(box,'button','Préparer avec l’IA'),async()=>{
+ if(!confirm('Transmettre à OpenAI la prestation, le montant, l’étape, la prochaine action et des extraits des trois derniers comptes rendus ? Les notes peuvent identifier le client. Appel API potentiellement facturé.'))return
+ await prepare()
+ })
+ }else add(box,'small',connections.OpenAI?'IA réservée aux dossiers réels avec e-mail':'Synthèse locale · OpenAI à configurer pour les suggestions IA')
+}
+function signatureUI(block,d,r){
+ if(!connections.SignWell||r.stage==='Test'){add(block,'small','Signature électronique · '+(connections.SignWell?'indisponible en test':'SignWell à configurer'));return}
+ const out=add(block,'p'),link=add(block,'a','Ouvrir SignWell ↗')
+ link.href='https://www.signwell.com/';link.target='_blank';link.rel='noopener noreferrer'
+ const check=async create=>{
+ if(create&&!confirm('Déposer le PDF '+d.ref+', le nom et l’adresse '+r.email+' dans SignWell ? Brouillon uniquement. Vérifie les champs de signature et valide l’envoi dans SignWell.'))return
+ const x=await api(create?'signDraft':'signStatus',{id:r.id,revision:r.revision||0,ref:d.ref,confirm:create})
+ out.textContent='SignWell · '+x.status+(x.id?' · '+x.id:'')
+ }
+ if(r.stage==='Devis accepté')bind(add(block,'button','Préparer la signature','alt'),()=>check(true))
+ bind(add(block,'button','Vérifier la signature','alt'),()=>check(false))
+}
 function enrichPanel(root,r){
  const box=add(root,'details','','enrich'),title=add(box,'summary','Enrichissement professionnel'+(r.registry?' · '+r.registry.name:r.suggestions?.length?' · À vérifier':''))
  function link(p,label,url){const a=add(p,'a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
@@ -348,7 +421,7 @@ function enrichPanel(root,r){
  function card(p,x,source,linked=false){
  const d=add(p,'div','','firm')
  add(d,'strong',x.name||x.employer||'Profil')
- add(d,'p',[x.title,x.employer,x.industry,x.address,x.siren&&'SIREN '+x.siren,x.siret&&'SIRET '+x.siret,x.activity&&'APE '+x.activity].filter(Boolean).join(' · '))
+ add(d,'p',[x.title,x.employer,x.industry,x.domain,x.headcount&&x.headcount+' salariés estimés',x.city,x.country,x.address,x.siren&&'SIREN '+x.siren,x.siret&&'SIRET '+x.siret,x.activity&&'APE '+x.activity].filter(Boolean).join(' · '))
  if(x.siren)link(d,'Annuaire des entreprises ↗','https://annuaire-entreprises.data.gouv.fr/entreprise/'+encodeURIComponent(x.siren))
  if(/^https:\/\/([a-z]+\.)?linkedin\.com\/in\//i.test(x.linkedin))link(d,'Profil LinkedIn ↗',x.linkedin)
  add(d,'small',(source==='registry'?'Annuaire':'Apollo')+' · '+date(x.at))
@@ -376,6 +449,7 @@ function detail(r){
  if(view===3&&matchMedia('(max-width:750px)').matches)window.scrollTo(0,0)
  add(root,'span',rank(r),'badge');add(root,'h2',r.name||r.form);add(root,'p',r.email);add(root,'small',r.form+' · '+date(r.created))
  enrichPanel(root,r)
+ meeting(root,r)
  let memo=add(root,'div','','memo');reportEditor(memo,r)
  let historyBox=add(memo,'details','');add(historyBox,'summary','Comptes rendus · '+(r.reports?.length||0))
  for(let x of r.reports||[])reportCard(historyBox,r,x,false)
@@ -652,6 +726,7 @@ function documents(root,r){
  add(block,'b',d.ref+' · '+d.lang)
  add(block,'small',date(d.at)+' · '+money(d.net/100)+(d.monthly?' + '+money(d.monthly/100)+'/mois':''))
  let bar=add(block,'div','','flex')
+ if(d.kind==='Contrat'&&d===docs.find(x=>x.kind==='Contrat'))signatureUI(block,d,r)
  bind(add(bar,'button','Télécharger','alt'),async()=>{let {pdf}=await getDoc(d),link=document.createElement('a');link.download=d.ref+'.pdf';link.href='data:application/pdf;base64,'+pdf;link.click()})
  if(!locked&&d.kind==='Devis'&&!r.sent.some(v=>v.ref===d.ref)&&!(d===docs[0]&&r.stage==='Devis envoyé'))moveButton(bar,d,false)
  if(d===docs[0]&&r.stage!=='Test'&&r.email&&(d.kind!=='Contrat'||r.stage==='Devis accepté')){
