@@ -1,3 +1,4 @@
+import {projectUpdate} from './_shared/projects.mjs'
 import {updatePlan} from './_shared/day-plan.mjs'
 import {invoice,checkout,ready as billingReady} from './_shared/test-billing.mjs'
 import {createHash,createCipheriv,createDecipheriv,randomBytes} from 'node:crypto'
@@ -285,11 +286,10 @@ export default async function(req,context){
  log=updatePlan(r,a,now)
  if(!log)return fail('Actualise le dossier et vérifie son étape.',409)
  }else if(a.action==='project'){
- if(!Array.isArray(a.tasks)||a.tasks.length>100||a.tasks.some(t=>!clean(t.title)))return fail('Nomme chaque livrable (100 maximum).',400)
- r.tasks=a.tasks.map(t=>({title:clean(t.title),date:clean(t.date,10),state:clean(t.state,30)}))
- if(r.project!=='Livré'&&a.project==='Livré')r.dayPlan={delivery:now}
- r.project=clean(a.project,60);r.plan=clean(a.plan,40);r.renewal=clean(a.renewal,10)
- log='Projet · '+r.project
+ try{
+  const result=projectUpdate(r,a,now)
+  Object.assign(r,result.patch);log=result.log
+ }catch(e){return fail(e.message,400)}
  }else if(a.action==='report'){
  const x={when:a.when,created:now,subject:clean(a.subject),people:clean(a.people,500),channel:clean(a.channel,40),body:clean(a.body,12000),decisions:clean(a.decisions,3000),next:clean(a.next),due:a.due||null}
  if(!x.body||!x.subject||!Number.isFinite(x.when)||x.when<=0||x.when>now+60000||x.due&&(!Number.isFinite(x.due)||x.due<=0))return fail('Indique la date passée, l’objet et le compte rendu.',400)

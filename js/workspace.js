@@ -349,6 +349,10 @@ function calendarPanel(p,rs){
   const t=CDBDay.task(r,Date.now())
   if(t&&t.kind!=='manual')items.push({at:Date.parse(t.due+'T12:00:00'),title:'Suggestion · '+t.label,r,internal:true})
  }
+ for(const x of CDBProjects.projects(rs,CDBDay.day(Date.now()))){
+  if(x.r.project==='En pause')continue
+  for(const t of x.deadlines)items.push({at:Date.parse(t.date+'T12:00:00'),title:'Projet · '+t.title,r:x.r,projectDate:t.date})
+ }
  const y=agendaDate.getFullYear(),m=agendaDate.getMonth(),first=new Date(y,m,1),end=new Date(y,m+1,1)
  heading.textContent=fmt(first,{month:'long',year:'numeric'})
  function change(d){agendaDate=d;agendaOnlyDay=false;root.remove();calendarPanel(p,rs)}
@@ -381,7 +385,7 @@ function calendarPanel(p,rs){
  const contacts=x.r?[x.r]:rs.filter(r=>r.email&&x.emails.some(e=>e?.toLowerCase()===r.email.toLowerCase()))
  const row=add(list,'div','','calRow')
  if(!next&&x.at>=Date.now())next=row
- add(row,'small',(x.r?'◆ ':'● ')+label(x.at)+(x.r?(x.at<Date.now()?' · En retard':''):' · '+hour(x.at)+(x.end?' – '+hour(x.end):''))+(x.pending?' · À confirmer':''))
+ add(row,'small',(x.r?'◆ ':'● ')+label(x.at)+(x.r?((x.projectDate?x.projectDate<CDBDay.day(Date.now()):x.at<Date.now())?' · En retard':''):' · '+hour(x.at)+(x.end?' – '+hour(x.end):''))+(x.pending?' · À confirmer':''))
  add(row,'strong',x.title||'Rendez-vous')
  for(const r of contacts)add(row,'button',r.name||r.email||'Ouvrir le dossier','alt').onclick=()=>show(r)
  }
@@ -428,6 +432,7 @@ function render(){
  if(view===0){
  focusStrip(p,rs,deals,due)
  dayHome(p,rs)
+ projectDay(p,rs)
  outlook(p,rs,deals)
  let tiles=add(p,'div','','tiles')
  for(let [name,num,i] of [['Potentiel estimé',total(deals),1],['Signé ou terminé',total(rs.filter(won)),3],['Contacts',new Set(rs.map(identity)).size,2],['Relances dues',rs.filter(late).length,4]]){
@@ -888,43 +893,118 @@ function opt(el,name,val){
  if(selected)selected.selected=true
 }
 function localDate(ms){return new Date(ms-new Date(ms).getTimezoneOffset()*60000).toISOString().slice(0,16)}
-function projectPanel(p,rs){
- let active=rs.filter(r=>r.stage==='Signé'||r.project||r.tasks?.length)
- if(!active.length)add(p,'p','Les dossiers signés et les projets avec livrables apparaîtront ici.')
- let g=add(p,'div','','pair')
- for(let r of active){
- let box=add(g,'section','');card(box,r,r.project||r.stage)
- for(let t of r.tasks||[])add(box,'p',t.state+' · '+t.title+' · '+t.date)
- if(r.monthly)add(box,'b',money(r.monthly)+' / mois · '+(r.plan||'À confirmer'))
+function openProject(r){
+ show(r)
+ const editor=$('detail').querySelector('.projectEditor')
+ if(editor){editor.open=true;editor.scrollIntoView({block:'start'})}
+}
+const targetLabel=s=>s.split('-').reverse().join('/')
+function projectDay(p,rs){
+ const today=CDBDay.day(Date.now())
+ const rows=CDBProjects.projects(rs,today).filter(x=>x.r.project!=='En pause'&&(x.fixes||x.waiting||x.deadlines[0]?.date<=today))
+ if(!rows.length)return
+ const box=add(p,'section','','dayList')
+ add(box,'h2','Livrables à suivre')
+ for(const x of rows){
+  const b=add(box,'button',company(x.r)||x.r.name||x.r.email,'card')
+  for(const t of x.deadlines.filter(t=>t.date<=today))add(b,'small',targetLabel(t.date)+' · '+t.title,t.date<today?'late':'')
+  if(x.waiting||x.fixes)add(b,'small',x.waiting+' en attente de validation · '+x.fixes+' à corriger')
+  b.onclick=()=>openProject(x.r)
  }
 }
-function projectEdit(root,r){
- let d=add(root,'details','');add(d,'summary','Projet, livrables et maintenance')
- let phase=ctrl(d,'Avancement','select')
- for(let s of ['À planifier','En production','En validation','Corrections','Livré','En pause'])opt(phase,s,s)
- phase.value=r.project||'À planifier'
- let plan=ctrl(d,'Suivi de l’abonnement','select')
- for(let s of ['À confirmer','Actif','Suspendu','Résilié'])opt(plan,s,s)
- plan.value=r.plan||'À confirmer'
- let renewal=ctrl(d,'Prochaine échéance mensuelle','input',r.renewal||'');renewal.type='date'
- add(d,'small','Suivi interne uniquement. Aucun prélèvement ni modification dans Stripe.')
- let tasks=[],box=add(d,'div','')
- function task(x={}){
- const row=add(box,'div','','memo')
- let title=menu(row,'Livrable','task',x.title||''),date=ctrl(row,'Date cible','input',x.date||'');date.type='date';quickDates(row,date)
- let state=ctrl(row,'Statut du livrable','select')
- for(let s of ['Prévu','En cours','À valider','Validé','Livré','Annulé'])opt(state,s,s)
- state.value=x.state||'Prévu'
- const entry={title,state,date};tasks.push(entry)
- const tb=add(row,'div','','flex')
- add(tb,'button','Dupliquer','alt').onclick=()=>task({title:title.value,date:'',state:'Prévu'})
- add(tb,'button','Retirer','trash').onclick=()=>{if(!confirm('Retirer ce livrable ? Le retrait est appliqué à l’enregistrement du projet.'))return;row.remove();tasks.splice(tasks.indexOf(entry),1)}
+function projectPanel(p,rs){
+ const today=CDBDay.day(Date.now()),rows=CDBProjects.projects(rs,today)
+ if(!rows.length){add(p,'p','Les dossiers signés et les projets avec livrables apparaîtront ici.');return}
+ const filters=add(p,'div','','pair'),search=ctrl(filters,'Rechercher un client ou un livrable'),filter=ctrl(filters,'Afficher','select')
+ search.type='search'
+ const modes={'Tous les projets':()=>true,'En retard':x=>x.late,'À valider':x=>x.waiting,'Corrections':x=>x.fixes,'Livrés':x=>x.r.project==='Livré','En cours':x=>!['Livré','En pause'].includes(x.r.project),'En pause':x=>x.r.project==='En pause'}
+ for(const name of Object.keys(modes))opt(filter,name,name)
+ filter.value='Tous les projets'
+ const info=add(p,'p',''),grid=add(p,'div','','pair')
+ function draw(){
+  grid.replaceChildren()
+  const list=rows.filter(x=>modes[filter.value](x)&&[x.r.name,company(x.r),service(x.r),...(x.r.tasks||[]).map(t=>t.title)].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
+  info.textContent=list.length+' projet(s) · '+list.filter(x=>x.late).length+' en retard · '+list.reduce((n,x)=>n+x.waiting,0)+' livrable(s) à valider'
+  for(const x of list){
+   const r=x.r,box=add(grid,'section','','projectCard')
+   add(box,'small',r.project||'À planifier')
+   add(box,'h2',company(r)||r.name||r.email)
+   add(box,'small',[r.name,service(r)].filter(Boolean).join(' · '))
+   if(x.active){
+    add(box,'p',x.done+' / '+x.active+' livrés · '+x.percent+' %')
+    const meter=add(box,'progress','');meter.max=x.active;meter.value=x.done;meter.setAttribute('aria-label','Livrables livrés')
+   }else add(box,'p','Aucun livrable actif')
+   if(r.targetDate)add(box,'small','Livraison prévue le '+targetLabel(r.targetDate))
+   if(x.late)add(box,'p',x.late+' échéance(s) dépassée(s)','late')
+   if(x.waiting||x.fixes)add(box,'p',x.waiting+' à valider · '+x.fixes+' à corriger')
+   for(const t of r.tasks||[]){
+    const line=add(box,'div','','projectLine')
+    add(line,'strong',t.title)
+    const active=!['Livré','Annulé'].includes(t.state)
+    add(line,'small',[t.state,t.date&&targetLabel(t.date)].filter(Boolean).join(' · '),active&&t.date&&t.date<today?'late':'')
+    if(t.url&&/^https:\/\//i.test(t.url)){
+     const a=add(line,'a','Ouvrir ↗');a.href=t.url;a.target='_blank';a.rel='noopener noreferrer'
+    }
+   }
+   if(r.monthly)add(box,'p',money(r.monthly)+' / mois · '+(r.plan||'À confirmer'))
+   add(box,'button','Gérer le projet','alt').onclick=()=>openProject(r)
+  }
  }
- for(let x of r.tasks||[])task(x)
+ search.oninput=filter.onchange=draw;draw()
+}
+function projectEdit(root,r){
+ const d=add(root,'details','','projectEditor');add(d,'summary','Projet, livrables et maintenance')
+ const fields=add(d,'div','','pair'),phase=ctrl(fields,'Avancement','select'),target=ctrl(fields,'Livraison du projet','input',r.targetDate||'');target.type='date'
+ for(const s of ['À planifier','En production','En validation','Corrections','Livré','En pause'])opt(phase,s,s)
+ phase.value=r.project||'À planifier'
+ const plan=ctrl(fields,'Suivi de l’abonnement','select')
+ for(const s of ['À confirmer','Actif','Suspendu','Résilié'])opt(plan,s,s)
+ plan.value=r.plan||'À confirmer'
+ const renewal=ctrl(fields,'Prochaine échéance mensuelle','input',r.renewal||'');renewal.type='date'
+ add(d,'small','Suivi interne. Aucun envoi au client ni modification dans Stripe.')
+ const templates=CDBProjects.templates,model=ctrl(d,'Modèle de livrables','select')
+ opt(model,'Sélectionner un modèle','')
+ for(const k of Object.keys(templates))opt(model,k,k)
+ model.value=Object.keys(templates).find(k=>service(r).toLowerCase().includes(k.toLowerCase()))||''
+ const insert=add(d,'button','Ajouter les livrables du modèle','alt')
+ const tasks=[],box=add(d,'div','')
+ function task(x={},index){
+  const row=add(box,'div','','memo')
+  const title=menu(row,'Livrable','task',x.title||''),pair=add(row,'div','','pair')
+  const dateInput=ctrl(pair,'Date cible','input',x.date||'');dateInput.type='date'
+  const state=ctrl(pair,'Statut du livrable','select')
+  for(const s of ['Prévu','En cours','À valider','Corrections','Validé','Livré','Annulé'])opt(state,s,s)
+  state.value=x.state||'Prévu';quickDates(row,dateInput)
+  const url=ctrl(row,'Lien du livrable','input',x.url||'');url.type='url';url.placeholder='https://…';url.maxLength=1500
+  const note=ctrl(row,'Note interne','textarea',x.note||'');note.maxLength=1500
+  const decision=add(row,'div','')
+  add(decision,'small','Consigne uniquement un retour reçu du client. L’enregistrement est horodaté.')
+  const channel=ctrl(decision,'Canal du retour client','select')
+  opt(channel,'Sélectionner…','')
+  for(const v of ['E-mail','Appel','WhatsApp','Réunion','Malt','Autre'])opt(channel,v,v)
+  const feedback=ctrl(decision,'Retour du client','textarea');feedback.maxLength=800
+  state.onchange=()=>decision.hidden=!['Validé','Corrections'].includes(state.value);state.onchange()
+  if(x.trail?.length){
+   const trail=add(row,'details','');add(trail,'summary','Historique · '+x.trail.length)
+   for(const e of x.trail){add(trail,'small',[date(e.at),e.state,e.channel,e.title].filter(Boolean).join(' · '));if(e.feedback)add(trail,'pre',e.feedback)}
+  }
+  const entry={title,read:()=>({id:x.id||(index!=null?'legacy-'+index:undefined),title:title.value,date:dateInput.value,state:state.value,url:url.value,note:note.value,channel:decision.hidden?'':channel.value,feedback:decision.hidden?'':feedback.value})}
+  tasks.push(entry)
+  const tb=add(row,'div','','flex')
+  add(tb,'button','Dupliquer','alt').onclick=()=>task({title:title.value})
+  add(tb,'button','Retirer','trash').onclick=()=>{if(!confirm('Retirer ce livrable et son historique à l’enregistrement ? Choisis Annulé pour conserver la trace.'))return;row.remove();tasks.splice(tasks.indexOf(entry),1)}
+ }
+ for(const [i,t] of (r.tasks||[]).entries())task(t,i)
+ insert.onclick=()=>{
+  const existing=new Set(tasks.map(x=>x.title.value.trim().toLowerCase()))
+  const fresh=(templates[model.value]||[]).filter(t=>!existing.has(t.toLowerCase()))
+  if(!fresh.length)return say(model.value?'Ces livrables sont déjà présents.':'Sélectionne un modèle.')
+  fresh.forEach(title=>task({title}))
+ }
  add(d,'button','Ajouter un livrable','alt').onclick=()=>task()
  bind(add(d,'button','Enregistrer le projet'),async()=>{
- await api('project',{id:r.id,revision:r.revision||0,project:phase.value,plan:plan.value,renewal:renewal.value,tasks:tasks.map(t=>({title:t.title.value,date:t.date.value,state:t.state.value}))})
- await load();say('Projet enregistré.')
+  await api('project',{id:r.id,revision:r.revision||0,project:phase.value,plan:plan.value,renewal:renewal.value,targetDate:target.value,tasks:tasks.map(t=>t.read())})
+  await load();say('Projet enregistré.')
  })
 }
 function reportCard(p,r,x,link){
