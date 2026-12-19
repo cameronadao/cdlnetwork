@@ -231,3 +231,12 @@ h2 .navCount{background:var(--c-surface-3);color:var(--c-text-2);vertical-align:
  .dayList .flex button{flex:1 1 9rem;min-height:44px;white-space:normal}
  .dayDraft input,.dayDraft select,.dayDraft textarea{font-size:16px}
 }
+
+.projectCard,.projectEditor{min-width:0;overflow-wrap:anywhere}
+.projectCard progress{width:100%;height:10px;accent-color:var(--c-accent);margin-bottom:var(--s-3)}
+.projectLine{display:flex;align-items:baseline;gap:var(--s-2);justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--c-border);padding-block:var(--s-3)}
+.projectCard>button,.projectEditor>button{margin-top:var(--s-3)}
+.projectEditor{scroll-margin-top:6rem}
+.projectEditor .memo{border-inline-start:3px solid var(--c-accent)}
+.projectEditor details small{display:block;margin-top:var(--s-2)}
+@media(max-width:600px){.projectEditor .pair{grid-template-columns:1fr}.projectCard>button,.projectEditor>button{width:100%;min-height:44px}}
