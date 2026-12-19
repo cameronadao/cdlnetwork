@@ -126,7 +126,7 @@ function qualify(box,row,report=false){
  return {fields,reset(x){r=x||{};for(const k in fields)fields[k].value=r[k]||'';preview()},patch(){return Object.fromEntries(Object.entries(formValues(fields)).filter(([k,v])=>v!==(r[k]||'')))}}
 }
 
-const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection']
+const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures']
 let view=selected?3:0
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
 const total=rs=>money(rs.reduce((s,r)=>s+(r.amount||0),0))
@@ -241,6 +241,7 @@ function render(){
  }
  if(view===9)calendarPanel(p,rs)
  if(view===10)prospectionPanel(p)
+ if(view===11)signaturesPanel(p)
  if(view===7)reportsPanel(p)
  if(view===8)projectPanel(p,rs)
  if(view===0){
@@ -470,16 +471,10 @@ function meeting(root,r){
  }else add(box,'small',connections.OpenAI?'IA réservée aux dossiers réels avec e-mail':'Synthèse locale · OpenAI à configurer pour les suggestions IA')
 }
 function signatureUI(block,d,r){
- if(!connections.SignWell||r.stage==='Test'){add(block,'small','Signature électronique · '+(connections.SignWell?'indisponible en test':'SignWell à configurer'));return}
- const out=add(block,'p'),link=add(block,'a','Ouvrir SignWell ↗')
- link.href='https://www.signwell.com/';link.target='_blank';link.rel='noopener noreferrer'
- const check=async create=>{
- if(create&&!confirm('Déposer le PDF '+d.ref+', le nom et l’adresse '+r.email+' dans SignWell ? Brouillon uniquement. Vérifie les champs de signature et valide l’envoi dans SignWell.'))return
- const x=await api(create?'signDraft':'signStatus',{id:r.id,revision:r.revision||0,ref:d.ref,confirm:create})
- out.textContent='SignWell · '+x.status+(x.id?' · '+x.id:'')
- }
- if(r.stage==='Devis accepté')bind(add(block,'button','Préparer la signature','alt'),()=>check(true))
- bind(add(block,'button','Vérifier la signature','alt'),()=>check(false))
+ if(!connections.SignWell){add(block,'small','Signature électronique · SignWell à configurer');return}
+ // Circuit unique : préparation, quota et suivi dans l'onglet Signatures (dossier et document présélectionnés).
+ if(r.stage==='Devis accepté')add(block,'button','Préparer la signature','alt').onclick=()=>signOpen(r.id,d.ref)
+ add(block,'button','Suivi dans l’onglet Signatures','alt').onclick=()=>signOpen(r.id)
 }
 function enrichPanel(root,r){
  const box=add(root,'details','','enrich'),title=add(box,'summary','Enrichissement professionnel'+(r.registry?' · '+r.registry.name:r.suggestions?.length?' · À vérifier':''))
@@ -517,6 +512,7 @@ function detail(r){
  if(view===3&&matchMedia('(max-width:750px)').matches)window.scrollTo(0,0)
  add(root,'span',rank(r),'badge');add(root,'h2',r.name||r.form);add(root,'p',r.email);add(root,'small',r.form+' · '+date(r.created))
  enrichPanel(root,r)
+ signatureSection(root,r)
  meeting(root,r)
  let memo=add(root,'div','','memo');reportEditor(memo,r)
  let historyBox=add(memo,'details','');add(historyBox,'summary','Comptes rendus · '+(r.reports?.length||0))
