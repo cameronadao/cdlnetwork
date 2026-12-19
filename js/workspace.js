@@ -2,7 +2,75 @@
 const $=id=>document.getElementById(id),say=x=>$('notice').textContent=x, date=x=>x?new Date(x).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'Sans échéance'
 let data=[],selected=location.hash.slice(1),draft,blobURL
 const stages=['Nouveau','Contacté','Devis envoyé','Devis accepté','Contrat envoyé','Signé','Terminé','Perdu','Test']
+const pending=new Map(),storageKey=id=>'cdb-edit:'+id
+function readEdit(id){try{return JSON.parse(sessionStorage.getItem(storageKey(id))||'null')}catch{return null}}
+function writeEdit(id,v){try{if(v)sessionStorage.setItem(storageKey(id),JSON.stringify(v));else sessionStorage.removeItem(storageKey(id))}catch{}}
+function formValues(fields){return Object.fromEntries(Object.entries(fields).map(([k,e])=>[k,e.value]))}
+function autoEdit(r,fields,status){
+ let state=pending.get(r.id)
+ if(!state){
+ const cached=readEdit(r.id)
+ state={r,changes:{},saved:{},running:null}
+ if(cached){
+ for(let k of Object.keys(fields))if(typeof cached.changes?.[k]==='string'&&cached.changes[k]!==fields[k].value){
+ state.changes[k]=cached.changes[k];state.saved[k]=cached.saved[k]
+ }
+ }
+ pending.set(r.id,state)
+ }
+ state.status=status
+ for(let [k,e] of Object.entries(fields)){
+ const initial=e.value
+ if(k in state.changes)e.value=state.changes[k]
+ const changed=()=>{
+ if(e.customActive&&e.value==='')return
+ if(!(k in state.changes))state.saved[k]=r[k]??null
+ state.changes[k]=e.value
+ writeEdit(r.id,{changes:state.changes,saved:state.saved})
+ status.textContent='Enregistrement…'
+ clearTimeout(state.timer);state.timer=setTimeout(()=>flushEdits(state).catch(()=>{}),350)
+ }
+ if(e.watch)e.watch(changed)
+ else {e.oninput=changed;e.onchange=changed}
+ }
+ if(Object.keys(state.changes).length)flushEdits(state).catch(()=>{})
+ else writeEdit(r.id,null)
+}
+async function flushEdits(state){
+ if(!state)return
+ clearTimeout(state.timer)
+ if(state.running)return state.running
+ const {r}=state
+ if(!Object.keys(state.changes).length)return
+ state.running=(async()=>{
+ try{
+ while(Object.keys(state.changes).length){
+ const patch={...state.changes}
+ for(let k of Object.keys(patch)){
+ if((r[k]??null)!==state.saved[k]&&r[k]!==patch[k])throw Error('Conflit de modification. Vérifie la fiche avant de sauvegarder.')
+ }
+ const result=await api('quickEdit',{id:r.id,revision:r.revision||0,patch})
+ r.revision=result.revision
+ for(let k of Object.keys(patch)){
+ r[k]=patch[k].trim()
+ if(state.changes[k]===patch[k]){delete state.changes[k];delete state.saved[k]}else state.saved[k]=r[k]
+ }
+ writeEdit(r.id,Object.keys(state.changes).length?{changes:state.changes,saved:state.saved}:null)
+ }
+ state.status.textContent='Coordonnées et choix enregistrés ✓'
+ if(view===3)list()
+ }catch(err){state.status.textContent='Non enregistré · '+err.message;say(state.status.textContent);throw err}
+ })()
+ try{await state.running}finally{state.running=null}
+}
 async function api(action,values={}){
+ if(!['quickEdit','login','verify','logout'].includes(action)){
+ for(let state of pending.values()){
+ let own=state.r.id===values.id&&values.revision===(state.r.revision||0)
+ await flushEdits(state)
+ if(own)values.revision=state.r.revision||0
+ }
+ }
  const r=await fetch('/.netlify/functions/cdb-sales',{method:'POST',headers:{'Content-Type':'application/json','X-CDB':'workspace'},body:JSON.stringify({action,...values})})
  if(r.status===401){$('auth').hidden=false;$('board').hidden=true;$('exit').hidden=true}
  const body=await r.json()
@@ -14,7 +82,7 @@ function add(parent,tag,text,cls=''){let e=document.createElement(tag);e.classNa
 bind($('login'),async()=>{await api('login');say('Code envoyé. Il reste valable dix minutes.')})
 bind($('verify'),async()=>{await api('verify',{code:$('code').value});$('code').value='';await load()})
 $('code').onkeydown=e=>{if(e.key==='Enter')$('verify').click()}
-bind($('exit'),async()=>{await api('logout');location.replace('/workspace')})
+bind($('exit'),async()=>{await api('logout');for(let k of Object.keys(sessionStorage))if(k.startsWith('cdb-edit:'))sessionStorage.removeItem(k);location.replace('/workspace')})
 bind($('sync'),()=>load())
 const active=r=>!['Terminé','Perdu','Test'].includes(r.stage),late=r=>active(r)&&r.due&&r.due<=Date.now()
 const rank=r=>r.priority+(r.score==null?'':' · '+r.score+'/100')
@@ -89,7 +157,8 @@ function render(){
  let g=add(p,'div','','pair');group(g,'À traiter',due.filter(late));group(g,'À venir',due.filter(r=>!late(r)));group(p,'Sans échéance',deals.filter(r=>!r.due))
  }else if(view===5){
  let g=add(p,'div','','pair');group(g,'Devis à préparer',deals.filter(r=>stages.indexOf(r.stage)<2));group(g,'Contrats à préparer',deals.filter(r=>r.stage==='Devis accepté'))
- group(p,'Versions enregistrées',rs.filter(r=>r.docs?.length));let sent=add(p,'section','');add(sent,'h2','Historique des envois')
+ group(p,'Versions enregistrées',rs.filter(r=>r.docs?.length));if(data.some(r=>r.quoteBin?.length))group(p,'Corbeille des devis',data.filter(r=>r.quoteBin?.length))
+ let sent=add(p,'section','');add(sent,'h2','Historique des envois')
  let entries=rs.flatMap(r=>r.sent.map(x=>({r,x}))).sort((a,b)=>b.x.at-a.x.at)
  if(!entries.length)add(sent,'small','Aucun document envoyé.')
  entries.forEach(({r,x})=>card(sent,r,x.kind+' · '+date(x.at)+' · '+x.to))
@@ -112,7 +181,7 @@ function menu(parent,label,key,initial=''){
  opt(select,'Autre…','__custom__')
  function change(){other.hidden=select.value!=='__custom__'}
  select.onchange=()=>{change();if(!other.hidden)other.focus()}
- const apiField={get value(){return other.hidden?select.value:other.value.trim()},set value(v){
+ const apiField={get customActive(){return !other.hidden},watch(fn){select.addEventListener('change',fn);other.addEventListener('input',fn)},get value(){return other.hidden?select.value:other.value.trim()},set value(v){
  other.value='';if(v&&!presets[key].includes(v)&&![...select.options].some(o=>o.value===v))opt(select,v,v)
  select.value=v||'';change()
  }}
@@ -150,16 +219,21 @@ for(let [k,label] of Object.entries({name:'Nom complet *',email:'E-mail *',compa
  if(presets[k]){inputs[k]=menu($('inputs'),label,k);continue}
  let l=add($('inputs'),'label',label);inputs[k]=add(l,'input','');inputs[k].type=({email:'email',phone:'tel'})[k]||'text';inputs[k].autocomplete=({name:'name',email:'email',phone:'tel',company:'organization'})[k];inputs[k].maxLength=k==='email'?254:180
 }
-$('create').onclick=()=>{contactsMenu();$('issue').textContent='';$('new').showModal()}
+function cacheNew(){writeEdit('new',formValues(inputs))}
+$('inputs').addEventListener('input',cacheNew)
+$('inputs').addEventListener('change',cacheNew)
+$('create').onclick=()=>{contactsMenu();let saved=readEdit('new')
+ if(saved)for(const [k,e] of Object.entries(inputs))e.value=saved[k]||''
+ $('issue').textContent=saved?'Brouillon repris dans cet onglet.':'';$('new').showModal()}
 $('closeNew').onclick=()=>$('new').close()
 bind($('saveNew'),async()=>{
  try{let {id}=await api('create',Object.fromEntries(Object.entries(inputs).map(([k,e])=>[k,e.value])))
- $('new').close();existing.value='';Object.values(inputs).forEach(e=>e.value='');await load();show(data.find(r=>r.id===id))}
+ writeEdit('new',null);$('new').close();existing.value='';Object.values(inputs).forEach(e=>e.value='');await load();show(data.find(r=>r.id===id))}
  catch(e){$('issue').textContent=e.message;say(e.message)}
 })
 
 async function load(){
- let result=await api('list');data=result.rows
+ let result=await api('list');data=result.rows;for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
  $('auth').hidden=true;$('board').hidden=false;$('exit').hidden=false
  $('summary').textContent=data.filter(active).length+' en cours · '+data.filter(late).length+' à relancer · '+data.length+' au total'
  $('links').replaceChildren()
@@ -190,6 +264,9 @@ function detail(r){
  if(presets[key]){extra[key]=menu(root,label,key,value);continue}
  let e=extra[key]=field('input',label);e.value=value||'';e.maxLength=180
  }
+ const status=add(root,'small','Enregistrement automatique des coordonnées et des choix','saveState')
+ status.setAttribute('role','status')
+ autoEdit(r,extra,status)
  const amount=field('input','Montant du dossier (€ hors taxes, hors récurrence future)');amount.type='number';amount.min='0';amount.step='0.01';amount.value=r.amount??''
  let stage=field('select','Étape');stages.forEach(x=>add(stage,'option',x));stage.value=r.stage
  let due=field('input','Prochaine relance interne');due.type='datetime-local'
@@ -408,6 +485,19 @@ async function generate(r,details){
 }
 function documents(root,r){
  const docs=r.docs||[],q=docs.find(d=>d.kind==='Devis')
+ const locked=['Devis accepté','Contrat envoyé','Signé','Terminé'].includes(r.stage)||docs.some(v=>v.kind==='Contrat')||Object.keys(r.payments||{}).length
+ function moveButton(p,d,restore){
+ const action=restore?'Restaurer':'Supprimer le devis'
+ bind(add(p,'button',action,restore?'alt':'trash'),async()=>{
+ if(!restore&&!confirm('Déplacer '+d.ref+' dans la corbeille ? Le dossier et ses comptes rendus seront conservés.'))return
+ await api(restore?'restoreQuote':'trashQuote',{id:r.id,revision:r.revision||0,ref:d.ref})
+ await load();say(restore?'Devis restauré.':'Devis retiré. Tu peux le restaurer dans la corbeille de cette fiche.')
+ })
+ }
+ if(r.quoteBin?.length){
+ let bin=add(root,'details','');add(bin,'summary','Corbeille des devis · '+r.quoteBin.length)
+ for(const d of r.quoteBin){let line=add(bin,'div','','memo');add(line,'b',d.ref+' · '+money(d.net/100));if(!locked)moveButton(line,d,true);else add(line,'small','Restauration verrouillée sur ce dossier engagé.')}
+ }
  const getDoc=d=>api('version',{id:r.id,ref:d.ref})
  if(!['Devis accepté','Contrat envoyé','Signé','Terminé'].includes(r.stage)){
  bind(add(root,'button',q?'Réviser le dernier devis':'Préparer un devis'),async()=>buildEditor(r,q?(await getDoc(q)).doc:null))
@@ -424,6 +514,7 @@ function documents(root,r){
  add(block,'small',date(d.at)+' · '+money(d.net/100)+(d.monthly?' + '+money(d.monthly/100)+'/mois':''))
  let bar=add(block,'div','','flex')
  bind(add(bar,'button','Télécharger','alt'),async()=>{let {pdf}=await getDoc(d),link=document.createElement('a');link.download=d.ref+'.pdf';link.href='data:application/pdf;base64,'+pdf;link.click()})
+ if(!locked&&d.kind==='Devis'&&!r.sent.some(v=>v.ref===d.ref)&&!(d===docs[0]&&r.stage==='Devis envoyé'))moveButton(bar,d,false)
  if(d===docs[0]&&r.stage!=='Test'&&r.email&&(d.kind!=='Contrat'||r.stage==='Devis accepté')){
  let msg=ctrl(block,'Message au client','textarea',d.lang==='EN'?'Hello,\n\nPlease find attached our '+(d.kind==='Devis'?'quote':'agreement')+' '+d.ref+'.\n\nCDB Projects':'Bonjour,\n\nVous trouverez en pièce jointe notre '+d.kind.toLowerCase()+' '+d.ref+'.\n\nCDB Projects')
  bind(add(block,'button','Vérifier avant envoi'),async()=>{
