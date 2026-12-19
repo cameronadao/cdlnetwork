@@ -739,6 +739,31 @@ function documents(root,r){
  add(block,'small',date(d.at)+' · '+money(d.net/100)+(d.monthly?' + '+money(d.monthly/100)+'/mois':''))
  let bar=add(block,'div','','flex')
  if(d.kind==='Contrat'&&d===docs.find(x=>x.kind==='Contrat'))signatureUI(block,d,r)
+ bind(add(bar,'button','Aperçu'),async()=>{
+ const modal=add(document.body,'dialog','','docPreview')
+ modal.setAttribute('aria-label','Aperçu '+d.ref)
+ const top=add(modal,'div','','spread')
+ add(top,'strong',d.ref+' · '+d.lang)
+ const close=add(top,'button','Fermer','alt')
+ close.onclick=()=>modal.close()
+ const state=add(modal,'p','Chargement du PDF…')
+ state.setAttribute('role','status')
+ let url
+ modal.onclose=()=>{modal.remove();if(url)URL.revokeObjectURL(url)}
+ modal.showModal()
+ try{
+ const {pdf}=await getDoc(d)
+ if(!modal.open)return
+ const bytes=Uint8Array.from(atob(pdf),c=>c.charCodeAt(0))
+ if(String.fromCharCode(...bytes.slice(0,5))!=='%PDF-')throw Error('Document PDF indisponible.')
+ url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
+ state.textContent=''
+ const full=add(state,'a','Ouvrir en plein écran ↗')
+ full.href=url;full.target='_blank';full.rel='noopener noreferrer'
+ const frame=add(modal,'iframe','')
+ frame.title='Aperçu '+d.ref;frame.src=url+'#view=FitH'
+ }catch(err){state.textContent=err.message||'Aperçu indisponible.'}
+ })
  bind(add(bar,'button','Télécharger','alt'),async()=>{let {pdf}=await getDoc(d),link=document.createElement('a');link.download=d.ref+'.pdf';link.href='data:application/pdf;base64,'+pdf;link.click()})
  if(!locked&&d.kind==='Devis'&&!r.sent.some(v=>v.ref===d.ref)&&!(d===docs[0]&&r.stage==='Devis envoyé'))moveButton(bar,d,false)
  if(d===docs[0]&&r.stage!=='Test'&&r.email&&(d.kind!=='Contrat'||r.stage==='Devis accepté')){
