@@ -616,6 +616,43 @@ function enrichPanel(root,r){
  if(r.suggestions?.length&&!r.registry)show(r.suggestions,'registry')
  for(const k of ['registry','apollo'])if(r[k])card(saved,r[k],k,true)
 }
+function cycleBox(root,r){
+ const c=globalThis.CDBCycle?.phase(r);if(!c)return
+ const box=add(root,'section','','cycle'),head=add(box,'div','','spread')
+ add(head,'strong',c.label);add(head,'span',c.index<0?'Hors cycle':'Étape '+(c.index+1)+' / '+CDBCycle.STEPS.length,'badge')
+ if(c.index>=0){
+  const bar=add(box,'ol','','cycleSteps');bar.setAttribute('aria-label','Cycle commercial')
+  CDBCycle.STEPS.forEach((s,i)=>{const li=add(bar,'li','',i<c.index?'done':i===c.index?'current':'');li.title=s;if(i===c.index)li.setAttribute('aria-current','step');add(li,'span',s,'srOnly')})
+ }
+ const next=add(box,'p','','cycleNext');add(next,'b','Prochaine action · ');next.append(c.next+(r.due&&c.index>=0?' · '+date(r.due):''))
+ if(r.signature)add(box,'small','SignWell · '+r.signature.status+(r.signature.mode==='test'?' (test)':'')+(r.signature.archived?' · PDF signé archivé, disponible dans l’onglet Signatures':''))
+ const events=CDBCycle.timeline(r)
+ if(events.length){const t=add(box,'details','');add(t,'summary','Chronologie commerciale · '+events.length);const ul=add(t,'ul','','cycleTimeline');for(const e of events){const li=add(ul,'li');add(li,'small',date(e.at));add(li,'span',' '+e.text)}}
+}
+function pdfModal(title,load){
+ const modal=add(document.body,'dialog','','docPreview')
+ modal.setAttribute('aria-label','Aperçu '+title)
+ const top=add(modal,'div','','spread')
+ add(top,'strong',title)
+ add(top,'button','Fermer','alt').onclick=()=>modal.close()
+ const state=add(modal,'p','Chargement du PDF…')
+ state.setAttribute('role','status')
+ let url
+ modal.onclose=()=>{modal.remove();if(url)URL.revokeObjectURL(url)}
+ modal.showModal()
+ ;(async()=>{try{
+  const pdf=await load()
+  if(!modal.open)return
+  const bytes=Uint8Array.from(atob(pdf),c=>c.charCodeAt(0))
+  if(String.fromCharCode(...bytes.slice(0,5))!=='%PDF-')throw Error('Document PDF indisponible.')
+  url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
+  state.textContent=''
+  const full=add(state,'a','Ouvrir en plein écran ↗')
+  full.href=url;full.target='_blank';full.rel='noopener noreferrer'
+  const frame=add(modal,'iframe','')
+  frame.title='Aperçu '+title;frame.src=url+'#view=FitH'
+ }catch(err){state.textContent=err.message||'Aperçu indisponible.'}})()
+}
 function detail(r){
  const root=$('detail');root.replaceChildren()
  $('records').classList.add('focused')
@@ -625,6 +662,7 @@ function detail(r){
  dmLeadMenu(top,r,{onEdit:()=>$('dmEditAnchor')?.scrollIntoView({behavior:'smooth',block:'start'})})
  if(r.archived)add(root,'p','Dossier archivé le '+date(r.archived.at)+' · consultable, exclu des vues actives, des prévisions et des relances automatiques.','dmWarn')
  add(root,'h2',r.name||r.form);add(root,'p',r.email);add(root,'small',r.form+' · '+date(r.created))
+ cycleBox(root,r)
  enrichPanel(root,r)
  signatureSection(root,r)
  meeting(root,r)
@@ -857,7 +895,8 @@ function buildEditor(r,prev){
  }
  function options(idx){
  item.replaceChildren();opt(item,'À préciser',-1)
- cdbRates.forEach((a,i)=>{if(a[0]===+cat.value)opt(item,a[lang.value==='EN'?2:1]+' · '+(a[3]?money(a[3]):'sur devis'),i)})
+ const k=lang.value==='EN'?2:1
+ cdbRates.map((a,i)=>[a,i]).filter(([a])=>a[0]===+cat.value).sort(([a],[b])=>a[k].localeCompare(b[k],lang.value==='EN'?'en':'fr',{sensitivity:'base'})).forEach(([a,i])=>opt(item,a[k]+' · '+(a[3]?money(a[3]):'sur devis'),i))
  src.hidden=+cat.value<0;if(!src.hidden)src.href='/'+ratesFiles[+cat.value]
  item.value=String(idx)
  }
@@ -871,13 +910,17 @@ function buildEditor(r,prev){
  let scope=ctrl(m,'Mission, livrables et calendrier','textarea',prev?.scope||request),terms=ctrl(m,'Conditions de paiement, durée et frais éventuels','textarea',prev?.terms||'')
  add(m,'small','Les textes libres doivent être rédigés dans la langue retenue. La création met à jour le montant du dossier sans envoyer de message.')
  let issue=add(m,'p','')
- bind(add(m,'button','Créer la version PDF'),async()=>{
- try{let x=values();cdbCalc(x);await generate(r,{...x,lang:lang.value,client:client.value,address:address.value,scope:scope.value,terms:terms.value,until:until.value,kind:'Devis'});m.close()}catch(e){issue.textContent=e.message}
+ const fields=()=>{let x=values();cdbCalc(x);return {...x,lang:lang.value,client:client.value,address:address.value,scope:scope.value,terms:terms.value,until:until.value,kind:'Devis'}}
+ const actions=add(m,'div','','flex')
+ bind(add(actions,'button','Aperçu sans enregistrer','alt'),async()=>{try{const x=fields();issue.textContent='';pdfModal('Devis · aperçu',async()=>(await api('generate',{id:r.id,revision:r.revision||0,...x,preview:true})).pdf)}catch(e){issue.textContent=e.message}})
+ bind(add(actions,'button','Créer la version PDF'),async()=>{
+ try{await generate(r,fields());m.close()}catch(e){issue.textContent=e.message}
  })
  m.showModal()
 }
 async function generate(r,details){
- await api('generate',{id:r.id,revision:r.revision||0,...details});await load();say('PDF enregistré dans Documents sur la fiche. Aucun envoi effectué.')
+ const res=await api('generate',{id:r.id,revision:r.revision||0,...details});await load();say('PDF enregistré dans Documents sur la fiche. Aucun envoi effectué.')
+ return res?.ref
 }
 function documents(root,r){
  const docs=r.docs||[],q=docs.find(d=>d.kind==='Devis')
@@ -901,8 +944,19 @@ function documents(root,r){
  if(q&&r.stage==='Devis accepté'){
  let d=add(root,'details','');add(d,'summary','Transformer '+q.ref+' en contrat')
  add(d,'p','Confirme que cette version a été acceptée. Son prix et ses conditions seront repris. Ajoute les clauses vérifiées avant signature.')
+ let pair=add(d,'div','','pair'),type=ctrl(pair,'Type de contrat','select'),start=ctrl(pair,'Date de début','input')
+ opt(type,'Ponctuel','oneoff');if(q.monthly)opt(type,'Récurrent (mensualités du devis)','recurring');type.value=q.monthly?'recurring':'oneoff'
+ start.type='date';start.min=localDate(Date.now()).slice(0,10)
  let clauses=ctrl(d,'Clauses complémentaires du contrat ('+q.lang+')','textarea')
- bind(add(d,'button','Créer le contrat PDF'),()=>generate(r,{kind:'Contrat',parent:q.ref,clauses:clauses.value}))
+ add(d,'small','Les clauses restent à rédiger ou vérifier par toi : rien n’est ajouté automatiquement.')
+ const details=()=>({kind:'Contrat',parent:q.ref,clauses:clauses.value,recurring:type.value==='recurring',start:start.value})
+ const bar=add(d,'div','','flex')
+ bind(add(bar,'button','Aperçu sans enregistrer','alt'),async()=>pdfModal('Contrat · aperçu',async()=>(await api('generate',{id:r.id,revision:r.revision||0,...details(),preview:true})).pdf))
+ bind(add(bar,'button','Créer le contrat PDF'),async()=>{
+  const ref=await generate(r,details())
+  // Préparation SignWell préremplie : la création du brouillon reste confirmée par toi dans l'onglet Signatures.
+  if(ref&&connections.SignWell&&confirm('Contrat '+ref+' créé. Préparer maintenant la demande de signature SignWell ?'))signOpen(r.id,ref)
+ })
  }
  for(let d of docs){
  let block=add(root,'div','','memo')
@@ -910,31 +964,7 @@ function documents(root,r){
  add(block,'small',date(d.at)+' · '+money(d.net/100)+(d.monthly?' + '+money(d.monthly/100)+'/mois':''))
  let bar=add(block,'div','','flex')
  if(d.kind==='Contrat'&&d===docs.find(x=>x.kind==='Contrat'))signatureUI(block,d,r)
- bind(add(bar,'button','Aperçu'),async()=>{
- const modal=add(document.body,'dialog','','docPreview')
- modal.setAttribute('aria-label','Aperçu '+d.ref)
- const top=add(modal,'div','','spread')
- add(top,'strong',d.ref+' · '+d.lang)
- const close=add(top,'button','Fermer','alt')
- close.onclick=()=>modal.close()
- const state=add(modal,'p','Chargement du PDF…')
- state.setAttribute('role','status')
- let url
- modal.onclose=()=>{modal.remove();if(url)URL.revokeObjectURL(url)}
- modal.showModal()
- try{
- const {pdf}=await getDoc(d)
- if(!modal.open)return
- const bytes=Uint8Array.from(atob(pdf),c=>c.charCodeAt(0))
- if(String.fromCharCode(...bytes.slice(0,5))!=='%PDF-')throw Error('Document PDF indisponible.')
- url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
- state.textContent=''
- const full=add(state,'a','Ouvrir en plein écran ↗')
- full.href=url;full.target='_blank';full.rel='noopener noreferrer'
- const frame=add(modal,'iframe','')
- frame.title='Aperçu '+d.ref;frame.src=url+'#view=FitH'
- }catch(err){state.textContent=err.message||'Aperçu indisponible.'}
- })
+ bind(add(bar,'button','Aperçu'),async()=>pdfModal(d.ref+' · '+d.lang,async()=>(await getDoc(d)).pdf))
  bind(add(bar,'button','Télécharger','alt'),async()=>{let {pdf}=await getDoc(d),link=document.createElement('a');link.download=d.ref+'.pdf';link.href='data:application/pdf;base64,'+pdf;link.click()})
  if(!locked&&d.kind==='Devis'&&!r.sent.some(v=>v.ref===d.ref)&&!(d===docs[0]&&r.stage==='Devis envoyé'))moveButton(bar,d,false)
  if(d.kind==='Contrat'&&r.stage==='Devis accepté'&&!r.sent.some(v=>v.ref===d.ref)&&!Object.keys(r.payments||{}).length)moveButton(bar,d,false)

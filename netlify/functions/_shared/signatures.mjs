@@ -151,12 +151,37 @@ export async function applyRemote(db,id,doc,now,deps,source='Synchronisation'){
   return x
  })
  if(wasUncertain)await settle(db,wasUncertain,'env:'+id,'confirmed',now)
+ if(changed)await syncLead(db,x,now).catch(()=>null)
  if(changed){
   const map={Sent:['sent','Document envoyé'],Completed:['signed','Document signé'],'Manually completed':['signed','Document marqué signé'],Declined:['declined','Document refusé'],Expired:['expired','Document expiré'],Canceled:['canceled','Demande annulée']}
   const m=map[changed.now]
   if(m)await notice(db,now,m[0],m[1]+' · '+x.title,x,deps)
  }
  return x
+}
+// Reflète sur le dossier commercial un statut SignWell relu chez SignWell (jamais un contenu de webhook seul).
+// Les étapes du pipeline ne bougent que pour une demande réelle ; une demande TEST laisse seulement une trace.
+export async function syncLead(db,x,now){
+ if(!x?.lead||!x.remote?.id)return null
+ const status=x.remote.status,signed=['Completed','Manually completed'].includes(status),sent=x.phase==='sent'&&!FINAL.includes(status)
+ const contract=(x.docs||[]).some(d=>/^CTR-/.test(typeof d==='string'?d:d?.ref||''))
+ for(let i=0;i<3;i++){
+  const key='lead/'+x.lead,e=await db.getWithMetadata(key,{type:'json'}),r=e?.data
+  if(!r||r.deleted)return null
+  const before=r.stage,info={env:x.id,mode:x.mode,status,at:now,signedAt:x.signedAt||null,archived:!!x.archive}
+  const same=r.signature&&r.signature.env===info.env&&r.signature.status===info.status&&r.signature.archived===info.archived
+  let text=''
+  if(x.mode==='live'&&contract&&!r.archived){
+   if(signed&&['Devis accepté','Contrat envoyé'].includes(r.stage)){r.stage='Signé';r.due=null;delete r.cadence;text='Signature confirmée par SignWell'}
+   else if(sent&&r.stage==='Devis accepté'){r.stage='Contrat envoyé';r.due=now+2*86400000;r.cadence={start:now,index:0,stage:'Contrat envoyé',days:[2,5]};text='Envoi pour signature confirmé par SignWell'}
+  }
+  if(same&&!text)return r
+  r.signature=info
+  if(text||!same)r.history=[{at:now,text:[before!==r.stage?before+' → '+r.stage:'',text||'SignWell · '+status+(x.mode==='test'?' (test)':'')].filter(Boolean).join(' · ')},...(r.history||[])].slice(0,200)
+  r.revision=(r.revision||0)+1
+  if((await db.setJSON(key,r,{onlyIfMatch:e.etag})).modified)return r
+ }
+ return null
 }
 // Anciennes références signature/<dossier>/<document> créées par le bouton historique (préservées telles quelles).
 async function legacyRefs(db,lead){
@@ -338,6 +363,7 @@ export async function handleSignatures(a,deps){
     const doc=pickDocument(await api.send(x.remote.id,{test_mode:test,metadata:{cdb_envelope:x.id,cdb_lead:x.lead}}))
     if(x.reservation)await settle(db,x.reservation,'env:'+x.id,'confirmed',now)
     const y=await mutate(db,x.id,y=>{y.phase='sent';y.sentAt=now;y.remote={...y.remote,status:doc?.status||'Sent',confirmed:!!doc?.status};delete y.error;return log(y,now,'Envoyé pour signature')})
+    if(y?.remote?.confirmed)await syncLead(db,y,now).catch(()=>null)
     await notice(db,now,'sent','Document envoyé · '+y.title,y,deps)
     return ok({item:summary(y)})
    }catch(e){
@@ -417,7 +443,8 @@ export async function handleSignatures(a,deps){
      // Archive écrite une seule fois : un PDF signé n'est jamais remplacé.
      await db.setJSON(key,saved,{onlyIfNew:true})
      saved=await get(db,key)
-     await mutate(db,x0.id,y=>{if(y.archive)return null;y.archive={sha256:saved.sha256,at:saved.at};return log(y,now,'PDF signé archivé · SHA-256 '+saved.sha256.slice(0,16)+'…')})
+     const z=await mutate(db,x0.id,y=>{if(y.archive)return null;y.archive={sha256:saved.sha256,at:saved.at};return log(y,now,'PDF signé archivé · SHA-256 '+saved.sha256.slice(0,16)+'…')})
+     if(z?.archive)await syncLead(db,z,now).catch(()=>null)
     }
     return ok({pdf:saved.pdf,sha256:saved.sha256,name:x0.title+' - signé.pdf'})
    }

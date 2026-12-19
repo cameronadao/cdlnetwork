@@ -206,3 +206,14 @@ h2 .navCount{background:var(--c-surface-3);color:var(--c-text-2);vertical-align:
 @keyframes gFade{from{opacity:0}to{opacity:1}}
 #notice.gToast{--tx:-50%}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}}
+
+/* Cycle commercial (fiche dossier) */
+.cycle{border:1px solid var(--c-border);border-radius:var(--r-lg);background:var(--c-surface);padding:14px 16px;margin:14px 0;display:grid;gap:10px}
+.cycleSteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(13,1fr);gap:4px}
+.cycleSteps li{height:6px;border-radius:var(--r-pill);background:var(--c-border)}
+.cycleSteps li.done{background:var(--c-text)}
+.cycleSteps li.current{background:var(--c-accent)}
+.cycleNext{margin:0;font-size:var(--fs-sm)}
+.cycleTimeline{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:var(--fs-sm)}
+.cycleTimeline small{color:var(--c-border-strong);font-variant-numeric:tabular-nums}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
