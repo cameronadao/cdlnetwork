@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id),say=x=>$('notice').textContent=x, date=x=>x?new Date(x).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'Sans échéance'
+const $=id=>document.getElementById(id),say=(x,o)=>CDBUI.toast(x,o), date=x=>x?new Date(x).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'Sans échéance'
 let data=[],selected=location.hash.slice(1),draft,blobURL
 const stages=['Nouveau','Contacté','Devis envoyé','Devis accepté','Contrat envoyé','Signé','Terminé','Perdu','Test']
 const pending=new Map(),storageKey=id=>'cdb-edit:'+id
@@ -72,13 +72,15 @@ async function api(action,values={}){
  if(own)values.revision=state.r.revision||0
  }
  }
- const r=await fetch('/.netlify/functions/cdb-sales',{method:'POST',headers:{'Content-Type':'application/json','X-CDB':'workspace'},body:JSON.stringify({action,...values})})
+ let r,body
+ try{r=await fetch('/.netlify/functions/cdb-sales',{method:'POST',headers:{'Content-Type':'application/json','X-CDB':'workspace'},body:JSON.stringify({action,...values})})}
+ catch{throw Error('Connexion au serveur impossible. Vérifie ta connexion puis réessaie.')}
  if(r.status===401){document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('auth').hidden=false;$('board').hidden=true;$('exit').hidden=true}
- const body=await r.json()
- if(!r.ok){const e=Error(body.error);e.status=r.status;e.body=body;throw e}
+ try{body=await r.json()}catch{throw Error(r.ok?'Réponse du serveur illisible. Actualise la page.':'Le serveur ne répond pas pour le moment ('+r.status+'). Réessaie dans un instant.')}
+ if(!r.ok){const e=Error(body.error||(r.status===401?'Session expirée. Reconnecte-toi.':'Action impossible ('+r.status+').'));e.status=r.status;e.body=body;throw e}
  return body
 }
-function bind(el,fn){el.onclick=async()=>{el.disabled=true;say('');try{await fn()}catch(err){say(err.message)}finally{el.disabled=false}}}
+function bind(el,fn){el.onclick=async()=>{el.disabled=true;el.setAttribute('aria-busy','true');say('');try{await fn()}catch(err){say(err.message,'error')}finally{el.disabled=false;el.removeAttribute('aria-busy')}}}
 function add(parent,tag,text,cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e}
 bind($('login'),async()=>{await api('login');say('Code envoyé. Il reste valable dix minutes.')})
 bind($('verify'),async()=>{await api('verify',{code:$('code').value,remember:$('remember').checked});$('code').value='';await load()})
@@ -129,6 +131,8 @@ function qualify(box,row,report=false){
 
 const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures','Corbeille']
 let view=selected?3:0
+// Navigation regroupée par logique métier (barre latérale sur grand écran, menu « Plus » sur mobile).
+const navGroups=[['Pilotage',[0,4,9]],['Commercial',[1,2,3,10]],['Suivi client',[7,8]],['Documents',[5,11]],['Administration',[6,12]]]
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
 const total=rs=>money(rs.reduce((s,r)=>s+(r.amount||0),0))
 const company=r=>r.company??r.answers.find(([k])=>/^(entreprise|company|société)/i.test(k))?.[1]??''
@@ -138,7 +142,7 @@ const identity=r=>r.email?.trim().toLowerCase()||r.id
 const won=r=>['Signé','Terminé'].includes(r.stage)
 const openDeals=rs=>rs.filter(r=>active(r)&&!won(r)&&(['Devis FR','Devis EN','Saisie manuelle','Audit','Partenariat'].includes(r.form)||r.amount!=null||r.stage.includes('envoyé')||r.stage==='Devis accepté'))
 const order=(a,b)=>(a.due||Infinity)-(b.due||Infinity)||b.created-a.created
-function go(i){if(i===3&&matchMedia('(max-width:750px)').matches){$('records').classList.remove('focused');if(selected){selected='';history.replaceState(null,'',location.pathname)}}view=i;render();window.scrollTo(0,0)}
+function go(i){CDBUI.leave();if(i===3&&matchMedia('(max-width:750px)').matches){$('records').classList.remove('focused');if(selected){selected='';history.replaceState(null,'',location.pathname)}}view=i;render();window.scrollTo(0,0)}
 function show(r){
  $('qualFilter').value=''
  $('filter').value=r.stage==='Test'?'Tests':'Toutes';$('scope').value=r.archived?'Archivés':'Actifs';$('search').value='';go(3);selected=r.id;history.replaceState(null,'','#'+r.id);list();detail(r)
@@ -169,8 +173,59 @@ function dock(){
  line.setAttribute('d',path);svg.append(line);button.append(svg);add(button,'span',label)
  button.onclick=()=>i===-1?$('more').showModal():go(i)
  }
- tabs.forEach((s,i)=>{if(!mobileTabs.some(([j])=>j===i))add($('moreLinks'),'button',s,i===view?'':'alt').onclick=()=>{$('more').close();go(i)}})
+ for(const [name,ids] of navGroups){
+  const rest=ids.filter(i=>!mobileTabs.some(([j])=>j===i));if(!rest.length)continue
+  add($('moreLinks'),'p',name,'navLabel')
+  for(const i of rest){const b=add($('moreLinks'),'button',tabs[i],i===view?'':'alt');if(i===view)b.setAttribute('aria-current','page');b.onclick=()=>{$('more').close();go(i)}}
+ }
  $('dismiss').onclick=()=>$('more').close()
+}
+// Tableau de bord : ce qui demande une action aujourd'hui, calculé sur les données déjà chargées.
+function focusStrip(p,rs,deals,due){
+ const end=new Date();end.setHours(23,59,59,999)
+ const overdue=due.filter(late),today=due.filter(r=>!late(r)&&r.due<=end),unpriced=deals.filter(r=>r.amount==null),fresh=rs.filter(r=>active(r)&&r.stage==='Nouveau')
+ const box=add(p,'section','','focus');add(box,'h2','À traiter')
+ const row=add(box,'div','','focusRow')
+ for(const [n,label,tone,go_] of [[overdue.length,'relance'+(overdue.length>1?'s':'')+' en retard','danger',()=>go(4)],[today.length,'à faire aujourd’hui','info',()=>go(4)],[fresh.length,'nouveau'+(fresh.length>1?'x':'')+' dossier'+(fresh.length>1?'s':'')+' à qualifier','',()=>{$('filter').value='En cours';$('search').value='';go(3)}],[unpriced.length,'opportunité'+(unpriced.length>1?'s':'')+' à chiffrer','',()=>go(1)]]){
+  const b=add(row,'button','','focusItem '+(n?tone:'done'));add(b,'strong',String(n));add(b,'span',label);b.onclick=go_
+ }
+ if(!overdue.length&&!today.length)add(box,'small','Rien d’urgent : aucune relance en retard ni prévue aujourd’hui.')
+}
+// Relances : en retard, aujourd'hui, 7 jours, plus tard, sans échéance. Report et clôture en un geste.
+function relancesPanel(p,due,deals){
+ const end=new Date();end.setHours(23,59,59,999);const week=end.getTime()+6*864e5
+ const groups=[['En retard',due.filter(late)],['Aujourd’hui',due.filter(r=>!late(r)&&r.due<=end)],['7 prochains jours',due.filter(r=>r.due>end&&r.due<=week)],['Plus tard',due.filter(r=>r.due>week)],['Sans échéance',deals.filter(r=>!r.due)]]
+ const host=add(p,'div','','relances')
+ if(!due.length&&!deals.some(r=>!r.due)){
+  const e=add(host,'div','','gEmpty');add(e,'strong','Aucune relance prévue');add(e,'p','Programme la prochaine action depuis la fiche d’un dossier : elle apparaîtra ici et dans le calendrier.')
+  add(e,'button','Voir les dossiers','alt').onclick=()=>go(3);return
+ }
+ add(host,'small','Glisser vers la droite pour marquer comme faite, vers la gauche pour reporter. Menu ⋯ ou clic droit pour toutes les actions.','gHint')
+ const ctl=CDBUI.list({root:host,label:'Relance',open:id=>{const r=data.find(x=>x.id===id);if(r)show(r)},actions:id=>{
+  const r=data.find(x=>x.id===id);if(!r)return {}
+  const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);tomorrow.setHours(9,0,0,0)
+  const next=new Date(Math.max(r.due||0,Date.now())+7*864e5)
+  const later=[['Demain 9 h',()=>setDue(r,tomorrow.getTime(),'Relance reportée à demain 9 h.')],['+ 1 semaine',()=>setDue(r,next.getTime(),'Relance reportée au '+date(next)+'.')]]
+  const doneA=r.due?[['Faite',()=>setDue(r,null,'Relance marquée comme faite.'),'primary']]:[]
+  return {start:doneA,end:later,menu:[['Ouvrir le dossier',()=>show(r)],...doneA,...later]}
+ }})
+ for(const [name,arr] of groups){
+  if(!arr.length)continue
+  const g=add(host,'section','','relGroup'+(name==='En retard'?' late':''));const h=add(g,'h2',name);add(h,'span',String(arr.length),'navCount')
+  for(const r of arr){
+   const b=ctl.row(g,r.id,r.name||r.email||r.form)
+   const top=add(b,'span','','gLine');add(top,'b',r.next||'Relance commerciale');add(top,'span',r.due?date(r.due):'À planifier',r.due&&late(r)?'late':'')
+   add(b,'small',[r.name||r.email||r.form,company(r),r.stage].filter(Boolean).join(' · '))
+  }
+ }
+ ctl.done()
+}
+// Report ou clôture d'une relance avec l'enregistrement existant (étape et notes inchangées). Annulable.
+async function setDue(r,due,msg){
+ const prev=r.due??null
+ await api('save',{id:r.id,revision:r.revision||0,stage:r.stage,notes:r.notes||'',due})
+ await load()
+ say(msg,{tone:'success',undo:async()=>{const x=data.find(y=>y.id===r.id);if(!x)return;await api('save',{id:x.id,revision:x.revision||0,stage:x.stage,notes:x.notes||'',due:prev});await load();say('Relance rétablie.','success')}})
 }
 let agendaDate=new Date(),agendaOnlyDay=false
 function calendarPanel(p,rs){
@@ -230,7 +285,15 @@ function render(){
  $('mobileAlerts').hidden=view!==0
  dock()
  let p=$('panel');p.replaceChildren();$('tabs').replaceChildren()
- tabs.forEach((s,i)=>add($('tabs'),'button',s,i===view?'current':'').onclick=()=>go(i))
+ const overdue=data.filter(late).length
+ for(const [name,ids] of navGroups){
+  const grp=add($('tabs'),'div','','navGroup');add(grp,'p',name,'navLabel')
+  for(const i of ids){
+   const b=add(grp,'button',tabs[i],i===view?'current':'');b.onclick=()=>go(i)
+   if(i===view)b.setAttribute('aria-current','page')
+   if(i===4&&overdue){add(b,'span',String(overdue),'navCount');b.setAttribute('aria-label',tabs[i]+' · '+overdue+' en retard')}
+  }
+ }
  $('heading').textContent=tabs[view];$('records').hidden=view!==3
  $('links').closest('section').hidden=view!==6
  if(view===6)$('links').closest('details').open=true
@@ -248,6 +311,7 @@ function render(){
  if(view===8)projectPanel(p,rs)
  if(view===12)trashPanel(p)
  if(view===0){
+ focusStrip(p,rs,deals,due)
  outlook(p,rs,deals)
  let tiles=add(p,'div','','tiles')
  for(let [name,num,i] of [['Potentiel estimé',total(deals),1],['Signé ou terminé',total(rs.filter(won)),3],['Contacts',new Set(rs.map(identity)).size,2],['Relances dues',rs.filter(late).length,4]]){
@@ -278,9 +342,8 @@ function render(){
  }if(!list.children.length)add(list,'p','Aucun contact à afficher.')}
  search.oninput()
  }else if(view===3)list()
- else if(view===4){
- let g=add(p,'div','','pair');group(g,'À traiter',due.filter(late));group(g,'À venir',due.filter(r=>!late(r)));group(p,'Sans échéance',deals.filter(r=>!r.due))
- }else if(view===5){
+ else if(view===4)relancesPanel(p,due,deals)
+ else if(view===5){
  let g=add(p,'div','','pair');group(g,'Devis à préparer',deals.filter(r=>stages.indexOf(r.stage)<2));group(g,'Contrats à préparer',deals.filter(r=>r.stage==='Devis accepté'))
  group(p,'Versions enregistrées',rs.filter(r=>r.docs?.length));if(data.some(r=>r.quoteBin?.length))group(p,'Corbeille des documents',data.filter(r=>r.quoteBin?.length))
  let sent=add(p,'section','');add(sent,'h2','Historique des envois')
@@ -393,31 +456,49 @@ async function load(){
  render();let row=data.find(r=>r.id===selected);if(row)detail(row)
 }
 const leadSel=new Set()
+// Actions d'un dossier depuis la liste : menu ⋯ / clic droit, swipe gauche (gestion), swipe droite (rapide).
+function leadActs(r){
+ const one=a=>a==='open'?[CDBData.LABELS.open,()=>show(r)]
+  :a==='edit'?[CDBData.LABELS.edit,()=>{show(r);requestAnimationFrame(()=>$('dmEditAnchor')?.scrollIntoView({behavior:'smooth',block:'start'}))}]
+  :a==='duplicate'?[CDBData.LABELS.duplicate,()=>dmDuplicateLead(r),'primary']
+  :[CDBData.LABELS[a],()=>dmAct(a,[dmLead(r)],()=>load()),a==='trash'||a==='purge'?'trash':'alt']
+ const sw=CDBData.swipeActions('lead',r)
+ return {menu:CDBData.leadActions(r).map(one),start:sw.start.map(one),end:sw.end.map(one)}
+}
+const leadList=CDBUI.list({root:$('items'),bar:$('bulk'),label:'Dossier',selection:leadSel,
+ open:id=>{const r=data.find(x=>x.id===id);if(!r)return;selected=r.id;history.replaceState(null,'','#'+r.id);list();detail(r)},
+ actions:id=>{const r=data.find(x=>x.id===id);return r?leadActs(r):{}},
+ // Sélection explicite : uniquement la liste affichée, jamais d'autres filtres ou pages.
+ bulk:(ids,ui)=>{
+  const chosen=data.filter(r=>ids.includes(r.id)),run=op=>()=>dmAct(op,chosen.map(dmLead),()=>load())
+  if(chosen.some(r=>!r.archived))ui.button('Archiver',run('archive'))
+  if(chosen.some(r=>r.archived))ui.button('Désarchiver',run('unarchive'))
+  ui.button('Supprimer',run('trash'),'trash')
+ }})
 function list(){
  const q=$('search').value.toLowerCase(),f=$('filter').value,scope=$('scope').value
  const rows=data.filter(r=>CDBData.inScope(r,scope)&&(!$('qualFilter').value||$('qualFilter').value===r.priority)&&(f==='Toutes'||(f==='Tests'?r.stage==='Test':f==='À relancer'?late(r):!['Terminé','Perdu','Test'].includes(r.stage)))&&[r.name,r.email,company(r),service(r),phone(r),r.source,r.notes,r.form,r.priority,r.stage,...r.answers.flat()].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.due||Infinity)-(b.due||Infinity)||b.created-a.created)
- for(const id of [...leadSel])if(!data.some(r=>r.id===id))leadSel.delete(id)
- $('items').replaceChildren();leadBulk(rows)
- if(!rows.length)add($('items'),'p','Aucune demande dans cette vue.')
+ $('items').replaceChildren();leadList.reset()
+ add($('items'),'small',rows.length+' dossier'+(rows.length>1?'s':'')+' · appui long ou clic droit pour sélectionner','gHint')
+ if(!rows.length){
+  const e=add($('items'),'div','','gEmpty')
+  const filtered=q||$('qualFilter').value||scope!=='Actifs'||f!=='En cours'
+  add(e,'strong',filtered?'Aucun résultat':'Aucun dossier en cours')
+  add(e,'p',filtered?'Aucun dossier ne correspond à cette recherche ou à ces filtres.':'Les demandes Fillout arrivent ici automatiquement. Tu peux aussi créer un dossier manuellement.')
+  if(filtered)add(e,'button','Réinitialiser les filtres','alt').onclick=()=>{$('search').value='';$('qualFilter').value='';$('scope').value='Actifs';$('filter').value='En cours';list()}
+  else add(e,'button','＋ Nouveau dossier').onclick=()=>$('create').click()
+ }
  for(const r of rows){
- const line=add($('items'),'div','','dmPick'),c=add(line,'input','');c.type='checkbox';c.checked=leadSel.has(r.id);c.setAttribute('aria-label','Sélectionner '+(r.name||r.email||r.form))
- c.onchange=()=>{c.checked?leadSel.add(r.id):leadSel.delete(r.id);leadBulk(rows)}
- let b=add(line,'button',r.name||r.email||r.form,selected===r.id?'current':'');add(b,'small',r.form+' · '+rank(r));add(b,'small',r.stage+' · '+date(r.due)+(r.archived?' · Archivé':''),late(r)?'late':'');b.onclick=()=>{selected=r.id;history.replaceState(null,'','#'+r.id);list();detail(r)}}
+  const b=leadList.row($('items'),r.id,r.name||r.email||r.form)
+  if(selected===r.id)b.closest('.gRow').classList.add('current')
+  const top=add(b,'span','','gLine');add(top,'b',r.name||r.email||r.form);add(top,'span',r.stage,'badge '+stageTone(r))
+  add(b,'small',[company(r),service(r)||r.form,r.amount==null?'':money(r.amount)].filter(Boolean).join(' · ')||rank(r))
+  add(b,'small',(r.due?(late(r)?'En retard · ':'')+(r.next||'Relance')+' · '+date(r.due):'Sans échéance')+(r.archived?' · Archivé':''),late(r)?'late':'')
+ }
+ leadList.done()
 }
-// Sélection explicite : uniquement la liste affichée, jamais d'autres filtres ou pages.
-function leadBulk(rows){
- const bar=$('bulk');bar.replaceChildren()
- const chosen=data.filter(r=>leadSel.has(r.id))
- const all=add(bar,'label','','prCheck'),c=add(all,'input','');c.type='checkbox';c.checked=rows.length>0&&rows.every(r=>leadSel.has(r.id));all.append(' Liste affichée ('+rows.length+')')
- c.onchange=()=>{for(const r of rows)c.checked?leadSel.add(r.id):leadSel.delete(r.id);list()}
- add(bar,'small',chosen.length+' sélectionné(s)')
- if(!chosen.length)return
- const run=(label,op,cls='alt')=>bind(add(bar,'button',label,cls),async()=>{if(await dmAct(op,chosen.map(dmLead),()=>load())){leadSel.clear();list()}})
- if(chosen.some(r=>!r.archived))run('Archiver','archive')
- if(chosen.some(r=>r.archived))run('Désarchiver','unarchive')
- run('Supprimer','trash','trash')
- add(bar,'button','Désélectionner','alt').onclick=()=>{leadSel.clear();list()}
-}
+// Tonalité sémantique d'une étape : toujours accompagnée de son libellé (jamais la couleur seule).
+function stageTone(r){return r.archived?'muted':won(r)?'ok':r.stage==='Perdu'?'danger':['Devis envoyé','Devis accepté','Contrat envoyé'].includes(r.stage)?'info':r.stage==='Test'?'muted':''}
 $('qualFilter').onchange=list;criteria.qualification[1].forEach(v=>opt($('qualFilter'),v,v))
 $('filter').onchange=list;$('search').oninput=list;$('scope').onchange=list
 let zoConfigured=false,connections={},autoBrief=false
@@ -449,7 +530,15 @@ function outlook(p,rs,deals){
  await api('zoConnect',{code:value});await load();say('Connexion Zoho Mail vérifiée.')
  })
  }
- for(let key of Object.keys(connections).sort())if(key!=='Zoho'||connections.Zoho||!zoConfigured)add(box,'p',key+' · '+(connections[key]?'Accès renseigné':'À configurer dans Netlify · '+setup[key]))
+ // Cartes d'intégration : « Configuré » = accès renseignés sur le serveur, sans prétendre à une connexion vérifiée.
+ const about={Zoho:'Lecture seule des échanges de la boîte de contact.',Cal:'Lecture des rendez-vous réservés.',SignWell:'Signature électronique des devis et contrats.',OpenAI:'Préparation des rendez-vous, uniquement sur demande (facturable).',Apollo:'Synchronisation en lecture seule des prospects et entreprises.'}
+ const grid=add(box,'div','','integrations')
+ for(let key of Object.keys(connections).sort())if(key!=='Zoho'||connections.Zoho||!zoConfigured){
+  const card=add(grid,'div','','integration'),head=add(card,'span','','gLine');add(head,'b',key);add(head,'span',connections[key]?'Configuré':'À configurer','badge '+(connections[key]?'ok':'muted'))
+  add(card,'small',about[key]||'')
+  if(!connections[key]){const t=add(card,'details','');add(t,'summary','Configuration technique');add(t,'small','Variables d’environnement Netlify : '+setup[key])}
+ }
+ add(box,'small','« Configuré » indique que les accès sont renseignés sur le serveur. La connexion est vérifiée à la première utilisation.')
  if(connections.OpenAI&&connections.Cal){
  const opt=ctrl(box,'Préparer automatiquement les rendez-vous à l’ouverture des échanges dans cet onglet')
  opt.type='checkbox';opt.checked=autoBrief

@@ -271,7 +271,7 @@ function prosSyncBar(box){
   b.onclick=()=>prosSync(kinds,s)
  }
  const st=add(s,'p',prosState.message,'prStatus');st.setAttribute('role','status')
- add(s,'small',prosState.apolloReady?'Lecture seule des contacts et comptes enregistrés dans Apollo. Rien n’est supprimé localement, les statuts, notes et champs corrigés à la main sont conservés, aucun dossier commercial n’est créé.':'APOLLO_API_KEY absente du serveur · synchronisation indisponible. L’import CSV reste utilisable.')
+ add(s,'small',prosState.apolloReady?'Lecture seule des contacts et comptes enregistrés dans Apollo. Rien n’est supprimé localement, les statuts, notes et champs corrigés à la main sont conservés, aucun dossier commercial n’est créé.':'Apollo n’est pas encore configuré : la synchronisation est indisponible. L’import CSV reste utilisable. Configuration dans Vue d’ensemble › Connexions.')
 }
 async function prosSync(kinds,s){
  if(prosState.busy)return
@@ -349,45 +349,51 @@ function prosList(p,kind,crm){
  mk('Source',[['Toutes les sources',''],['Apollo','Apollo'],['Import CSV','CSV']],'source')
  mk('Filtre',[['Tous',''],['Doublons à vérifier','dup'],['Déjà dans le CRM','crm'],['Hors CRM','nocrm'],['À qualifier','qualify']],'flag')
  dmScope(filters,prosState.scope[kind],v=>{prosState.scope[kind]=v;prosState.limit=60;draw()})
- const bulk=add(p,'div','','prBulk flex'),results=add(p,'div','','prResults')
+ const bulk=add(p,'div','','prBulk'),results=add(p,'div','','prResults')
+ const find=id=>prosState[kind].find(r=>r.id===id),pitem=r=>({type:'prospect',kind,id:r.id,revision:r.rev||0,label:prosName(kind,r)}),after=async()=>{await prosLoad();prosRedraw()}
+ const ctl=CDBUI.list({root:results,bar:bulk,label:kind==='contacts'?'Prospect':'Entreprise',selection:sel,
+  open:id=>prosOpen(kind,id),
+  actions:id=>{
+   const r=find(id);if(!r)return {}
+   const one=a=>a==='open'?[CDBData.LABELS.open,()=>prosOpen(kind,r.id),'primary']:[CDBData.LABELS[a],()=>dmAct(a,[pitem(r)],after),a==='trash'?'trash':'alt']
+   const sw=CDBData.swipeActions('prospect',r)
+   return {menu:CDBData.prospectActions(r).map(one),start:sw.start.map(one),end:sw.end.map(one)}
+  },
+  bulk:(ids,ui)=>{
+   const chosen=prosState[kind].filter(r=>ids.includes(r.id))
+   const status=add(ui.el,'select','');status.setAttribute('aria-label','Nouveau statut')
+   for(const s of ['',...CDBProspect.STATUSES.filter(x=>x!=='Converti')]){const o=add(status,'option',s||'Changer le statut…');o.value=s}
+   ui.button('Appliquer',async()=>{
+    if(!status.value)throw Error('Choisis un statut.')
+    const items=chosen.map(r=>({id:r.id,revision:r.rev||0}))
+    if(items.length>500)throw Error('500 fiches maximum par modification groupée.')
+    if(!confirm('Passer '+items.length+' fiche(s) au statut « '+status.value+' » ? Les fiches converties gardent leur statut.'))return false
+    const v=await api('prUpdate',{kind,items,status:status.value})
+    await prosLoad();prosRedraw()
+    say(v.updated+' fiche(s) mise(s) à jour'+(v.conflicts?' · '+v.conflicts+' ignorée(s) car modifiée(s) entre-temps':''),v.conflicts?'warn':'success')
+    return {remaining:[]}
+   })
+   if(chosen.some(r=>!r.archived))ui.button('Archiver',()=>dmAct('archive',chosen.map(pitem),after))
+   if(chosen.some(r=>r.archived))ui.button('Désarchiver',()=>dmAct('unarchive',chosen.map(pitem),after))
+   ui.button('Supprimer',()=>dmAct('trash',chosen.map(pitem),after),'trash')
+  }})
  let timer
  q.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{f.q=q.value;prosState.limit=60;draw()},150)}
  function draw(){
   const rows=prosState[kind].filter(r=>CDBData.inScope(r,prosState.scope[kind])&&prosMatches(kind,r,f,crm)).sort((a,b)=>(b.importedAt||0)-(a.importedAt||0))
-  bulk.replaceChildren();results.replaceChildren()
-  const all=add(bulk,'label','','prCheck'),box=add(all,'input','');box.type='checkbox'
-  box.checked=rows.length>0&&rows.every(r=>sel.has(r.id));all.append(' Tout sélectionner ('+rows.length+')')
-  box.onchange=()=>{for(const r of rows)box.checked?sel.add(r.id):sel.delete(r.id);draw()}
-  const count=[...sel].filter(id=>prosState[kind].some(r=>r.id===id)).length
-  add(bulk,'small',count+' sélectionné(s)')
-  const status=add(bulk,'select','');status.setAttribute('aria-label','Nouveau statut')
-  for(const s of ['',...CDBProspect.STATUSES.filter(x=>x!=='Converti')]){const o=add(status,'option',s||'Changer le statut…');o.value=s}
-  const apply=add(bulk,'button','Appliquer');apply.disabled=!count
-  bind(apply,async()=>{
-   if(!status.value)throw Error('Choisis un statut.')
-   const items=prosState[kind].filter(r=>sel.has(r.id)).map(r=>({id:r.id,revision:r.rev||0}))
-   if(items.length>500)throw Error('500 fiches maximum par modification groupée.')
-   if(!confirm('Passer '+items.length+' fiche(s) au statut « '+status.value+' » ? Les fiches converties gardent leur statut.'))return
-   const v=await api('prUpdate',{kind,items,status:status.value})
-   sel.clear();await prosLoad();prosRedraw()
-   say(v.updated+' fiche(s) mise(s) à jour'+(v.conflicts?' · '+v.conflicts+' ignorée(s) car modifiée(s) entre-temps':''))
-  })
-  const chosen=prosState[kind].filter(r=>sel.has(r.id)),pitem=r=>({type:'prospect',kind,id:r.id,revision:r.rev||0,label:prosName(kind,r)}),after=async()=>{await prosLoad();prosRedraw()}
-  const grp=(label,op,cls='alt')=>bind(add(bulk,'button',label,cls),async()=>{if(await dmAct(op,chosen.map(pitem),after))sel.clear(),prosRedraw()})
-  if(chosen.some(r=>!r.archived))grp('Archiver','archive')
-  if(chosen.some(r=>r.archived))grp('Désarchiver','unarchive')
-  if(count)grp('Supprimer','trash','trash')
-  if(count)add(bulk,'button','Désélectionner','alt').onclick=()=>{sel.clear();draw()}
-  if(!rows.length){add(results,'p',prosState[kind].length?'Aucune fiche ne correspond aux filtres.':kind==='contacts'?'Aucun contact. Lance une synchronisation Apollo ou importe un fichier CSV.':'Aucune entreprise. Lance une synchronisation Apollo ou importe un fichier CSV.');return}
+  results.replaceChildren();ctl.reset()
+  if(!rows.length){
+   const e=add(results,'div','','gEmpty')
+   add(e,'strong',prosState[kind].length?'Aucun résultat':kind==='contacts'?'Aucun prospect importé':'Aucune entreprise importée')
+   add(e,'p',prosState[kind].length?'Aucune fiche ne correspond aux filtres.':'Lance une synchronisation Apollo ou importe un fichier CSV depuis l’onglet Import.')
+   ctl.done();return
+  }
+  add(results,'small',rows.length+' fiche'+(rows.length>1?'s':'')+' · appui long ou clic droit pour sélectionner','gHint')
   for(const r of rows.slice(0,prosState.limit)){
-   const row=add(results,'div','','prRow'),c=add(row,'input','');c.type='checkbox';c.checked=sel.has(r.id);c.setAttribute('aria-label','Sélectionner '+prosName(kind,r))
-   c.onchange=()=>{c.checked?sel.add(r.id):sel.delete(r.id);draw()}
-   const info=add(row,'div')
-   const line=add(info,'div','','spread');add(line,'button',prosName(kind,r)).onclick=()=>prosOpen(kind,r.id)
-   prosMenu(line,kind,r)
+   const info=ctl.row(results,r.id,prosName(kind,r))
+   const line=add(info,'span','','gLine');add(line,'b',prosName(kind,r));add(line,'span',r.status||'Nouveau','badge')
    add(info,'small',(kind==='contacts'?[r.title,r.company,r.email,r.city]:[r.domain,r.industry,r.size&&r.size+' salariés',r.city]).filter(Boolean).join(' · ')||'Informations non renseignées')
-   const flags=add(info,'div','','prFlags')
-   add(flags,'span',r.status||'Nouveau','badge')
+   const flags=add(info,'span','','prFlags')
    add(flags,'span',(r.sources||[r.source]).map(x=>x==='CSV'?'CSV':x).join(' + '))
    const lead=crm.match(kind,r)
    if(lead)add(flags,'span',r.leadId?'Converti':'Déjà dans le CRM','warn')
@@ -395,6 +401,7 @@ function prosList(p,kind,crm){
    if(r.notes)add(flags,'span','Notes')
    if(r.archived)add(flags,'span','Archivé')
   }
+  ctl.done()
   if(rows.length>prosState.limit)add(results,'button','Afficher plus ('+(rows.length-prosState.limit)+' restants)','alt').onclick=()=>{prosState.limit+=100;draw()}
  }
  draw()

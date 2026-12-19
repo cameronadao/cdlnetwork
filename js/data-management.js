@@ -33,8 +33,16 @@
   if(i.type==='report')return 'report:'+i.lead+':'+i.at
   return 'invalid'
  }
+ // Gestes : vers la gauche = gestion (révèle Archiver, Supprimer…), vers la droite = actions rapides
+ // non destructives. Aucune suppression définitive côté « rapide » ; chaque action garde sa confirmation.
+ function swipeActions(type,x){
+  if(type==='bin')return {start:['restore'],end:x.protected?[]:['purge']}
+  if(x.deleted)return {start:['restore'],end:[]}
+  const acts=type==='lead'?leadActions(x):type==='prospect'?prospectActions(x):type==='envelope'?envelopeActions(x):[]
+  return {start:type==='lead'?acts.filter(a=>a==='duplicate'):acts.filter(a=>a==='open'),end:acts.filter(a=>['archive','unarchive','trash'].includes(a))}
+ }
  const LABELS={open:'Consulter',edit:'Modifier',duplicate:'Dupliquer',archive:'Archiver',unarchive:'Désarchiver',trash:'Supprimer',restore:'Restaurer',purge:'Supprimer définitivement'}
- g.CDBData={SCOPES,BULK,inScope,inPipeline,inHistory,leadProtected,leadActions,envelopeActions,prospectActions,localOnly,chunk,keyOf,LABELS}
+ g.CDBData={SCOPES,BULK,swipeActions,inScope,inPipeline,inHistory,leadProtected,leadActions,envelopeActions,prospectActions,localOnly,chunk,keyOf,LABELS}
 })(globalThis)
 
 // ---------- Interface (utilise add, api, bind, say et date définis dans workspace.js) ----------
@@ -99,14 +107,24 @@ async function dmAct(op,items,after){
  if(!await dmConfirm(op,allowed,blocked,skipped))return false
  const keys=new Set(allowed.map(x=>x.key)),todo=items.filter(i=>keys.has(CDBData.keyOf(i)))
  let done=0
- const failed=[]
+ const failed=[],okResults=[]
  for(const part of CDBData.chunk(todo,CDBData.BULK)){
-  try{const v=await api(dmOps[op],{items:part,...(op==='purge'?{confirm:'SUPPRIMER'}:{})});done+=v.done;failed.push(...v.results.filter(x=>!x.ok))}
+  try{const v=await api(dmOps[op],{items:part,...(op==='purge'?{confirm:'SUPPRIMER'}:{})});done+=v.done;failed.push(...v.results.filter(x=>!x.ok));okResults.push(...v.results.filter(x=>x.ok&&!x.already))}
   catch(e){failed.push(...part.map(i=>({key:CDBData.keyOf(i),error:e.message})))}
  }
  if(after)await after()
- say(dmTitles[op]+' · '+done+' réussi(s)'+(failed.length?' · '+failed.length+' échec(s) : '+[...new Set(failed.map(x=>x.error))].slice(0,2).join(' / '):'')+(blocked.length?' · '+blocked.length+' bloqué(s)':''))
- return true
+ const failedKeys=failed.map(x=>x.key)
+ const msg=dmTitles[op]+' · '+done+' réussi(s)'+(failed.length?' · '+failed.length+' échec(s) : '+[...new Set(failed.map(x=>x.error))].slice(0,2).join(' / '):'')+(blocked.length?' · '+blocked.length+' bloqué(s)':'')
+ const inverse={archive:'unarchive',trash:'restore'}[op]
+ // « Annuler » : uniquement pour une opération réversible sur des fiches distinctes (dossiers, prospects, signatures).
+ const undoable=inverse&&okResults.length&&okResults.every(x=>['lead','prospect','envelope'].includes(x.type))
+ const undoItems=undoable?okResults.map(x=>{const i=todo.find(t=>CDBData.keyOf(t)===x.key);return i&&{...i,revision:x.revision}}).filter(Boolean):[]
+ say(msg,{tone:failed.length||blocked.length?'warn':'success',undo:undoItems.length?async()=>{
+  const v=await api(dmOps[inverse],{items:undoItems})
+  if(after)await after()
+  say(dmTitles[inverse]+' · '+v.done+' élément(s) rétabli(s)','success')
+ }:null})
+ return {done,remaining:[...failedKeys,...blocked.map(x=>x.key)]}
 }
 const dmLead=r=>({type:'lead',id:r.id,revision:r.revision||0,label:r.name||r.email||r.form})
 // Menu « ⋯ » d'un dossier commercial (fiche et liste).
@@ -172,7 +190,18 @@ function binRender(box){
  const types=[...new Set(v.items.map(x=>x.kind))].sort()
  const t=add(filters,'select','');t.setAttribute('aria-label','Type');for(const [l,val] of [['Tous les types',''],...types.map(x=>[x,x])]){const o=add(t,'option',l);o.value=val}t.value=binState.type
  const so=add(filters,'select','');so.setAttribute('aria-label','Tri');for(const [l,val] of [['Plus récents','desc'],['Plus anciens','asc']]){const o=add(so,'option',l);o.value=val}so.value=binState.sort
- const bulk=add(box,'div','','prBulk flex'),list=add(box,'div','','prResults')
+ const bulk=add(box,'div','','prBulk'),list=add(box,'div','','prResults')
+ const byKey=k=>v.items.find(x=>binKey(x)===k),again=ok=>{if(ok)binRender(box)}
+ const binActs=x=>{const sw=CDBData.swipeActions('bin',x),run=op=>[CDBData.LABELS[op],()=>dmAct(op,[binItem(x)],binAfter).then(again),op==='purge'?'trash':op==='restore'?'primary':'alt']
+  return {start:sw.start.map(run),end:sw.end.map(run),menu:[...sw.start,...sw.end].map(run)}}
+ const ctl=CDBUI.list({root:list,bar:bulk,label:'Corbeille',selection:binState.sel,
+  open:k=>{const x=byKey(k);if(x)CDBUI.menu(binActs(x).menu,{x:innerWidth/2,y:innerHeight/3},x.label)},
+  actions:k=>{const x=byKey(k);return x?binActs(x):{}},
+  bulk:(keys,ui)=>{
+   const chosen=v.items.filter(x=>keys.includes(binKey(x)))
+   ui.button('Restaurer',()=>dmAct('restore',chosen.map(binItem),binAfter).then(r=>{again(r);return r}),'primary')
+   if(chosen.some(x=>!x.protected))ui.button('Supprimer définitivement',()=>dmAct('purge',chosen.map(binItem),binAfter).then(r=>{again(r);return r}),'trash')
+  }})
  let timer
  q.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{binState.q=q.value;binState.limit=50;draw()},150)}
  t.onchange=()=>{binState.type=t.value;binState.limit=50;draw()}
@@ -182,29 +211,25 @@ function binRender(box){
   const rows=v.items.filter(x=>(!binState.type||x.kind===binState.type)&&words.every(w=>[x.label,x.ref,x.kind,x.previous].join(' ').toLowerCase().includes(w)))
    .sort((a,b)=>((a.deletedAt||0)-(b.deletedAt||0))*(binState.sort==='asc'?1:-1))
   const page=rows.slice(0,binState.limit)
-  bulk.replaceChildren();list.replaceChildren()
-  const all=add(bulk,'label','','prCheck'),c=add(all,'input','');c.type='checkbox'
-  c.checked=page.length>0&&page.every(x=>binState.sel.has(binKey(x)));all.append(' Sélectionner la page ('+page.length+')')
-  c.onchange=()=>{for(const x of page)c.checked?binState.sel.add(binKey(x)):binState.sel.delete(binKey(x));draw()}
-  const chosen=v.items.filter(x=>binState.sel.has(binKey(x)))
-  add(bulk,'small',chosen.length+' sélectionné(s)')
-  const run=(label,op,cls)=>{const b=add(bulk,'button',label,cls);b.disabled=!chosen.length;bind(b,async()=>{if(await dmAct(op,chosen.map(binItem),binAfter)){binState.sel.clear();binRender(box)}})}
-  run('Restaurer','restore','alt');run('Supprimer définitivement','purge','trash')
-  if(chosen.length)add(bulk,'button','Désélectionner','alt').onclick=()=>{binState.sel.clear();draw()}
-  if(!rows.length){add(list,'p',v.items.length?'Aucun élément ne correspond aux filtres.':'La corbeille est vide.');return}
+  list.replaceChildren();ctl.reset()
+  if(!rows.length){
+   const e=add(list,'div','','gEmpty');add(e,'strong',v.items.length?'Aucun résultat':'Votre corbeille est vide')
+   add(e,'p',v.items.length?'Aucun élément ne correspond à ces filtres.':'Les éléments supprimés du CRM apparaîtront ici et resteront restaurables.')
+   ctl.done();return
+  }
+  add(list,'small','Appui long ou clic droit pour sélectionner plusieurs éléments. Glisser vers la droite pour restaurer.','gHint')
   for(const x of page){
-   const row=add(list,'div','','prRow'),cb=add(row,'input','');cb.type='checkbox';cb.checked=binState.sel.has(binKey(x));cb.setAttribute('aria-label','Sélectionner '+x.label)
-   cb.onchange=()=>{cb.checked?binState.sel.add(binKey(x)):binState.sel.delete(binKey(x));draw()}
-   const info=add(row,'div')
-   const head=add(info,'div','','spread');add(head,'b',x.label)
-   dmMenu(head,[['Restaurer',()=>dmAct('restore',[binItem(x)],binAfter).then(ok=>ok&&binRender(box))],x.protected?null:['Supprimer définitivement',()=>dmAct('purge',[binItem(x)],binAfter).then(ok=>ok&&binRender(box)),'trash']])
-   const flags=add(info,'div','','prFlags')
+   const info=ctl.row(list,binKey(x),x.label)
+   const head=add(info,'span','','gLine');add(head,'b',x.label)
+   if(x.protected)add(head,'span','Protégé','badge danger')
+   const flags=add(info,'span','','prFlags')
    add(flags,'span',x.kind,'badge');add(flags,'span',x.ref)
-   if(x.protected)add(flags,'span','Protégé · '+x.protection,'warn')
+   if(x.protected)add(flags,'span',x.protection,'warn')
    add(info,'small',['Supprimé '+(x.deletedAt?date(x.deletedAt):'avant la Corbeille centralisée'),x.previous?'état précédent : '+x.previous:''].filter(Boolean).join(' · '))
    if(x.relations?.length)add(info,'small','Relations : '+x.relations.join(' · '))
    add(info,'small',x.protected?'Exclu de toute purge':s.autoPurge&&x.expires?'Suppression définitive automatique prévue le '+date(x.expires):x.expires?'Fin de conservation le '+date(x.expires)+' · purge automatique désactivée':'Conservé jusqu’à suppression manuelle')
   }
+  ctl.done()
   if(rows.length>binState.limit)add(list,'button','Afficher plus ('+(rows.length-binState.limit)+' restants)','alt').onclick=()=>{binState.limit+=50;draw()}
  }
  draw()
