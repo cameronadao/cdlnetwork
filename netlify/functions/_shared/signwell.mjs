@@ -30,6 +30,52 @@ export function signwellMessage(status){
  if(status===0)return 'SignWell n’a pas répondu dans le délai imparti. État incertain : vérifie avant toute nouvelle tentative.'
  return 'Réponse SignWell inattendue (HTTP '+status+').'
 }
+// Ne conserver ni texte fournisseur, ni valeurs des champs, ni identifiants client.
+async function draftDiagnostic(res,test){
+ const prefix='Brouillon '+(test?'TEST':'réel')+' · POST /documents · HTTP '+res.status
+ const fallback=res.status===401?'Authentification refusée pour cette opération.':res.status===403?'Accès refusé pour cette opération.':signwellMessage(res.status)
+ const reasons=[
+  [/invalid.api.key|api.key.is.invalid/i,'Clé API indiquée comme invalide'],
+  [/missing.api.key|api.key.is.missing/i,'Clé API signalée absente'],
+  [/not.verified|verify.your.email|unverified/i,'Vérification du compte requise'],
+  [/payment.required|billing|subscription|upgrade.your.plan/i,'Restriction liée à la facturation ou à l’offre'],
+  [/permission|forbidden|not.authorized|unauthorized/i,'Autorisation refusée'],
+  [/quota|limit.exceeded/i,'Limite atteinte'],
+  [/required|missing|blank/i,'Champ obligatoire manquant'],
+  [/invalid/i,'Valeur invalide']
+ ]
+ const fields=new Set(), hints=new Set()
+ // Noms des paramètres envoyés par le CRM (documentation SignWell « Create Document ») : seuls eux peuvent être cités.
+ const allowed=['recipients','email','name','files','file_base64','file_url','fields','test_mode','draft','with_signature_page','text_tags','apply_signing_order','reminders','message','subject','metadata','id']
+ function visit(v,depth=0){
+  if(depth>6)return
+  if(typeof v==='string'){
+   const hint=reasons.find(([pattern])=>pattern.test(v))
+   if(hint)hints.add(hint[1])
+  }else if(v&&typeof v==='object'){
+   for(const [k,value] of Object.entries(v).slice(0,30)){
+    for(const part of k.split(/[^a-z_]+/))if(allowed.includes(part))fields.add(part)
+    visit(value,depth+1)
+   }
+  }
+ }
+ const reader=res.body?.getReader?.()
+ try{
+  if(reader && res.status<500){
+   let size=0,raw=''
+   const decoder=new TextDecoder()
+   while(true){
+    const {done,value}=await reader.read()
+    if(done){visit(JSON.parse(raw+decoder.decode()));break}
+    if((size+=value.length)>16384)break
+    raw+=decoder.decode(value,{stream:true})
+   }
+  }
+ }catch{}finally{await reader?.cancel().catch(()=>{})}
+ const detail=[...hints].slice(0,2).join(' · ')||fallback
+ return [prefix,detail,fields.size?'Champs '+[...fields].slice(0,4).join(', '):'',new Date().toISOString()].filter(Boolean).join(' · ')
+}
+
 // write : une requête POST qui crée ou modifie quelque chose chez SignWell. Pour elle, toute réponse
 // autre qu'un refus explicite 4xx est traitée comme incertaine.
 export async function signwell(path,{method='GET',body,query,binary=false,key=process.env.SIGNWELL_API_KEY,fetchImpl=fetch,timeout=20000}={}){
@@ -41,6 +87,9 @@ export async function signwell(path,{method='GET',body,query,binary=false,key=pr
   res=await fetchImpl(url,{method,redirect:'error',signal:AbortSignal.timeout(timeout),headers:{'X-Api-Key':key,Accept:binary?'application/pdf':'application/json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})})
  }catch{throw new SignWellError(0,signwellMessage(0),write)}
  if(!res.ok){
+  if(method==='POST'&&path==='/documents'&&body?.draft===true){
+   throw new SignWellError(res.status,await draftDiagnostic(res,body.test_mode),res.status>=500)
+  }
   await res.body?.cancel?.().catch(()=>{})
   throw new SignWellError(res.status,signwellMessage(res.status),write&&res.status>=500)
  }
