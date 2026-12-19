@@ -126,7 +126,7 @@ function qualify(box,row,report=false){
  return {fields,reset(x){r=x||{};for(const k in fields)fields[k].value=r[k]||'';preview()},patch(){return Object.fromEntries(Object.entries(formValues(fields)).filter(([k,v])=>v!==(r[k]||'')))}}
 }
 
-const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection']
+const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures']
 let view=selected?3:0
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
 const total=rs=>money(rs.reduce((s,r)=>s+(r.amount||0),0))
@@ -241,6 +241,7 @@ function render(){
  }
  if(view===9)calendarPanel(p,rs)
  if(view===10)prospectionPanel(p)
+ if(view===11)signaturesPanel(p)
  if(view===7)reportsPanel(p)
  if(view===8)projectPanel(p,rs)
  if(view===0){
@@ -517,6 +518,7 @@ function detail(r){
  if(view===3&&matchMedia('(max-width:750px)').matches)window.scrollTo(0,0)
  add(root,'span',rank(r),'badge');add(root,'h2',r.name||r.form);add(root,'p',r.email);add(root,'small',r.form+' · '+date(r.created))
  enrichPanel(root,r)
+ signatureSection(root,r)
  meeting(root,r)
  let memo=add(root,'div','','memo');reportEditor(memo,r)
  let historyBox=add(memo,'details','');add(historyBox,'summary','Comptes rendus · '+(r.reports?.length||0))

@@ -1,8 +1,9 @@
 import {createHash,createCipheriv,createDecipheriv,randomBytes} from 'node:crypto'
 import {device,alertLead} from './_shared/crm-push.mjs'
-import {forms,store,prospectStore,hash,random,get,normalize,owner,mail,notify,rows} from './_shared/pipeline.mjs'
+import {forms,store,prospectStore,hash,random,get,normalize,owner,base,mail,notify,rows} from './_shared/pipeline.mjs'
 import {apolloSearch} from './_shared/apollo.mjs'
 import {actions as prospectActions,handleProspecting} from './_shared/prospecting.mjs'
+import {actions as signActions,handleSignatures,guardLegacyDraft,settle as settleQuota} from './_shared/signatures.mjs'
 const reply=(x,status=200,cookie,lifetime=28800)=>Response.json(x,{status,headers:{'Cache-Control':'private, no-store',...(cookie!==undefined?{'Set-Cookie':'__Host-cdbsales='+cookie+'; Max-Age='+(cookie?lifetime:0)+'; Secure; HttpOnly; SameSite=Strict; Path=/'}:{})}})
 const fail=(error='Accès refusé',status=403)=>reply({error},status)
 const criteria={
@@ -179,6 +180,12 @@ export default async function(req,context){
  const [body,status]=await handleProspecting(a,{sales:db,pdb:prospectStore(),now,apolloReady:!!env.APOLLO_API_KEY,search:(kind,page)=>apolloSearch(kind,page),leads:()=>rows(db)})
  return reply(body,status)
  }
+ if(signActions.has(a.action)){
+ // Notification externe vers la boîte du studio uniquement pour les demandes réelles (jamais en mode test).
+ const alert=(kind,text,x)=>mail(owner,'CDB Workspace · Signature · '+text,[text,x?.lead?base+'#'+x.lead:base].join('\n'),'sw-'+kind+'-'+(x?.id||'')+'-'+(x?.remote?.status||''))
+ const [body,status]=await handleSignatures(a,{db,now,alert})
+ return reply(body,status)
+ }
  if(a.action==='list')return reply({zoReady:zoReady(),services:services(await zoCredentials(db)),apolloReady:!!process.env.APOLLO_API_KEY,rows:await rows(db),forms:forms.map(([slug,,name])=>({slug,name}))})
  if(a.action==='hook'&&Number.isInteger(a.i)&&forms[a.i]){
  const key='integration/'+a.i
@@ -224,10 +231,15 @@ export default async function(req,context){
  if(a.action==='signDraft'){
  if(a.confirm!==true||r.stage!=='Devis accepté'||sig)return fail('Vérifie le dossier dans SignWell avant toute nouvelle tentative.',409)
  const doc=await get(db,'doc/'+r.id+'/'+d.key)
- if(!doc?.pdf||!(await db.setJSON(sk,{pending:true},{onlyIfNew:true})).modified)return fail()
- sig=await remote(url,head,{draft:true,name:d.ref,files:[{name:d.ref+'.pdf',file_base64:doc.pdf}],recipients:[{id:'1',name:r.name||r.email,email:r.email}]})
+ if(!doc?.pdf)return fail()
+ // Brouillon réel potentiellement décompté du quota : mêmes verrous et réservation que l'onglet Signatures.
+ let quota
+ try{quota=await guardLegacyDraft(db,r.id+'/'+d.key,now)}catch(e){return fail(e.message+' Utilise le mode test de l’onglet Signatures.',e.status||403)}
+ if(!(await db.setJSON(sk,{pending:true},{onlyIfNew:true})).modified)return fail()
+ sig=await remote(url,head,{draft:true,name:d.ref,files:[{name:d.ref+'.pdf',file_base64:doc.pdf}],recipients:[{id:'1',name:r.name||r.email,email:r.email}],metadata:{cdb_lead:r.id}})
  if(!sig.id)throw Error()
  await db.setJSON(sk,{id:sig.id})
+ await settleQuota(db,quota.period,'legacy:'+r.id+'/'+d.key,'confirmed',now)
  }else{
  if(!sig)return reply({status:'Aucun brouillon créé depuis le CRM'})
  if(!sig.id)throw Error()
