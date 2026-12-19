@@ -322,7 +322,7 @@ setInterval(incoming,60000)
 document.addEventListener('visibilitychange',incoming)
 let apolloReady=false
 async function load(){
- let result=await api('list');connections=result.services||{};apolloReady=!!result.apolloReady;data=result.rows;for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
+ let result=await api('list');zoConfigured=result.zoReady;connections=result.services||{};apolloReady=!!result.apolloReady;data=result.rows;for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
  $('auth').hidden=true;$('board').hidden=false;$('exit').hidden=false
  $('summary').textContent=data.filter(active).length+' en cours · '+data.filter(late).length+' à relancer · '+data.length+' au total'
  $('links').replaceChildren()
@@ -341,7 +341,7 @@ function list(){
 }
 $('qualFilter').onchange=list;criteria.qualification[1].forEach(v=>opt($('qualFilter'),v,v))
 $('filter').onchange=list;$('search').oninput=list
-let connections={},autoBrief=false
+let zoConfigured=false,connections={},autoBrief=false
 const briefed=new Set()
 function outlook(p,rs,deals){
  const d=add(p,'details','','enrich')
@@ -357,8 +357,20 @@ function outlook(p,rs,deals){
  add(d,'strong',closed.length?'Taux de gain sur dossiers clos · '+Math.round(100*signed.length/closed.length)+' % ('+signed.length+'/'+closed.length+')':'Aucun dossier clos')
  add(d,'p','Signé ou terminé · '+total(signed)+' HT. Les encaissements sont suivis séparément.')
  const box=add(p,'details','','enrich');add(box,'summary','Connexions · '+Object.values(connections).filter(Boolean).length+' sur 5 configurées')
- const setup={Zoho:'ZOHO_DC (eu ou com selon le compte), ZOHO_ACCOUNT_ID, ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET, ZOHO_REFRESH_TOKEN · ZohoMail.messages.READ',Cal:'CAL_API_KEY · lecture des réservations',SignWell:'SIGNWELL_API_KEY',OpenAI:'OPENAI_API_KEY',Apollo:'APOLLO_API_KEY'}
- for(let key of Object.keys(connections).sort())add(box,'p',key+' · '+(connections[key]?'Accès renseigné':'À configurer dans Netlify · '+setup[key]))
+ const setup={Zoho:'ZOHO_DC, ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET',Cal:'CAL_API_KEY · lecture des réservations',SignWell:'SIGNWELL_API_KEY',OpenAI:'OPENAI_API_KEY',Apollo:'APOLLO_API_KEY'}
+ if(zoConfigured&&!connections.Zoho){
+ add(box,'h3','Connecter Zoho Mail')
+ add(box,'p','Accès en lecture seule à contact@cdbprojects.com. Le jeton de renouvellement sera conservé chiffré sur le serveur du CRM.')
+ add(box,'small','ZohoMail.messages.READ,ZohoMail.accounts.READ')
+ const code=ctrl(box,'Code temporaire Zoho')
+ code.type='password';code.autocomplete='off';code.spellcheck=false
+ bind(add(box,'button','Connecter Zoho Mail'),async()=>{
+ const value=code.value.trim();code.value=''
+ if(!value)throw Error('Colle le code temporaire généré dans Zoho.')
+ await api('zoConnect',{code:value});await load();say('Connexion Zoho Mail vérifiée.')
+ })
+ }
+ for(let key of Object.keys(connections).sort())if(key!=='Zoho'||connections.Zoho||!zoConfigured)add(box,'p',key+' · '+(connections[key]?'Accès renseigné':'À configurer dans Netlify · '+setup[key]))
  if(connections.OpenAI&&connections.Cal){
  const opt=ctrl(box,'Préparer automatiquement les rendez-vous à l’ouverture des échanges dans cet onglet')
  opt.type='checkbox';opt.checked=autoBrief
