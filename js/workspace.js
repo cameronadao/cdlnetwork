@@ -164,6 +164,7 @@ function render(){
  entries.forEach(({r,x})=>card(sent,r,x.kind+' · '+date(x.at)+' · '+x.to))
  }
 }
+const orderFR=new Intl.Collator('fr-FR',{sensitivity:'base',numeric:true})
 const categories=['Conception web','Landing page','E-commerce','Refonte','Maintenance','Forfaits','Contenu IA','Business Development']
 const presets={
  service:[...categories,'Audit digital','Identité visuelle','Produits numériques','Partenariat','Support','À définir ensemble'],
@@ -268,12 +269,12 @@ function detail(r){
  status.setAttribute('role','status')
  autoEdit(r,extra,status)
  const amount=field('input','Montant du dossier (€ hors taxes, hors récurrence future)');amount.type='number';amount.min='0';amount.step='0.01';amount.value=r.amount??''
- let stage=field('select','Étape');stages.forEach(x=>add(stage,'option',x));stage.value=r.stage
+ let stage=field('select','Étape');stages.forEach(x=>opt(stage,x,x));stage.value=r.stage
  let due=field('input','Prochaine relance interne');due.type='datetime-local'
  if(r.due)due.value=new Date(r.due-new Date(r.due).getTimezoneOffset()*60000).toISOString().slice(0,16)
  quickDates(root,due)
  let notes=field('textarea','Notes internes');notes.value=r.notes
- let channel=field('select','Type d’activité');for(let c of ['Note','Appel','E-mail','Rendez-vous','Visio','LinkedIn','WhatsApp'])add(channel,'option',c)
+ let channel=field('select','Type d’activité');for(let c of ['Note','Appel','E-mail','Rendez-vous','Visio','LinkedIn','WhatsApp'])opt(channel,c,c)
  let log=field('textarea','Ajouter au journal');log.maxLength=1200;notes.maxLength=6000
  bind(add(root,'button','Enregistrer le suivi'),async()=>{
  if(!amount.checkValidity())throw Error('Vérifie le montant.')
@@ -287,8 +288,8 @@ function detail(r){
  add(root,'hr','');add(root,'h3','Documents');documents(root,r)
  for(let x of r.sent)add(root,'p',x.kind+' · transmis au service d’envoi le '+date(x.at)+' · '+x.to)
  if(!r.email||r.stage==='Test')return
- add(root,'h3','Joindre un PDF externe');let kind=field('select','Document à transmettre');add(kind,'option','Devis')
- if(r.stage==='Devis accepté'){add(kind,'option','Contrat');kind.value='Contrat'}else add(root,'small','Pour préparer un contrat, enregistre d’abord l’étape « Devis accepté ».')
+ add(root,'h3','Joindre un PDF externe');let kind=field('select','Document à transmettre');opt(kind,'Devis','Devis')
+ if(r.stage==='Devis accepté'){opt(kind,'Contrat','Contrat');kind.value='Contrat'}else add(root,'small','Pour préparer un contrat, enregistre d’abord l’étape « Devis accepté ».')
  let file=field('input','PDF final · 3 Mo maximum');file.type='file';file.accept='application/pdf'
  let message=field('textarea','Message au client')
  kind.onchange=()=>{message.value=r.form==='Devis EN'?'Hello,\n\nPlease find your '+(kind.value==='Devis'?'quote':'contract')+' attached. Let us know if you have any questions.\n\nCDB Projects':'Bonjour,\n\nVous trouverez votre '+kind.value.toLowerCase()+' en pièce jointe. Je reste à votre disposition pour toute question.\n\nCDB Projects'}
@@ -328,7 +329,20 @@ function ctrl(p,title,tag='input',v=''){
  const label=add(p,'label',title),e=add(label,tag,'')
  e.setAttribute('aria-label',title);e.value=v;return e
 }
-function opt(el,name,val){let o=add(el,'option',name);o.value=val}
+function opt(el,name,val){
+ const o=document.createElement('option')
+ o.textContent=name;o.value=val
+ const selected=el.selectedOptions[0]
+ const rank=x=>x.value===''||x.value==='-1'?0:x.value==='__custom__'||x.textContent==='Autre'?2:1
+ let left=0,right=el.options.length
+ while(left<right){
+ const mid=(left+right)>>1,other=el.options[mid]
+ const delta=rank(o)-rank(other)||orderFR.compare(o.textContent,other.textContent)
+ if(delta<0)right=mid;else left=mid+1
+ }
+ el.insertBefore(o,el.options[left]||null)
+ if(selected)selected.selected=true
+}
 function localDate(ms){return new Date(ms-new Date(ms).getTimezoneOffset()*60000).toISOString().slice(0,16)}
 function projectPanel(p,rs){
  let active=rs.filter(r=>r.stage==='Signé'||r.project||r.tasks?.length)
