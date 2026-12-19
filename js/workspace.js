@@ -319,8 +319,9 @@ async function incoming(){
 }
 setInterval(incoming,60000)
 document.addEventListener('visibilitychange',incoming)
+let apolloReady=false
 async function load(){
- let result=await api('list');data=result.rows;for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
+ let result=await api('list');apolloReady=!!result.apolloReady;data=result.rows;for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
  $('auth').hidden=true;$('board').hidden=false;$('exit').hidden=false
  $('summary').textContent=data.filter(active).length+' en cours · '+data.filter(late).length+' à relancer · '+data.length+' au total'
  $('links').replaceChildren()
@@ -339,12 +340,42 @@ function list(){
 }
 $('qualFilter').onchange=list;criteria.qualification[1].forEach(v=>opt($('qualFilter'),v,v))
 $('filter').onchange=list;$('search').oninput=list
+function enrichPanel(root,r){
+ const box=add(root,'details','','enrich'),title=add(box,'summary','Enrichissement professionnel'+(r.registry?' · '+r.registry.name:r.suggestions?.length?' · À vérifier':''))
+ function link(p,label,url){const a=add(p,'a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+ const q=ctrl(box,'Entreprise française ou SIREN','input',company(r))
+ const bar=add(box,'div','','flex'),results=add(box,'div'),saved=add(box,'div')
+ function card(p,x,source,linked=false){
+ const d=add(p,'div','','firm')
+ add(d,'strong',x.name||x.employer||'Profil')
+ add(d,'p',[x.title,x.employer,x.industry,x.address,x.siren&&'SIREN '+x.siren,x.siret&&'SIRET '+x.siret,x.activity&&'APE '+x.activity].filter(Boolean).join(' · '))
+ if(x.siren)link(d,'Annuaire des entreprises ↗','https://annuaire-entreprises.data.gouv.fr/entreprise/'+encodeURIComponent(x.siren))
+ if(/^https:\/\/([a-z]+\.)?linkedin\.com\/in\//i.test(x.linkedin))link(d,'Profil LinkedIn ↗',x.linkedin)
+ add(d,'small',(source==='registry'?'Annuaire':'Apollo')+' · '+date(x.at))
+ bind(add(d,'button',linked?'Dissocier':r[source]?'Remplacer les informations associées':'Associer au dossier','alt'),async()=>{
+ if((linked||r[source])&&!confirm(linked?'Dissocier ces données du dossier ?':'Remplacer les données de cette source ?'))return
+ await api('saveEnrichment',{id:r.id,revision:r.revision||0,source,item:linked?null:x})
+ await load();const panel=document.querySelector('#detail .enrich');if(panel)panel.open=true;say('Dossier mis à jour.')
+ })
+ }
+ function show(items,source){results.replaceChildren();if(!items.length)add(results,'p','Aucun résultat.');for(const x of items)card(results,x,source)}
+ bind(add(bar,'button','Rechercher en France'),async()=>show((await api('lookupCompany',{q:q.value.trim(),id:r.id})).items,'registry'))
+ const li=add(bar,'a','Recherche LinkedIn ↗');li.target='_blank';li.rel='noopener noreferrer'
+ q.oninput=()=>{li.href='https://www.linkedin.com/search/results/people/?keywords='+encodeURIComponent([r.name,q.value].filter(Boolean).join(' '))};q.oninput()
+ if(apolloReady&&r.email&&r.stage!=='Test')bind(add(bar,'button','Consulter Apollo','alt'),async()=>{
+ if(confirm('Transmettre '+r.email+' à Apollo pour cette recherche ? Des crédits peuvent être débités selon ton forfait.'))show((await api('apolloPreview',{id:r.id,revision:r.revision||0,confirm:true})).items,'apollo')
+ })
+ else add(box,'small',apolloReady?'Apollo nécessite un dossier réel avec e-mail.':'Apollo non configuré sur le serveur.')
+ if(r.suggestions?.length&&!r.registry)show(r.suggestions,'registry')
+ for(const k of ['registry','apollo'])if(r[k])card(saved,r[k],k,true)
+}
 function detail(r){
  const root=$('detail');root.replaceChildren()
  $('records').classList.add('focused')
  add(root,'button','← Tous les dossiers','alt backList').onclick=()=>{selected='';history.replaceState(null,'',location.pathname);go(3)}
  if(view===3&&matchMedia('(max-width:750px)').matches)window.scrollTo(0,0)
  add(root,'span',rank(r),'badge');add(root,'h2',r.name||r.form);add(root,'p',r.email);add(root,'small',r.form+' · '+date(r.created))
+ enrichPanel(root,r)
  let memo=add(root,'div','','memo');reportEditor(memo,r)
  let historyBox=add(memo,'details','');add(historyBox,'summary','Comptes rendus · '+(r.reports?.length||0))
  for(let x of r.reports||[])reportCard(historyBox,r,x,false)

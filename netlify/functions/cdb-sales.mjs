@@ -25,6 +25,12 @@ function applyLead(r,patch){
  r.priority=evaluateLead(r)
  return true
 }
+const validFirm=q=>typeof q==='string'&&/^[\p{L}\d &.'’()+,-]{3,100}$/u.test(q)&&!/\.(fr|com|net|org|io)$/i.test(q)
+async function firms(q){
+ const res=await fetch('https://recherche-entreprises.api.gouv.fr/search?etat_administratif=A&per_page=5&q='+encodeURIComponent(q),{redirect:'error',signal:AbortSignal.timeout(2500)})
+ if(!res.ok)throw Error()
+ return (await res.json()).results.map(x=>({name:x.nom_raison_sociale||x.nom_complet,siren:x.siren,siret:x.siege?.siret,address:x.siege?.adresse,activity:x.activite_principale,at:Date.now()}))
+}
 const host='https://cdbprojects.com'
 export default async function(req,context){
  const url=new URL(req.url)
@@ -38,6 +44,9 @@ export default async function(req,context){
  const body=await req.json()
  const row=normalize(form,body)
  if(!row)return fail('Réponse incomplète',400)
+ if(row.stage!=='Test'&&['Devis FR','Devis EN','Audit','Partenariat'].includes(row.form)&&validFirm(row.company)){
+ try{row.suggestions=(await firms(row.company)).filter(x=>x.name?.toLowerCase()===row.company.toLowerCase()||x.siren===row.company||x.siret===row.company)}catch{}
+ }
  const k='lead/'+row.id
  const saved=await db.setJSON(k,row,{onlyIfNew:true})
  if(saved.modified)await Promise.all([
@@ -79,7 +88,7 @@ export default async function(req,context){
  const fresh=blobs.filter(b=>!known.has(b.key.slice(5))).slice(0,30)
  return reply({rows:(await Promise.all(fresh.map(b=>get(db,b.key)))).filter(Boolean)})
  }
- if(a.action==='list')return reply({rows:await rows(db),forms:forms.map(([slug,,name])=>({slug,name}))})
+ if(a.action==='list')return reply({apolloReady:!!process.env.APOLLO_API_KEY,rows:await rows(db),forms:forms.map(([slug,,name])=>({slug,name}))})
  if(a.action==='hook'&&Number.isInteger(a.i)&&forms[a.i]){
  const key='integration/'+a.i
  await db.setJSON(key,{token:random()},{onlyIfNew:true})
@@ -102,7 +111,32 @@ export default async function(req,context){
  if(a.revision!=null&&a.revision!==(r.revision||0))return fail('Fiche modifiée. Actualise avant de continuer.',409)
  const before=r.stage
  let log=''
- if(a.action==='quickEdit'){
+ if(a.action==='lookupCompany'){
+ if(!validFirm(a.q))return fail('Indique une raison sociale (3 à 100 caractères) ou un SIREN.',400)
+ try{return reply({items:await firms(a.q)})}catch{return fail('Annuaire indisponible. Réessaie plus tard.',503)}
+ }
+ if(a.action==='apolloPreview'){
+ if(!process.env.APOLLO_API_KEY||a.confirm!==true||!r.email||r.stage==='Test'||a.revision!==(r.revision||0))return fail()
+ try{
+ const res=await fetch('https://api.apollo.io/api/v1/people/match',{method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json','X-Api-Key':process.env.APOLLO_API_KEY},body:JSON.stringify({email:r.email,reveal_personal_emails:false,reveal_phone_number:false})})
+ if(!res.ok)throw Error()
+ const p=(await res.json()).person
+ return reply({items:p?[{name:p.name,title:p.title,employer:p.organization?.name,industry:p.organization?.industry,linkedin:p.linkedin_url,at:now}]:[]})
+ }catch{return fail('Recherche Apollo non confirmée. Vérifie les crédits avant de réessayer.',502)}
+ }
+ if(a.action==='saveEnrichment'){
+ if(a.revision!==(r.revision||0)||!['registry','apollo'].includes(a.source))return fail()
+ const fr=a.source==='registry',item=a.item
+ if(!item){delete r[a.source];log='Lien supprimé'}
+ else{
+ if(fr&&!/^\d{9}$/.test(item.siren))return fail()
+ const fields=fr?['name','siren','siret','address','activity']:['name','title','employer','industry','linkedin']
+ r[a.source]={...Object.fromEntries(fields.map(k=>[k,clean(item[k])])),at:now}
+ if(fr){r.suggestions=[];if(!r.company)r.company=clean(item.name)}
+ log='Informations validées'
+ }
+ log+=fr?' · Annuaire des entreprises':' · Apollo'
+ }else if(a.action==='quickEdit'){
  const fields=Object.entries(a.patch||{})
  if(a.revision!==(r.revision||0)||!fields.length||fields.some(([k,v])=>(!Object.hasOwn(criteria,k)&&!['company','service','source','phone','next'].includes(k))||typeof v!=='string'||v.length>180))return fail('Champs invalides.',400)
  const info=Object.fromEntries(fields.filter(([k])=>Object.hasOwn(criteria,k)))
