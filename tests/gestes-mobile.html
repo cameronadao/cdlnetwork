@@ -1,0 +1,18 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="connect-src 'none';form-action 'none'"><title>CDB Workspace · Test tactile</title><link rel="stylesheet" href="/css/workspace-ui.css">
+<style>body{margin:auto;max-width:620px;padding:24px 16px 110px;font:16px/1.45 system-ui;color:#242422;background:#f5f5f4}h1{font-size:26px;margin:6px 0}header{font-weight:700;letter-spacing:2px;font-size:12px}p{font-size:14px}#rows{margin-top:14px;border-radius:16px;overflow:hidden}#bar{position:sticky;top:0;z-index:6;background:white}#reset{float:right}small{color:#665e50}button{cursor:pointer}</style>
+<body><main hidden><header>CDB WORKSPACE · TEST MOBILE</header><h1>Dossiers fictifs</h1><p>Fais défiler la liste, puis balaie une ligne à gauche ou à droite. Maintiens un dossier appuyé et touche un second dossier. Choisis « Archiver » puis « Annuler » dans la notification.</p><button id="reset" class="alt">Réinitialiser</button><strong id="count"></strong><p>Aucun envoi. Les modifications disparaissent à l’actualisation.</p><div id="bar" hidden></div><div id="rows"></div><div id="notice" role="status"></div></main>
+<script src="/js/workspace-ui.js"></script><script>
+if(location.hostname.startsWith('deploy-preview-')){
+document.querySelector('main').hidden=false
+const el=id=>document.getElementById(id),root=el('rows'),names=['Atelier Nacre','Studio Rivage','Maison Orme','Bureau Sillage','Collectif Aube','Jardin Lune'],data=new Map(Array.from({length:18},(_,i)=>[String(i),names[i%6]+' · '+String(i+1).padStart(2,'0')]))
+let archived=new Set(),starred=new Set()
+function change(keys,star=false){
+ const set=star?starred:archived,old=new Set(set)
+ keys.forEach(k=>set.has(k)?set.delete(k):set.add(k));ui.exit();draw()
+ CDBUI.toast(star?'Priorité modifiée':keys.length+' dossier(s) archivé(s)',{undo:()=>{set.clear();old.forEach(k=>set.add(k));draw();CDBUI.toast('Action annulée')}})
+}
+const ui=CDBUI.list({root,bar:el('bar'),label:'Dossier fictif',open:k=>CDBUI.toast(data.get(k)),actions:k=>{const a=['Archiver',()=>change([k]),'trash'],b=['Priorité',()=>change([k],true),'primary'];return {menu:[b,a],start:[b],end:[a]}},bulk:(keys,b)=>b.button('Archiver',ids=>change(ids),'trash')})
+function draw(){root.replaceChildren();ui.reset();for(const [k,name] of data){if(archived.has(k))continue;const row=ui.row(root,k,name);row.textContent=(starred.has(k)?'★ ':'')+name;const small=document.createElement('small');small.textContent=['Conception web','Audit digital','Maintenance'][k%3];row.append(small)}ui.done();el('count').textContent=ui.visible.length+' dossiers'}
+el('reset').onclick=()=>location.reload();draw()
+}
+</script></body></html>
