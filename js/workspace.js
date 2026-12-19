@@ -95,15 +95,66 @@ function render(){
  entries.forEach(({r,x})=>card(sent,r,x.kind+' · '+date(x.at)+' · '+x.to))
  }
 }
+const categories=['Conception web','Landing page','E-commerce','Refonte','Maintenance','Forfaits','Contenu IA','Business Development']
+const presets={
+ service:[...categories,'Audit digital','Identité visuelle','Produits numériques','Partenariat','Support','À définir ensemble'],
+ source:['Site CDB Projects','Fillout','LinkedIn','Instagram','Facebook','TikTok','Pinterest','YouTube','Google','Newsletter Kit','E-mail','Téléphone','WhatsApp Business','Cal.com','Recommandation','Partenaire','Client existant','Prospection directe','Événement','Malt','Etsy','Payhip'],
+ next:['Rappeler','Envoyer un e-mail','Planifier un rendez-vous','Qualifier le besoin','Demander des précisions','Préparer le devis','Envoyer le devis','Relancer le devis','Préparer le contrat','Relancer la signature','Vérifier l’acompte','Démarrer le projet','Présenter les livrables','Relancer le solde','Faire le point sur la maintenance'],
+ subject:['Premier contact','Découverte du besoin','Présentation des prestations','Suivi du devis','Négociation','Signature du contrat','Démarrage du projet','Point d’avancement','Validation des livrables','Suivi du paiement','Support et maintenance','Bilan de mission'],
+ task:['Brief validé','Arborescence','Maquette','Page d’accueil','Landing page','Site vitrine','Boutique en ligne','Intégration des contenus','Logo','Charte graphique','Visuels IA','Vidéo IA','Tests et corrections','Mise en ligne','Formation du client','Rapport de prospection','Bilan mensuel']
+}
+function menu(parent,label,key,initial=''){
+ const wrap=add(parent,'div','','choice'),select=ctrl(wrap,label,'select')
+ const other=add(wrap,'input','')
+ other.maxLength=180;other.placeholder='Préciser…';other.setAttribute('aria-label',label+' personnalisé')
+ opt(select,'Sélectionner…','')
+ for(const v of presets[key])opt(select,v,v)
+ opt(select,'Autre…','__custom__')
+ function change(){other.hidden=select.value!=='__custom__'}
+ select.onchange=()=>{change();if(!other.hidden)other.focus()}
+ const apiField={get value(){return other.hidden?select.value:other.value.trim()},set value(v){
+ other.value='';if(v&&!presets[key].includes(v)&&![...select.options].some(o=>o.value===v))opt(select,v,v)
+ select.value=v||'';change()
+ }}
+ apiField.value=initial
+ return apiField
+}
+function shortcuts(parent,choices,fn){
+ let box=add(parent,'div','','shortcuts')
+ for(let [label,v] of choices)add(box,'button',label,'alt').onclick=()=>fn(v)
+}
+function quickDates(parent,input){
+ shortcuts(parent,[['Demain',1],['J+3',3],['J+7',7],['J+14',14],['Effacer',0]],n=>{
+ let dt=new Date();dt.setDate(dt.getDate()+n);dt.setHours(10,0,0,0)
+ input.value=n?localDate(dt.getTime()).slice(0,input.type==='date'?10:16):''
+ })
+}
+const existing=ctrl($('inputs'),'Reprendre un contact','select')
+existing.onchange=()=>{
+ const r=data.find(x=>x.id===existing.value)
+ const values=r?{name:r.name,email:r.email,phone:phone(r),company:company(r),source:won(r)?'Client existant':r.source||r.form}:{}
+ for(let k of ['name','email','phone','company','source'])inputs[k].value=values[k]||''
+}
+function contactsMenu(){
+ const before=existing.value
+ existing.replaceChildren();opt(existing,'Nouveau contact','')
+ const unique=new Set()
+ for(const r of data.filter(x=>x.stage!=='Test'&&x.email).sort((a,b)=>b.created-a.created)){
+ if(unique.has(identity(r)))continue
+ unique.add(identity(r));opt(existing,[r.name,company(r),r.email].filter(Boolean).join(' · '),r.id)
+ }
+ existing.value=data.some(x=>x.id===before)?before:''
+}
 let inputs={}
 for(let [k,label] of Object.entries({name:'Nom complet *',email:'E-mail *',company:'Entreprise',phone:'Téléphone',service:'Prestation',source:'Origine du contact'})){
- let l=add($('inputs'),'label',label);inputs[k]=add(l,'input','');inputs[k].maxLength=k==='email'?254:180
+ if(presets[k]){inputs[k]=menu($('inputs'),label,k);continue}
+ let l=add($('inputs'),'label',label);inputs[k]=add(l,'input','');inputs[k].type=({email:'email',phone:'tel'})[k]||'text';inputs[k].autocomplete=({name:'name',email:'email',phone:'tel',company:'organization'})[k];inputs[k].maxLength=k==='email'?254:180
 }
-$('create').onclick=()=>{$('issue').textContent='';$('new').showModal()}
+$('create').onclick=()=>{contactsMenu();$('issue').textContent='';$('new').showModal()}
 $('closeNew').onclick=()=>$('new').close()
 bind($('saveNew'),async()=>{
  try{let {id}=await api('create',Object.fromEntries(Object.entries(inputs).map(([k,e])=>[k,e.value])))
- $('new').close();Object.values(inputs).forEach(e=>e.value='');await load();show(data.find(r=>r.id===id))}
+ $('new').close();existing.value='';Object.values(inputs).forEach(e=>e.value='');await load();show(data.find(r=>r.id===id))}
  catch(e){$('issue').textContent=e.message;say(e.message)}
 })
 
@@ -135,15 +186,17 @@ function detail(r){
  let d=add(root,'details','');add(d,'summary','Réponses complètes');for(const [k,v] of r.answers){add(d,'b',k);add(d,'pre',v)}
  const field=(tag,label)=>{let l=add(root,'label',label),input=add(root,tag,'');input.setAttribute('aria-label',label);return input}
  const extra={}
- for(let [key,label,value] of [['company','Entreprise',company(r)],['phone','Téléphone',phone(r)],['source','Origine',r.source??r.form],['service','Prestation',service(r)],['next','Prochaine action',r.next]]){
+ for(let [key,label,value] of [['company','Entreprise',company(r)],['phone','Téléphone',phone(r)],['source','Origine du contact',r.source??r.form],['service','Prestation',service(r)],['next','Prochaine action',r.next]]){
+ if(presets[key]){extra[key]=menu(root,label,key,value);continue}
  let e=extra[key]=field('input',label);e.value=value||'';e.maxLength=180
  }
  const amount=field('input','Montant du dossier (€ hors taxes, hors récurrence future)');amount.type='number';amount.min='0';amount.step='0.01';amount.value=r.amount??''
  let stage=field('select','Étape');stages.forEach(x=>add(stage,'option',x));stage.value=r.stage
  let due=field('input','Prochaine relance interne');due.type='datetime-local'
  if(r.due)due.value=new Date(r.due-new Date(r.due).getTimezoneOffset()*60000).toISOString().slice(0,16)
+ quickDates(root,due)
  let notes=field('textarea','Notes internes');notes.value=r.notes
- let channel=field('select','Type d’activité');for(let c of ['Note','Appel','E-mail','Rendez-vous','LinkedIn'])add(channel,'option',c)
+ let channel=field('select','Type d’activité');for(let c of ['Note','Appel','E-mail','Rendez-vous','Visio','LinkedIn','WhatsApp'])add(channel,'option',c)
  let log=field('textarea','Ajouter au journal');log.maxLength=1200;notes.maxLength=6000
  bind(add(root,'button','Enregistrer le suivi'),async()=>{
  if(!amount.checkValidity())throw Error('Vérifie le montant.')
@@ -223,7 +276,7 @@ function projectEdit(root,r){
  let tasks=[],box=add(d,'div','')
  function task(x={}){
  const row=add(box,'div','','memo')
- let title=ctrl(row,'Livrable','input',x.title||''),date=ctrl(row,'Date cible','input',x.date||'');date.type='date'
+ let title=menu(row,'Livrable','task',x.title||''),date=ctrl(row,'Date cible','input',x.date||'');date.type='date';quickDates(row,date)
  let state=ctrl(row,'Statut du livrable','select')
  for(let s of ['Prévu','En cours','À valider','Validé','Livré','Annulé'])opt(state,s,s)
  state.value=x.state||'Prévu';tasks.push({title,state,date})
@@ -259,10 +312,10 @@ function reportEditor(parent,r){
  let when=ctrl(pair,'Date et heure','input',localDate(Date.now()));when.type='datetime-local'
  let people=ctrl(modal,'Participants','input',r?.name||'')
  pick.onchange=()=>people.value=choices.find(x=>x.id===pick.value)?.name||''
- let subject=ctrl(modal,'Objet *'),body=ctrl(modal,'Compte rendu *','textarea'),decisions=ctrl(modal,'Décisions et engagements','textarea')
- body.rows=7;body.maxLength=12000;subject.maxLength=180;people.maxLength=500;decisions.maxLength=3000
+ let subject=menu(modal,'Objet *','subject'),body=ctrl(modal,'Compte rendu *','textarea'),decisions=ctrl(modal,'Décisions et engagements','textarea')
+ body.rows=7;body.maxLength=12000;people.maxLength=500;decisions.maxLength=3000
  body.placeholder='Besoins, objections, budget, questions à éclaircir…'
- let next=ctrl(modal,'Prochaine action'),due=ctrl(modal,'Programmer une relance interne');due.type='datetime-local';next.maxLength=180
+ let next=menu(modal,'Prochaine action','next'),due=ctrl(modal,'Programmer une relance interne');due.type='datetime-local';quickDates(modal,due)
  add(modal,'small','Une date renseignée remplace la relance du dossier. Les notes restent internes.')
  let msg=add(modal,'p','')
  bind(add(modal,'button','Enregistrer le compte rendu'),async()=>{
@@ -285,7 +338,6 @@ function reportsPanel(p){
  if(!list.children.length)add(list,'p','Aucun compte rendu hors tests dans cette vue.')}
  search.oninput()
 }
-const categories=['Conception web','Landing page','E-commerce','Refonte','Maintenance','Forfaits','Contenu IA','Business Development']
 const ratesFiles=["pricing/CDL-01-Conception-web-FR.pdf","pricing/CDL-02-Landing-page-FR.pdf","pricing/CDL-03-E-commerce-FR.pdf","pricing/CDL-04-Refonte-web-FR.pdf","pricing/CDL-05-Maintenance-FR.pdf","pricing/CDL-06-Forfaits-FR.pdf","pricing/CDL-07-Creation-contenu-IA-FR.pdf","pricing/CDB-08-Tarifs-Commerciaux-FR.pdf"]
 function suggest(r){
  const s=service(r).toLowerCase(),q=r.answers.find(([k])=>/combien de pages|how many pages/i.test(k))?.[1]?.trim()
@@ -309,6 +361,11 @@ function buildEditor(r,prev){
  let discount=ctrl(pair,'Remise sur le ponctuel (%)','input',prev?.discount??0),deposit=ctrl(pair,'Acompte sur le net ponctuel (%)','input',prev?.deposit??0)
  for(let e of [discount,deposit]){e.type='number';e.min=0;e.max=100;e.step='0.01'}
  let summary=add(m,'div','','memo')
+ for(const [input,ns] of [[discount,[0,5,10,15,20]],[deposit,[0,30,40,50,100]]]){
+ const group=add(pair,'div','')
+ group.append(input.parentElement)
+ shortcuts(group,ns.map(n=>[n+' %',n]),n=>{input.value=n;calc()})
+ }
  function values(){return {discount:discount.valueAsNumber,deposit:deposit.valueAsNumber,lines:lines.map(({item,qty,price})=>({index:Number(item.value),qty:qty.valueAsNumber,price:price.valueAsNumber}))}}
  function calc(){try{const x=cdbCalc(values());summary.textContent='Ponctuel net '+money(x.net/100)+' · Remise '+money(x.rebate/100)+' · Acompte '+money(x.advance/100)+' · Solde '+money(x.balance/100)+' · Mensuel '+money(x.monthly/100)}catch(e){summary.textContent=e.message}}
  function line(index=-1,group=-1,saved){
