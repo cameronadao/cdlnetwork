@@ -217,3 +217,26 @@ h2 .navCount{background:var(--c-surface-3);color:var(--c-text-2);vertical-align:
 .cycleTimeline{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:var(--fs-sm)}
 .cycleTimeline small{color:var(--c-border-strong);font-variant-numeric:tabular-nums}
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Ma journée */
+.dayList{margin-block:var(--s-4);min-width:0}
+.dayList .memo{border-inline-start:3px solid var(--c-accent);overflow-wrap:anywhere}
+.dayList .memo:has(.late){border-inline-start-color:var(--c-danger)}
+.dayList .memo>small{display:block;margin-block:var(--s-2)}
+.dayList .flex,.dayDraft .spread{flex-wrap:wrap}
+.dayDraft{width:min(94vw,640px);overflow-wrap:anywhere}
+.dayDraft textarea{min-height:12rem;line-height:1.55}
+.dayDraft>small{display:block;margin-block:var(--s-3)}
+@media(max-width:600px){
+ .dayList .flex button{flex:1 1 9rem;min-height:44px;white-space:normal}
+ .dayDraft input,.dayDraft select,.dayDraft textarea{font-size:16px}
+}
+
+.projectCard,.projectEditor{min-width:0;overflow-wrap:anywhere}
+.projectCard progress{width:100%;height:10px;accent-color:var(--c-accent);margin-bottom:var(--s-3)}
+.projectLine{display:flex;align-items:baseline;gap:var(--s-2);justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--c-border);padding-block:var(--s-3)}
+.projectCard>button,.projectEditor>button{margin-top:var(--s-3)}
+.projectEditor{scroll-margin-top:6rem}
+.projectEditor .memo{border-inline-start:3px solid var(--c-accent)}
+.projectEditor details small{display:block;margin-top:var(--s-2)}
+@media(max-width:600px){.projectEditor .pair{grid-template-columns:1fr}.projectCard>button,.projectEditor>button{width:100%;min-height:44px}}
