@@ -18,7 +18,7 @@ bind($('exit'),async()=>{await api('logout');location.replace('/workspace')})
 bind($('sync'),()=>load())
 const active=r=>!['Terminé','Perdu','Test'].includes(r.stage),late=r=>active(r)&&r.due&&r.due<=Date.now()
 const rank=r=>r.priority+(r.score==null?'':' · '+r.score+'/100')
-const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires']
+const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets']
 let view=selected?3:0
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
 const total=rs=>money(rs.reduce((s,r)=>s+(r.amount||0),0))
@@ -53,12 +53,16 @@ function render(){
  if(!arr.length)add(g,'small',empty)
  arr.forEach(r=>card(g,r));return g
  }
+ if(view===7)reportsPanel(p)
+ if(view===8)projectPanel(p,rs)
  if(view===0){
  let tiles=add(p,'div','','tiles')
  for(let [name,num,i] of [['Potentiel estimé',total(deals),1],['Signé ou terminé',total(rs.filter(won)),3],['Contacts',new Set(rs.map(identity)).size,2],['Relances dues',rs.filter(late).length,4]]){
  let b=add(tiles,'button',name);add(b,'strong',num);b.onclick=()=>{if(i===3){$('filter').value='Toutes';$('search').value=''}go(i)}
  }
  add(p,'small','Montants saisis par dossier, hors tests. Les montants signés ne représentent pas les encaissements.')
+ let closed=rs.filter(r=>won(r)||r.stage==='Perdu'),signed=rs.filter(won)
+ add(p,'p','Taux de gain sur dossiers clôturés · '+(closed.length?Math.round(signed.length*100/closed.length)+' %':'—')+'   /   Mensualités actives · '+money(rs.filter(x=>won(x)&&x.plan==='Actif').reduce((n,x)=>n+(x.monthly||0),0)))
  let g=add(p,'div','','pair')
  group(g,'Prochaines relances',due.slice(0,6),'Aucune relance planifiée.')
  group(g,'Dernières demandes',rs.slice(0,6),'Crée un dossier ou attends une réponse Fillout.')
@@ -85,7 +89,7 @@ function render(){
  let g=add(p,'div','','pair');group(g,'À traiter',due.filter(late));group(g,'À venir',due.filter(r=>!late(r)));group(p,'Sans échéance',deals.filter(r=>!r.due))
  }else if(view===5){
  let g=add(p,'div','','pair');group(g,'Devis à préparer',deals.filter(r=>stages.indexOf(r.stage)<2));group(g,'Contrats à préparer',deals.filter(r=>r.stage==='Devis accepté'))
- let sent=add(p,'section','');add(sent,'h2','Historique des envois')
+ group(p,'Versions enregistrées',rs.filter(r=>r.docs?.length));let sent=add(p,'section','');add(sent,'h2','Historique des envois')
  let entries=rs.flatMap(r=>r.sent.map(x=>({r,x}))).sort((a,b)=>b.x.at-a.x.at)
  if(!entries.length)add(sent,'small','Aucun document envoyé.')
  entries.forEach(({r,x})=>card(sent,r,x.kind+' · '+date(x.at)+' · '+x.to))
@@ -125,6 +129,9 @@ $('filter').onchange=list;$('search').oninput=list
 function detail(r){
  const root=$('detail');root.replaceChildren()
  add(root,'span',rank(r),'badge');add(root,'h2',r.name||r.form);add(root,'p',r.email);add(root,'small',r.form+' · '+date(r.created))
+ let memo=add(root,'div','','memo');reportEditor(memo,r)
+ let historyBox=add(memo,'details','');add(historyBox,'summary','Comptes rendus · '+(r.reports?.length||0))
+ for(let x of r.reports||[])reportCard(historyBox,r,x,false)
  let d=add(root,'details','');add(d,'summary','Réponses complètes');for(const [k,v] of r.answers){add(d,'b',k);add(d,'pre',v)}
  const field=(tag,label)=>{let l=add(root,'label',label),input=add(root,tag,'');input.setAttribute('aria-label',label);return input}
  const extra={}
@@ -141,15 +148,16 @@ function detail(r){
  bind(add(root,'button','Enregistrer le suivi'),async()=>{
  if(!amount.checkValidity())throw Error('Vérifie le montant.')
  await api('save',{id:r.id,revision:r.revision||0,amount:amount.value===''?null:Number(amount.value),channel:channel.value,log:log.value,...Object.fromEntries(Object.entries(extra).map(([k,e])=>[k,e.value])),stage:stage.value,due:due.value?Date.parse(due.value):null,notes:notes.value});await load();say('Suivi enregistré.')})
+ projectEdit(root,r)
  let journal=add(root,'details','');add(journal,'summary','Journal du dossier')
  for(let x of r.history||[]){add(journal,'small',date(x.at));add(journal,'pre',x.text)}
  add(journal,'small',date(r.created)+' · Création du dossier')
  let related=data.filter(x=>x.id!==r.id&&identity(x)===identity(r)&&x.stage!=='Test')
  if(related.length){let d=add(root,'details','');add(d,'summary','Autres dossiers du contact');related.forEach(x=>card(d,x))}
- add(root,'hr','');add(root,'h3','Documents')
+ add(root,'hr','');add(root,'h3','Documents');documents(root,r)
  for(let x of r.sent)add(root,'p',x.kind+' · transmis au service d’envoi le '+date(x.at)+' · '+x.to)
- if(!r.email)return
- let kind=field('select','Document à transmettre');add(kind,'option','Devis')
+ if(!r.email||r.stage==='Test')return
+ add(root,'h3','Joindre un PDF externe');let kind=field('select','Document à transmettre');add(kind,'option','Devis')
  if(r.stage==='Devis accepté'){add(kind,'option','Contrat');kind.value='Contrat'}else add(root,'small','Pour préparer un contrat, enregistre d’abord l’étape « Devis accepté ».')
  let file=field('input','PDF final · 3 Mo maximum');file.type='file';file.accept='application/pdf'
  let message=field('textarea','Message au client')
@@ -168,4 +176,223 @@ $('cancel').onclick=()=>$('review').close()
 $('review').onclose=()=>{URL.revokeObjectURL(blobURL);draft=null;$('pdf').removeAttribute('src')}
 $('approve').onclick=async()=>{if(!draft)return;$('approve').disabled=true;$('cancel').disabled=true
  try{await api('approve',{...draft,confirm:true});$('review').close();say('Document transmis au service d’envoi.');await load()}catch(e){$('error').textContent=e.message;say(e.message)}finally{$('approve').disabled=false;$('cancel').disabled=false}}
+const cdbRates=[[0,"Site vitrine Essentiel","Essential website",990,"","",0],[0,"Site vitrine Signature","Signature website",1290,"","",0],[0,"Configuration et intégration de la réservation en ligne","Online booking setup",350,"","min",0],[0,"Création graphique","Graphic design",150,"","",0],[0,"Logo Essentiel","Essential logo",290,"","",0],[0,"Identité visuelle","Visual identity",690,"","",0],[0,"Page supplémentaire sur un modèle existant","Extra page using existing layout",120,"","",0],[0,"Page supplémentaire avec une nouvelle mise en page","Extra page with new layout",190,"","",0],[0,"Rédaction d’une page courte","Short page copywriting",90,"","",0],[0,"Configuration des acomptes en ligne","Online deposit setup",0,"","custom",0],[1,"Landing Express","Express landing page",350,"","",0],[1,"Landing Campagne","Campaign landing page",590,"","",0],[1,"Configuration et intégration de la réservation en ligne","Online booking setup",350,"","min",0],[1,"Rédaction d’une page courte","Short page copywriting",90,"","",0],[1,"Configuration des acomptes en ligne","Online deposit setup",0,"","custom",0],[2,"Vente de fichiers numériques","Digital file sales setup",390,"","",0],[2,"Boutique Essentielle","Essential store",1690,"","min",0],[2,"Boutique Développement","Growth store",2290,"","min",0],[2,"Template numérique personnalisé","Custom digital template",290,"","",0],[2,"Guide numérique","Digital guide",490,"","",0],[2,"Tableau de bord","Dashboard",590,"","min",0],[2,"Ajout de 10 fiches produits","10 additional product listings",190,"","",0],[3,"Refonte ciblée","Targeted redesign",890,"","",0],[3,"Refonte avec changement de plateforme","Redesign with platform migration",1490,"","",0],[3,"Page supplémentaire sur un modèle existant","Extra page using existing layout",120,"","",0],[3,"Page supplémentaire avec une nouvelle mise en page","Extra page with new layout",190,"","",0],[3,"Rédaction d’une page courte","Short page copywriting",90,"","",0],[4,"Maintenance site simple","Basic site maintenance",49,"m","",0],[4,"Maintenance site avec espace d’administration","CMS website maintenance",89,"m","",0],[4,"Maintenance boutique","Store maintenance",149,"m","",0],[4,"Intervention ponctuelle","One-off support (2 h minimum)",70,"h","",0],[4,"Vérification avant reprise en maintenance","Pre-maintenance review",150,"","",0],[5,"Présence Express","Express presence",350,"","",0],[5,"Lancement Campagne","Campaign launch",590,"","",0],[5,"Vitrine Professionnelle","Professional website",1290,"","",0],[5,"Lancement Clé en Main","Turnkey launch",0,"","custom",0],[5,"Commerce & Marque · Projet sur mesure","Bespoke commerce and branding",0,"","custom",0],[6,"Visuel IA professionnel","Professional AI visual",39,"","min",0],[6,"Pack de 5 visuels IA","5 AI visuals",149,"","",0],[6,"Photographie produit IA","AI product photography",79,"","min",0],[6,"Vidéo courte IA","Short AI video",119,"","min",0],[6,"Vidéo publicitaire IA","AI ad video",249,"","min",0],[6,"Vidéo avec avatar IA","AI avatar video",149,"","min",0],[6,"Vidéo produit IA","AI product video",199,"","min",0],[6,"Vidéo explicative IA","AI explainer video",349,"","min",0],[6,"Campagne créative IA","Creative AI campaign",590,"","min",0],[6,"AI Starter","AI Starter",199,"m","",0],[6,"AI Growth","AI Growth",449,"m","",0],[6,"AI Business","AI Business",899,"m","",0],[6,"AI Studio Premium","AI Studio Premium",1790,"m","min",0],[7,"Lancement · 20 prospects","Launch · 20 prospects",199,"m","",15],[7,"Développement · 30 prospects","Development · 30 prospects",350,"m","",12],[7,"Croissance · 50 prospects","Growth · 50 prospects",590,"m","",10],[7,"Renfort · 80 prospects","Reinforcement · 80 prospects",990,"m","",8],[7,"Prospection · jour","Outreach · day",225,"","",-75],[7,"Prospection · 5 jours","Outreach · 5 days",1000,"","",-75],[7,"Prospection · 20 jours","Outreach · 20 days",3800,"","",-75],[7,"Closing · jour","Closing · day",250,"","",5],[7,"Closing · 5 jours","Closing · 5 days",1150,"","",5],[7,"Closing · 20 jours","Closing · 20 days",4400,"","",5],[7,"Cycle complet · jour","Full cycle · day",275,"","",8],[7,"Cycle complet · 5 jours","Full cycle · 5 days",1250,"","",8],[7,"Cycle complet · 20 jours","Full cycle · 20 days",4800,"","",8],[7,"Relance de devis · 10 jours","Quote follow-up · 10 days",149,"","",5],[7,"Premiers contacts · 2 semaines","First contacts · 2 weeks",249,"","",-75],[7,"Multicanal · 3 semaines","Multichannel · 3 weeks",590,"","",-75],[7,"Closing · 30 jours","Closing · 30 days",790,"","",5],[7,"Cycle complet · 30 jours","Full cycle · 30 days",1490,"","",8]]
+function cdbCalc(input){
+ const pct=n=>Number.isFinite(n)&&n>=0&&n<=100
+ if(!pct(input.discount)||!pct(input.deposit)||!Array.isArray(input.lines)||!input.lines.length||input.lines.length>30)throw Error('Vérifie les pourcentages et les lignes du devis.')
+ let fixed=0,monthly=0,variable=0
+ const lines=input.lines.map(({index,qty,price})=>{
+ const rate=cdbRates[index]
+ if(!Number.isInteger(index)||!rate||!Number.isInteger(qty)||qty<(rate[4]==='h'?2:1)||qty>999||!Number.isFinite(price)||price<=0||price>1000000||price<rate[3])throw Error('Vérifie le prix minimum, la quantité et les tarifs sur mesure.')
+ const cents=Math.round(price*100),sub=cents*qty
+ if(rate[4]==='m')monthly+=sub
+ else fixed+=sub
+ if(rate[6])variable++
+ return {index,qty,price:cents/100,sub}
+ })
+ if(variable>1)throw Error('Une seule formule à commission par devis.')
+ const rebate=Math.round(fixed*input.discount/100),net=fixed-rebate,advance=Math.round(net*input.deposit/100)
+ return {lines,discount:input.discount,deposit:input.deposit,fixed,monthly,rebate,net,advance,balance:net-advance}
+}
+function ctrl(p,title,tag='input',v=''){
+ const label=add(p,'label',title),e=add(label,tag,'')
+ e.setAttribute('aria-label',title);e.value=v;return e
+}
+function opt(el,name,val){let o=add(el,'option',name);o.value=val}
+function localDate(ms){return new Date(ms-new Date(ms).getTimezoneOffset()*60000).toISOString().slice(0,16)}
+function projectPanel(p,rs){
+ let active=rs.filter(r=>r.stage==='Signé'||r.project||r.tasks?.length)
+ if(!active.length)add(p,'p','Les dossiers signés et les projets avec livrables apparaîtront ici.')
+ let g=add(p,'div','','pair')
+ for(let r of active){
+ let box=add(g,'section','');card(box,r,r.project||r.stage)
+ for(let t of r.tasks||[])add(box,'p',t.state+' · '+t.title+' · '+t.date)
+ if(r.monthly)add(box,'b',money(r.monthly)+' / mois · '+(r.plan||'À confirmer'))
+ }
+}
+function projectEdit(root,r){
+ let d=add(root,'details','');add(d,'summary','Projet, livrables et maintenance')
+ let phase=ctrl(d,'Avancement','select')
+ for(let s of ['À planifier','En production','En validation','Corrections','Livré','En pause'])opt(phase,s,s)
+ phase.value=r.project||'À planifier'
+ let plan=ctrl(d,'Suivi de l’abonnement','select')
+ for(let s of ['À confirmer','Actif','Suspendu','Résilié'])opt(plan,s,s)
+ plan.value=r.plan||'À confirmer'
+ let renewal=ctrl(d,'Prochaine échéance mensuelle','input',r.renewal||'');renewal.type='date'
+ add(d,'small','Suivi interne uniquement. Aucun prélèvement ni modification dans Stripe.')
+ let tasks=[],box=add(d,'div','')
+ function task(x={}){
+ const row=add(box,'div','','memo')
+ let title=ctrl(row,'Livrable','input',x.title||''),date=ctrl(row,'Date cible','input',x.date||'');date.type='date'
+ let state=ctrl(row,'Statut du livrable','select')
+ for(let s of ['Prévu','En cours','À valider','Validé','Livré','Annulé'])opt(state,s,s)
+ state.value=x.state||'Prévu';tasks.push({title,state,date})
+ }
+ for(let x of r.tasks||[])task(x)
+ add(d,'button','Ajouter un livrable','alt').onclick=()=>task()
+ bind(add(d,'button','Enregistrer le projet'),async()=>{
+ await api('project',{id:r.id,revision:r.revision||0,project:phase.value,plan:plan.value,renewal:renewal.value,tasks:tasks.map(t=>({title:t.title.value,date:t.date.value,state:t.state.value}))})
+ await load();say('Projet enregistré.')
+ })
+}
+function reportCard(p,r,x,link){
+ const box=add(p,'div','','memo')
+ add(box,'small',date(x.when)+' · '+x.channel+' · '+(r.name||r.email||r.form))
+ add(box,'h3',x.subject);if(x.people)add(box,'small',x.people)
+ add(box,'pre',x.body)
+ for(let [k,v] of [['Décisions',x.decisions],['Suite',x.next],['Échéance prévue',x.due?date(x.due):'']])if(v){add(box,'b',k);add(box,'pre',v)}
+ if(link)add(box,'button','Ouvrir le dossier','alt').onclick=()=>show(r)
+}
+function reportEditor(parent,r){
+ const modal=$('memoDialog')
+ let b=add(parent,'button','＋ Rédiger un compte rendu')
+ b.onclick=()=>{
+ modal.replaceChildren()
+ const bar=add(modal,'div','','spread');add(bar,'h2','Compte rendu interne')
+ add(bar,'button','Fermer','alt').onclick=()=>modal.close()
+ let pick=ctrl(modal,'Dossier','select')
+ let choices=r?[r]:data.filter(v=>v.stage!=='Test')
+ for(let x of choices)opt(pick,[x.name||x.email,company(x),service(x)||x.form,date(x.created)].filter(Boolean).join(' · '),x.id)
+ if(!r)opt(pick,'Sélectionner un dossier','');if(!r)pick.value='';if(!choices.length){add(modal,'p','Crée d’abord un dossier ou ouvre une fiche de test.');modal.showModal();return}
+ let pair=add(modal,'div','','pair'),channel=ctrl(pair,'Canal','select')
+ for(let c of ['Appel','Visio','Rendez-vous','E-mail','LinkedIn','WhatsApp','Autre'])opt(channel,c,c)
+ let when=ctrl(pair,'Date et heure','input',localDate(Date.now()));when.type='datetime-local'
+ let people=ctrl(modal,'Participants','input',r?.name||'')
+ pick.onchange=()=>people.value=choices.find(x=>x.id===pick.value)?.name||''
+ let subject=ctrl(modal,'Objet *'),body=ctrl(modal,'Compte rendu *','textarea'),decisions=ctrl(modal,'Décisions et engagements','textarea')
+ body.rows=7;body.maxLength=12000;subject.maxLength=180;people.maxLength=500;decisions.maxLength=3000
+ body.placeholder='Besoins, objections, budget, questions à éclaircir…'
+ let next=ctrl(modal,'Prochaine action'),due=ctrl(modal,'Programmer une relance interne');due.type='datetime-local';next.maxLength=180
+ add(modal,'small','Une date renseignée remplace la relance du dossier. Les notes restent internes.')
+ let msg=add(modal,'p','')
+ bind(add(modal,'button','Enregistrer le compte rendu'),async()=>{
+ try{
+ let x=choices.find(x=>x.id===pick.value)
+ if(!x)throw Error('Sélectionne le dossier lié à cet échange.')
+ await api('report',{id:x.id,revision:x.revision||0,channel:channel.value,when:Date.parse(when.value),subject:subject.value,people:people.value,body:body.value,decisions:decisions.value,next:next.value,due:Date.parse(due.value)})
+ modal.close();await load();say('Compte rendu enregistré.')
+ }catch(e){msg.textContent=e.message}
+ })
+ modal.showModal()
+ }
+}
+function reportsPanel(p){
+ let bar=add(p,'div','','spread');reportEditor(bar)
+ let search=ctrl(p,'Rechercher dans les comptes rendus'),list=add(p,'div','')
+ let entries=data.filter(r=>r.stage!=='Test').flatMap(r=>(r.reports||[]).map(x=>({r,x}))).sort((a,b)=>b.x.when-a.x.when)
+ search.oninput=()=>{list.replaceChildren()
+ for(let {r,x} of entries)if([r.name,r.email,company(r),date(x.when),...Object.values(x)].join(' ').toLowerCase().includes(search.value.toLowerCase()))reportCard(list,r,x,true)
+ if(!list.children.length)add(list,'p','Aucun compte rendu hors tests dans cette vue.')}
+ search.oninput()
+}
+const categories=['Conception web','Landing page','E-commerce','Refonte','Maintenance','Forfaits','Contenu IA','Business Development']
+const ratesFiles=["pricing/CDL-01-Conception-web-FR.pdf","pricing/CDL-02-Landing-page-FR.pdf","pricing/CDL-03-E-commerce-FR.pdf","pricing/CDL-04-Refonte-web-FR.pdf","pricing/CDL-05-Maintenance-FR.pdf","pricing/CDL-06-Forfaits-FR.pdf","pricing/CDL-07-Creation-contenu-IA-FR.pdf","pricing/CDB-08-Tarifs-Commerciaux-FR.pdf"]
+function suggest(r){
+ const s=service(r).toLowerCase(),q=r.answers.find(([k])=>/combien de pages|how many pages/i.test(k))?.[1]?.trim()
+ let group=[/conception|website design/,/landing/,/e-commerce/,/refonte|redesign/,/maintenance/,/forfaits?|packages?/,/contenu ia|ai content/,/business development/].findIndex(x=>x.test(s))
+ return {group,index:group===0&&/^[35]( pages?)?$/i.test(q||'')?(q[0]==='3'?0:1):-1}
+}
+function buildEditor(r,prev){
+ const m=$('quoteDialog');m.replaceChildren()
+ const bar=add(m,'div','','spread');add(bar,'h2','Préparer un devis');add(bar,'button','Fermer','alt').onclick=()=>m.close()
+ let pick=suggest(r),pair=add(m,'div','','pair'),lang=ctrl(pair,'Langue','select')
+ for(let l of ['FR','EN'])opt(lang,l,l)
+ lang.value=prev?.lang||(r.form==='Devis EN'?'EN':'FR')
+ let until=ctrl(pair,'Valide jusqu’au','input',localDate(Date.now()+30*86400000).slice(0,10));until.type='date'
+ let client=ctrl(m,'Client','input',prev?.client||[company(r),r.name].filter(Boolean).join(' · ')),address=ctrl(m,'Adresse du client','input',prev?.address||r.answers.find(([k])=>/adresse postale|postal address/i.test(k))?.[1]||'')
+ let request=r.answers.find(([k])=>/résultat|outcome/i.test(k))?.[1]||''
+ if(request)add(m,'pre','Demande reçue · '+request)
+ add(m,'small','Vérifie le périmètre et les prix suggérés. Le budget déclaré ne fixe pas le prix. Les montants mensuels et commissions restent séparés.')
+ let rows=add(m,'div',''),lines=[]
+ let more=add(m,'button','＋ Ajouter une prestation','alt')
+ pair=add(m,'div','','pair')
+ let discount=ctrl(pair,'Remise sur le ponctuel (%)','input',prev?.discount??0),deposit=ctrl(pair,'Acompte sur le net ponctuel (%)','input',prev?.deposit??0)
+ for(let e of [discount,deposit]){e.type='number';e.min=0;e.max=100;e.step='0.01'}
+ let summary=add(m,'div','','memo')
+ function values(){return {discount:discount.valueAsNumber,deposit:deposit.valueAsNumber,lines:lines.map(({item,qty,price})=>({index:Number(item.value),qty:qty.valueAsNumber,price:price.valueAsNumber}))}}
+ function calc(){try{const x=cdbCalc(values());summary.textContent='Ponctuel net '+money(x.net/100)+' · Remise '+money(x.rebate/100)+' · Acompte '+money(x.advance/100)+' · Solde '+money(x.balance/100)+' · Mensuel '+money(x.monthly/100)}catch(e){summary.textContent=e.message}}
+ function line(index=-1,group=-1,saved){
+ let wrap=add(rows,'div','','memo'),p=add(wrap,'div','','pair')
+ let cat=ctrl(p,'Grille','select'),item=ctrl(p,'Prestation','select')
+ opt(cat,'Choisir une grille',-1);categories.forEach((v,i)=>opt(cat,v,i));cat.value=String(cdbRates[index]?.[0]??group)
+ let src=add(wrap,'a','Voir la grille ↗');src.target='_blank';src.rel='noopener'
+ p=add(wrap,'div','','pair')
+ let qty=ctrl(p,'Quantité'),price=ctrl(p,'Prix unitaire HT (€)')
+ qty.type=price.type='number';price.step='0.01'
+ let info=add(wrap,'p',''),row={item,qty,price};lines.push(row)
+ function change(){
+ let a=cdbRates[+item.value];qty.min=a?.[4]==='h'?2:1;qty.value=qty.min;price.min=a?.[3]||0;price.value=a?.[3]||''
+ info.textContent=a?[(a[5]==='min'?'À partir de '+money(a[3]):a[5]==='custom'?'Prix à définir':'Tarif '+money(a[3])),a[4]==='m'?'par mois':a[4]==='h'?'par heure, minimum 2 h':'',a[6]>0?'+ '+a[6]+' % sur encaissements attribués':a[6]<0?'+ 75 € par RDV qualifié tenu':''].filter(Boolean).join(' · '):'Choisis une prestation.'
+ calc()
+ }
+ function options(idx){
+ item.replaceChildren();opt(item,'À préciser',-1)
+ cdbRates.forEach((a,i)=>{if(a[0]===+cat.value)opt(item,a[lang.value==='EN'?2:1]+' · '+(a[3]?money(a[3]):'sur devis'),i)})
+ src.hidden=+cat.value<0;if(!src.hidden)src.href='/'+ratesFiles[+cat.value]
+ item.value=String(idx)
+ }
+ row.translate=()=>options(+item.value);cat.onchange=()=>{options(-1);change()};item.onchange=change
+ options(index);change()
+ if(saved){qty.value=saved.qty;price.value=saved.price}
+ add(wrap,'button','Retirer','alt').onclick=()=>{lines=lines.filter(x=>x!==row);wrap.remove();calc()};calc()
+ }
+ if(prev)prev.lines.forEach(l=>line(l.index,-1,l));else line(pick.index,pick.group)
+ more.onclick=()=>line();m.oninput=calc;lang.onchange=()=>lines.forEach(x=>x.translate())
+ let scope=ctrl(m,'Mission, livrables et calendrier','textarea',prev?.scope||request),terms=ctrl(m,'Conditions de paiement, durée et frais éventuels','textarea',prev?.terms||'')
+ add(m,'small','Les textes libres doivent être rédigés dans la langue retenue. La création met à jour le montant du dossier sans envoyer de message.')
+ let issue=add(m,'p','')
+ bind(add(m,'button','Créer la version PDF'),async()=>{
+ try{let x=values();cdbCalc(x);await generate(r,{...x,lang:lang.value,client:client.value,address:address.value,scope:scope.value,terms:terms.value,until:until.value,kind:'Devis'});m.close()}catch(e){issue.textContent=e.message}
+ })
+ m.showModal()
+}
+async function generate(r,details){
+ await api('generate',{id:r.id,revision:r.revision||0,...details});await load();say('PDF enregistré dans Documents sur la fiche. Aucun envoi effectué.')
+}
+function documents(root,r){
+ const docs=r.docs||[],q=docs.find(d=>d.kind==='Devis')
+ const getDoc=d=>api('version',{id:r.id,ref:d.ref})
+ if(!['Devis accepté','Contrat envoyé','Signé','Terminé'].includes(r.stage)){
+ bind(add(root,'button',q?'Réviser le dernier devis':'Préparer un devis'),async()=>buildEditor(r,q?(await getDoc(q)).doc:null))
+ }
+ if(q&&r.stage==='Devis accepté'){
+ let d=add(root,'details','');add(d,'summary','Transformer '+q.ref+' en contrat')
+ add(d,'p','Confirme que cette version a été acceptée. Son prix et ses conditions seront repris. Ajoute les clauses vérifiées avant signature.')
+ let clauses=ctrl(d,'Clauses complémentaires du contrat ('+q.lang+')','textarea')
+ bind(add(d,'button','Créer le contrat PDF'),()=>generate(r,{kind:'Contrat',parent:q.ref,clauses:clauses.value}))
+ }
+ for(let d of docs){
+ let block=add(root,'div','','memo')
+ add(block,'b',d.ref+' · '+d.lang)
+ add(block,'small',date(d.at)+' · '+money(d.net/100)+(d.monthly?' + '+money(d.monthly/100)+'/mois':''))
+ let bar=add(block,'div','','flex')
+ bind(add(bar,'button','Télécharger','alt'),async()=>{let {pdf}=await getDoc(d),link=document.createElement('a');link.download=d.ref+'.pdf';link.href='data:application/pdf;base64,'+pdf;link.click()})
+ if(d===docs[0]&&r.stage!=='Test'&&r.email&&(d.kind!=='Contrat'||r.stage==='Devis accepté')){
+ let msg=ctrl(block,'Message au client','textarea',d.lang==='EN'?'Hello,\n\nPlease find attached our '+(d.kind==='Devis'?'quote':'agreement')+' '+d.ref+'.\n\nCDB Projects':'Bonjour,\n\nVous trouverez en pièce jointe notre '+d.kind.toLowerCase()+' '+d.ref+'.\n\nCDB Projects')
+ bind(add(block,'button','Vérifier avant envoi'),async()=>{
+ let {pdf}=await getDoc(d)
+ draft={id:r.id,revision:r.revision||0,to:r.email,text:msg.value,kind:d.kind,pdf,ref:d.ref}
+ $('reviewTitle').textContent=d.ref+' · '+r.email
+ $('preview').textContent=msg.value
+ $('pdf').src=blobURL=URL.createObjectURL(new Blob([Uint8Array.from(atob(pdf),c=>c.charCodeAt(0))],{type:'application/pdf'}))
+ $('approve').textContent='Valider et envoyer le '+d.kind.toLowerCase();$('error').textContent='';$('review').showModal()
+ })
+ }
+ }
+ if(q&&['Signé','Terminé'].includes(r.stage)){
+ add(root,'h3','Paiement ponctuel Stripe')
+ for(let part of ['advance','balance']){
+ if(!q[part])continue
+ let payment=r.payments?.[q.ref+'-'+part],create=!payment||payment.status==='expired'
+ let p=add(root,'div','','memo')
+ add(p,'p',(part==='advance'?'Acompte':'Solde')+' · '+money(q[part]/100)+' · '+({open:'En attente',paid:'Payé',expired:'Expiré',complete:'En traitement'}[payment?.status]||'À créer'))
+ if(payment?.url)bind(add(p,'button','Copier le lien','alt'),async()=>{await navigator.clipboard.writeText(payment.url);say('Lien copié.')})
+ if(payment?.status!=='paid')bind(add(p,'button',create?'Créer le lien Stripe réel':'Vérifier le règlement'),async()=>{
+ if(create&&!confirm('Créer une session Stripe réelle de '+money(q[part]/100)+' pour '+r.email+' sans envoyer de message ?'))return
+ await api('payment',{id:r.id,revision:r.revision||0,part,ref:q.ref,create});await load()
+ })
+ }
+ }
+}
+
 load().catch(e=>{if(e.message!=='Connexion requise')say(e.message)})
