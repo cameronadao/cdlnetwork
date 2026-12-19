@@ -2,6 +2,7 @@ import {getStore} from '@netlify/blobs'
 import {createHash,randomBytes} from 'node:crypto'
 export const forms=[["devis","eipRPNyo7Rus","Devis FR"],["quote","3qKqLSQug8us","Devis EN"],["audit","gGwqrzzL5wus","Audit"],["partenariat","pRb9SqydHtus","Partenariat"],["support","psxH4UYLkMus","Support"],["demarrage","8qExgrQ96aus","Démarrage"],["brief/web","hHa68mTcbKus","Brief site"],["brief/landing","xfpQxtSx56us","Brief landing page"],["brief/identite","9HKB5Wb6ZAus","Brief identité"],["brief/ia","iFvNiYt5k7us","Brief IA"],["brief/business","urUCcsmy6Yus","Brief commercial"],["modification","5H8gXdNmwXus","Modification"],["satisfaction","pvhgHr1B1mus","Satisfaction"]]
 export const store=()=>getStore({name:'cdb-sales-v1',consistency:'strong'})
+export const prospectStore=()=>getStore({name:'cdb-prospects-v1',consistency:'strong'})
 export const owner='contact@cdbprojects.com', base='https://cdbprojects.com/workspace'
 export const hash=s=>createHash('sha256').update(s).digest('hex'), random=()=>randomBytes(32).toString('hex')
 export const get=(db,k)=>db.get(k,{type:'json'})
