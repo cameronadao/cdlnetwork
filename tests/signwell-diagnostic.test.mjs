@@ -21,3 +21,10 @@ for(const [status,body,expected] of [
  })
  assert.equal(calls,1)
 })
+test('la clé « message » de la réponse SignWell n’est pas présentée comme un champ du CRM',async()=>{
+ await assert.rejects(signwellApi.create({draft:true,test_mode:true},{key:'SECRET',fetchImpl:async()=>new Response('{"message":"Please verify your email"}',{status:401})}),e=>{
+  assert.match(e.message,/Vérification du compte requise/)
+  assert.doesNotMatch(e.message,/Champs/)
+  return true
+ })
+})
