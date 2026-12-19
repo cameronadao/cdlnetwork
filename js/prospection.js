@@ -205,11 +205,12 @@
 // ======================= Interface =======================
 const prosTabs=['Vue d’ensemble','Contacts','Entreprises','Import CSV','Historique']
 const prosState={loaded:false,loading:null,contacts:[],accounts:[],history:[],apolloReady:false,tab:0,busy:false,message:'',limit:60,
- filters:{contacts:{q:'',status:'',source:'',flag:''},accounts:{q:'',status:'',source:'',flag:''}},selected:{contacts:new Set(),accounts:new Set()},csv:null}
+ filters:{contacts:{q:'',status:'',source:'',flag:''},accounts:{q:'',status:'',source:'',flag:''}},scope:{contacts:'Actifs',accounts:'Actifs'},selected:{contacts:new Set(),accounts:new Set()},csv:null}
 const freeMail=/^(gmail|googlemail|hotmail|outlook|live|msn|yahoo|icloud|me|mac|aol|gmx|proton|protonmail|orange|wanadoo|free|sfr|laposte|bbox|neuf|numericable|yandex|mail)\./
 async function prosLoad(){
  const v=await api('prospects')
- Object.assign(prosState,{loaded:true,contacts:v.contacts||[],accounts:v.accounts||[],history:v.history||[],apolloReady:!!v.apolloReady})
+ // Fiches dans la corbeille : visibles uniquement dans la Corbeille du CRM.
+ Object.assign(prosState,{loaded:true,contacts:(v.contacts||[]).filter(r=>!r.deleted),accounts:(v.accounts||[]).filter(r=>!r.deleted),history:v.history||[],apolloReady:!!v.apolloReady})
  for(const k of ['contacts','accounts']){const ids=new Set(prosState[k].map(r=>r.id));for(const id of [...prosState.selected[k]])if(!ids.has(id))prosState.selected[k].delete(id)}
 }
 function prospectionPanel(p){
@@ -302,7 +303,7 @@ function prosTile(p,label,value,fn,hint){
  const b=add(p,'button',label);add(b,'strong',String(value));if(hint)add(b,'small',hint);b.onclick=fn;return b
 }
 function prosOverview(p,crm){
- const {contacts,accounts,history}=prosState
+ const contacts=prosState.contacts.filter(r=>!r.archived),accounts=prosState.accounts.filter(r=>!r.archived),history=prosState.history
  const inCRM=contacts.filter(r=>crm.match('contacts',r))
  const dupes=[...contacts,...accounts].filter(r=>r.review?.length)
  const crmOnly=contacts.filter(r=>!r.leadId&&crm.match('contacts',r))
@@ -347,11 +348,12 @@ function prosList(p,kind,crm){
  mk('Statut',[['Tous les statuts',''],...CDBProspect.STATUSES.map(x=>[x,x])],'status')
  mk('Source',[['Toutes les sources',''],['Apollo','Apollo'],['Import CSV','CSV']],'source')
  mk('Filtre',[['Tous',''],['Doublons à vérifier','dup'],['Déjà dans le CRM','crm'],['Hors CRM','nocrm'],['À qualifier','qualify']],'flag')
+ dmScope(filters,prosState.scope[kind],v=>{prosState.scope[kind]=v;prosState.limit=60;draw()})
  const bulk=add(p,'div','','prBulk flex'),results=add(p,'div','','prResults')
  let timer
  q.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{f.q=q.value;prosState.limit=60;draw()},150)}
  function draw(){
-  const rows=prosState[kind].filter(r=>prosMatches(kind,r,f,crm)).sort((a,b)=>(b.importedAt||0)-(a.importedAt||0))
+  const rows=prosState[kind].filter(r=>CDBData.inScope(r,prosState.scope[kind])&&prosMatches(kind,r,f,crm)).sort((a,b)=>(b.importedAt||0)-(a.importedAt||0))
   bulk.replaceChildren();results.replaceChildren()
   const all=add(bulk,'label','','prCheck'),box=add(all,'input','');box.type='checkbox'
   box.checked=rows.length>0&&rows.every(r=>sel.has(r.id));all.append(' Tout sélectionner ('+rows.length+')')
@@ -370,13 +372,19 @@ function prosList(p,kind,crm){
    sel.clear();await prosLoad();prosRedraw()
    say(v.updated+' fiche(s) mise(s) à jour'+(v.conflicts?' · '+v.conflicts+' ignorée(s) car modifiée(s) entre-temps':''))
   })
+  const chosen=prosState[kind].filter(r=>sel.has(r.id)),pitem=r=>({type:'prospect',kind,id:r.id,revision:r.rev||0,label:prosName(kind,r)}),after=async()=>{await prosLoad();prosRedraw()}
+  const grp=(label,op,cls='alt')=>bind(add(bulk,'button',label,cls),async()=>{if(await dmAct(op,chosen.map(pitem),after))sel.clear(),prosRedraw()})
+  if(chosen.some(r=>!r.archived))grp('Archiver','archive')
+  if(chosen.some(r=>r.archived))grp('Désarchiver','unarchive')
+  if(count)grp('Supprimer','trash','trash')
   if(count)add(bulk,'button','Désélectionner','alt').onclick=()=>{sel.clear();draw()}
   if(!rows.length){add(results,'p',prosState[kind].length?'Aucune fiche ne correspond aux filtres.':kind==='contacts'?'Aucun contact. Lance une synchronisation Apollo ou importe un fichier CSV.':'Aucune entreprise. Lance une synchronisation Apollo ou importe un fichier CSV.');return}
   for(const r of rows.slice(0,prosState.limit)){
    const row=add(results,'div','','prRow'),c=add(row,'input','');c.type='checkbox';c.checked=sel.has(r.id);c.setAttribute('aria-label','Sélectionner '+prosName(kind,r))
    c.onchange=()=>{c.checked?sel.add(r.id):sel.delete(r.id);draw()}
    const info=add(row,'div')
-   add(info,'button',prosName(kind,r)).onclick=()=>prosOpen(kind,r.id)
+   const line=add(info,'div','','spread');add(line,'button',prosName(kind,r)).onclick=()=>prosOpen(kind,r.id)
+   prosMenu(line,kind,r)
    add(info,'small',(kind==='contacts'?[r.title,r.company,r.email,r.city]:[r.domain,r.industry,r.size&&r.size+' salariés',r.city]).filter(Boolean).join(' · ')||'Informations non renseignées')
    const flags=add(info,'div','','prFlags')
    add(flags,'span',r.status||'Nouveau','badge')
@@ -385,6 +393,7 @@ function prosList(p,kind,crm){
    if(lead)add(flags,'span',r.leadId?'Converti':'Déjà dans le CRM','warn')
    if(r.review?.length)add(flags,'span','Doublon possible','warn')
    if(r.notes)add(flags,'span','Notes')
+   if(r.archived)add(flags,'span','Archivé')
   }
   if(rows.length>prosState.limit)add(results,'button','Afficher plus ('+(rows.length-prosState.limit)+' restants)','alt').onclick=()=>{prosState.limit+=100;draw()}
  }
@@ -396,6 +405,7 @@ function prosOpen(kind,id){
  const d=$('prospectDialog'),crm=prosCRMIndex(),lead=crm.match(kind,r)
  d.replaceChildren()
  const head=add(d,'div','','spread');add(head,'h2',prosName(kind,r))
+ prosMenu(head,kind,r,true)
  add(head,'button','Fermer','alt').onclick=()=>d.close()
  const flags=add(d,'div','','prFlags')
  add(flags,'span',r.status||'Nouveau','badge');add(flags,'span',(r.sources||[r.source]).join(' + '))
@@ -463,6 +473,11 @@ function prosOpen(kind,id){
   }
  }
  if(!d.open)d.showModal()
+}
+// Menu « ⋯ » d'une fiche : suppressions locales uniquement, jamais dans Apollo.
+function prosMenu(parent,kind,r,inDialog){
+ const item={type:'prospect',kind,id:r.id,revision:r.rev||0},after=async()=>{if(inDialog)$('prospectDialog').close();await prosLoad();prosRedraw()}
+ return dmMenu(parent,CDBData.prospectActions(r).map(a=>a==='open'?(inDialog?null:[CDBData.LABELS.open,()=>prosOpen(kind,r.id)]):[CDBData.LABELS[a],()=>dmAct(a,[item],after),a==='trash'?'trash':'alt']))
 }
 async function prosConvert(kind,r,extra,choice){
  try{

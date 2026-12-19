@@ -1,14 +1,16 @@
-import {store,rows,notify} from './_shared/pipeline.mjs'
+import {store,prospectStore,rows,notify} from './_shared/pipeline.mjs'
+import {autoPurge} from './_shared/data-management.mjs'
 export default async function(req,context){
  if(context?.deploy?.context!=='production'||context.deploy.published!==true)return
  const db=store()
  for(const row of await rows(db)){
- if(['Test','Perdu','Terminé'].includes(row.stage))continue
+ // Dossiers archivés ou dans la corbeille : aucune notification ni relance automatique.
+ if(['Test','Perdu','Terminé'].includes(row.stage)||row.archived||row.deleted)continue
  if(row.form.startsWith('Devis'))await notify(db,row).catch(()=>console.warn('Notification à reprendre'))
  if(row.due&&row.due<=Date.now()){
  try{
  const key='lead/'+row.id,entry=await db.getWithMetadata(key,{type:'json'}),x=entry?.data
- if(!x||x.due!==row.due||x.stage!==row.stage)continue
+ if(!x||x.archived||x.deleted||x.due!==row.due||x.stage!==row.stage)continue
  await notify(db,x,true)
  if(x.cadence?.stage===x.stage){
  const days=[3,7,14][++x.cadence.index]
@@ -20,4 +22,6 @@ export default async function(req,context){
  }catch{console.warn('Rappel à reprendre')}
  }
  }
+ // Purge de la corbeille : inactive tant que le propriétaire ne l'a pas activée (dm/settings.autoPurge).
+ await autoPurge({db,pdb:prospectStore(),now:Date.now()}).then(v=>{if(v.purged)console.log('Corbeille · '+v.purged+' élément(s) purgé(s)')}).catch(()=>console.warn('Purge de la corbeille à reprendre'))
 }
