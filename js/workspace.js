@@ -129,7 +129,7 @@ function qualify(box,row,report=false){
  return {fields,reset(x){r=x||{};for(const k in fields)fields[k].value=r[k]||'';preview()},patch(){return Object.fromEntries(Object.entries(formValues(fields)).filter(([k,v])=>v!==(r[k]||'')))}}
 }
 
-const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures','Corbeille','Facturation']
+const tabs=['Ma journée','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures','Corbeille','Facturation']
 let view=selected?3:0
 // Navigation regroupée par logique métier (barre latérale sur grand écran, menu « Plus » sur mobile).
 const navGroups=[['Pilotage',[0,4,9]],['Commercial',[1,2,3,10]],['Suivi client',[7,8]],['Documents',[5,11,13]],['Administration',[6,12]]]
@@ -181,6 +181,116 @@ function dock(){
  $('dismiss').onclick=()=>$('more').close()
 }
 // Tableau de bord : ce qui demande une action aujourd'hui, calculé sur les données déjà chargées.
+function draftEditor(r,initial,at){
+ const modal=add(document.body,'dialog','','dayDraft')
+ const bar=add(modal,'div','','spread')
+ add(bar,'h2','Brouillon · '+(r.name||company(r)||r.email))
+ add(bar,'button','Fermer','alt').onclick=()=>modal.close()
+ modal.onclose=()=>modal.remove()
+ const pair=add(modal,'div','','pair')
+ const channel=ctrl(pair,'Canal','select'),lang=ctrl(pair,'Langue','select')
+ for(const v of ['E-mail','LinkedIn','WhatsApp'])opt(channel,v,v)
+ for(const v of ['EN','FR'])opt(lang,v,v)
+ lang.value=r.docs?.find(d=>d.kind==='Devis')?.lang||(/\bEN\b/.test(r.form)?'EN':'FR')
+ const kind=ctrl(modal,'Message','select')
+ for(const [id,title] of [['meeting','Confirmation du rendez-vous'],['first','Premier contact'],['maintenance','Proposition de maintenance'],['dormant','Reprise de contact'],['follow','Relance'],['contract','Relance du contrat'],['quote','Relance du devis'],['delivery','Satisfaction client']]){
+  if(id!=='meeting'||at)opt(kind,title,id)
+ }
+ kind.value=initial
+ const body=ctrl(modal,'Texte à vérifier','textarea');body.rows=9
+ const status=add(modal,'small','Aucun envoi automatique. Les modifications restent ici jusqu’à la fermeture.')
+ let previous='',selection=[]
+ const fields=[kind,lang,channel]
+ function fill(){
+  if(previous&&body.value!==previous&&!confirm('Remplacer le texte modifié par le nouveau modèle ?')){
+   fields.forEach((f,i)=>f.value=selection[i]);return
+  }
+  selection=fields.map(f=>f.value)
+  previous=body.value=CDBDay.draft({r,kind:kind.value,en:lang.value==='EN',channel:channel.value,at,service:service(r)})
+ }
+ fields.forEach(f=>f.onchange=fill);fill()
+ bind(add(modal,'button','Copier le texte'),async()=>{
+  try{await navigator.clipboard.writeText(body.value);status.textContent='Copié. Aucun message envoyé.'}
+  catch{body.select();status.textContent='Texte sélectionné. Copie-le manuellement.'}
+ })
+ modal.showModal()
+}
+function messageKind(r){
+ return ({'Nouveau':'first','Devis envoyé':'quote','Contrat envoyé':'contract','Terminé':'delivery'})[r.stage]||'follow'
+}
+function dayTasks(p,rs,all=false){
+ const now=Date.now(),today=CDBDay.day(now)
+ const tasks=rs.map(r=>CDBDay.task(r,now)).filter(t=>t&&(all?t.kind!=='manual':t.due<=today))
+ tasks.sort((a,b)=>a.due.localeCompare(b.due)||(a.r.due||0)-(b.r.due||0))
+ const root=add(p,'section','','dayList')
+ add(root,'h2',all?'Suggestions de suivi':'Actions du jour')
+ if(!tasks.length)add(root,'small',all?'Aucune suggestion supplémentaire.':'Aucune action commerciale à traiter aujourd’hui.')
+ for(const t of tasks){
+  const r=t.r,box=add(root,'div','','memo')
+  const late=t.due<today||t.kind==='manual'&&r.due<now
+  const title=add(box,'div','','spread')
+  add(title,'strong',company(r)||r.name||r.email)
+  add(title,'small',(late?'En retard · ':'')+(t.kind==='manual'?date(r.due):t.due.split('-').reverse().join('/')),late?'late':'')
+  add(box,'p',[t.label,service(r),r.amount!=null?money(r.amount):''].filter(Boolean).join(' · '))
+  const bar=add(box,'div','','flex')
+  add(bar,'button','Dossier','alt').onclick=()=>show(r)
+  add(bar,'button','Préparer un message','alt').onclick=()=>draftEditor(r,t.kind==='manual'?messageKind(r):t.kind)
+
+  const action=(label,op)=>bind(add(bar,'button',label,'alt'),async()=>{
+   if(!confirm(label+' pour '+(r.name||r.email||company(r))+' ? Aucun message ne sera envoyé.'))return
+   await api('dayPlan',{id:r.id,revision:r.revision||0,op,step:t.step});await load()
+  })
+  if(t.kind==='manual'){
+   add(bar,'button','Gérer la relance','alt').onclick=()=>go(4)
+   if(r.stage==='Nouveau'&&CDBDay.prospect(r))action('Confirmer le premier contact et clôturer le rappel','first')
+  }else if(t.kind==='first')action('Confirmer le premier contact','first')
+  else if(t.kind==='delivery'){
+   if(r.plan!=='Actif')add(bar,'button','Proposer la maintenance','alt').onclick=()=>draftEditor(r,'maintenance')
+   action('Suivi effectué','close')
+  }else{
+   if(t.due<=today)action('Relance effectuée','done')
+   action('Arrêter les relances','close')
+  }
+ }
+}
+function dayHome(p,rs){
+ const now=Date.now(),today=CDBDay.day(now)
+ const meet=add(p,'section','','dayList')
+ const bar=add(meet,'div','','spread')
+ add(bar,'h2','Rendez-vous du jour');add(bar,'button','Calendrier','alt').onclick=()=>go(9)
+ const state=add(meet,'small',connections.Cal?'Actualisation…':'Cal.com à connecter')
+ if(connections.Cal)api('calendar',{start:now-86400000,end:now+86400000}).then(v=>{
+  if(!meet.isConnected)return
+  const list=v.items.filter(x=>CDBDay.day(x.at)===today).sort((a,b)=>a.at-b.at)
+  state.textContent=(list.length?'Heure de Paris':'Aucun rendez-vous aujourd’hui.')+(v.partial?' · Liste partielle':'')
+  for(const x of list){
+   const box=add(meet,'div','','memo'),ended=x.end&&x.end<=Date.now()
+   const soon=x.at>=Date.now()&&x.at-Date.now()<=3600000
+   add(box,'strong',new Date(x.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})+' · '+x.title)
+   add(box,'small',x.pending?'À confirmer':ended?'Terminé':soon?'Dans moins d’une heure':x.at<Date.now()?'En cours':'À venir')
+   for(const r of rs.filter(r=>!r.archived&&r.email&&x.emails.some(e=>e?.toLowerCase()===r.email.toLowerCase()))){
+    const actions=add(box,'div','','flex')
+    add(actions,'button',r.name||r.email,'alt').onclick=()=>show(r)
+    if(ended){
+     if(!r.reports?.some(y=>y.when>=x.at&&y.subject===x.title))reportEditor(actions,r,x)
+    }else{
+     add(box,'p',[company(r),service(r),r.priority,r.amount!=null?money(r.amount):'',r.next||CDBCycle.phase(r).next].filter(Boolean).join(' · '))
+     if(r.reports?.length)add(box,'small','Dernier échange · '+r.reports[0].subject)
+     if(!x.pending&&x.at>now)add(actions,'button','Préparer la confirmation','alt').onclick=()=>draftEditor(r,'meeting',x.at)
+    }
+   }
+  }
+ }).catch(e=>state.textContent=e.message)
+ dayTasks(p,rs)
+ const docs=rs.filter(r=>!r.archived&&['Devis envoyé','Contrat envoyé'].includes(r.stage))
+ if(docs.length){
+  const group=add(p,'details','','memo');add(group,'summary','Devis et contrats en attente · '+docs.length)
+  docs.forEach(r=>card(group,r))
+ }
+ const unpaid=rs.filter(r=>!r.archived&&billingStages.includes(r.stage)).flatMap(r=>Object.values(r.testBilling||{}).filter(b=>b.ref===r.docs?.find(d=>d.kind==='Devis')?.ref&&['open','expired'].includes(b.status)&&b.due<today))
+ if(unpaid.length)add(p,'button','Échéances TEST à vérifier · '+unpaid.length,'alt').onclick=()=>go(13)
+}
+
 function focusStrip(p,rs,deals,due){
  const end=new Date();end.setHours(23,59,59,999)
  const overdue=due.filter(late),today=due.filter(r=>!late(r)&&r.due<=end),unpriced=deals.filter(r=>r.amount==null),fresh=rs.filter(r=>active(r)&&r.stage==='Nouveau')
@@ -189,7 +299,7 @@ function focusStrip(p,rs,deals,due){
  for(const [n,label,tone,go_] of [[overdue.length,'relance'+(overdue.length>1?'s':'')+' en retard','danger',()=>go(4)],[today.length,'à faire aujourd’hui','info',()=>go(4)],[fresh.length,'nouveau'+(fresh.length>1?'x':'')+' dossier'+(fresh.length>1?'s':'')+' à qualifier','',()=>{$('filter').value='En cours';$('search').value='';go(3)}],[unpriced.length,'opportunité'+(unpriced.length>1?'s':'')+' à chiffrer','',()=>go(1)]]){
   const b=add(row,'button','','focusItem '+(n?tone:'done'));add(b,'strong',String(n));add(b,'span',label);b.onclick=go_
  }
- if(!overdue.length&&!today.length)add(box,'small','Rien d’urgent : aucune relance en retard ni prévue aujourd’hui.')
+
 }
 // Relances : en retard, aujourd'hui, 7 jours, plus tard, sans échéance. Report et clôture en un geste.
 function relancesPanel(p,due,deals){
@@ -197,7 +307,7 @@ function relancesPanel(p,due,deals){
  const groups=[['En retard',due.filter(late)],['Aujourd’hui',due.filter(r=>!late(r)&&r.due<=end)],['7 prochains jours',due.filter(r=>r.due>end&&r.due<=week)],['Plus tard',due.filter(r=>r.due>week)],['Sans échéance',deals.filter(r=>!r.due)]]
  const host=add(p,'div','','relances')
  if(!due.length&&!deals.some(r=>!r.due)){
-  const e=add(host,'div','','gEmpty');add(e,'strong','Aucune relance prévue');add(e,'p','Programme la prochaine action depuis la fiche d’un dossier : elle apparaîtra ici et dans le calendrier.')
+  const e=add(host,'div','','gEmpty');add(e,'strong','Aucune relance manuelle prévue');add(e,'p','Programme la prochaine action depuis la fiche d’un dossier : elle apparaîtra ici et dans le calendrier.')
   add(e,'button','Voir les dossiers','alt').onclick=()=>go(3);return
  }
  add(host,'small','Glisser vers la droite pour marquer comme faite, vers la gauche pour reporter. Menu ⋯ ou clic droit pour toutes les actions.','gHint')
@@ -235,6 +345,10 @@ function calendarPanel(p,rs){
  const hour=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})
  const label=d=>fmt(d,{weekday:'long',day:'numeric',month:'long'})
  const items=rs.filter(r=>active(r)&&r.due).map(r=>({at:Number(r.due),title:r.next||'Relance commerciale',r}))
+ for(const r of rs){
+  const t=CDBDay.task(r,Date.now())
+  if(t&&t.kind!=='manual')items.push({at:Date.parse(t.due+'T12:00:00'),title:'Suggestion · '+t.label,r,internal:true})
+ }
  const y=agendaDate.getFullYear(),m=agendaDate.getMonth(),first=new Date(y,m,1),end=new Date(y,m+1,1)
  heading.textContent=fmt(first,{month:'long',year:'numeric'})
  function change(d){agendaDate=d;agendaOnlyDay=false;root.remove();calendarPanel(p,rs)}
@@ -313,6 +427,7 @@ function render(){
  if(view===13)billingPanel(p,rs)
  if(view===0){
  focusStrip(p,rs,deals,due)
+ dayHome(p,rs)
  outlook(p,rs,deals)
  let tiles=add(p,'div','','tiles')
  for(let [name,num,i] of [['Potentiel estimé',total(deals),1],['Signé ou terminé',total(rs.filter(won)),3],['Contacts',new Set(rs.map(identity)).size,2],['Relances dues',rs.filter(late).length,4]]){
@@ -343,7 +458,7 @@ function render(){
  }if(!list.children.length)add(list,'p','Aucun contact à afficher.')}
  search.oninput()
  }else if(view===3)list()
- else if(view===4)relancesPanel(p,due,deals)
+ else if(view===4){dayTasks(p,rs,true);relancesPanel(p,due,deals.filter(r=>!CDBDay.task(r,Date.now())||r.due))}
  else if(view===5){
  let g=add(p,'div','','pair');group(g,'Devis à préparer',deals.filter(r=>stages.indexOf(r.stage)<2));group(g,'Contrats à préparer',deals.filter(r=>r.stage==='Devis accepté'))
  group(p,'Versions enregistrées',rs.filter(r=>r.docs?.length));if(data.some(r=>r.quoteBin?.length))group(p,'Corbeille des documents',data.filter(r=>r.quoteBin?.length))
@@ -665,6 +780,7 @@ function detail(r){
  if(r.archived)add(root,'p','Dossier archivé le '+date(r.archived.at)+' · consultable, exclu des vues actives, des prévisions et des relances automatiques.','dmWarn')
  add(root,'h2',r.name||r.form);add(root,'p',r.email);add(root,'small',r.form+' · '+date(r.created))
  cycleBox(root,r)
+ if(CDBDay.allowed(r)&&(CDBDay.prospect(r)||won(r)))add(root,'button','Préparer un message','alt').onclick=()=>draftEditor(r,messageKind(r))
  enrichPanel(root,r)
  signatureSection(root,r)
  meeting(root,r)
@@ -820,7 +936,7 @@ function reportCard(p,r,x,link){
  for(let [k,v] of [['Décisions',x.decisions],['Suite',x.next],['Échéance prévue',x.due?date(x.due):'']])if(v){add(box,'b',k);add(box,'pre',v)}
  if(link)add(box,'button','Ouvrir le dossier','alt').onclick=()=>show(r)
 }
-function reportEditor(parent,r){
+function reportEditor(parent,r,event){
  const modal=$('memoDialog')
  let b=add(parent,'button','＋ Rédiger un compte rendu')
  b.onclick=()=>{
@@ -837,6 +953,7 @@ function reportEditor(parent,r){
  let people=ctrl(modal,'Participants','input',r?.name||'')
  pick.onchange=()=>people.value=choices.find(x=>x.id===pick.value)?.name||''
  let subject=menu(modal,'Objet *','subject'),body=ctrl(modal,'Compte rendu *','textarea'),decisions=ctrl(modal,'Décisions et engagements','textarea')
+ if(event){channel.value='Rendez-vous';when.value=localDate(event.at);subject.value=event.title}
  body.rows=7;body.maxLength=12000;people.maxLength=500;decisions.maxLength=3000
  body.placeholder='Besoins, objections, budget, questions à éclaircir…'
  let next=menu(modal,'Prochaine action','next'),due=ctrl(modal,'Programmer une relance interne');due.type='datetime-local';quickDates(modal,due)
