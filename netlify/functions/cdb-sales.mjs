@@ -39,6 +39,13 @@ export default async function(req,context){
  const session='session/'+hash((req.headers.get('cookie')||'').match(/(?:^|; *)__Host-cdbsales=([a-f0-9]{64})/)?.[1]||'')
  if(!((await get(db,session))?.until>now))return fail('Connexion requise',401)
  if(a.action==='logout'){await db.delete(session);return reply({ok:true},200,'')}
+ if(a.action==='incoming'){
+ if(!Array.isArray(a.known))return fail()
+ const known=new Set(a.known)
+ const {blobs}=await db.list({prefix:'lead/'})
+ const fresh=blobs.filter(b=>!known.has(b.key.slice(5))).slice(0,30)
+ return reply({rows:(await Promise.all(fresh.map(b=>get(db,b.key)))).filter(Boolean)})
+ }
  if(a.action==='list')return reply({rows:await rows(db),forms:forms.map(([slug,,name])=>({slug,name}))})
  if(a.action==='hook'&&Number.isInteger(a.i)&&forms[a.i]){
  const key='integration/'+a.i

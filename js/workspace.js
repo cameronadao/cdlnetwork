@@ -233,6 +233,23 @@ bind($('saveNew'),async()=>{
  catch(e){$('issue').textContent=e.message;say(e.message)}
 })
 
+let checking=false
+async function incoming(){
+ if(checking||document.hidden||$('board').hidden||document.querySelector('dialog[open]'))return
+ checking=true
+ try{
+ const res=await fetch('/.netlify/functions/cdb-sales',{method:'POST',headers:{'Content-Type':'application/json','X-CDB':'workspace'},body:JSON.stringify({action:'incoming',known:data.map(r=>r.id)})})
+ if(!res.ok){if(res.status===401)say('Session expirée. Reconnecte-toi pour recevoir les nouvelles demandes.');return}
+ let batch=(await res.json()).rows.filter(x=>!data.some(r=>r.id===x.id))
+ if(!batch.length)return
+ data.unshift(...batch)
+ if(view===3)list()
+ else if(![2,7].includes(view)&&!document.querySelector('dialog[open]'))render()
+ say(batch.length===1?'Nouveau dossier reçu · '+batch[0].form:batch.length+' nouveaux dossiers reçus')
+ }catch{}finally{checking=false}
+}
+setInterval(incoming,60000)
+document.addEventListener('visibilitychange',incoming)
 async function load(){
  let result=await api('list');data=result.rows;for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
  $('auth').hidden=true;$('board').hidden=false;$('exit').hidden=false
@@ -261,7 +278,7 @@ function detail(r){
  let d=add(root,'details','');add(d,'summary','Réponses complètes');for(const [k,v] of r.answers){add(d,'b',k);add(d,'pre',v)}
  const field=(tag,label)=>{let l=add(root,'label',label),input=add(root,tag,'');input.setAttribute('aria-label',label);return input}
  const extra={}
- for(let [key,label,value] of [['company','Entreprise',company(r)],['phone','Téléphone',phone(r)],['source','Origine du contact',r.source??r.form],['service','Prestation',service(r)],['next','Prochaine action',r.next]]){
+ for(let [key,label,value] of [['company','Entreprise',company(r)],['phone','Téléphone',phone(r)],['source','Origine du contact',r.source??(r.form==='Saisie manuelle'?r.form:'Fillout')],['service','Prestation',service(r)],['next','Prochaine action',r.next]]){
  if(presets[key]){extra[key]=menu(root,label,key,value);continue}
  let e=extra[key]=field('input',label);e.value=value||'';e.maxLength=180
  }
