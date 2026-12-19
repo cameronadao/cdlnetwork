@@ -46,7 +46,8 @@ async function draftDiagnostic(res,test){
  ]
  const fields=new Set(), hints=new Set()
  // Noms des paramètres envoyés par le CRM (documentation SignWell « Create Document ») : seuls eux peuvent être cités.
- const allowed=['recipients','email','name','files','file_base64','file_url','fields','test_mode','draft','with_signature_page','text_tags','apply_signing_order','reminders','message','subject','metadata','id']
+ // « message » en est exclu : c'est aussi la clé où SignWell écrit son texte d'erreur (faux signal).
+ const allowed=['recipients','email','name','files','file_base64','file_url','fields','test_mode','draft','with_signature_page','text_tags','apply_signing_order','reminders','subject','metadata','id']
  function visit(v,depth=0){
   if(depth>6)return
   if(typeof v==='string'){

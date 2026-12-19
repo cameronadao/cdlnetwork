@@ -356,3 +356,14 @@ test('Envois réels désactivés par défaut et compteur présenté comme estima
  const [v]=await sig.handleSignatures({action:'sigOverview'},{db,now:NOW,api:fakeApi(),env:{SIGNWELL_API_KEY:KEY}})
  assert.equal(v.settings.live,false);assert.equal(v.settings.serverLive,false);assert.equal(v.gate.open,false);assert.equal(v.usage.estimated,true)
 })
+test('Brouillon : une création réussie après un refus efface la « Dernière erreur »',async()=>{
+ const {call,api}=await setup()
+ const x=(await prep(call,{mode:'test'})).body.item
+ api.fail=new SignWellError(401,'Brouillon TEST · POST /documents · HTTP 401 · Vérification du compte requise')
+ const ko=await call({action:'sigCreate',id:x.id,confirm:true})
+ assert.equal(ko.status,502);assert.match(ko.body.item.error,/Vérification du compte/)
+ api.fail=null
+ const ok=await call({action:'sigCreate',id:x.id,confirm:true})
+ assert.equal(ok.status,200);assert.equal(ok.body.item.phase,'draft');assert.equal(ok.body.item.error,undefined)
+ assert.equal(api.calls.at(-1)[1].test_mode,true,'mode TEST conservé')
+})

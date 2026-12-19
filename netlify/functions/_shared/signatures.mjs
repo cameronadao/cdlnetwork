@@ -313,7 +313,7 @@ export async function handleSignatures(a,deps){
      ...(x.fields==='tags'?{text_tags:true}:{with_signature_page:true}),reminders:true,metadata:{cdb_envelope:x.id,cdb_lead:x.lead}}))
     if(!doc?.id)throw new SignWellError(201,'Réponse SignWell sans identifiant. État incertain.',true)
     if(reservation)await settle(db,reservation.period,'env:'+x.id,'confirmed',now)
-    const y=await mutate(db,x.id,y=>{y.phase='draft';y.remote={id:doc.id,status:doc.status||'Draft',createdAt:now,confirmed:true,testMode:doc.testMode};return log(y,now,'Brouillon SignWell créé · '+doc.id)})
+    const y=await mutate(db,x.id,y=>{y.phase='draft';y.remote={id:doc.id,status:doc.status||'Draft',createdAt:now,confirmed:true,testMode:doc.testMode};delete y.error;return log(y,now,'Brouillon SignWell créé · '+doc.id)})
     return ok({item:summary(y)})
    }catch(e){
     const uncertain=!(e instanceof SignWellError)||e.uncertain
@@ -337,7 +337,7 @@ export async function handleSignatures(a,deps){
     // test_mode ne se propage pas du brouillon : il est toujours précisé à l'envoi.
     const doc=pickDocument(await api.send(x.remote.id,{test_mode:test,metadata:{cdb_envelope:x.id,cdb_lead:x.lead}}))
     if(x.reservation)await settle(db,x.reservation,'env:'+x.id,'confirmed',now)
-    const y=await mutate(db,x.id,y=>{y.phase='sent';y.sentAt=now;y.remote={...y.remote,status:doc?.status||'Sent',confirmed:!!doc?.status};return log(y,now,'Envoyé pour signature')})
+    const y=await mutate(db,x.id,y=>{y.phase='sent';y.sentAt=now;y.remote={...y.remote,status:doc?.status||'Sent',confirmed:!!doc?.status};delete y.error;return log(y,now,'Envoyé pour signature')})
     await notice(db,now,'sent','Document envoyé · '+y.title,y,deps)
     return ok({item:summary(y)})
    }catch(e){
