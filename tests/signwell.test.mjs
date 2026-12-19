@@ -38,11 +38,31 @@ test('Session valide : vue d’ensemble sans appel distant, mode test et envois 
  assert.ok(!JSON.stringify(r.body).includes(process.env.SIGNWELL_API_KEY),'clé jamais renvoyée')
  assert.equal(remoteCalls.length,0)
 })
-test('Ancien bouton « Préparer la signature » : bloqué sans validation des envois réels, aucun appel SignWell',async()=>{
- const r=await call({action:'signDraft',id:LEAD,revision:0,ref:'CTR-1',confirm:true})
- assert.equal(r.status,403);assert.match(r.body.error,/mode test/)
- assert.equal(await sales.get('signature/'+LEAD+'/k',{type:'json'}),null,'aucun verrou orphelin')
+test('Ancien circuit fermé : signDraft et signStatus renvoient vers l’onglet Signatures, références préservées',async()=>{
+ await sales.setJSON('signature/'+LEAD+'/'+'e'.repeat(64),{id:'old-doc-1'})
+ const before=JSON.stringify(await sales.get('signature/'+LEAD+'/'+'e'.repeat(64),{type:'json'}))
+ for(const action of ['signDraft','signStatus']){
+  const r=await call({action,id:LEAD,revision:0,ref:'CTR-1',confirm:true})
+  assert.equal(r.status,410);assert.match(r.body.error,/onglet Signatures/)
+ }
+ assert.equal(await sales.get('signature/'+LEAD+'/k',{type:'json'}),null,'aucun verrou ni brouillon créé')
+ assert.equal(JSON.stringify(await sales.get('signature/'+LEAD+'/'+'e'.repeat(64),{type:'json'})),before)
+ const v=await call({action:'sigOverview',lead:LEAD})
+ assert.equal(v.body.legacy.length,1);assert.equal(v.body.legacy[0].id,'old-doc-1')
  assert.equal(remoteCalls.length,0)
+})
+test('Seul signatures.mjs crée ou envoie chez SignWell, toujours après réservation du quota',async()=>{
+ const {readFile}=await import('node:fs/promises')
+ const sales=await readFile(new URL('../netlify/functions/cdb-sales.mjs',import.meta.url),'utf8')
+ const hookSrc=await readFile(new URL('../netlify/functions/cdb-signwell-webhook.mjs',import.meta.url),'utf8')
+ assert.ok(!/signwell\.com/i.test(sales),'aucun appel SignWell direct dans cdb-sales.mjs')
+ assert.ok(!/api\.(create|send)\(/.test(hookSrc),'le webhook ne fait que relire')
+ const src=await readFile(new URL('../netlify/functions/_shared/signatures.mjs',import.meta.url),'utf8')
+ for(const op of ['api.create(','api.send(']){
+  const at=src.indexOf(op),block=src.slice(src.lastIndexOf("if(a.action==='sig",at),at)
+  assert.equal(src.split(op).length,2,op+' appelé une seule fois')
+  assert.match(block,/reserve\(db,'env:'/,op+' précédé de la réservation')
+ }
 })
 test('Webhook : méthode, contexte et signature contrôlés',async()=>{
  const send=(body,context=prod,method='POST')=>hook(new Request(host+'/.netlify/functions/cdb-signwell-webhook',{method,...(method==='POST'?{body}:{})}),context)

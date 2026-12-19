@@ -319,3 +319,40 @@ test('Interface : catégories, compteurs et préremplissage',()=>{
  assert.equal(p.signer.email,'camille@client.fr');assert.equal(p.signer.first,'Camille');assert.match(p.subject,/CTR-1/)
  assert.equal(cli.prefill({}).signer.name,'')
 })
+
+test('Envoi incertain : aucune relance automatique, réconciliation par simple lecture',async()=>{
+ const {call,api}=await setup()
+ const x=(await prep(call)).body.item
+ await call({action:'sigCreate',id:x.id,confirm:true})
+ api.fail=new SignWellError(0,'délai',true)
+ const r=await call({action:'sigSend',id:x.id,confirm:true})
+ assert.equal(r.body.item.phase,'uncertain-send');api.fail=null
+ assert.equal((await call({action:'sigSend',id:x.id,confirm:true})).status,409,'pas de nouvel envoi')
+ assert.equal((await call({action:'sigCreate',id:x.id,confirm:true})).body.reused,true,'pas de recréation')
+ assert.equal((await call({action:'sigOverview'})).body.gate.open,false)
+ api.docs.get(r.body.item.remote.id).status='Sent'
+ const rec=await call({action:'sigReconcile',id:x.id,confirm:true})
+ assert.equal(rec.body.item.phase,'sent')
+ assert.equal(api.calls.filter(c=>c[0]==='send').length,1);assert.equal(api.calls.filter(c=>c[0]==='create').length,1)
+})
+test('Anciennes références : listées et consultées en lecture seule, sans écriture ni recréation',async()=>{
+ const {call,api,db}=await setup()
+ const k1='1'.repeat(64),k2='2'.repeat(64)
+ await db.setJSON('signature/'+LEAD+'/'+k1,{id:'legacy-doc'});await db.setJSON('signature/'+LEAD+'/'+k2,{pending:true})
+ api.docs.set('legacy-doc',{id:'legacy-doc',status:'Draft'})
+ const v=(await call({action:'sigOverview',lead:LEAD})).body
+ assert.deepEqual(v.legacy.map(x=>[x.id,x.pending]).sort(),[['legacy-doc',false],[null,true]].sort())
+ const writes=db.writes
+ const r=await call({action:'sigLegacy',lead:LEAD,key:k1})
+ assert.equal(r.body.status,'Draft');assert.equal(r.body.confirmed,true)
+ const p=await call({action:'sigLegacy',lead:LEAD,key:k2})
+ assert.equal(p.body.pending,true)
+ assert.equal(db.writes,writes,'aucune écriture');assert.deepEqual(api.calls.map(c=>c[0]),['get'],'une seule lecture, aucune création')
+ assert.equal((await call({action:'sigLegacy',lead:LEAD,key:'../x'})).status,400)
+})
+test('Envois réels désactivés par défaut et compteur présenté comme estimation',async()=>{
+ assert.equal(sig.DEFAULTS.live,false);assert.equal(sig.DEFAULTS.dashboard,null)
+ const db=new FakeStore()
+ const [v]=await sig.handleSignatures({action:'sigOverview'},{db,now:NOW,api:fakeApi(),env:{SIGNWELL_API_KEY:KEY}})
+ assert.equal(v.settings.live,false);assert.equal(v.settings.serverLive,false);assert.equal(v.gate.open,false);assert.equal(v.usage.estimated,true)
+})

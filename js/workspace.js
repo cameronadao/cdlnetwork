@@ -471,16 +471,10 @@ function meeting(root,r){
  }else add(box,'small',connections.OpenAI?'IA réservée aux dossiers réels avec e-mail':'Synthèse locale · OpenAI à configurer pour les suggestions IA')
 }
 function signatureUI(block,d,r){
- if(!connections.SignWell||r.stage==='Test'){add(block,'small','Signature électronique · '+(connections.SignWell?'indisponible en test':'SignWell à configurer'));return}
- const out=add(block,'p'),link=add(block,'a','Ouvrir SignWell ↗')
- link.href='https://www.signwell.com/';link.target='_blank';link.rel='noopener noreferrer'
- const check=async create=>{
- if(create&&!confirm('Déposer le PDF '+d.ref+', le nom et l’adresse '+r.email+' dans SignWell ? Brouillon uniquement. Vérifie les champs de signature et valide l’envoi dans SignWell.'))return
- const x=await api(create?'signDraft':'signStatus',{id:r.id,revision:r.revision||0,ref:d.ref,confirm:create})
- out.textContent='SignWell · '+x.status+(x.id?' · '+x.id:'')
- }
- if(r.stage==='Devis accepté')bind(add(block,'button','Préparer la signature','alt'),()=>check(true))
- bind(add(block,'button','Vérifier la signature','alt'),()=>check(false))
+ if(!connections.SignWell){add(block,'small','Signature électronique · SignWell à configurer');return}
+ // Circuit unique : préparation, quota et suivi dans l'onglet Signatures (dossier et document présélectionnés).
+ if(r.stage==='Devis accepté')add(block,'button','Préparer la signature','alt').onclick=()=>signOpen(r.id,d.ref)
+ add(block,'button','Suivi dans l’onglet Signatures','alt').onclick=()=>signOpen(r.id)
 }
 function enrichPanel(root,r){
  const box=add(root,'details','','enrich'),title=add(box,'summary','Enrichissement professionnel'+(r.registry?' · '+r.registry.name:r.suggestions?.length?' · À vérifier':''))

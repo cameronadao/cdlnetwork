@@ -12,7 +12,7 @@
 import {createHash,randomBytes} from 'node:crypto'
 import {signwellApi,SignWellError,pickDocument,CANCELLABLE,REMINDABLE,FINAL} from './signwell.mjs'
 
-export const actions=new Set(['sigOverview','sigPing','sigSettings','sigUsage','sigPrepare','sigCreate','sigSend','sigSync','sigReconcile','sigRemind','sigCancel','sigDiscard','sigDownload'])
+export const actions=new Set(['sigLegacy','sigOverview','sigPing','sigSettings','sigUsage','sigPrepare','sigCreate','sigSend','sigSync','sigReconcile','sigRemind','sigCancel','sigDiscard','sigDownload'])
 export const DEFAULTS={quota:25,resetAt:null,live:false,dashboard:null,revision:0}
 export const LIMITS={signers:5,docs:6,extras:3,bytes:4400000,subject:255,message:4000,history:60,notices:40,remindEvery:24*3600000}
 const KINDS=['Devis','Contrat','CGV','Annexe','Avenant','Autre']
@@ -102,7 +102,8 @@ export async function settle(db,periodKey,ref,state,now){
   const {l,etag}=await ledger(db,periodKey)
   const cur=l.entries[ref]
   if(!cur||!etag)return false
-  if(cur.state==='confirmed'&&state!=='confirmed')return false
+  // Une réservation confirmée n'est jamais libérée ; elle peut seulement redevenir incertaine (envoi non confirmé).
+  if(cur.state==='confirmed'&&!['confirmed','uncertain'].includes(state))return false
   l.entries[ref]={...cur,state,at:now}
   if((await db.setJSON('sw/usage/'+periodKey,l,{onlyIfMatch:etag})).modified)return true
  }
@@ -157,6 +158,19 @@ export async function applyRemote(db,id,doc,now,deps,source='Synchronisation'){
  }
  return x
 }
+// Anciennes références signature/<dossier>/<document> créées par le bouton historique (préservées telles quelles).
+async function legacyRefs(db,lead){
+ const {blobs}=await db.list({prefix:'signature/'+(lead?lead+'/':'')})
+ const out=[]
+ for(const b of blobs){
+  const [,l,key]=b.key.split('/')
+  if(!leadOk(l)||!/^[a-f0-9]{64}$/.test(key||''))continue
+  const [v,r]=await Promise.all([get(db,b.key),get(db,'lead/'+l)])
+  if(!v)continue
+  out.push({legacy:true,lead:l,key,ref:r?.docs?.find(d=>d.key===key)?.ref||'Document '+key.slice(0,8),client:str(r?.name||r?.email),id:v.id?str(v.id,64):null,pending:!v.id})
+ }
+ return out
+}
 async function loadEnv(db,id){if(!idOk(id))throw new QuotaError('Demande invalide.',400);const x=await get(db,envKey(id));if(!x)throw new QuotaError('Demande introuvable.',404);return x}
 async function filesOf(db,x){
  const out=[]
@@ -187,8 +201,9 @@ export async function handleSignatures(a,deps){
    if(a.lead!=null){if(!leadOk(a.lead))return fail('Dossier invalide.');items=items.filter(x=>x.lead===a.lead)}
    const notes=(await db.list({prefix:'sw/notice/'})).blobs.map(b=>b.key).sort().reverse().slice(0,LIMITS.notices)
    const conn=await get(db,'sw/conn')
+   const legacy=await legacyRefs(db,a.lead)
    return ok({configured,connection:conn,settings:{quota:q.s.quota,resetAt:q.s.resetAt,live:q.s.live,revision:q.s.revision,serverLive:envVars.SIGNWELL_LIVE_ENABLED==='true',webhook:!!envVars.SIGNWELL_WEBHOOK_ID},usage:q.u,gate:q.g,
-    items:items.sort((x,y)=>y.created-x.created).map(summary),notices:(await Promise.all(notes.map(k=>get(db,k)))).filter(Boolean)})
+    items:items.sort((x,y)=>y.created-x.created).map(summary),legacy,notices:(await Promise.all(notes.map(k=>get(db,k)))).filter(Boolean)})
   }
   if(a.action==='sigPing'){
    if(!configured)return fail('SIGNWELL_API_KEY absente.',503)
@@ -224,6 +239,16 @@ export async function handleSignatures(a,deps){
    const u=usageOf(next,p,(await ledger(db,p.key)).l)
    if(u.level!=='ok')await notice(db,now,u.level==='blocked'?'quota-blocked':'quota-warn','Quota SignWell '+u.used+'/'+u.quota,null,deps)
    return ok({usage:u})
+  }
+  if(a.action==='sigLegacy'){
+   // Consultation en lecture seule d'une ancienne référence : aucune écriture, aucune création distante.
+   if(!leadOk(a.lead)||typeof a.key!=='string'||!/^[a-f0-9]{64}$/.test(a.key))return fail('Référence invalide.')
+   const ref=await get(db,'signature/'+a.lead+'/'+a.key)
+   if(!ref)return fail('Référence introuvable.',404)
+   if(!ref.id)return ok({pending:true,status:'Création non confirmée · à vérifier dans SignWell'})
+   if(!configured)return fail('SIGNWELL_API_KEY absente.',503)
+   const doc=pickDocument(await api.get(ref.id))
+   return ok({id:doc.id,status:doc.status,checkedAt:now,confirmed:true})
   }
   if(a.action==='sigPrepare'){
    if(!leadOk(a.lead)||typeof a.nonce!=='string'||!/^[a-f0-9]{16,64}$/.test(a.nonce))return fail('Requête invalide.')
@@ -400,9 +425,4 @@ export async function handleSignatures(a,deps){
   }
   return fail('Action inconnue.')
  }catch(e){return errorOf(e)}
-}
-
-// ---------- Ancien bouton « Préparer la signature » d'un contrat : même garde-fou serveur ----------
-export async function guardLegacyDraft(db,ref,now,envVars=process.env){
- return reserve(db,'legacy:'+ref,now,envVars)
 }

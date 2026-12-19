@@ -63,14 +63,15 @@ function signRender(box){
  const bar=add(box,'section','','prSync')
  add(bar,'b',(v.configured?'SignWell configuré':'SignWell non configuré')+' · '+(v.connection?.ok?'connexion confirmée le '+date(v.connection.at):'connexion non vérifiée'))
  add(bar,'small','Mode test par défaut · envois réels '+(v.gate.open?'autorisés':'bloqués')+(v.gate.open?'':' : '+v.gate.reasons.join(' ')))
- if(u.level!=='ok')add(bar,'p',u.level==='blocked'?'Quota atteint : envois réels bloqués.':u.level==='critical'?'Alerte critique : '+u.used+'/'+u.quota+' documents.':'Alerte préventive : '+u.used+'/'+u.quota+' documents.','prStatus')
+ add(bar,'small','Consommation estimée localement : '+u.used+'/'+u.quota+' · non certifiée par SignWell.')
+ if(u.level!=='ok')add(bar,'p',u.level==='blocked'?'Quota estimé atteint : envois réels bloqués.':(u.level==='critical'?'Alerte critique':'Alerte préventive')+' · estimation locale '+u.used+'/'+u.quota+' documents.','prStatus')
  bind(add(add(bar,'div','','flex'),'button','Actualiser','alt'),signRefresh)
  const nav=add(box,'div','','prTabs');nav.setAttribute('role','tablist')
  signTabs.forEach((t,i)=>{const b=add(nav,'button',t,i===signState.tab?'':'alt');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(i===signState.tab));b.onclick=()=>{signState.tab=i;signRender(box)}})
  const body=add(box,'div'),items=v.items.filter(x=>x.phase!=='discarded')
  const cat=CDBSign.category
  if(signState.tab===0)signOverview(body,v)
- else if(signState.tab===1){signPrepare(body,signState.lead);signState.lead=null;signList(body,items.filter(x=>['Préparé','Brouillon','À réconcilier'].includes(cat(x))),'Aucune demande en préparation.')}
+ else if(signState.tab===1){signPrepare(body,signState.lead,signState.ref);signState.lead=signState.ref=null;signList(body,items.filter(x=>['Préparé','Brouillon','À réconcilier'].includes(cat(x))),'Aucune demande en préparation.');signLegacy(body,v.legacy)}
  else if(signState.tab===2)signList(body,items.filter(x=>cat(x)==='En attente'),'Aucun document en attente de signature.')
  else if(signState.tab===3)signList(body,items.filter(x=>cat(x)==='Signé'),'Aucun document signé confirmé par SignWell.')
  else if(signState.tab===4)signHistory(body,v)
@@ -83,9 +84,9 @@ function signOverview(p,v){
   const b=add(tiles,'button',k);add(b,'strong',String(n));b.onclick=()=>{signState.tab=tab;signRedraw()}
  }
  const q=add(p,'section','','memo')
- add(q,'h3','Consommation du quota')
+ add(q,'h3','Consommation du quota · estimation locale')
  add(q,'p',u.used+' / '+u.quota+' documents · '+u.remaining+' restant(s)'+(u.period?' · réinitialisation le '+new Date(u.period.end).toLocaleDateString('fr-FR',{timeZone:'UTC'}):' · date de réinitialisation à renseigner'))
- add(q,'small','Estimation locale : réservations du CRM'+(u.externalChecked?' et relevé manuel du '+date(u.dashboard.at):' (consommation externe non relevée)')+'. SignWell ne documente aucun endpoint de consommation : aucun coût nul n’est garanti.')
+ add(q,'small','Estimation locale, non certifiée par SignWell : réservations du CRM'+(u.externalChecked?' et relevé manuel du '+date(u.dashboard.at):' (consommation externe non relevée)')+'. SignWell ne documente aucun endpoint de consommation : aucun coût nul n’est garanti.')
  add(q,'small','Les statuts marqués « confirmé par SignWell » proviennent de l’API ; les autres sont locaux.')
 }
 function signHistory(p,v){
@@ -115,7 +116,7 @@ function signConfig(p,v){
  const c=add(p,'section','','memo');add(c,'h3','Connexion')
  bind(add(c,'button','Tester la connexion (lecture du compte, non facturée)','alt'),async()=>{const x=await api('sigPing');say('SignWell connecté'+(x.plan?' · offre '+x.plan:''));await signRefresh()})
 }
-function signPrepare(p,lead){
+function signPrepare(p,lead,ref){
  const box=add(p,'details','','memo');add(box,'summary','Préparer une demande de signature')
  const rs=(typeof data!=='undefined'?data:[]).filter(r=>r.docs?.length||r.email)
  const pick=add(add(box,'label','Dossier commercial'),'select','')
@@ -126,7 +127,7 @@ function signPrepare(p,lead){
   const r=rs.find(x=>x.id===pick.value);if(!r)return
   const pre=CDBSign.prefill(r),nonce=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('')
   add(form,'b','Documents du dossier')
-  const checks=(r.docs||[]).map((d,i)=>{const l=add(form,'label','');const c=add(l,'input','');c.type='checkbox';c.checked=i===0;l.append(' '+d.ref+' · '+d.kind);return [c,d]})
+  const checks=(r.docs||[]).map((d,i)=>{const l=add(form,'label','');const c=add(l,'input','');c.type='checkbox';c.checked=ref?d.ref===ref:i===0;l.append(' '+d.ref+' · '+d.kind);return [c,d]})
   if(!checks.length)add(form,'small','Aucun PDF généré dans ce dossier.')
   const file=add(add(form,'label','Ajouter des PDF (CGV, annexe, avenant… · 3 maximum)'),'input','');file.type='file';file.accept='application/pdf';file.multiple=true
   const kind=add(add(form,'label','Type des PDF ajoutés'),'select','');['CGV','Annexe','Avenant','Autre'].forEach(k=>opt(kind,k,k))
@@ -148,7 +149,7 @@ function signPrepare(p,lead){
   })
  }
  pick.onchange=draw
- if(lead){pick.value=lead;box.open=true;draw()}
+ if(lead){pick.value=lead;box.open=true;draw();if(ref)box.scrollIntoView?.({block:'start'})}
 }
 function signPdf(title,b64){
  const modal=add(document.body,'dialog','','docPreview');modal.setAttribute('aria-label',title)
@@ -202,11 +203,24 @@ function signatureSection(root,r){
   const list=add(box,'div');add(list,'small','Chargement…')
   const load=async()=>{
    const v=await signLoad(r.id);list.replaceChildren()
-   if(!v.items.length)add(list,'small','Aucune demande de signature pour ce dossier.')
+   if(!v.items.length&&!v.legacy?.length)add(list,'small','Aucune demande de signature pour ce dossier.')
    for(const x of v.items.filter(x=>x.phase!=='discarded'))signCard(list,x,load)
+   signLegacy(list,v.legacy)
    add(list,'small','Le dossier n’est jamais marqué signé automatiquement : seul le statut confirmé par SignWell fait foi.')
   }
   load().catch(e=>{list.replaceChildren();add(list,'small',e.message)})
-  add(box,'button','Ouvrir l’onglet Signatures','alt').onclick=()=>{signState.tab=1;signState.lead=r.id;go(tabs.indexOf('Signatures'))}
+  add(box,'button','Ouvrir l’onglet Signatures','alt').onclick=()=>signOpen(r.id)
  })
+}
+// Ouvre l'onglet Signatures sur la préparation, dossier (et document) présélectionnés.
+function signOpen(lead,ref){signState.tab=1;signState.lead=lead;signState.ref=ref||null;go(tabs.indexOf('Signatures'))}
+// Anciennes références créées par le bouton historique : consultation seule, jamais recréées.
+function signLegacy(p,list){
+ if(!list?.length)return
+ const s=add(p,'section','','memo');add(s,'h3','Anciennes références SignWell · lecture seule')
+ add(s,'small','Brouillons créés avant l’onglet Signatures. Consultables ici, jamais recréés ni modifiés.')
+ for(const x of list){
+  const row=add(s,'div','','flex'),out=add(row,'small',x.ref+' · '+(x.client||'Dossier')+' · '+(x.id?'SignWell '+x.id:'création non confirmée, à vérifier dans SignWell'))
+  if(x.id)bind(add(row,'button','Consulter le statut','alt'),async()=>{const v=await api('sigLegacy',{lead:x.lead,key:x.key});out.textContent=x.ref+' · SignWell '+v.id+' · '+v.status+' · confirmé par SignWell le '+date(v.checkedAt)})
+ }
 }

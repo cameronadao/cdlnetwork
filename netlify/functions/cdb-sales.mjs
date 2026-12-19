@@ -3,7 +3,7 @@ import {device,alertLead} from './_shared/crm-push.mjs'
 import {forms,store,prospectStore,hash,random,get,normalize,owner,base,mail,notify,rows} from './_shared/pipeline.mjs'
 import {apolloSearch} from './_shared/apollo.mjs'
 import {actions as prospectActions,handleProspecting} from './_shared/prospecting.mjs'
-import {actions as signActions,handleSignatures,guardLegacyDraft,settle as settleQuota} from './_shared/signatures.mjs'
+import {actions as signActions,handleSignatures} from './_shared/signatures.mjs'
 const reply=(x,status=200,cookie,lifetime=28800)=>Response.json(x,{status,headers:{'Cache-Control':'private, no-store',...(cookie!==undefined?{'Set-Cookie':'__Host-cdbsales='+cookie+'; Max-Age='+(cookie?lifetime:0)+'; Secure; HttpOnly; SameSite=Strict; Path=/'}:{})}})
 const fail=(error='Accès refusé',status=403)=>reply({error},status)
 const criteria={
@@ -202,6 +202,9 @@ export default async function(req,context){
  await db.setJSON('lead/'+id,{id,name,email,form:'Saisie manuelle',company:clean(a.company),phone:clean(a.phone,50),service:clean(a.service),source:clean(a.source),initialPriority:'À qualifier',qualification:a.qualification||'',priority:a.qualification||'À qualifier',answers:[],score:null,created:now,stage:'Nouveau',due:null,notes:'',sent:[],revision:1},{onlyIfNew:true})
  return reply({id})
  }
+ // Ancien circuit SignWell fermé : toute préparation, création et consultation passe par l'onglet Signatures
+ // (réservation de quota unique, aucune création distante hors de signatures.mjs).
+ if(['signDraft','signStatus'].includes(a.action))return fail('Signature électronique gérée depuis l’onglet Signatures.',410)
  if(!/^[a-f0-9]{64}$/.test(a.id))return fail()
  const key='lead/'+a.id,entry=await db.getWithMetadata(key,{type:'json'})
  if(!entry)return fail('Demande introuvable',404)
@@ -209,7 +212,7 @@ export default async function(req,context){
  if(a.revision!=null&&a.revision!==(r.revision||0))return fail('Fiche modifiée. Actualise avant de continuer.',409)
  const before=r.stage
  let log=''
- if(['channel','briefAI','signDraft','signStatus'].includes(a.action)){
+ if(['channel','briefAI'].includes(a.action)){
  if(r.stage==='Test'||!r.email||a.revision!==(r.revision||0))return fail()
  const zo=await zoCredentials(db),enabled=services(zo)
  try{
@@ -224,29 +227,7 @@ export default async function(req,context){
  if(!brief)throw Error()
  return reply({brief})
  }
- const d=r.docs?.find(x=>x.kind==='Contrat')
- if(!enabled.SignWell||!d||d.ref!==a.ref)return fail()
- const sk='signature/'+r.id+'/'+d.key,head={'X-Api-Key':env.SIGNWELL_API_KEY,'Content-Type':'application/json'},url='https://www.signwell.com/api/v1/documents'
- let sig=await get(db,sk)
- if(a.action==='signDraft'){
- if(a.confirm!==true||r.stage!=='Devis accepté'||sig)return fail('Vérifie le dossier dans SignWell avant toute nouvelle tentative.',409)
- const doc=await get(db,'doc/'+r.id+'/'+d.key)
- if(!doc?.pdf)return fail()
- // Brouillon réel potentiellement décompté du quota : mêmes verrous et réservation que l'onglet Signatures.
- let quota
- try{quota=await guardLegacyDraft(db,r.id+'/'+d.key,now)}catch(e){return fail(e.message+' Utilise le mode test de l’onglet Signatures.',e.status||403)}
- if(!(await db.setJSON(sk,{pending:true},{onlyIfNew:true})).modified)return fail()
- sig=await remote(url,head,{draft:true,name:d.ref,files:[{name:d.ref+'.pdf',file_base64:doc.pdf}],recipients:[{id:'1',name:r.name||r.email,email:r.email}],metadata:{cdb_lead:r.id}})
- if(!sig.id)throw Error()
- await db.setJSON(sk,{id:sig.id})
- await settleQuota(db,quota.period,'legacy:'+r.id+'/'+d.key,'confirmed',now)
- }else{
- if(!sig)return reply({status:'Aucun brouillon créé depuis le CRM'})
- if(!sig.id)throw Error()
- sig=await remote(url+'/'+encodeURIComponent(sig.id),head)
- }
- return reply({status:sig.status||'Brouillon',id:sig.id})
- }catch{return fail(a.action.startsWith('sign')?'État incertain. Vérifie directement dans SignWell avant de poursuivre.':'Service inaccessible. Vérifie les accès et les quotas du fournisseur.',502)}
+ }catch{return fail('Service inaccessible. Vérifie les accès et les quotas du fournisseur.',502)}
  }
  if(a.action==='lookupCompany'){
  if(!validFirm(a.q))return fail('Indique une raison sociale (3 à 100 caractères) ou un SIREN.',400)
