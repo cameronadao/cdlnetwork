@@ -129,10 +129,10 @@ function qualify(box,row,report=false){
  return {fields,reset(x){r=x||{};for(const k in fields)fields[k].value=r[k]||'';preview()},patch(){return Object.fromEntries(Object.entries(formValues(fields)).filter(([k,v])=>v!==(r[k]||'')))}}
 }
 
-const tabs=['Ma journée','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures','Corbeille','Facturation']
+const tabs=['Ma journée','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures','Corbeille','Facturation','Abonnements']
 let view=selected?3:0
 // Navigation regroupée par logique métier (barre latérale sur grand écran, menu « Plus » sur mobile).
-const navGroups=[['Pilotage',[0,4,9]],['Commercial',[1,2,3,10]],['Suivi client',[7,8]],['Documents',[5,11,13]],['Administration',[6,12]]]
+const navGroups=[['Pilotage',[0,4,9]],['Commercial',[1,2,3,10]],['Suivi client',[7,8,14]],['Documents',[5,11,13]],['Administration',[6,12]]]
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
 const total=rs=>money(rs.reduce((s,r)=>s+(r.amount||0),0))
 const company=r=>r.company??r.answers.find(([k])=>/^(entreprise|company|société)/i.test(k))?.[1]??''
@@ -353,6 +353,9 @@ function calendarPanel(p,rs){
   if(x.r.project==='En pause')continue
   for(const t of x.deadlines)items.push({at:Date.parse(t.date+'T12:00:00'),title:'Projet · '+t.title,r:x.r,projectDate:t.date})
  }
+ for(const r of CDBRecurring.summary(rs,CDBDay.day(Date.now())).events){
+  items.push({at:Date.parse(r.renewal+'T12:00:00'),title:'Renouvellement · '+money(r.monthly),r,projectDate:r.renewal})
+ }
  const y=agendaDate.getFullYear(),m=agendaDate.getMonth(),first=new Date(y,m,1),end=new Date(y,m+1,1)
  heading.textContent=fmt(first,{month:'long',year:'numeric'})
  function change(d){agendaDate=d;agendaOnlyDay=false;root.remove();calendarPanel(p,rs)}
@@ -428,11 +431,14 @@ function render(){
  if(view===7)reportsPanel(p)
  if(view===8)projectPanel(p,rs)
  if(view===12)trashPanel(p)
+ if(view===14)subscriptionPanel(p,rs)
  if(view===13)billingPanel(p,rs)
  if(view===0){
  focusStrip(p,rs,deals,due)
  dayHome(p,rs)
  projectDay(p,rs)
+ const subscriptions=CDBRecurring.summary(rs,CDBDay.day(Date.now()))
+ for(const {r,label} of subscriptions.alerts)add(p,'button',[company(r)||r.name||r.email,label].join(' · '),'card').onclick=()=>go(14)
  outlook(p,rs,deals)
  let tiles=add(p,'div','','tiles')
  for(let [name,num,i] of [['Potentiel estimé',total(deals),1],['Signé ou terminé',total(rs.filter(won)),3],['Contacts',new Set(rs.map(identity)).size,2],['Relances dues',rs.filter(late).length,4]]){
@@ -440,7 +446,7 @@ function render(){
  }
  add(p,'small','Montants saisis par dossier, hors tests. Les montants signés ne représentent pas les encaissements.')
  let closed=rs.filter(r=>won(r)||r.stage==='Perdu'),signed=rs.filter(won)
- add(p,'p','Taux de gain sur dossiers clôturés · '+(closed.length?Math.round(signed.length*100/closed.length)+' %':'—')+'   /   Mensualités actives · '+money(rs.filter(x=>won(x)&&x.plan==='Actif').reduce((n,x)=>n+(x.monthly||0),0)))
+ add(p,'p','Taux de gain sur dossiers clôturés · '+(closed.length?Math.round(signed.length*100/closed.length)+' %':'—')+'   /   Mensualités actives · '+money(subscriptions.mrr/100))
  let g=add(p,'div','','pair')
  group(g,'Prochaines relances',due.slice(0,6),'Aucune relance planifiée.')
  group(g,'Dernières demandes',rs.slice(0,6),'Crée un dossier ou attends une réponse Fillout.')
@@ -1289,6 +1295,64 @@ function billingDetail(root,r,q){
 function billLabel(b){
  return ({draft:'Préparée',open:'En attente',paid:'Réglée en test',expired:'Lien expiré',complete:'Traitement en cours'})[b.status]
 }
+function subscriptionPanel(p,rs){
+ const today=CDBDay.day(Date.now()),s=CDBRecurring.summary(rs,today)
+ const tiles=add(p,'div','','tiles')
+ for(const [label,value] of [['Mensuel actif · MRR',money(s.mrr/100)],['Annualisé · ARR',money(s.arr/100)],['Contrats actifs',s.live.length],['Alertes',s.alerts.length]]){
+  const cell=add(tiles,'div','','memo');add(cell,'small',label);add(cell,'h2',String(value))
+ }
+ add(p,'p','Montants HT du CRM, hors commissions et simulations Stripe. L’ARR correspond à 12 fois le MRR actuel. Ce ne sont pas des encaissements.')
+ const forecast=add(p,'details','','memo')
+ add(forecast,'summary','Prévisions · '+money(s.forecast.reduce((n,f)=>n+f.amount,0)/100)+' sur les 12 mois affichés')
+ add(forecast,'small','Échéances à venir, mois courant inclus, si les abonnements actifs continuent. Les dates absentes et les échéances déjà passées sont exclues.')
+ for(const f of s.forecast){
+  const line=add(forecast,'div','','projectLine')
+  add(line,'span',new Date(f.month+'-01T12:00Z').toLocaleDateString('fr-FR',{month:'long',year:'numeric'}))
+  add(line,'strong',money(f.amount/100))
+ }
+ if(!s.rows.length)add(p,'p','Les dossiers signés ou terminés avec une mensualité apparaîtront ici.')
+ const filter=ctrl(p,'Statut du suivi','select');opt(filter,'Tous les abonnements','')
+ for(const k of CDBRecurring.states)opt(filter,k,k)
+ const grid=add(p,'div','','pair')
+ function draw(){
+  grid.replaceChildren()
+  for(const r of s.rows.filter(r=>!filter.value||(r.plan||'À confirmer')===filter.value)){
+   const box=add(grid,'section','','projectCard')
+   add(box,'h2',company(r)||r.name||r.email)
+   add(box,'p',[service(r),money(CDBRecurring.cents(r)/100)+' HT / mois'].filter(Boolean).join(' · '))
+   for(const a of s.alerts.filter(x=>x.r===r))add(box,'p',a.label,a.late?'late':'')
+   const plan=ctrl(box,'Statut interne','select')
+   for(const k of CDBRecurring.states)opt(plan,k,k)
+   plan.value=r.plan||'À confirmer'
+   const renewal=ctrl(box,'Prochaine échéance','input',r.renewal||'');renewal.type='date'
+   const end=ctrl(box,'Fin du contrat (facultatif)','input',r.planEnd||'');end.type='date'
+   const request={id:r.id,revision:r.revision||0}
+   const actions=add(box,'div','','flex')
+   add(actions,'button','Dossier','alt').onclick=()=>show(r)
+   bind(add(actions,'button','Enregistrer'),async()=>{
+    if(['Résilié','Suspendu'].includes(plan.value)&&plan.value!==r.plan&&!confirm('Confirmer le statut « '+plan.value+' » dans le CRM uniquement ?'))return
+    await api('subscription',{...request,plan:plan.value,renewal:renewal.value,planEnd:end.value});await load()
+   })
+   if(s.events.includes(r))bind(add(box,'button','Confirmer le renouvellement','alt'),async()=>{
+    if(plan.value!==r.plan||renewal.value!==r.renewal||end.value!==(r.planEnd||''))throw Error('Enregistre tes modifications avant de renouveler.')
+    if(!confirm('Décaler l’échéance enregistrée du '+targetLabel(r.renewal)+' d’un mois ? Aucun paiement ne sera enregistré.'))return
+    await api('subscription',{...request,advance:true});await load()
+   })
+   const test=add(box,'details','','memo')
+   add(test,'summary','Stripe TEST · lecture seule')
+   const x=r.stripeSubscriptionTest
+   if(x)add(test,'p',x.status+(x.cancel?' · résiliation prévue':'')+(x.end?' · fin de période '+date(x.end):'')+' · vérifié le '+date(x.checked))
+   if(testKeyReady){
+    const ref=ctrl(test,'Référence Stripe TEST','input',x?.id||'');ref.placeholder='sub_…'
+    bind(add(test,'button','Synchroniser le statut TEST','alt'),async()=>{
+     await api('subscriptionTest',{...request,subscription:ref.value.trim()});await load();say('Statut TEST mis à jour. Aucun changement de revenu.')
+    })
+   }else add(test,'small','Clé Stripe TEST dédiée à configurer.')
+  }
+ }
+ filter.onchange=draw;draw()
+}
+
 function billingPanel(p,rs){
  const entries=rs.filter(r=>!r.archived&&billingStages.includes(r.stage)).flatMap(r=>{
   const q=r.docs?.find(d=>d.kind==='Devis')

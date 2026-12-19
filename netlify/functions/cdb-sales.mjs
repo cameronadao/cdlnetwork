@@ -1,3 +1,4 @@
+import {updateSubscription,stripeSubscription} from './_shared/recurring.mjs'
 import {projectUpdate} from './_shared/projects.mjs'
 import {updatePlan} from './_shared/day-plan.mjs'
 import {invoice,checkout,ready as billingReady} from './_shared/test-billing.mjs'
@@ -282,12 +283,25 @@ export default async function(req,context){
  r.revision=(r.revision||0)+1
  if(!(await db.setJSON(key,r,{onlyIfMatch:entry.etag})).modified)return fail('Conflit de modification. Actualise la fiche.',409)
  return reply({revision:r.revision,priority:r.priority,initialPriority:r.initialPriority})
+ }else if(a.action==='subscription'||a.action==='subscriptionTest'){
+ if(r.archived||!['Signé','Terminé'].includes(r.stage)||a.revision!==(r.revision||0))return fail('Actualise le dossier actif.',409)
+ try{
+  if(a.action==='subscriptionTest'){
+   r.stripeSubscriptionTest=await stripeSubscription(a.subscription,process.env.CDB_STRIPE_TEST_KEY,now)
+   log='Abonnement Stripe TEST · '+r.stripeSubscriptionTest.status
+  }else{
+   Object.assign(r,updateSubscription(r,a,new Date(now).toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'})))
+   log=(a.advance?'Renouvellement confirmé':'Abonnement · '+r.plan)+(r.renewal?' · '+r.renewal:'')
+  }
+ }catch(e){return fail(e.message,400)}
  }else if(a.action==='dayPlan'){
  log=updatePlan(r,a,now)
  if(!log)return fail('Actualise le dossier et vérifie son étape.',409)
  }else if(a.action==='project'){
  try{
   const result=projectUpdate(r,a,now)
+  if(result.patch.renewal!==r.renewal)r.planAnchor=null
+  if(result.patch.plan==='Actif'&&r.planEnd&&result.patch.renewal>r.planEnd)return fail('Vérifie la fin du contrat dans Abonnements.',400)
   Object.assign(r,result.patch);log=result.log
  }catch(e){return fail(e.message,400)}
  }else if(a.action==='report'){
