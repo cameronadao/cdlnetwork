@@ -1,5 +1,5 @@
 import {forms,store,hash,random,get,normalize,owner,mail,notify,rows} from './_shared/pipeline.mjs'
-const reply=(x,status=200,cookie)=>Response.json(x,{status,headers:{'Cache-Control':'private, no-store',...(cookie?{'Set-Cookie':'__Host-cdbsales='+cookie+'; Max-Age='+(cookie?28800:0)+'; Secure; HttpOnly; SameSite=Strict; Path=/'}:{})}})
+const reply=(x,status=200,cookie,lifetime=28800)=>Response.json(x,{status,headers:{'Cache-Control':'private, no-store',...(cookie!==undefined?{'Set-Cookie':'__Host-cdbsales='+cookie+'; Max-Age='+(cookie?lifetime:0)+'; Secure; HttpOnly; SameSite=Strict; Path=/'}:{})}})
 const fail=(error='Accès refusé',status=403)=>reply({error},status)
 const host='https://cdbprojects.com'
 export default async function(req,context){
@@ -33,11 +33,13 @@ export default async function(req,context){
  const k='login/'+hash(String(a.code).trim().toLowerCase())
  if(!((await get(db,k))?.until>now)||!(await db.setJSON('used/'+k,{now},{onlyIfNew:true})).modified)return fail('Code incorrect ou expiré.',401)
  const token=random()
- await db.setJSON('session/'+hash(token),{until:now+28800000})
- return reply({ok:true},200,token)
+ const lifetime=a.remember===true?30*86400:28800
+ await db.setJSON('session/'+hash(token),{until:now+lifetime*1000})
+ return reply({ok:true},200,token,lifetime)
  }
  const session='session/'+hash((req.headers.get('cookie')||'').match(/(?:^|; *)__Host-cdbsales=([a-f0-9]{64})/)?.[1]||'')
  if(!((await get(db,session))?.until>now))return fail('Connexion requise',401)
+ if(a.action==='sessionCheck')return reply({ok:true})
  if(a.action==='logout'){await db.delete(session);return reply({ok:true},200,'')}
  if(a.action==='incoming'){
  if(!Array.isArray(a.known))return fail()

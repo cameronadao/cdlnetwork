@@ -64,7 +64,7 @@ async function flushEdits(state){
  try{await state.running}finally{state.running=null}
 }
 async function api(action,values={}){
- if(!['quickEdit','login','verify','logout'].includes(action)){
+ if(!['sessionCheck','quickEdit','login','verify','logout'].includes(action)){
  for(let state of pending.values()){
  let own=state.r.id===values.id&&values.revision===(state.r.revision||0)
  await flushEdits(state)
@@ -80,7 +80,7 @@ async function api(action,values={}){
 function bind(el,fn){el.onclick=async()=>{el.disabled=true;say('');try{await fn()}catch(err){say(err.message)}finally{el.disabled=false}}}
 function add(parent,tag,text,cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e}
 bind($('login'),async()=>{await api('login');say('Code envoyé. Il reste valable dix minutes.')})
-bind($('verify'),async()=>{await api('verify',{code:$('code').value});$('code').value='';await load()})
+bind($('verify'),async()=>{await api('verify',{code:$('code').value,remember:$('remember').checked});$('code').value='';await load()})
 $('code').onkeydown=e=>{if(e.key==='Enter')$('verify').click()}
 bind($('exit'),async()=>{await api('logout');for(let k of Object.keys(sessionStorage))if(k.startsWith('cdb-edit:'))sessionStorage.removeItem(k);location.replace('/workspace')})
 bind($('sync'),()=>load())
@@ -257,6 +257,10 @@ bind($('saveNew'),async()=>{
 
 let checking=false
 async function incoming(){
+ if(!document.hidden&&document.querySelector('dialog[open]')&&!$('board').hidden){
+ try{await api('sessionCheck')}catch(e){if($('board').hidden)say('Session expirée. Reconnecte-toi.')}
+ return
+ }
  if(checking||document.hidden||$('board').hidden||document.querySelector('dialog[open]'))return
  checking=true
  try{
