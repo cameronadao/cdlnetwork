@@ -35,7 +35,7 @@ function phase(r){
  else if(reports.some(x=>MEETING.test(x.channel||''))||(r.due>Date.now()&&MEETING.test(r.next||'')))i=2
  else if(r.stage==='Contacté'||reports.some(x=>x.assessment))i=1
  else i=0
- return {index:i,label:STEPS[i],next:r.next&&i<4?r.next:NEXT[i]}
+ return {index:i,label:STEPS[i],next:NEXT[i],note:r.next||''}
 }
 const COMMERCIAL=/→|PDF|devis|contrat|signature|signé|SignWell|Stripe|acompte|solde|envoy|projet|livr/i
 function timeline(r,limit=40){

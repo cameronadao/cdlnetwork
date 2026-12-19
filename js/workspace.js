@@ -624,7 +624,8 @@ function cycleBox(root,r){
   const bar=add(box,'ol','','cycleSteps');bar.setAttribute('aria-label','Cycle commercial')
   CDBCycle.STEPS.forEach((s,i)=>{const li=add(bar,'li','',i<c.index?'done':i===c.index?'current':'');li.title=s;if(i===c.index)li.setAttribute('aria-current','step');add(li,'span',s,'srOnly')})
  }
- const next=add(box,'p','','cycleNext');add(next,'b','Prochaine action · ');next.append(c.next+(r.due&&c.index>=0?' · '+date(r.due):''))
+ const next=add(box,'p','','cycleNext');add(next,'b','Prochaine action recommandée · ');next.append(c.next)
+ if(c.note||r.due){const n=add(box,'p','','cycleNext');add(n,'b','Ta note · ');n.append([c.note||'Échéance',r.due?date(r.due):''].filter(Boolean).join(' · '))}
  if(r.signature)add(box,'small','SignWell · '+r.signature.status+(r.signature.mode==='test'?' (test)':'')+(r.signature.archived?' · PDF signé archivé, disponible dans l’onglet Signatures':''))
  const events=CDBCycle.timeline(r)
  if(events.length){const t=add(box,'details','');add(t,'summary','Chronologie commerciale · '+events.length);const ul=add(t,'ul','','cycleTimeline');for(const e of events){const li=add(ul,'li');add(li,'small',date(e.at));add(li,'span',' '+e.text)}}
