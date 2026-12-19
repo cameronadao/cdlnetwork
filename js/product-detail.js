@@ -2,28 +2,7 @@
   const target = document.getElementById('product-detail-content');
   if (!target) return;
 
-  const stripePurchaseUrls = {
-    "etsy-4633981573": "https://buy.stripe.com/eVqcN55vC3HE37afrR4Vy0m",
-    "etsy-4633927809": "https://buy.stripe.com/8x228r2jqemibDGfrR4Vy0l",
-    "etsy-4633863816": "https://buy.stripe.com/28E4gz5vCemiazC3J94Vy0n",
-    "etsy-4626092201": "https://buy.stripe.com/5kQ8wPcY45PM4beenN4Vy0q",
-    "etsy-4624836019": "https://buy.stripe.com/dRmeVd6zGemibDGa7x4Vy0r",
-    "beauty-business-templates-bundle-150": "https://buy.stripe.com/dRmbJ13nua626jm3J94Vy0k",
-    "beauty-business-studio-complete-template-collection": "https://buy.stripe.com/28E9ATcY4guq5fi93t4Vy0h",
-    "beauty-academy-workbook-template-bundle": "https://buy.stripe.com/28EdR95vC1zw6jmgvV4Vy0i",
-    "beauty-instagram-kit-160-templates-fr-en": "https://buy.stripe.com/7sY00je281zwfTWgvV4Vy0j",
-    "vacation-planner-pro-digital-excel": "https://buy.stripe.com/8x214n1fmemibDGgvV4Vy0g",
-    "the-thanksgiving-method": "https://buy.stripe.com/4gMfZh2jqa62dLO6Vl4Vy0f",
-    "the-chefs-method": "https://buy.stripe.com/8x214n8HO2DAcHK1B14Vy0e",
-    "michael-jackson-songs-context-truth": "https://buy.stripe.com/aFa3cv5vCba6azCbbB4Vy0b",
-    "the-power-of-affirmative-prayer-complete-guide-co-creating-reality": "https://buy.stripe.com/fZu28r7DKba6ePSgvV4Vy0a",
-    "the-resonance-blueprint": "https://buy.stripe.com/7sY6oHf6cdiecHK1B14Vy0v",
-    "the-art-of-the-first-date-masterclass-guide": "https://buy.stripe.com/dRm28rcY43HEbDG1B14Vy0u",
-    "digitals-planners-journals-canva-templates": "https://buy.stripe.com/dRm6oHcY4fqm4be6Vl4Vy05",
-    "walking-with-jesus-through-lent-46-day-devotional-ash-wednesday-resurrection-sunday": "https://buy.stripe.com/cNi4gz5vC2DAbDG1B14Vy06",
-    "etsy-4542956167": "https://buy.stripe.com/00waEX4ry1zwbDGgvV4Vy0s",
-    "etsy-4479266755": "https://buy.stripe.com/28E4gz3nu1zwazC0wX4Vy0p"
-  };
+  const stripePurchaseUrls = window.CDB_STORE_LINKS?.stripe || {};
 
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -149,7 +128,7 @@
     }
     const schema = { '@context': 'https://schema.org', '@type': 'Product', name: title, description: summary, image: [image], sku: product.id, brand: { '@type': 'Brand', name: 'CDB Projects' }, url: canonicalUrl };
     if (product.price !== undefined && product.currency) {
-      schema.offers = { '@type': 'Offer', priceCurrency: product.currency, price: Number(price ?? product.price), availability: 'https://schema.org/InStock', url: canonicalUrl };
+      schema.offers = { '@type': 'Offer', priceCurrency: product.currency, price: Number(price ?? product.price), availability: product.availability === 'out_of_stock' ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', url: canonicalUrl };
     }
     structuredData.textContent = JSON.stringify(schema);
     const robots = document.head.querySelector('meta[name="robots"]');
@@ -322,6 +301,37 @@
       }
     }
 
+    const fr = locale === 'fr';
+    const checkoutSource = document.createElement('template');
+    checkoutSource.innerHTML = purchaseButton;
+    const checkoutLink = checkoutSource.content.querySelector('a');
+    const checkoutButton = checkoutSource.content.querySelector('[data-stripe-checkout]');
+    const paid = product.isFree !== true && Number(product.price) > 0;
+    const unavailable = product.availability === 'out_of_stock';
+    const item = {
+      id: product.id, title: t(rawTitle), price: promoActive ? discountedPrice(product.price) : Number(product.price),
+      currency: product.currency, cover: coverPath || galleryImages[0] || '',
+      checkout: checkoutButton ? { type: 'stripe' } : checkoutLink ? { type: 'link', url: checkoutLink.href } : null,
+      checkouts: {fr:window.CDB_STORE_LINKS?.resolve(product,'fr'),en:window.CDB_STORE_LINKS?.resolve(product,'en')}
+    };
+    const itemData = escapeHtml(JSON.stringify(item));
+    const commerceActions = unavailable
+      ? `<div class="store-unavailable"><p>${fr ? 'Temporairement indisponible' : 'Temporarily unavailable'}</p><button class="product-detail-buy" type="button" data-restock-id="${escapeHtml(product.id)}">${fr ? 'Me prévenir du retour' : 'Notify me when available'}</button></div>`
+      : paid && item.checkout
+        ? `<div class="store-actions"><button class="product-detail-buy" type="button" data-store-add="${itemData}">${fr ? 'Ajouter au panier' : 'Add to cart'} · ${formatPrice(item.price, item.currency)}</button><button class="store-heart" type="button" data-store-favorite="${itemData}" aria-label="${fr ? 'Ajouter aux favoris' : 'Save to favorites'}">♡</button></div><div class="store-sticky" hidden><span>${escapeHtml(t(rawTitle))}</span><button type="button" data-store-add="${itemData}">${fr ? 'Ajouter au panier' : 'Add to cart'} · ${formatPrice(item.price, item.currency)}</button></div>`
+        : purchaseButton;
+    const covers = product.covers || {};
+    const coverOptions = covers.fr && covers.en && covers.fr !== covers.en
+      ? `<div class="store-cover-options" role="group" aria-label="${fr ? 'Aperçu de la couverture' : 'Cover preview'}"><span>${fr ? 'Aperçu de la couverture' : 'Cover preview'}</span><button type="button" data-cover-src="${escapeHtml(covers.fr)}" aria-pressed="${locale === 'fr'}">FR</button><button type="button" data-cover-src="${escapeHtml(covers.en)}" aria-pressed="${locale === 'en'}">EN</button></div>` : '';
+    const variants = asValues(product.variants).filter(v => v && typeof v.color === 'string' && /^\/assets\/[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp)$/i.test(v.image || ''));
+    const colorOptions = variants.length ? `<div class="store-cover-options" role="group" aria-label="${fr ? 'Couleur' : 'Color'}"><span>${fr ? 'Couleur' : 'Color'}</span>${variants.map(v => `<button type="button" data-cover-src="${escapeHtml(v.image)}" aria-pressed="false">${escapeHtml(v.color)}</button>`).join('')}</div>` : '';
+    const zoom = coverPath || galleryImages.length ? `<button type="button" class="store-text-button" data-store-zoom>${fr ? 'Agrandir la couverture' : 'Enlarge cover'} ↗</button>` : '';
+    const videoPath = typeof product.video === 'string' && /^\/assets\/videos\/[a-zA-Z0-9_./-]+\.mp4$/i.test(product.video) ? product.video : '';
+    const video = videoPath ? `<video class="store-preview-video" controls autoplay muted playsinline preload="metadata"><source src="${escapeHtml(videoPath)}" type="video/mp4"></video>` : '';
+    const reviews = asValues(product.reviews).filter(review => review?.approved === true && review?.verifiedPurchase === true && Number.isInteger(review.rating) && review.rating >= 1 && review.rating <= 5 && typeof review.text === 'string');
+    const average = reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : 0;
+    const reviewSection = reviews.length ? `<section class="store-reviews"><h2>${fr ? 'Avis clients' : 'Customer reviews'}</h2><p><span class="store-stars" style="--rating:${average * 20}%" aria-hidden="true">★★★★★</span> ${average.toFixed(1)} / 5 · ${reviews.length} ${fr ? 'avis vérifiés' : 'verified reviews'}</p>${reviews.map(review => `<blockquote><span class="store-stars" style="--rating:${review.rating * 20}%" aria-label="${review.rating} / 5">★★★★★</span><p>${escapeHtml(review.text)}</p>${asValues(review.photos).filter(src => typeof src === 'string' && /^\/assets\/[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp)$/i.test(src)).map(src => `<img class="store-review-photo" src="${escapeHtml(src)}" alt="${fr ? 'Photo du client' : 'Customer photo'}" loading="lazy">`).join('')}</blockquote>`).join('')}</section>` : '';
+    const delivery = `<p class="store-delivery">↧ ${fr ? 'Produit numérique · Aucun frais de livraison physique. Les modalités de téléchargement sont indiquées après paiement par la plateforme choisie.' : 'Digital product · No physical shipping fees. The selected platform provides download instructions after payment.'}</p>`;
     const priceRow = product.price !== undefined ? `<div><dt>${escapeHtml(t('Price'))}</dt><dd>${displayedPrice}</dd></div>` : '';
     const localizedMetadata = fields.length || priceRow ? `<dl class="product-detail-meta">${fields.map(([label, value]) => `<div><dt>${escapeHtml(t(label))}</dt><dd>${escapeHtml(t(value))}</dd></div>`).join('')}${priceRow}</dl>` : '';
     const relatedProduct = product.relatedProductId
@@ -336,16 +346,33 @@
       <article class="product-detail-layout">
         <div class="product-detail-media">
           ${cover}
+          ${coverOptions}
+          ${colorOptions}
+          ${zoom}
+          ${video}
           ${localizedMetadata}
-          ${purchaseButton}
+          ${commerceActions}
+          ${delivery}
           ${relatedSection}
         </div>
         <div class="product-detail-copy">
           <p class="eyebrow">${escapeHtml(t('CDB Projects · Digital store'))}</p>
           <h1>${title}</h1>
           ${description}
+          ${reviewSection}
         </div>
       </article>`;
+    const coverPreview = target.querySelector('.product-gallery-image, .product-detail-cover');
+    target.querySelectorAll('[data-cover-src]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!coverPreview) return;
+        const source = button.dataset.coverSrc;
+        if (!source || !/^\/(?!\/)|^https:\/\//i.test(source)) return;
+        coverPreview.src = source;
+        target.querySelectorAll('[data-cover-src]').forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
+        target.querySelector('[data-product-gallery]')?.dispatchEvent(new Event('store:cover-preview'));
+      });
+    });
     const freeDownloadButton = target.querySelector('[data-free-download]');
     if (freeDownloadButton) {
       const modal = document.getElementById('free-download-modal');
@@ -420,7 +447,10 @@
       const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       let currentIndex = 0;
       let timer;
+      let previewSelected = false;
       const showImage = (index) => {
+        previewSelected = false;
+        target.querySelectorAll('[data-cover-src]').forEach(option => option.setAttribute('aria-pressed', 'false'));
         currentIndex = (index + galleryImages.length) % galleryImages.length;
         image.src = galleryImages[currentIndex];
         image.alt = `${t('Cover of {title}', { title: rawTitle })} — ${currentIndex + 1} / ${galleryImages.length}`;
@@ -433,8 +463,9 @@
       const stopTimer = () => { if (timer) window.clearInterval(timer); timer = undefined; };
       const startTimer = () => {
         stopTimer();
-        if (!reducedMotion && !document.hidden) timer = window.setInterval(() => showImage(currentIndex + 1), 5000);
+        if (!reducedMotion && !document.hidden && !previewSelected) timer = window.setInterval(() => showImage(currentIndex + 1), 5000);
       };
+      gallery.addEventListener('store:cover-preview', () => { previewSelected = true; stopTimer(); });
       gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => { showImage(currentIndex - 1); startTimer(); });
       gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => { showImage(currentIndex + 1); startTimer(); });
       dots.forEach((dot) => dot.addEventListener('click', () => { showImage(Number(dot.dataset.galleryIndex)); startTimer(); }));

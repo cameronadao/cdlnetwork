@@ -9,3 +9,6 @@
 
 [functions."cdb-reminders"]
   schedule = "7,37 * * * *"
+
+[functions."restock-dispatch"]
+  schedule = "*/15 * * * *"
