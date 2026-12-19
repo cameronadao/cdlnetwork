@@ -50,7 +50,8 @@ async function flushEdits(state){
  if((r[k]??null)!==state.saved[k]&&r[k]!==patch[k])throw Error('Conflit de modification. Vérifie la fiche avant de sauvegarder.')
  }
  const result=await api('quickEdit',{id:r.id,revision:r.revision||0,patch})
- r.revision=result.revision
+ r.revision=result.revision;r.priority=result.priority??r.priority;r.initialPriority=result.initialPriority??r.initialPriority
+ if(selected===r.id&&$('detail').querySelector('.badge'))$('detail').querySelector('.badge').textContent=rank(r)
  for(let k of Object.keys(patch)){
  r[k]=patch[k].trim()
  if(state.changes[k]===patch[k]){delete state.changes[k];delete state.saved[k]}else state.saved[k]=r[k]
@@ -85,7 +86,46 @@ $('code').onkeydown=e=>{if(e.key==='Enter')$('verify').click()}
 bind($('exit'),async()=>{await api('logout');for(let k of Object.keys(sessionStorage))if(k.startsWith('cdb-edit:'))sessionStorage.removeItem(k);location.replace('/workspace')})
 bind($('sync'),()=>load())
 const active=r=>!['Terminé','Perdu','Test'].includes(r.stage),late=r=>active(r)&&r.due&&r.due<=Date.now()
-const rank=r=>r.priority+(r.score==null?'':' · '+r.score+'/100')
+const criteria={
+ qualification:['Qualification',['À préciser','À qualifier','Chaud','Prioritaire','À suivre','Non intéressé']],
+ budgetFit:['Budget',['Compatible','À confirmer','Insuffisant']],
+ horizon:['Démarrage',['Sous 2 semaines','Sous un mois','Dans 1 à 3 mois','Plus tard']],
+ interest:['Intérêt',['Confirmé','En réflexion','Faible','Aucun']]
+}
+function evaluateLead(r){
+ if(r.qualification)return r.qualification
+ if(r.interest==='Aucun')return 'Non intéressé'
+ if(r.interest==='Faible'||r.budgetFit==='Insuffisant'||r.horizon==='Plus tard')return 'À suivre'
+ if(r.interest==='Confirmé'&&r.budgetFit==='Compatible'&&['Sous 2 semaines','Sous un mois'].includes(r.horizon))return 'Chaud'
+ if(r.interest==='Confirmé'&&(r.budgetFit==='Compatible'||['Sous 2 semaines','Sous un mois'].includes(r.horizon)))return 'Prioritaire'
+ if(r.interest||r.horizon||r.budgetFit)return 'À qualifier'
+ return r.initialPriority||r.priority||'À qualifier'
+}
+const rank=r=>r.priority+(r.score==null?'':' · Fillout '+r.score+'/100')
+function criterion(parent,key,val=''){
+ const [label,choices]=criteria[key],el=ctrl(parent,label,'select')
+ opt(el,key==='qualification'?'Automatique':'Non renseigné','')
+ choices.forEach(x=>opt(el,x,x));el.value=val||''
+ return el
+}
+function qualify(box,row,report=false){
+ let r=row||{},fields={}
+ const wrap=add(box,'details','','memo')
+ add(wrap,'summary',report?'Actualiser la qualification':'Critères de qualification')
+ let group=add(wrap,'div','','pair')
+ for(const k of Object.keys(criteria))fields[k]=criterion(!report&&k==='qualification'?box:group,k,r[k])
+ if(!report)box.insertBefore(fields.qualification.parentElement,wrap)
+ const note=add(wrap,'small','')
+ function preview(){
+ const v={...r,initialPriority:r.initialPriority||r.priority,...formValues(fields)}
+ note.textContent=(v.qualification?'Choix manuel · ':'Automatique · ')+evaluateLead(v)+(v.qualification?' — sélectionne Automatique pour utiliser les critères.':'')
+ }
+ group.addEventListener('change',preview);fields.qualification.addEventListener('change',preview)
+ add(wrap,'p','Intérêt confirmé, budget compatible et démarrage sous un mois donnent « Chaud ». Sans critères, le classement initial est conservé. Les dates de relance restent inchangées.')
+ preview()
+ return {fields,reset(x){r=x||{};for(const k in fields)fields[k].value=r[k]||'';preview()},patch(){return Object.fromEntries(Object.entries(formValues(fields)).filter(([k,v])=>v!==(r[k]||'')))}}
+}
+
 const tabs=['Vue d’ensemble','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets']
 let view=selected?3:0
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
@@ -99,6 +139,7 @@ const openDeals=rs=>rs.filter(r=>active(r)&&!won(r)&&(['Devis FR','Devis EN','Sa
 const order=(a,b)=>(a.due||Infinity)-(b.due||Infinity)||b.created-a.created
 function go(i){if(i===3&&matchMedia('(max-width:750px)').matches){$('records').classList.remove('focused');if(selected){selected='';history.replaceState(null,'',location.pathname)}}view=i;render();window.scrollTo(0,0)}
 function show(r){
+ $('qualFilter').value=''
  $('filter').value=r.stage==='Test'?'Tests':'Toutes';$('search').value='';go(3);selected=r.id;history.replaceState(null,'','#'+r.id);list();detail(r)
 }
 function card(p,r,info){
@@ -243,6 +284,7 @@ for(let [k,label] of Object.entries({name:'Nom complet *',email:'E-mail *',compa
  if(presets[k]){inputs[k]=menu($('inputs'),label,k);continue}
  let l=add($('inputs'),'label',label);inputs[k]=add(l,'input','');inputs[k].type=({email:'email',phone:'tel'})[k]||'text';inputs[k].autocomplete=({name:'name',email:'email',phone:'tel',company:'organization'})[k];inputs[k].maxLength=k==='email'?254:180
 }
+inputs.qualification=criterion($('inputs'),'qualification')
 function cacheNew(){writeEdit('new',formValues(inputs))}
 $('inputs').addEventListener('input',cacheNew)
 $('inputs').addEventListener('change',cacheNew)
@@ -290,11 +332,12 @@ async function load(){
 }
 function list(){
  const q=$('search').value.toLowerCase(),f=$('filter').value
- const rows=data.filter(r=>(f==='Toutes'||(f==='Tests'?r.stage==='Test':f==='À relancer'?late(r):active(r)))&&[r.name,r.email,company(r),service(r),phone(r),r.source,r.notes,r.form,r.priority,r.stage,...r.answers.flat()].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.due||Infinity)-(b.due||Infinity)||b.created-a.created)
+ const rows=data.filter(r=>(!$('qualFilter').value||$('qualFilter').value===r.priority)&&(f==='Toutes'||(f==='Tests'?r.stage==='Test':f==='À relancer'?late(r):active(r)))&&[r.name,r.email,company(r),service(r),phone(r),r.source,r.notes,r.form,r.priority,r.stage,...r.answers.flat()].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.due||Infinity)-(b.due||Infinity)||b.created-a.created)
  $('items').replaceChildren()
  if(!rows.length)add($('items'),'p','Aucune demande dans cette vue.')
  for(const r of rows){let b=add($('items'),'button',r.name||r.email||r.form,selected===r.id?'current':'');add(b,'small',r.form+' · '+rank(r));add(b,'small',r.stage+' · '+date(r.due),late(r)?'late':'');b.onclick=()=>{selected=r.id;history.replaceState(null,'','#'+r.id);list();detail(r)}}
 }
+$('qualFilter').onchange=list;criteria.qualification[1].forEach(v=>opt($('qualFilter'),v,v))
 $('filter').onchange=list;$('search').oninput=list
 function detail(r){
  const root=$('detail');root.replaceChildren()
@@ -312,6 +355,7 @@ function detail(r){
  if(presets[key]){extra[key]=menu(root,label,key,value);continue}
  let e=extra[key]=field('input',label);e.value=value||'';e.maxLength=180
  }
+ Object.assign(extra,qualify(root,r).fields)
  const status=add(root,'small','Enregistrement automatique des coordonnées et des choix','saveState')
  status.setAttribute('role','status')
  autoEdit(r,extra,status)
@@ -431,6 +475,7 @@ function reportCard(p,r,x,link){
  add(box,'small',date(x.when)+' · '+x.channel+' · '+(r.name||r.email||r.form))
  add(box,'h3',x.subject);if(x.people)add(box,'small',x.people)
  add(box,'pre',x.body)
+ if(x.priority)add(box,'small',[x.priority,...Object.entries(x.assessment||{}).filter(([k,v])=>k!=='qualification'&&v).map(([k,v])=>criteria[k][0]+' · '+v)].join(' / '))
  for(let [k,v] of [['Décisions',x.decisions],['Suite',x.next],['Échéance prévue',x.due?date(x.due):'']])if(v){add(box,'b',k);add(box,'pre',v)}
  if(link)add(box,'button','Ouvrir le dossier','alt').onclick=()=>show(r)
 }
@@ -455,12 +500,14 @@ function reportEditor(parent,r){
  body.placeholder='Besoins, objections, budget, questions à éclaircir…'
  let next=menu(modal,'Prochaine action','next'),due=ctrl(modal,'Programmer une relance interne');due.type='datetime-local';quickDates(modal,due)
  add(modal,'small','Une date renseignée remplace la relance du dossier. Les notes restent internes.')
+ const assessment=qualify(modal,r,true)
+ pick.addEventListener('change',()=>assessment.reset(choices.find(x=>x.id===pick.value)))
  let msg=add(modal,'p','')
  bind(add(modal,'button','Enregistrer le compte rendu'),async()=>{
  try{
  let x=choices.find(x=>x.id===pick.value)
  if(!x)throw Error('Sélectionne le dossier lié à cet échange.')
- await api('report',{id:x.id,revision:x.revision||0,channel:channel.value,when:Date.parse(when.value),subject:subject.value,people:people.value,body:body.value,decisions:decisions.value,next:next.value,due:Date.parse(due.value)})
+ await api('report',{assessment:assessment.patch(),id:x.id,revision:x.revision||0,channel:channel.value,when:Date.parse(when.value),subject:subject.value,people:people.value,body:body.value,decisions:decisions.value,next:next.value,due:Date.parse(due.value)})
  modal.close();await load();say('Compte rendu enregistré.')
  }catch(e){msg.textContent=e.message}
  })

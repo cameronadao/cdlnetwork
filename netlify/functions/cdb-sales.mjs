@@ -2,6 +2,29 @@ import {device,alertLead} from './_shared/crm-push.mjs'
 import {forms,store,hash,random,get,normalize,owner,mail,notify,rows} from './_shared/pipeline.mjs'
 const reply=(x,status=200,cookie,lifetime=28800)=>Response.json(x,{status,headers:{'Cache-Control':'private, no-store',...(cookie!==undefined?{'Set-Cookie':'__Host-cdbsales='+cookie+'; Max-Age='+(cookie?lifetime:0)+'; Secure; HttpOnly; SameSite=Strict; Path=/'}:{})}})
 const fail=(error='Accès refusé',status=403)=>reply({error},status)
+const criteria={
+ qualification:['Qualification',['À préciser','À qualifier','Chaud','Prioritaire','À suivre','Non intéressé']],
+ budgetFit:['Budget',['Compatible','À confirmer','Insuffisant']],
+ horizon:['Démarrage',['Sous 2 semaines','Sous un mois','Dans 1 à 3 mois','Plus tard']],
+ interest:['Intérêt',['Confirmé','En réflexion','Faible','Aucun']]
+}
+function evaluateLead(r){
+ if(r.qualification)return r.qualification
+ if(r.interest==='Aucun')return 'Non intéressé'
+ if(r.interest==='Faible'||r.budgetFit==='Insuffisant'||r.horizon==='Plus tard')return 'À suivre'
+ if(r.interest==='Confirmé'&&r.budgetFit==='Compatible'&&['Sous 2 semaines','Sous un mois'].includes(r.horizon))return 'Chaud'
+ if(r.interest==='Confirmé'&&(r.budgetFit==='Compatible'||['Sous 2 semaines','Sous un mois'].includes(r.horizon)))return 'Prioritaire'
+ if(r.interest||r.horizon||r.budgetFit)return 'À qualifier'
+ return r.initialPriority||r.priority||'À qualifier'
+}
+function applyLead(r,patch){
+ if(!patch||typeof patch!=='object'||Array.isArray(patch))return false
+ for(const [k,v] of Object.entries(patch))if(!Object.hasOwn(criteria,k)||(v!==''&&!criteria[k][1].includes(v)))return false
+ r.initialPriority??=r.priority
+ Object.assign(r,patch)
+ r.priority=evaluateLead(r)
+ return true
+}
 const host='https://cdbprojects.com'
 export default async function(req,context){
  const url=new URL(req.url)
@@ -66,9 +89,10 @@ export default async function(req,context){
  }
  const clean=(v,n=180)=>String(v??'').trim().slice(0,n)
  if(a.action==='create'){
+ if(a.qualification&&!criteria.qualification[1].includes(a.qualification))return fail()
  const name=clean(a.name),email=clean(a.email,254),id=random()
  if(!name||!email.match(/^[^\s,;<>@]+@[^\s,;<>@]+\.[^\s,;<>@]+$/))return fail('Vérifie le nom et l’adresse mail.',400)
- await db.setJSON('lead/'+id,{id,name,email,form:'Saisie manuelle',company:clean(a.company),phone:clean(a.phone,50),service:clean(a.service),source:clean(a.source),priority:'À qualifier',answers:[],score:null,created:now,stage:'Nouveau',due:null,notes:'',sent:[],revision:1},{onlyIfNew:true})
+ await db.setJSON('lead/'+id,{id,name,email,form:'Saisie manuelle',company:clean(a.company),phone:clean(a.phone,50),service:clean(a.service),source:clean(a.source),initialPriority:'À qualifier',qualification:a.qualification||'',priority:a.qualification||'À qualifier',answers:[],score:null,created:now,stage:'Nouveau',due:null,notes:'',sent:[],revision:1},{onlyIfNew:true})
  return reply({id})
  }
  if(!/^[a-f0-9]{64}$/.test(a.id))return fail()
@@ -80,11 +104,15 @@ export default async function(req,context){
  let log=''
  if(a.action==='quickEdit'){
  const fields=Object.entries(a.patch||{})
- if(a.revision!==(r.revision||0)||!fields.length||fields.some(([k,v])=>!['company','service','source','phone','next'].includes(k)||typeof v!=='string'||v.length>180))return fail('Champs invalides.',400)
+ if(a.revision!==(r.revision||0)||!fields.length||fields.some(([k,v])=>(!Object.hasOwn(criteria,k)&&!['company','service','source','phone','next'].includes(k))||typeof v!=='string'||v.length>180))return fail('Champs invalides.',400)
+ const info=Object.fromEntries(fields.filter(([k])=>Object.hasOwn(criteria,k)))
+ const previous=r.priority
+ if(Object.keys(info).length&&!applyLead(r,info))return fail('Qualification invalide.',400)
+ if(previous!==r.priority)r.history=[{at:now,text:'Qualification · '+previous+' → '+r.priority},...(r.history||[])].slice(0,200)
  for(const [k,v] of fields)r[k]=clean(v)
  r.revision=(r.revision||0)+1
  if(!(await db.setJSON(key,r,{onlyIfMatch:entry.etag})).modified)return fail('Conflit de modification. Actualise la fiche.',409)
- return reply({revision:r.revision})
+ return reply({revision:r.revision,priority:r.priority,initialPriority:r.initialPriority})
  }else if(['trashQuote','restoreQuote'].includes(a.action)){
  if(a.revision!==(r.revision||0))return fail('Actualise le dossier.',409)
  const trash=a.action==='trashQuote',docs=r.docs||[],bin=r.quoteBin||[]
@@ -112,8 +140,13 @@ export default async function(req,context){
  }else if(a.action==='report'){
  const x={when:a.when,created:now,subject:clean(a.subject),people:clean(a.people,500),channel:clean(a.channel,40),body:clean(a.body,12000),decisions:clean(a.decisions,3000),next:clean(a.next),due:a.due||null}
  if(!x.body||!x.subject||!Number.isFinite(x.when)||x.when<=0||x.when>now+60000||x.due&&(!Number.isFinite(x.due)||x.due<=0))return fail('Indique la date passée, l’objet et le compte rendu.',400)
+ if(a.assessment&&Object.keys(a.assessment).length){
+ if(!applyLead(r,a.assessment))return fail('Qualification invalide.',400)
+ x.assessment=Object.fromEntries(Object.keys(criteria).map(k=>[k,r[k]||'']))
+ x.priority=r.priority
+ }
  r.reports=[x,...(r.reports||[])].sort((a,b)=>b.when-a.when)
- log=x.channel+' · '+x.subject
+ log=x.channel+' · '+x.subject+(x.priority?' · '+x.priority:'')
  if(x.next)r.next=x.next
  if(x.due){r.due=x.due;delete r.cadence}
  }else if(a.action==='version'){
