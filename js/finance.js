@@ -1,0 +1,162 @@
+;(()=>{
+const labels={advance:'Acompte',balance:'Solde',full:'Facture intégrale',delivery:'Bon de livraison',accept:'PV de recette',credit:'Avoir',confirmed:'Paiement confirmé',failed:'Paiement échoué',refund:'Remboursement',dispute:'Contestation',resolved:'Contestation levée'}
+const sum=(list,f)=>list.reduce((s,x)=>s+f(x),0)
+const signed=t=>t.type==='confirmed'?t.cents:t.type==='refund'?-t.cents:0
+function report(b,f){
+ const within=date=>(!f.from||date>=f.from)&&(!f.to||date<=f.to)
+ const jobs=Object.entries(b.jobs).filter(([,j])=>(!f.client||j.client===f.client)&&(!f.service||j.service===f.service))
+ const ids=new Set(jobs.map(([id])=>id))
+ const selected=b.docs.filter(d=>ids.has(d.job)&&(!f.status||d.status===f.status))
+ const docs=selected.filter(d=>within(d.date||d.created))
+ const flows=b.flows.filter(t=>within(t.date)&&selected.some(d=>d.ref===t.invoice))
+ const issued=docs.filter(d=>d.ref&&['full','advance','balance','credit'].includes(d.kind))
+ const by=(list,key,value)=>{
+  const groups=new Map()
+  for(const item of list)groups.set(key(item),(groups.get(key(item))||0)+value(item))
+  return [...groups].sort(([x],[y])=>x.localeCompare(y,'fr'))
+ }
+ const value=d=>d.kind==='credit'?-d.cents:d.cents
+ const contracts=jobs.filter(([id,j])=>within(j.signed)&&(!f.status||selected.some(d=>d.job===id)))
+ const total=sum(contracts,([,j])=>j.total)
+ return {docs,flows,issued,total,average:contracts.length?Math.round(total/contracts.length):null,billed:sum(issued,value),received:sum(flows,signed),fees:sum(flows,t=>t.fee),net:sum(flows,t=>t.net),refunds:sum(flows,t=>t.type==='refund'?t.cents:0),
+ due:sum(issued,d=>Math.max(0,d.due)),over:sum(issued,d=>Math.max(0,-d.due)),
+ pending:kind=>sum(issued,d=>d.kind===kind?Math.max(0,d.due):0),
+ clients:by(issued,d=>b.jobs[d.job].client,value),services:by(issued,d=>b.jobs[d.job].service,value),methods:by(flows.filter(t=>signed(t)),t=>t.method,signed)}
+}
+function rows(b,x){
+ const table=[['Date','Code','Nature','Dossier','Client','Prestation','Contrat','Document','Référence liée','Statut','Devise','Facturé','Encaissement brut signé','Frais','Net','Moyen','Référence bancaire','ID transaction','Justificatif']]
+ for(const d of x.issued){
+  const j=b.jobs[d.job]
+  table.push([d.date,d.kind,labels[d.kind],d.job,j.client,j.service,j.contract,d.ref,d.parent,d.status,'EUR',(d.kind==='credit'?-d.cents:d.cents)/100,'','','','','','',''])
+ }
+ for(const t of x.flows){
+  const j=b.jobs[t.job]
+  table.push([t.date,t.type,labels[t.type],t.job,j.client,j.service,j.contract,t.invoice,t.parent,labels[t.type],t.currency,'',signed(t)/100,t.fee/100,t.net/100,t.method,t.bank,t.id,t.proof])
+ }
+ return table
+}
+globalThis.CDBFinance={report,rows}
+globalThis.financePanel=async function(p,rs){
+ const root=add(p,'section','','analytics')
+ const state=add(root,'p','Chargement du registre…')
+ const call=(op,values={})=>api('finance',{op,...values})
+ let b
+ try{b=await call('list')}catch(e){state.textContent=e.message;return}
+ if(!root.isConnected)return
+ state.textContent='Prestations ponctuelles · EUR · Hors boutique et simulations. '+(b.ready?'Rapprochement manuel sur justificatif.':'Émission désactivée. Paramètres et reprise des numéros à valider.')
+ const eur=n=>n==null?'—':money(n/100)
+ const section=(parent,name)=>{const el=add(parent,'details','','memo');add(el,'summary',name);return el}
+ const choice=(parent,name,options,empty=true)=>{
+  const el=ctrl(parent,name,'select')
+  if(empty)opt(el,'Tous','')
+  for(const v of [...new Set(options)].sort((a,b)=>a.localeCompare(b,'fr')))opt(el,v,v)
+  return el
+ }
+ const button=(el,label,fn)=>bind(add(el,'button',label,'alt'),fn)
+ const config=section(root,'Paramètres de facturation')
+ add(config,'p','CDB Projects · EI · SIRET 989 337 092 00013 · Profil du modèle à confirmer. Franchise de TVA uniquement. Modification côté serveur.')
+ for(const text of Object.values(b.terms))add(config,'p',text)
+ const filters=add(root,'div','','pair')
+ const from=ctrl(filters,'Du'),to=ctrl(filters,'Au')
+ from.type=to.type='date'
+ const list=Object.values(b.jobs)
+ const client=choice(filters,'Client',list.map(j=>j.client)),serviceFilter=choice(filters,'Prestation',list.map(j=>j.service)),status=choice(filters,'Statut de facture',b.docs.map(d=>d.status))
+ choice(filters,'Devise',['EUR'],false)
+ const year=b.today.slice(0,4),month=b.today.slice(0,7),quarter=year+'-'+String(1+3*Math.floor((Number(month.slice(5))-1)/3)).padStart(2,'0')
+ shortcuts(root,[['Mois',month+'-01'],['Trimestre',quarter+'-01'],['Année',year+'-01-01'],['Tout','']],v=>{from.value=v;to.value=v?b.today:'';draw()})
+ const result=add(root,'section','')
+ for(const e of [from,to,client,serviceFilter,status])e.onchange=draw
+ const fetchPDF=async d=>(await call('pdf',{doc:d.id})).pdf
+ function action(box,label,id,op,values=()=>({})){
+  if(!b.ready)return
+  button(box,label,async()=>{
+   const r=rs.find(x=>x.id===id)
+   if(!r)throw Error('Actualise les dossiers.')
+   const data=values()
+   if(!confirm(label+' · '+(b.jobs[id]?.client||r.name)+' ? Cette opération sera journalisée.'))return
+   await call(op,{id,version:b.version,revision:r.revision||0,confirm:true,...data})
+   await load()
+  })
+ }
+ function cents(input){
+  if(!/^\d{1,10}([.,]\d{1,2})?$/.test(input.value.trim()))throw Error('Montant en euros avec deux décimales maximum.')
+  return Math.round(Number(input.value.replace(',','.'))*100)
+ }
+ function detail(d){
+  const j=b.jobs[d.job],el=section(result,(d.ref||labels[d.kind])+' · '+j.client+' · '+d.status+' · '+eur(d.cents))
+  add(el,'p',labels[d.kind]+' · '+j.contract+' · '+(d.date||d.created)+(d.sent?' · Envoyée':'')+(d.late?' · En retard':''))
+  button(el,'Aperçu PDF',()=>pdfModal(d.ref||'Brouillon',()=>fetchPDF(d)))
+  if(!b.ready)return
+  const run=(label,op,values=()=>({}))=>action(el,label,d.job,op,()=>({doc:d.id,...values()}))
+  if(!d.ref){run(d.review?'Émettre définitivement sans envoi':'Soumettre à validation',d.review?'issue':'review');return}
+  if(!d.sent){
+   const proof=ctrl(el,'Référence de l’envoi externe')
+   run('Confirmer l’envoi déjà effectué','sent',()=>({proof:proof.value}))
+  }
+  if(!['advance','full','balance'].includes(d.kind))return
+  add(el,'p','Réglé '+eur(d.paid)+' · Avoirs '+eur(d.credit)+' · Reste '+eur(d.due))
+  const amount=ctrl(el,'Montant (€)','input',(Math.max(0,d.due)/100).toFixed(2))
+  const note=ctrl(el,'Motif de correction')
+  run('Préparer un avoir','credit',()=>({cents:cents(amount),reason:note.value}))
+  const method=choice(el,'Moyen',['Autre autorisé','Lien Revolut','Stripe','Virement Revolut'],false)
+  const date=ctrl(el,'Date constatée','input',b.today);date.type='date'
+  const fee=ctrl(el,'Frais (€)','input','0'),bank=ctrl(el,'Référence bancaire unique'),proof=ctrl(el,'Référence du justificatif')
+  const parent=ctrl(el,'Transaction concernée','select');opt(parent,'Sans objet','')
+  for(const t of b.flows.filter(t=>t.invoice===d.ref&&['confirmed','dispute'].includes(t.type)))opt(parent,labels[t.type]+' · '+t.bank+' · '+eur(t.cents),t.id)
+  add(el,'small','Vérifie le relevé bancaire. Un lien de paiement ne prouve aucun encaissement.')
+  for(const op of ['confirmed','failed','refund','dispute','resolved'])run('Enregistrer · '+labels[op],op,()=>({method:method.value,date:date.value,fee:cents(fee),cents:cents(amount),bank:bank.value,proof:proof.value,parent:parent.value,currency:'EUR'}))
+ }
+ function draw(){
+  result.replaceChildren()
+  if(from.value&&to.value&&from.value>to.value){add(result,'p','Période invalide.');return}
+  const x=report(b,{from:from.value,to:to.value,client:client.value,service:serviceFilter.value,status:status.value})
+  const grid=add(result,'div','','pair')
+  for(const [name,n] of [['Signé',x.total],['Facturé après avoirs',x.billed],['Encaissé après remboursements',x.received],['Restant à encaisser',x.due],['Acomptes attendus',x.pending('advance')],['Soldes attendus',x.pending('balance')],['Frais',x.fees],['Net reçu',x.net],['Remboursé',x.refunds],['À régulariser',x.over],['Panier moyen signé',x.average]]){
+   const cell=add(grid,'div','','memo');add(cell,'small',name);add(cell,'h2',eur(n))
+  }
+  add(result,'small','Contrats rapprochés uniquement. Période selon la date de chaque signature, émission ou transaction. Restes actuels des factures émises sur la période.')
+  for(const [name,items] of [['Facturé par prestation',x.services],['Facturé par client',x.clients],['Encaissements par moyen',x.methods]]){
+   const area=section(result,name)
+   for(const [label,n] of items)add(area,'p',label+' · '+eur(n))
+  }
+  const out=section(result,'Exports comptables · période sélectionnée')
+  for(const fmt of ['csv','xlsx'])button(out,fmt.toUpperCase(),()=>CDBExport.save(CDBExport[fmt](rows(b,x)),'Finance-'+b.today+'.'+fmt))
+  if(x.issued.length)button(out,'Factures et avoirs PDF · ZIP',async()=>{
+   const files=[]
+   for(const d of x.issued)files.push([d.ref+'.pdf',Uint8Array.from(atob(await fetchPDF(d)),c=>c.charCodeAt(0))])
+   CDBExport.save(CDBExport.zip(files),'Factures-'+b.today+'.zip')
+  })
+  add(result,'h3','Factures, avoirs et documents · '+x.docs.length)
+  for(const d of [...x.docs].reverse())detail(d)
+  const flows=section(result,'Encaissements, frais et incidents · '+x.flows.length)
+  for(const t of [...x.flows].reverse())add(flows,'p',[t.date,t.client,t.invoice,labels[t.type],t.method,t.bank,eur(t.cents),'Frais '+eur(t.fee),'Net '+eur(t.net)].join(' · '))
+ }
+ draw()
+ const jobs=section(root,'Suivi des contrats · toutes périodes')
+ for(const r of rs.filter(r=>!r.archived&&['Signé','Terminé'].includes(r.stage))){
+  const j=b.jobs[r.id],el=section(jobs,(r.company||r.name||r.email)+' · '+(j?j.deliver?'Livraison autorisée':j.start?'Démarrage autorisé':'Bloqué':'À rapprocher'))
+  if(!j){
+   const contract=r.docs?.find(d=>d.kind==='Contrat')?.ref,quote=r.docs?.find(d=>d.kind==='Devis')?.ref
+   if(!contract||!quote){add(el,'small','Contrat et devis CRM requis.');continue}
+   add(el,'p',quote+' · '+contract)
+   const date=ctrl(el,'Date des deux signatures');date.type='date'
+   const proof=ctrl(el,'Référence du justificatif de double signature')
+   const clientType=choice(el,'Type de client',['Particulier','Pro'],false),siren=ctrl(el,'SIREN pour un professionnel'),order=ctrl(el,'Bon de commande éventuel')
+   clientType.selectedIndex=-1
+   const values=()=>({date:date.value,proof:proof.value,contract,quote,customerType:clientType.value,siren:siren.value,order:order.value})
+   add(el,'small','Si SignWell confirme les deux références dans une enveloppe réelle, la preuve et la date sont récupérées automatiquement. Sinon, indique le justificatif externe.')
+   button(el,'Aperçu sans enregistrement',()=>pdfModal('Simulation',async()=>(await call('preview',{id:r.id,revision:r.revision||0,version:b.version,confirm:true,...values()})).pdf))
+   action(el,'Attester les signatures et créer le brouillon',r.id,'bind',values)
+  }else{
+   add(el,'p',j.contract+' · '+eur(j.paid)+' sur '+eur(j.total))
+   if(j.start&&!j.finished)action(el,'Confirmer la finalisation',r.id,'finish')
+   if(j.deliver){
+    const reason=ctrl(el,'Livrables et réserves éventuelles','textarea',(r.tasks||[]).filter(t=>t.state!=='Annulé').map(t=>t.title).join(', '))
+    for(const op of ['delivery','accept'])action(el,'Préparer · '+labels[op],r.id,op,()=>({reason:reason.value}))
+   }
+  }
+ }
+ const log=section(root,'Notifications internes et journal')
+ for(const e of [...b.audit].reverse())add(log,'p',[new Date(e.at).toLocaleString('fr-FR'),b.jobs[e.job].client,e.messages.join(' · ')||e.op].join(' · '))
+}
+})()

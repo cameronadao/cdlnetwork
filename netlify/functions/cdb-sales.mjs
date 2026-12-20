@@ -1,3 +1,6 @@
+import {finance,guard,FinanceError,financeRows,commercialNumber} from './_shared/finance.mjs'
+import {schedule} from './_shared/finance-policy.mjs'
+import analytics from '../../js/analytics.js'
 import {updateSubscription,stripeSubscription} from './_shared/recurring.mjs'
 import {projectUpdate} from './_shared/projects.mjs'
 import {updatePlan} from './_shared/day-plan.mjs'
@@ -150,9 +153,22 @@ export default async function(req,context){
  }
  const session='session/'+hash((req.headers.get('cookie')||'').match(/(?:^|; *)__Host-cdbsales=([a-f0-9]{64})/)?.[1]||'')
  if(!((await get(db,session))?.until>now))return fail('Connexion requise',401)
+ if(a.action==='finance'){
+  try{return reply(await finance(db,a,now,pdfDoc,session))}catch(e){return fail(e instanceof FinanceError?e.message:'Opération financière non confirmée.',409)}
+ }
  if(['pushKey','pushOn','pushOff','pushStatus','pushTest'].includes(a.action)){
  const result=await device(db,a)
  return result?reply(result):fail('Abonnement indisponible sur cet appareil.',400)
+ }
+ if(['salesGoals','saveGoals'].includes(a.action)){
+  const key='settings/sales-goals',entry=await db.getWithMetadata(key,{type:'json'})
+  const saved=entry?.data||{goals:{},revision:0}
+  if(a.action==='salesGoals')return reply(saved)
+  if(a.revision!==saved.revision)return fail('Objectifs modifiés. Actualise le tableau.',409)
+  if(!a.goals||typeof a.goals!=='object'||Array.isArray(a.goals))return fail('Objectifs invalides.',400)
+  try{analytics.goals(a.goals)}catch(e){return fail(e.message,400)}
+  const result=await db.setJSON(key,{goals:a.goals,revision:saved.revision+1},entry?{onlyIfMatch:entry.etag}:{onlyIfNew:true})
+  return result.modified?reply({ok:true}):fail('Actualise les objectifs.',409)
  }
  if(a.action==='calendar'){
  if(!env.CAL_API_KEY||!Number.isSafeInteger(a.start)||!Number.isSafeInteger(a.end)||a.end<=a.start||a.end-a.start>32*86400000)return fail()
@@ -202,7 +218,7 @@ export default async function(req,context){
  const x=body.results?.[0]
  return x?.ok?reply({ok:true}):fail(x?.error||body.error||'Opération refusée.',x?.status||status)
  }
- if(a.action==='list')return reply({billingReady:billingReady(process.env.CDB_STRIPE_TEST_KEY),zoReady:zoReady(),services:services(await zoCredentials(db)),apolloReady:!!process.env.APOLLO_API_KEY,rows:await rows(db),forms:forms.map(([slug,,name])=>({slug,name}))})
+ if(a.action==='list')return reply({billingReady:billingReady(process.env.CDB_STRIPE_TEST_KEY),zoReady:zoReady(),services:services(await zoCredentials(db)),apolloReady:!!process.env.APOLLO_API_KEY,rows:await financeRows(db,await rows(db)),forms:forms.map(([slug,,name])=>({slug,name}))})
  if(a.action==='hook'&&Number.isInteger(a.i)&&forms[a.i]){
  const key='integration/'+a.i
  await db.setJSON(key,{token:random()},{onlyIfNew:true})
@@ -228,6 +244,9 @@ export default async function(req,context){
  if(a.revision!=null&&a.revision!==(r.revision||0))return fail('Fiche modifiée. Actualise avant de continuer.',409)
  if(r.deleted&&a.action!=='version')return fail('Dossier dans la corbeille. Restaure-le avant toute modification.',409)
  if(r.archived&&['approve','payment','generate','channel','briefAI','apolloPreview'].includes(a.action))return fail('Dossier archivé. Désarchive-le avant cette action.',409)
+ if(['project','subscription','save','generate','approve'].includes(a.action)){
+  try{await guard(db,r,a)}catch(e){return fail(e.message.startsWith('Livraison')||e.message.startsWith('Démarrage')||e.message.startsWith('Dossier financier')?e.message:'Contrôle financier indisponible.',409)}
+ }
  const before=r.stage
  let log=''
  if(['channel','briefAI'].includes(a.action)){
@@ -323,11 +342,8 @@ export default async function(req,context){
  }else if(a.action==='generate'){
  const contract=a.kind==='Contrat',versions=r.docs||[],parent=versions.find(x=>x.kind==='Devis')
  if(!contract&&a.kind!=='Devis'||contract&&(!parent||parent.ref!==a.parent||r.stage!=='Devis accepté')||!contract&&['Contrat envoyé','Signé','Terminé','Devis accepté'].includes(r.stage))return fail('Vérifie l’étape et la dernière version du devis.')
- // Les versions supprimées définitivement restent comptées : une référence n'est jamais réattribuée.
- const n=1+[...versions,...(r.quoteBin||[])].filter(v=>v.kind===a.kind).length+(r.voidRefs?.[a.kind]||0)
- const ref=(contract?'CTR':'DEV')+'-'+new Date(r.created).getFullYear()+'-'+r.id.slice(0,10).toUpperCase()+'-V'+n
  const date=new Date(now).toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'})
- let doc,pdf
+ let doc,pdf,ref
  try{
  if(contract){
  const original=await get(db,'doc/'+r.id+'/'+parent.key)
@@ -344,7 +360,16 @@ export default async function(req,context){
  if(a.scope?.length>4000||a.terms?.length>4000||a.address?.length>500||a.client?.length>300)return fail('Texte trop long pour le document.',400)
  if(!doc.scope||!doc.terms||!doc.client||!doc.address||!/^\d{4}-\d\d-\d\d$/.test(doc.until)||doc.until<date)return fail('Complète le client, son adresse, la mission, les conditions et la validité.',400)
  }
- Object.assign(doc,{kind:a.kind,date,ref})
+ if(doc.net>0){
+  schedule(doc)
+  if(/\b(?:30|60|90)\s*(?:j(?:ours?)?|days?)\b/i.test([doc.terms,doc.clauses].join(' ')))return fail('Paiement différé interdit. Précise le calendrier dans la mission.',400)
+  const full=doc.deposit===100
+  doc.policy=doc.lang==='EN'?(full?'100% due upon signing both quote and contract.':'50% due upon signing both quote and contract, 50% upon completion.')+' Work begins after the first cleared payment. Final delivery requires full payment.':(full?'100 % à la signature du devis et du contrat.':'50 % à la signature du devis et du contrat, 50 % à la finalisation.')+' Démarrage après encaissement du premier règlement. Livraison définitive après encaissement intégral.'
+ }
+ Object.assign(doc,{kind:a.kind,date,ref:'APERÇU'})
+ pdfDoc(doc) // valider les caractères et la composition avant de réserver une référence
+ ref=await commercialNumber(db,contract?'CTR':'DEV',date,a.preview===true)
+ doc.ref=ref
  pdf=pdfDoc(doc)
  }catch(e){return fail(e.message,400)}
  // Aperçu : PDF calculé et renvoyé sans rien enregistrer ni envoyer.
@@ -387,6 +412,7 @@ export default async function(req,context){
  log=clean(a.log,1200)
  if(log)log=clean(a.channel,25)+' · '+log
  if(!['Nouveau','Contacté','Devis envoyé','Devis accepté','Contrat envoyé','Signé','Terminé','Perdu','Test'].includes(a.stage))return fail()
+ try{Object.assign(r,analytics.fields(r,a,now))}catch(e){return fail(e.message,400)}
  if(a.stage!==r.stage&&a.stage==='Contacté')r.dayPlan={start:now}
  if(a.stage!==r.stage&&a.stage==='Terminé'&&r.project!=='Livré')r.dayPlan={delivery:now}
  r.stage=a.stage;r.notes=String(a.notes||'').slice(0,6000);r.due=Number.isFinite(a.due)&&a.due>0?a.due:null
@@ -468,7 +494,7 @@ export function pdfDoc(d){
  ops+='q 76 0 0 52 36 769 cm /Mark Do Q\n'
  rect(131,22,1,48,gold)
  print(151,36,'CDB PROJECTS    /    '+d.lang,9,true,gold)
- print(151,65,d.invoice?t('Facture TEST','TEST invoice'):d.kind==='Contrat'?t('Contrat de prestation','Service agreement'):t('Devis','Quote'),18,true,'1 1 1')
+ print(151,65,d.finance?d.kind:d.invoice?t('Facture TEST','TEST invoice'):d.kind==='Contrat'?t('Contrat de prestation','Service agreement'):t('Devis','Quote'),18,true,'1 1 1')
  print(383,38,d.ref,10,true,'1 1 1');print(383,62,d.date,10,false,'0.8 0.8 0.8')
  rect(0,90,595,2,gold)
  rect(38,787,519,1,gold);print(38,807,'CDB Projects    /    contact@cdbprojects.com    /    cdbprojects.com',9,false,muted);print(510,807,'P. '+(pages.length+1),9,true);y=118
@@ -481,13 +507,19 @@ export function pdfDoc(d){
  }}
  start()
  para('Cameron ADAO EI    /    CDB Projects    /    SIRET 989 337 092 00013',10,true)
+ if(d.finance)para('SIREN 989 337 092',9)
+ if(d.ref.endsWith('-APERÇU'))para('BROUILLON / DRAFT',11,true)
  para('30 rue des Prés-Saint-Martin, 91600 Savigny-sur-Orge, France',9,false,muted)
  y+=10;para(t('CLIENT','CLIENT'),9,true,green);para(d.client,11,true,ink,65);para(d.email);para(d.address)
  if(d.parent)para(t('Devis accepté ','Accepted quote ')+d.parent,10,true)
  if(d.type)para(d.type==='recurring'?t('Contrat récurrent · mensualités prévues au devis','Recurring agreement · monthly fees as quoted'):t('Contrat ponctuel','One-off agreement'),10,false,muted)
- if(d.invoice){para(t('Simulation sans valeur comptable','Simulation only'),11,true);para(t('Échéance ','Due ')+d.invoice.due)}
+ if(d.finance){
+ if(!d.finance.ref)para('BROUILLON SANS VALEUR COMPTABLE',11,true)
+ if(['advance','full','balance'].includes(d.finance.kind))para('Échéance au comptant : '+d.date)
+ }else if(d.invoice){para(t('Simulation sans valeur comptable','Simulation only'),11,true);para(t('Échéance ','Due ')+d.invoice.due)}
  else if(d.start)para(t('Date de début ','Start date ')+d.start,10,false,muted)
  else para(t('Valable jusqu’au ','Valid until ')+d.until,10,true)
+ if(!d.finance?.record){
  y+=12;room(62);rect(38,y-15,519,23,green)
  ;[t('Prestation','Service'),t('Qté','Qty'),t('Prix unitaire','Unit price'),t('Montant','Amount')].forEach((s,i)=>print([46,312,356,460][i],y,s,10,true,'1 1 1'));y+=28
  for(let l of d.lines){
@@ -502,11 +534,16 @@ export function pdfDoc(d){
  if(d.rebate){total(t('Sous-total','Subtotal'),d.fixed);const label=d.discountLabel||t('Remise commerciale','Commercial discount')+(d.discountMode==='fixed'?'':' ('+String(d.discount).replace('.',en?'.':',')+' %)')
  if(label.length>34){room(36);print(38,y,label,9,true);print(437,y,m(-d.rebate),11,true,green);y+=19}else total(label,-d.rebate)}
  total(t('Total ponctuel','One-off total'),d.net,true)
- if(d.invoice){room(65);total(d.invoice.part==='advance'?t('Acompte TEST','TEST deposit'):t('Solde TEST','TEST balance'),d.invoice.cents,true);para(t('Hors mensualités et commissions','Excludes monthly fees and commissions'))}
+ if(d.finance){
+ if(d.finance.kind==='balance')total('Acompte déduit',-d.advance)
+ total(d.finance.kind==='credit'?'Montant à créditer':d.finance.kind==='advance'?'Acompte facturé HT = TTC':'Total facturé HT = TTC',d.finance.cents,true)
+ }else if(d.invoice){room(65);total(d.invoice.part==='advance'?t('Acompte TEST','TEST deposit'):t('Solde TEST','TEST balance'),d.invoice.cents,true);para(t('Hors mensualités et commissions','Excludes monthly fees and commissions'))}
+ else if(d.deposit===100)total(t('À la signature','On signature'),d.net)
  else if(d.advance){total(t('Acompte','Deposit')+' ('+d.deposit+' %)',d.advance);total(t('Solde','Balance'),d.balance)}
  if(d.monthly)total(t('En supplément par mois','Additional monthly fee'),d.monthly,true)
  para(t('TVA non applicable, art. 293 B du CGI.','VAT not applicable under Article 293 B of the French Tax Code.'),9,false,muted)
  if(d.lines.some(l=>l.rate[6]))para(t('Commission en supplément. RDV avec décideur et besoin confirmé, hors reports et absences. Pour les pourcentages, seul le premier contrat signé pendant la mission ou dans les 90 jours suivants est retenu, sur les encaissements HT des 12 premiers mois nets des remboursements, hors renouvellements.','Commission extra. Meetings require a decision maker and a confirmed need. No-shows and postponements excluded. Percentage applies only to the first contract signed during the assignment or within 90 days thereafter, on the first 12 months of receipts net of tax and refunds, excluding renewals.'),9)
+ }
  // Layout text in blocks before drawing. Lists move as a unit when they fit on a page.
  function blocks(text,list=false){
   let out=[]
@@ -554,8 +591,8 @@ export function pdfDoc(d){
   const rest=d.scope.slice(split).replace(/^(Livrables|Deliverables)\s*\n/i,'')
   if(y>300&&blocks(rest).reduce((n,b)=>n+b.height,0)<610)start()
   section(t('Livrables et calendrier','Deliverables and schedule'),rest,false,true)
- }else section(t('Mission et calendrier','Scope and schedule'),d.scope)
- section(t('Conditions','Terms'),d.terms+(d.clauses?'\n'+d.clauses:''),true)
+ }else section(d.finance?'Références et prestation':t('Mission et calendrier','Scope and schedule'),d.scope)
+ section(d.finance?.record?'Validation':t('Conditions','Terms'),(d.policy&&!d.finance?d.policy+'\n':'')+d.terms+(d.clauses?'\n'+d.clauses:''),true)
  if(!d.invoice){room(82);y+=18;print(38,y,t('Prestataire · date et signature','Provider · date and signature'),10,true);print(315,y,t('Client · date et signature','Client · date and signature'),10,true)}
  pages.push(ops)
  let obj=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(5+2*i)+' 0 R').join(' ')+'] >>',...['Helvetica','Helvetica-Bold'].map(n=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+n+' /Encoding /WinAnsiEncoding >>')]

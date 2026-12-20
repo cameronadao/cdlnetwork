@@ -94,6 +94,7 @@ async function leadInfo(c,r){
  const legacy=(await c.db.list({prefix:'signature/'+r.id+'/'})).blobs.length
  const others=(await c.leads()).filter(x=>x.id!==r.id&&!x.deleted&&r.email&&String(x.email||'').trim().toLowerCase()===String(r.email).trim().toLowerCase())
  const protect=[],relations=[]
+ if(r.financeLocked)protect.push('registre financier lié')
  if(r.sent?.length)protect.push(r.sent.length+' document(s) envoyé(s) au client')
  if(Object.keys(r.payments||{}).length)protect.push('paiement Stripe lié')
  if(ENGAGED.includes(r.stage))protect.push('dossier contractuel ('+r.stage+')')

@@ -23,7 +23,7 @@ function phase(r){
  if(r.stage==='Test')return {index:-1,label:'Dossier de test',next:'Aucune action commerciale réelle',test:true}
  if(r.stage==='Perdu')return {index:-1,label:'Perdu',next:'Archiver ou recontacter plus tard',lost:true}
  const docs=r.docs||[],quote=docs.find(d=>d.kind==='Devis'),contract=docs.find(d=>d.kind==='Contrat')
- const advance=quote?.advance>0,paid=r.payments?.[quote?.ref+'-advance']?.status==='paid'
+ const advance=quote?.advance>0,paid=r.finance?r.finance.start:r.payments?.[quote?.ref+'-advance']?.status==='paid'
  const reports=r.reports||[]
  let i
  if(r.stage==='Terminé')i=r.monthly>0||r.plan||r.renewal?12:11
@@ -35,6 +35,7 @@ function phase(r){
  else if(reports.some(x=>MEETING.test(x.channel||''))||(r.due>Date.now()&&MEETING.test(r.next||'')))i=2
  else if(r.stage==='Contacté'||reports.some(x=>x.assessment))i=1
  else i=0
+ if(i===9&&quote?.advance===quote?.net)return {index:i,label:'Paiement intégral en attente',next:'Vérifier le règlement dans Finance',note:r.next||''}
  return {index:i,label:STEPS[i],next:NEXT[i],note:r.next||''}
 }
 const COMMERCIAL=/→|PDF|devis|contrat|signature|signé|SignWell|Stripe|acompte|solde|envoy|projet|livr/i

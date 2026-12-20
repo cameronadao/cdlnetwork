@@ -1,0 +1,54 @@
+# CDB Workspace · Finance · Audit du 20 décembre 2026
+
+**Version de revue, sans mise en ligne.** Base GitHub vérifiée sur main, commit 8944f97. Les modifications locales du tableau Analyse commerciale sont incluses. Aucun règlement, envoi de document, changement de configuration distante, ni migration de données.
+
+## Audit
+
+Le CRM utilise la fonction Netlify cdb-sales et le magasin privé cdb-sales-v1 en cohérence forte. Les dossiers, les PDF des devis et contrats et les enveloppes SignWell sont conservés dans des entrées séparées. La session du propriétaire, le contrôle d’origine, les références de dossier, les révisions, les tarifs et les calculs des remises ont été réutilisés.
+
+Dans la base de départ, la fonction de paiement réel renvoie 403. La facturation test ne doit jamais servir de preuve. Le suivi des tâches contrôlait la livraison des livrables sans vérifier l’argent encaissé. La transition directe vers Terminé était également possible. Ces contrôles sont maintenant appliqués côté serveur pour les modifications du projet, les livrables, la clôture et l’activation ou le renouvellement des abonnements. Le CRM ne peut pas empêcher un transfert manuel de fichiers hors de ses écrans.
+
+Le webhook Stripe de la boutique contrôle sa signature et traite les produits numériques. Aucun changement de ce circuit. Aucun rapprochement automatique Stripe ou Revolut pour les prestations. Aucune configuration de webhook CRM vérifiée. Le lien ou le statut de la simulation ne compte jamais dans les règlements. Les mouvements doivent être attestés sur relevé, avec une référence stable et unique. Pour une future connexion, vérifier la signature du corps brut, le compte, le mode réel, la devise et la référence de facture, puis rapprocher l’identifiant du paiement avec les saisies manuelles avant tout import. Les événements bancaires et les références métier doivent rester distincts.
+
+La seule définition SQL suivie dans le dépôt, supabase/orders.sql, concerne la boutique. Elle active la RLS sur public.orders, révoque les droits de public, anon et authenticated et accorde les droits à service_role. Les requêtes sur le catalogue distant ont expiré et le service a indiqué une mise en veille. L’état réel, les autres tables et les politiques de production restent à contrôler. Aucune migration Supabase.
+
+## Parcours et contrôles
+
+1. Choisir 100 % à la double signature, ou 50 % à la double signature puis le reste à la finalisation. Les prévisions commerciales à 30, 60 et 90 jours sont des horizons de signature, jamais des échéances de facture.
+2. Dans Finance, rapprocher un dossier signé, son devis et son contrat CRM. Le serveur lit l’enveloppe SignWell réelle terminée si les deux références y figurent. Sinon le propriétaire doit attester et référencer les deux signatures. Aucune reconnaissance automatique du contenu de la preuve manuelle.
+3. Vérifier le brouillon, le soumettre à validation, puis confirmer l’émission. L’aperçu ne consomme aucun numéro. Le PDF émis est figé et relu avec contrôle d’empreinte. Une confirmation séparée enregistre un envoi déjà effectué hors CRM. Elle ne transmet aucun message. Les événements CRM et les messages Slack avec clé de dédoublonnage restent internes.
+4. Confirmer les mouvements constatés. Un versement partiel reste insuffisant pour démarrer tant que le seuil contractuel n’est pas atteint. Les frais réduisent le montant net reçu et non le montant payé. Une contestation ouverte suspend les autorisations. Un remboursement réduit le montant acquis.
+5. Confirmer la finalisation. Dans le parcours 50/50, la facture finale reprend les lignes, la remise et la référence de la facture d’acompte et déduit l’acompte. Le registre ne compte que la seconde tranche. La livraison exige le paiement intégral et la finalisation. Un avoir corrige la facturation, sans créer de remboursement. Par prudence tout avoir émis bloque le projet en attente de rapprochement. La reprise après une correction contractuelle exige encore une procédure dédiée.
+6. Les filtres portent sur les dates de signature, émission et transaction respectives. Les soldes sont les soldes actuels des factures sélectionnées. Un encaissement ultérieur peut donc solder une facture d’une période antérieure. Le panier moyen est basé sur les contrats rapprochés. La ventilation utilise la prestation principale du dossier. Exports CSV, XLSX et ZIP des PDF émis. Aucune vente boutique incluse.
+
+## Stockage et limites
+
+- finance/v1/ledger conserve les instantanés, les compteurs annuels, les opérations et le journal. Un seul enregistrement conditionnel par version publie la numérotation et le document ensemble. Les trois types de facture partagent FAC. Les séries AVR, PV et BL sont distinctes. Confirmer le bien-fondé et la continuité de la série des avoirs avant activation. Les nouvelles références DEV et CTR utilisent des compteurs séparés, sans renommer les documents existants. Une création commerciale interrompue peut réserver un numéro DEV ou CTR.
+- Les PDF sont stockés sous finance/pdf par empreinte. La fiche du dossier est réservée avant publication du registre. Les écritures ne constituent pas une transaction distribuée. Un conflit peut laisser un PDF orphelin et une fiche verrouillée. Recharger et contrôler le journal avant de réessayer. Ne jamais substituer une nouvelle référence bancaire pour forcer un doublon. Le verrou est applicatif et ne protège pas contre un administrateur du stockage.
+- Capacité maximale du registre fixée à 3,5 Mo. Prévoir des alertes, sauvegardes, restauration testée et un stockage transactionnel durable avant extension. Préserver le registre global, les compteurs, les PDF et les preuves ensemble. Aucun retour arrière par suppression de numéro.
+- Périmètre limité aux prestations ponctuelles EUR compatibles avec le profil du modèle. La devise est unique. Contrats récurrents, commissions, anciens règlements et anciennes modalités hors 50/100 nécessitent un rapprochement spécifique. Les dossiers sans rapprochement resteront bloqués. Ne pas déployer sur les dossiers actifs sans plan de reprise. Les justificatifs sont des références et non des pièces jointes. Aucun envoi automatique ni notification Slack réelle.
+
+## Vérifications françaises avant activation
+
+Le modèle existant indique Cameron ADAO EI, SIREN 989 337 092, SIRET 989 337 092 00013, une adresse à Savigny-sur-Orge et la franchise de TVA. Ces éléments ne sont pas certifiés. Comparer à l’attestation RNE ou Sirene, confirmer le régime réel, l’article de TVA applicable à la date d’émission et les éventuelles mentions d’immatriculation et d’assurance. Vérifier les coordonnées de facturation, la date effective du versement ou de la prestation, les bons de commande, l’escompte, les pénalités et les conditions propres au client. Les 40 € de recouvrement ne figurent que pour les professionnels. Faire valider le calendrier d’émission en cas de paiement intégral avant exécution, les mentions fiscales et les avoirs. Le modèle ne gère pas la TVA collectée ni les cas transfrontaliers.
+
+Pour les entreprises concernées, réception électronique depuis le 1er septembre 2026 et émission et e-reporting pour les PME et microentreprises à partir du 1er septembre 2027. Confirmer le champ applicable, sélectionner une plateforme agréée, organiser les flux et les statuts. Le PDF seul ne fournit pas ces fonctions. Organiser la conservation des pièces comptables pendant dix ans et les preuves d’intégrité.
+
+Sources officielles consultées
+
+- https://entreprendre.service-public.gouv.fr/vosdroits/F31808
+- https://www.economie.gouv.fr/entreprises/gerer-son-entreprise-au-quotidien/gerer-sa-comptabilite-et-ses-demarches/mentions-obligatoires-dune-facture-tout-savoir
+- https://bofip.impots.gouv.fr/bofip/142-PGP.html
+- https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation
+
+Le paramètre serveur CDB_FINANCE_CONFIG est absent par défaut. Il nécessite enabled, identityVerified, franchise293B, seriesVerified et eInvoicingChecked confirmés, le SIRET du modèle, et les textes validés payment, discount et penalty. Ces textes sont visibles par les utilisateurs du CRM et sur les documents. Aucune clé dans ces champs. Si les séries existent déjà hors CRM, reprendre les derniers compteurs avant activation. Les indicateurs de validation ne remplacent pas les justificatifs ni la connexion à une plateforme agréée.
+
+## Fichiers et essais
+
+- workspace.html, css/workspace-ui.css, js/workspace.js, js/sales-cycle.js, js/analytics.js, js/finance.js et js/finance-export.js pour les vues et exports.
+- netlify/functions/cdb-sales.mjs et netlify/functions/_shared/finance.mjs, finance-policy.mjs, data-management.mjs et signatures.mjs pour l’API, les contrôles, le stockage et les PDF.
+- tests/analytics.test.mjs, tests/finance-api.test.mjs et tests/finance.test.mjs pour les contrôles complémentaires.
+
+Commande de test locale : node --test tests/*.test.mjs
+
+175 tests réussis, sans appel bancaire réel. Cas couverts dont 100 %, 50/50, centime impair, remises, émission concurrente, doublons, clôture, avoir, contestation, remboursement, simulation, authentification, prévisualisation et PDF figé. Six PDF fictifs contrôlés avec pdfinfo. Extraction de la facture finale et vérification de la structure ZIP/XML du XLSX. Recette visuelle sur navigateur et iPhone, contrôle dans Excel, tests des services réels, validation comptable et reprise historique encore nécessaires.

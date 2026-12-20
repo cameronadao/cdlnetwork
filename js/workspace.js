@@ -129,10 +129,10 @@ function qualify(box,row,report=false){
  return {fields,reset(x){r=x||{};for(const k in fields)fields[k].value=r[k]||'';preview()},patch(){return Object.fromEntries(Object.entries(formValues(fields)).filter(([k,v])=>v!==(r[k]||'')))}}
 }
 
-const tabs=['Ma journée','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures','Corbeille','Facturation','Abonnements']
+const tabs=['Ma journée','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures','Corbeille','Finance','Abonnements','Analyse commerciale']
 let view=selected?3:0
 // Navigation regroupée par logique métier (barre latérale sur grand écran, menu « Plus » sur mobile).
-const navGroups=[['Pilotage',[0,4,9]],['Commercial',[1,2,3,10]],['Suivi client',[7,8,14]],['Documents',[5,11,13]],['Administration',[6,12]]]
+const navGroups=[['Pilotage',[0,4,9,15]],['Commercial',[1,2,3,10]],['Suivi client',[7,8,14]],['Documents',[5,11,13]],['Administration',[6,12]]]
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
 const total=rs=>money(rs.reduce((s,r)=>s+(r.amount||0),0))
 const company=r=>r.company??r.answers.find(([k])=>/^(entreprise|company|société)/i.test(k))?.[1]??''
@@ -431,8 +431,13 @@ function render(){
  if(view===7)reportsPanel(p)
  if(view===8)projectPanel(p,rs)
  if(view===12)trashPanel(p)
+ if(view===15)analyticsPanel(p,rs,deals)
  if(view===14)subscriptionPanel(p,rs)
- if(view===13)billingPanel(p,rs)
+ if(view===13){
+ financePanel(p,rs)
+ const test=add(p,'details','','memo');add(test,'summary','Simulations de facturation · TEST')
+ billingPanel(test,rs)
+ }
  if(view===0){
  focusStrip(p,rs,deals,due)
  dayHome(p,rs)
@@ -630,9 +635,109 @@ $('qualFilter').onchange=list;criteria.qualification[1].forEach(v=>opt($('qualFi
 $('filter').onchange=list;$('search').oninput=list;$('scope').onchange=list
 let zoConfigured=false,connections={},autoBrief=false
 const briefed=new Set()
+function analyticsPanel(p,rs,deals){
+ const today=CDBDay.day(Date.now()),month=today.slice(0,7),year=today.slice(0,4)
+ const ids=new Set(deals.map(r=>r.id))
+ const rows=rs.map(r=>({...r,deal:ids.has(r.id),origin:r.source||r.form,offer:service(r)}))
+ const filter=add(p,'div','','pair'),from=ctrl(filter,'Du','input',month+'-01'),to=ctrl(filter,'Au','input',today)
+ from.type=to.type='date'
+ shortcuts(p,[['Mois en cours',month+'-01'],['Année en cours',year+'-01-01'],['Tout l’historique','']],start=>{from.value=start;to.value=today;draw()})
+ const result=add(p,'section','','analytics')
+ function draw(){
+  result.replaceChildren()
+  const a=from.value||'0001-01-01',b=to.value||today
+  if(a>b){add(result,'p','La date de début doit précéder la fin.');return}
+  const x=CDBAnalytics.analyze(rows,a,b,today)
+  const amount=n=>money(n/100)
+  const rate=(w,n)=>n?Math.round(w*100/n)+' %':'—'
+  function drill(box,label,list){
+   const el=add(box,'details','','memo')
+   add(el,'summary',label)
+   for(const r of list)card(el,rs.find(y=>y.id===r.id),r.stage)
+   if(!list.length)add(el,'small','Aucun dossier.')
+  }
+  add(result,'h2','Résultats sur la période')
+  const grid=add(result,'div','','pair')
+  for(const [name,value,hint] of [
+   ['Signé HT',amount(x.total),x.priced.length+' montants connus sur '+x.signed.length+' ventes'],
+   ['Encaissements datés',x.paid.length?amount(x.received):'—',x.paid.length+' mouvements confirmés, remboursements déduits'],
+   ['Taux de gain',rate(x.signed.length,x.closed.length),x.signed.length+' gagnés sur '+x.closed.length+' dossiers clos'],
+   ['Panier moyen HT',x.average==null?'—':amount(x.average),'Ventes avec montant connu'],
+   ['Cycle moyen',x.cycle==null?'—':x.cycle.toLocaleString('fr-FR',{maximumFractionDigits:1})+' j',x.cycles+' ventes datées depuis la création']
+  ]){
+   const cell=add(grid,'div','','memo')
+   add(cell,'small',name);add(cell,'h2',value);add(cell,'small',hint)
+  }
+  add(result,'small','Clôtures selon le statut actuel et la date enregistrée. Montants ponctuels actuels, hors récurrence future. Tests exclus. Les dossiers archivés comptent dans les résultats historiques.')
+  if(x.unknown.length)drill(result,x.unknown.length+' clôtures sans date, exclues des résultats',x.unknown)
+  if(x.undated.length)add(result,'p','Hors période · '+amount(x.undated.reduce((n,t)=>n+t.cents,0))+' de règlements sans date, non inclus ci-dessus.')
+  function chart(title,groups,loss=false){
+   const g=add(result,'section','');add(g,'h3',title)
+   const n=groups.reduce((s,v)=>s+v.items.length,0)
+   if(!n)add(g,'small','Aucun dossier pour cette période.')
+   for(const {label,items,wins} of groups){
+    const value=loss?items.length:wins,max=loss?n:items.length
+    const details=add(g,'details','','statBar'),summary=add(details,'summary','')
+    add(summary,'span',label+' · '+value+'/'+max+' · '+rate(value,max))
+    const bar=add(summary,'progress','');bar.max=max;bar.value=value;bar.setAttribute('aria-label',label)
+    details.ontoggle=()=>{
+     if(details.open&&details.children.length===1)for(const r of items)card(details,rs.find(y=>y.id===r.id),r.stage)
+    }
+   }
+  }
+  chart('Taux de gain par prestation',x.groups('offer'))
+  chart('Taux de gain par origine',x.groups('origin'))
+  chart('Motifs de perte',x.groups('lossReason',x.closed.filter(r=>r.stage==='Perdu')),true)
+ }
+ from.onchange=to.onchange=draw;draw()
+ const current=CDBAnalytics.analyze(rows,year+'-01-01',today,today)
+ add(p,'h2','Opportunités ouvertes aujourd’hui')
+ add(p,'strong',money(current.potential/100)+' HT de potentiel · '+current.open.length+' dossiers')
+ add(p,'p','Prévisions cumulées à partir d’aujourd’hui, selon la signature prévue et les probabilités indicatives du CRM.')
+ add(p,'small',Object.entries(CDBAnalytics.weights).map(([k,v])=>k+' '+v+' %').join(' · '))
+ for(const f of current.forecast){
+  const box=add(p,'details','','memo')
+  add(box,'summary',f.days+' jours · '+money(f.weighted/100)+' pondérés sur '+money(f.raw/100)+' HT')
+  for(const r of f.list)card(box,rs.find(y=>y.id===r.id),targetLabel(r.expectedClose)+' · '+r.stage)
+  if(!f.list.length)add(box,'small','Aucune signature chiffrée prévue sur cet horizon.')
+ }
+ const missing=current.open.filter(r=>!r.expectedClose||r.expectedClose<today||r.amount==null)
+ if(missing.length){
+  const el=add(p,'details','','memo')
+  add(el,'summary',missing.length+' opportunités à dater, actualiser ou chiffrer')
+  for(const r of missing)card(el,rs.find(y=>y.id===r.id),r.stage)
+ }
+ const box=add(p,'section','');add(box,'h2','Objectifs de signatures HT')
+ const state=add(box,'small','Chargement des objectifs…')
+ api('salesGoals').then(({goals,revision})=>{
+  if(!box.isConnected)return
+  state.textContent='Mois et année en cours · efface un montant pour retirer son objectif.'
+  const inputs={}
+  for(const [key,label,actual] of [[month,'Mensuel',CDBAnalytics.analyze(rows,month+'-01',today,today).total],[year,'Annuel',current.total]]){
+   const el=inputs[key]=ctrl(box,label+' (€)','input',goals[key]?goals[key]/100:'')
+   el.type='number';el.step='0.01';el.min='0.01'
+   const hint=add(box,'p',''),bar=add(box,'progress','');bar.setAttribute('aria-label',label)
+   el.oninput=()=>{
+    const target=Math.round(el.valueAsNumber*100)
+    bar.hidden=!(target>0);bar.max=target>0?target:1;bar.value=actual
+    hint.textContent=money(actual/100)+' signés'+(target>0?' · '+Math.round(actual*100/target)+' % · reste '+money(Math.max(0,target-actual)/100):'')
+   };el.oninput()
+  }
+  bind(add(box,'button','Enregistrer les objectifs'),async()=>{
+   const next={...goals}
+   for(const [k,v] of Object.entries(inputs)){
+    if(!v.reportValidity())return
+    if(v.value)next[k]=Math.round(v.valueAsNumber*100);else delete next[k]
+   }
+   await api('saveGoals',{goals:next,revision})
+   if(box.isConnected){render();say('Objectifs enregistrés.')}
+  })
+ }).catch(e=>state.textContent=e.message)
+}
+
 function outlook(p,rs,deals){
  const d=add(p,'details','','enrich')
- const weights={'Nouveau':10,'Contacté':25,'Devis envoyé':50,'Devis accepté':85,'Contrat envoyé':90}
+ const weights=CDBAnalytics.weights
  const forecast=deals.reduce((s,r)=>s+(Number(r.amount)||0)*(weights[r.stage]||0)/100,0)
  const closed=rs.filter(r=>won(r)||r.stage==='Perdu'),signed=closed.filter(won)
  add(d,'summary','Prévision pondérée · '+money(forecast)+' HT')
@@ -812,6 +917,12 @@ function detail(r){
  autoEdit(r,extra,status)
  const amount=field('input','Montant du dossier (€ hors taxes, hors récurrence future)');amount.type='number';amount.min='0';amount.step='0.01';amount.value=r.amount??''
  let stage=field('select','Étape');stages.forEach(x=>opt(stage,x,x));stage.value=r.stage
+ const expected=field('input','Signature prévue');expected.type='date';expected.value=r.expectedClose||''
+ const reason=field('select','Motif de perte')
+ opt(reason,'Non renseigné','');for(const v of CDBAnalytics.reasons)opt(reason,v,v)
+ reason.value=r.lossReason||''
+ stage.onchange=()=>{reason.parentElement.hidden=stage.value!=='Perdu';expected.parentElement.hidden=!Object.hasOwn(CDBAnalytics.weights,stage.value)}
+ stage.onchange()
  let due=field('input','Prochaine relance interne');due.type='datetime-local'
  if(r.due)due.value=new Date(r.due-new Date(r.due).getTimezoneOffset()*60000).toISOString().slice(0,16)
  quickDates(root,due)
@@ -820,7 +931,7 @@ function detail(r){
  let log=field('textarea','Ajouter au journal');log.maxLength=1200;notes.maxLength=6000
  bind(add(root,'button','Enregistrer le suivi'),async()=>{
  if(!amount.checkValidity())throw Error('Vérifie le montant.')
- await api('save',{id:r.id,revision:r.revision||0,amount:amount.value===''?null:Number(amount.value),channel:channel.value,log:log.value,...Object.fromEntries(Object.entries(extra).map(([k,e])=>[k,e.value])),stage:stage.value,due:due.value?Date.parse(due.value):null,notes:notes.value});await load();say('Suivi enregistré.')})
+ await api('save',{id:r.id,revision:r.revision||0,lossReason:reason.value,expectedClose:expected.value,amount:amount.value===''?null:Number(amount.value),channel:channel.value,log:log.value,...Object.fromEntries(Object.entries(extra).map(([k,e])=>[k,e.value])),stage:stage.value,due:due.value?Date.parse(due.value):null,notes:notes.value});await load();say('Suivi enregistré.')})
  projectEdit(root,r)
  let journal=add(root,'details','');add(journal,'summary','Journal du dossier')
  for(let x of r.history||[]){add(journal,'small',date(x.at));add(journal,'pre',x.text)}
@@ -959,6 +1070,11 @@ function projectPanel(p,rs){
  search.oninput=filter.onchange=draw;draw()
 }
 function projectEdit(root,r){
+ if(r.stage!=='Test'){
+  const f=r.finance
+  add(root,'p',f?.deliver?'Livraison autorisée · totalité reçue':f?.start?'Démarrage autorisé · livraison verrouillée':'Démarrage et livraison verrouillés · vérifier les signatures et le règlement dans Finance.','memo')
+  if(f)add(root,'small','Montant reçu après remboursements '+money(f.paid/100)+' sur '+money(f.total/100))
+ }
  const d=add(root,'details','','projectEditor');add(d,'summary','Projet, livrables et maintenance')
  const fields=add(d,'div','','pair'),phase=ctrl(fields,'Avancement','select'),target=ctrl(fields,'Livraison du projet','input',r.targetDate||'');target.type='date'
  for(const s of ['À planifier','En production','En validation','Corrections','Livré','En pause'])opt(phase,s,s)
@@ -1093,10 +1209,12 @@ function buildEditor(r,prev){
  const discountLabel=ctrl(pair,'Libellé de remise (facultatif)','input',prev?.discountLabel||'')
  discountLabel.maxLength=70
  shortcuts(pair,[['Première collaboration',1]],()=>{discountLabel.value=lang.value==='EN'?'Commercial discount – First collaboration':'Remise commerciale – Première collaboration'})
- let discount=ctrl(pair,'Remise sur le ponctuel','input',prev?.discount??0),deposit=ctrl(pair,'Acompte sur le net ponctuel (%)','input',prev?.deposit??0)
- for(let e of [discount,deposit]){e.type='number';e.min=0;e.max=100;e.step='0.01'}
+ let discount=ctrl(pair,'Remise sur le ponctuel','input',prev?.discount??0),deposit=ctrl(pair,'Règlement à la double signature','select')
+ opt(deposit,'100 % à la signature','100');opt(deposit,'50 % puis 50 % à la finalisation','50')
+ deposit.value=prev?.deposit===100?'100':'50'
+ for(let e of [discount]){e.type='number';e.min=0;e.max=100;e.step='0.01'}
  let summary=add(m,'div','','memo')
- for(const [input,ns] of [[discount,[0,5,10,15,20]],[deposit,[0,30,40,50,100]]]){
+ for(const [input,ns] of [[discount,[0,5,10,15,20]]]){
  const group=add(pair,'div','')
  group.append(input.parentElement)
  shortcuts(group,ns.map(n=>[n+' %',n]),n=>{input.value=n;calc()})
@@ -1109,9 +1227,9 @@ function buildEditor(r,prev){
   discount.setAttribute('aria-label',discountButtons.hidden?'Remise en euros':'Remise en pourcentage')
  }
  mode.onchange=()=>{discount.value=0;updateMode();calc()};updateMode()
- function values(){return {discountMode:mode.value,discountLabel:discountLabel.value,discount:discount.valueAsNumber,deposit:deposit.valueAsNumber,lines:lines.map(({item,qty,price,label})=>({label:label.value,index:Number(item.value),qty:qty.valueAsNumber,price:price.valueAsNumber}))}}
+ function values(){return {discountMode:mode.value,discountLabel:discountLabel.value,discount:discount.valueAsNumber,deposit:Number(deposit.value),lines:lines.map(({item,qty,price,label})=>({label:label.value,index:Number(item.value),qty:qty.valueAsNumber,price:price.valueAsNumber}))}}
  let previewTermsReady=false
- function calc(){try{const x=cdbCalc(values());if(previewTermsReady)refreshTerms(x);summary.textContent='Ponctuel net '+money(x.net/100)+' · Remise '+money(x.rebate/100)+' · Acompte '+money(x.advance/100)+' · Solde '+money(x.balance/100)+' · Mensuel '+money(x.monthly/100)}catch(e){if(previewTermsReady)previewTerms.textContent='';summary.textContent=e.message}}
+ function calc(){try{const x=cdbCalc(values());if(previewTermsReady)refreshTerms(x);summary.textContent='Ponctuel net '+money(x.net/100)+' · Remise '+money(x.rebate/100)+' · À la signature '+money(x.advance/100)+' · Solde '+money(x.balance/100)+' · Mensuel '+money(x.monthly/100)}catch(e){if(previewTermsReady)previewTerms.textContent='';summary.textContent=e.message}}
  function line(index=-1,group=-1,saved){
  let wrap=add(rows,'div','','memo'),p=add(wrap,'div','','pair')
  let cat=ctrl(p,'Grille','select'),item=ctrl(p,'Prestation','select')
