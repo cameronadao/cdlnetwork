@@ -62,7 +62,48 @@ function inventory(records,b){
  return items
 }
 globalThis.CDBFinance={report,rows,inventory}
+function sandboxPanel(p){
+ const template=document.createElement('template')
+ template.innerHTML=`
+<header><strong>CDB Workspace　/　Finance</strong><b>Bac à sable</b></header>
+<h1>Facturation électronique</h1><p>SUPER PDP · Burger Queen · Données fictives, hors comptabilité</p>
+<section><article>Ventes<output>—</output></article><article>Achats<output>—</output></article><article>Événements<output>—</output></article></section>
+<main><header><strong>Journal des factures</strong><button>Actualiser</button></header><p role="status">Synchronisation…</p><table><thead><tr><th>Document</th><th>Flux</th><th>Traitement</th><th>Dernier code</th></tr></thead><tbody></tbody></table></main>
+<small>Les codes correspondent aux événements transmis par SUPER PDP. Ils ne confirment aucun paiement réel.</small>
+`
+ p.replaceChildren(template.content.cloneNode(true))
+
+const $=s=>p.querySelector(s)
+async function sync(){
+ if($('button').disabled)return
+ $('button').disabled=true
+ try{
+ let r,live=true
+ try{
+ r=await fetch('/.netlify/functions/pdp-preview',{cache:'no-store',headers:{'x-cdb':'pdp-preview'}})
+ if(!r.ok)throw Error()
+ }catch{live=false;r=await fetch('/status.json',{cache:'no-store'})}
+ if(!r.ok)throw Error()
+ const d=await r.json()
+ const values=['out','in'].map(k=>d.rows.filter(x=>x.direction===k).length).concat(d.events)
+ p.querySelectorAll('output').forEach((el,i)=>el.textContent=values[i])
+ $('tbody').replaceChildren()
+ for(const x of d.rows.slice().reverse()){
+ const row=$('tbody').insertRow()
+ for(const val of ['Test '+x.index,({out:'Vente',in:'Achat'})[x.direction]||'À classer',x.processed?'Analysé':'En attente',x.status||'—'])row.insertCell().textContent=val
+ }
+ $('p[role]').textContent=(d.rows.length?'':'Aucune facture. ')+(live?'Synchronisé le ':'Dernier relevé au déploiement du ')+new Date(d.at).toLocaleString('fr-FR')
+ }catch{$('p[role]').textContent='Synchronisation indisponible. Les données affichées peuvent être anciennes.'}
+ finally{$('button').disabled=false}
+}
+$('button').onclick=sync
+sync()
+const timer=setInterval(()=>{if(!p.isConnected)clearInterval(timer);else if(!document.hidden)sync()},60000)
+
+}
 globalThis.financePanel=async function(p,rs){
+ if(globalThis.location?.hostname==='deploy-preview-69--cdbprojects.netlify.app')return sandboxPanel(p)
+
  const root=add(p,'section','','analytics')
  const state=add(root,'p','Chargement du registre…')
  const call=(op,values={})=>api('finance',{op,...values})

@@ -39,7 +39,6 @@ export async function ledger(env,{request=fetch,send=false}={}){
     const expected='315143296_'+id
     const match=value===expected||role==='Supplier'&&value===expected+'_replyto'
     if(!match||!/schemeID=["']0225["']/.test(endpoint[1])){
-     console.log('UBL structure',role,!!party,!!endpoint,match,clean.match(/<EndpointID[^>]*>[^<]+/g)?.map(x=>x.replace(/[0-9]/g,'#').slice(0,80)))
      throw Error()
     }
    }

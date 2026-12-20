@@ -14,5 +14,5 @@
   schedule = "*/15 * * * *"
 
 [context."feature/crm-finance"]
-  command = "node scripts/pdp-preview.mjs --initial-test"
+  command = "node scripts/pdp-preview.mjs"
   publish = "sandbox-result"
