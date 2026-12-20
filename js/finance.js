@@ -68,7 +68,7 @@ function sandboxPanel(p){
 <header><strong>CDB Workspace　/　Finance</strong><b>Bac à sable</b></header>
 <h1>Facturation électronique</h1><p>SUPER PDP · Burger Queen · Données fictives, hors comptabilité</p>
 <section><article>Ventes<output>—</output></article><article>Achats<output>—</output></article><article>Événements<output>—</output></article></section>
-<main><header><strong>Journal des factures</strong><button>Actualiser</button></header><p role="status">Synchronisation…</p><table><thead><tr><th>Document</th><th>Flux</th><th>Traitement</th><th>Dernier code</th></tr></thead><tbody></tbody></table></main>
+<main><header><strong>Journal des factures</strong><button>Actualiser</button></header><p role="status">Synchronisation…</p><table><thead><tr><th>Document</th><th>Flux</th><th>Traitement</th><th>Dernier code FR</th></tr></thead><tbody></tbody></table></main>
 <small>Les codes correspondent aux événements transmis par SUPER PDP. Ils ne confirment aucun paiement réel.</small>
 `
  p.replaceChildren(template.content.cloneNode(true))
@@ -90,7 +90,7 @@ async function sync(){
  $('tbody').replaceChildren()
  for(const x of d.rows.slice().reverse()){
  const row=$('tbody').insertRow()
- for(const val of ['Test '+x.index,({out:'Vente',in:'Achat'})[x.direction]||'À classer',x.processed?'Analysé':'En attente',x.status||'—'])row.insertCell().textContent=val
+ for(const val of ['Test '+x.index,({out:'Vente',in:'Achat'})[x.direction]||'À classer',({'200':'Dépôt validé','201':'Émise','202':'Reçue par la plateforme','203':'Mise à disposition'})[String(x.status).replace(/^fr:/,'')]||(x.processed?'Analysé':'Statut à vérifier'),x.status||'—'])row.insertCell().textContent=val
  }
  $('p[role]').textContent=(d.rows.length?'':'Aucune facture. ')+(live?'Synchronisé le ':'Dernier relevé au déploiement du ')+new Date(d.at).toLocaleString('fr-FR')
  }catch{$('p[role]').textContent='Synchronisation indisponible. Les données affichées peuvent être anciennes.'}
