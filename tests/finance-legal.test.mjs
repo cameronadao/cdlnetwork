@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {legalSettings,validIdentifier,seller,vatNotice} from '../netlify/functions/_shared/finance-legal.mjs'
 import {blank,change,documentData,info} from '../netlify/functions/_shared/finance.mjs'
-const config={enabled:true,siret:seller.siret,identityVerified:true,franchise293B:true,seriesVerified:true,eInvoicingChecked:true,noEarlyDiscount:true}
+const config={enabled:true,siret:seller.siret,identityVerified:true,franchise293B:true,reconciliationVerified:true,seriesVerified:true,eInvoicingChecked:true,noEarlyDiscount:true}
 const {terms}=legalSettings(JSON.stringify(config))
 const job={id:'a',stage:'Signé',registry:{siren:'123 456 782'}}
 const contract={kind:'Contrat',client:'Exemple',address:'Adresse test',deposit:100,net:100,advance:100,balance:0,ref:'CTR-X',parent:'DEV-X',date:'2026-12-01',lines:[{label:'Test',rate:[]}]}

@@ -214,7 +214,7 @@ export async function financeRows(db,rows){
  const b=await db.get(key,{type:'json'})
  if(!b)return rows
  return rows.map(r=>{
-  if(!r.financeLocked||!b.jobs[r.id])return r
+  if(!r.financeLocked||!b.jobs[r.id]||!b.audit.some(e=>e.id===r.financeEvent&&e.job===r.id))return r
   const receipts=b.flows.filter(t=>t.job===r.id&&gross(t)).map(t=>({date:t.date,cents:gross(t)}))
   return {...r,finance:{...rights(b,r.id),receipts,total:b.jobs[r.id].total}}
  })

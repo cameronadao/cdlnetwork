@@ -24,6 +24,7 @@ export function legalSettings(raw=process.env.CDB_FINANCE_CONFIG){
   ['Séries et reprise des numéros',c.seriesVerified===true],
   ['Circuit de facturation électronique',c.eInvoicingChecked===true],
   ['Absence d’escompte confirmée',noEarlyDiscount],
+  ['Reprise des dossiers validée',c.reconciliationVerified===true],
   ['Émission autorisée',c.enabled===true]
  ]
  const terms={

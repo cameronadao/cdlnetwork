@@ -35,7 +35,33 @@ function rows(b,x){
  }
  return table
 }
-globalThis.CDBFinance={report,rows}
+// Inventaire des métadonnées déjà chargées, sans mutation ni appel au serveur.
+function inventory(records,b){
+ const items=[],refCounts=new Map(),seen=new Set()
+ const candidates=records.filter(r=>!r.deleted&&r.stage!=='Test')
+ for(const r of candidates)for(const d of r.docs||[])if(d.ref)refCounts.set(d.ref,(refCounts.get(d.ref)||0)+1)
+ for(const r of candidates){
+  seen.add(r.id)
+  const linked=b.jobs[r.id],paid=Object.keys(r.payments||{}).length
+  if(!linked&&!r.financeLocked&&!paid&&!['Signé','Terminé'].includes(r.stage)&&!['En production','En validation','Corrections','Livré'].includes(r.project)&&r.plan!=='Actif')continue
+  const issues=[],docs=r.docs||[],q=docs.find(d=>d.kind==='Devis'),c=docs.find(d=>d.kind==='Contrat')
+  if(r.financeLocked&&!r.finance||!!linked!==!!r.financeLocked)issues.push('Liaison au registre à contrôler')
+  if(paid)issues.push('Paiement historique à vérifier sur relevé')
+  if(!q?.ref||!c?.ref)issues.push('Devis ou contrat manquant')
+  if(docs.some(d=>refCounts.get(d.ref)>1))issues.push('Référence en double')
+  if(q&&c){
+   if(q.net!==c.net||q.advance!==c.advance||q.balance!==c.balance)issues.push('Montants du devis et du contrat différents')
+   if(!Number.isSafeInteger(q.net)||q.net<2||![q.net,Math.round(q.net/2)].includes(q.advance)||q.balance!==q.net-q.advance)issues.push('Échéancier à vérifier')
+   if(linked&&(linked.quote!==q.ref||linked.contract!==c.ref))issues.push('Version différente du registre')
+  }
+  if(r.monthly||q?.monthly||r.plan==='Actif')issues.push('Abonnement à traiter séparément')
+  if(!linked)issues.push('Double signature et preuve de règlement à rapprocher')
+  if(issues.length)items.push({client:r.company||r.name||r.id,stage:r.archived?'Archivé':r.stage,quote:q?.ref||'',contract:c?.ref||'',issues})
+ }
+ for(const [id,j] of Object.entries(b.jobs))if(!seen.has(id))items.push({client:j.client,stage:'Introuvable',quote:j.quote,contract:j.contract,issues:['Dossier absent de la liste du CRM']})
+ return items
+}
+globalThis.CDBFinance={report,rows,inventory}
 globalThis.financePanel=async function(p,rs){
  const root=add(p,'section','','analytics')
  const state=add(root,'p','Chargement du registre…')
@@ -71,6 +97,14 @@ globalThis.financePanel=async function(p,rs){
  const period=add(root,'small','','financePeriod')
  const result=add(root,'section','')
  root.append(config)
+ const issues=inventory(rs,b)
+ const auditBox=section(root,'Contrôle de reprise · '+issues.length+' dossier(s) à vérifier')
+ add(auditBox,'small','Lecture seule · Données chargées dans le CRM, archives incluses. Aucun paiement repris. Vérifier séparément les documents signés et les relevés.')
+ for(const item of issues){
+  const line=section(auditBox,[item.client,item.stage,item.contract||item.quote].filter(Boolean).join(' · '))
+  for(const reason of item.issues)add(line,'p',reason)
+ }
+ if(issues.length)button(auditBox,'Exporter les vérifications CSV',()=>CDBExport.save(CDBExport.csv([['Client','Étape','Devis','Contrat','Contrôles'],...issues.map(i=>[i.client,i.stage,i.quote,i.contract,i.issues.join(' / ')])]),'Reprise-'+b.today+'.csv'))
  for(const e of [from,to,client,serviceFilter,status])e.onchange=draw
  const fetchPDF=async d=>(await call('pdf',{doc:d.id})).pdf
  function action(box,label,id,op,values=()=>({})){
@@ -165,7 +199,12 @@ globalThis.financePanel=async function(p,rs){
  draw()
  const jobs=section(root,'Suivi des contrats · toutes périodes')
  for(const r of rs.filter(r=>!r.archived&&['Signé','Terminé'].includes(r.stage))){
-  const j=b.jobs[r.id],el=section(jobs,(r.company||r.name||r.email)+' · '+(j?j.deliver?'Livraison autorisée':j.start?'Démarrage autorisé':'Bloqué':'À rapprocher'))
+  const j=b.jobs[r.id]
+  if(j&&(!r.finance||j.deliver!==r.finance.deliver||j.start!==r.finance.start||j.paid!==r.finance.paid)||!j&&r.financeLocked){
+   add(jobs,'p',(r.company||r.name||r.email)+' · Registre à contrôler. Actualise le CRM avant de poursuivre.')
+   continue
+  }
+  const el=section(jobs,(r.company||r.name||r.email)+' · '+(j?j.deliver?'Livraison autorisée':j.start?'Démarrage autorisé':'Bloqué':'À rapprocher'))
   if(!j){
    const contract=r.docs?.find(d=>d.kind==='Contrat')?.ref,quote=r.docs?.find(d=>d.kind==='Devis')?.ref
    if(!contract||!quote){add(el,'small','Contrat et devis CRM requis.');continue}

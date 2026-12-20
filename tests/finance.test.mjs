@@ -109,7 +109,7 @@ test('Registre concurrent, contrôle de configuration, PDF archivé et verrou se
   delete process.env.CDB_FINANCE_CONFIG
   await assert.rejects(run({...bind,version:0,revision:1}))
   await assert.rejects(guard(db,r,{action:'project',project:'En production'}))
-  process.env.CDB_FINANCE_CONFIG=JSON.stringify({...terms,enabled:true,siret:'98933709200013',identityVerified:true,seriesVerified:true,eInvoicingChecked:true,franchise293B:true,noEarlyDiscount:true})
+  process.env.CDB_FINANCE_CONFIG=JSON.stringify({...terms,enabled:true,siret:'98933709200013',identityVerified:true,reconciliationVerified:true,seriesVerified:true,eInvoicingChecked:true,franchise293B:true,noEarlyDiscount:true})
   const results=await Promise.allSettled([1,2].map(()=>run({...bind,version:0,revision:1})))
   assert.equal(results.filter(x=>x.status==='fulfilled').length,1)
   const doc=(await run({op:'list'})).docs[0].id
