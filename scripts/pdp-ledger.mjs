@@ -30,9 +30,13 @@ export async function ledger(env,{request=fetch,send=false}={}){
   let submitted=false
   if(send&&env.CONTEXT==='deploy-preview'&&env.REVIEW_ID==='69'&&!rows.length){
    const xml=await api('invoices/generate_test_invoice?format=ubl',null,true)
-   const part=name=>xml.split('<cac:Accounting'+name+'Party>')[1]?.split('</cac:Accounting'+name+'Party>')[0]||''
-   stage='parties'
-   if(!/Burger Queen/i.test(part('Supplier'))||!/Tricatel/i.test(part('Customer'))||!part('Customer').includes('000000001'))throw Error()
+   const clean=xml.replace(/<(\/?)[\w.-]+:/g,'<$1')
+   for(const [role,id] of [['Supplier','144508'],['Customer','144507']]){
+    stage='endpoint_'+role
+    const party=clean.split('<Accounting'+role+'Party>')[1]?.split('</Accounting'+role+'Party>')[0]||''
+    const endpoint=party.match(/<EndpointID\b([^>]*)>\s*([^<]+)\s*<\/EndpointID>/)
+    if(!endpoint||!(/schemeID=["']0225["']/.test(endpoint[1]))||endpoint[2].trim()!=='315143296_'+id)throw Error()
+   }
    const form=new FormData()
    form.append('file',xml)
    const report=await api('validation_reports',form)
