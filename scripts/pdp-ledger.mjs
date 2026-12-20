@@ -33,9 +33,15 @@ export async function ledger(env,{request=fetch,send=false}={}){
    const clean=xml.replace(/<(\/?)[\w.-]+:/g,'<$1')
    for(const [role,id] of [['Supplier','144508'],['Customer','144507']]){
     stage='endpoint_'+role
-    const party=clean.split('<Accounting'+role+'Party>')[1]?.split('</Accounting'+role+'Party>')[0]||''
+    const party=clean.split(new RegExp('<Accounting'+role+'Party[^>]*>'))[1]?.split('</Accounting'+role+'Party>')[0]||''
     const endpoint=party.match(/<EndpointID\b([^>]*)>\s*([^<]+)\s*<\/EndpointID>/)
-    if(!endpoint||!(/schemeID=["']0225["']/.test(endpoint[1]))||endpoint[2].trim()!=='315143296_'+id)throw Error()
+    const value=endpoint?.[2]?.trim()
+    const expected='315143296_'+id
+    const match=value===expected||role==='Supplier'&&value===expected+'_replyto'
+    if(!match||!/schemeID=["']0225["']/.test(endpoint[1])){
+     console.log('UBL structure',role,!!party,!!endpoint,match,clean.match(/<EndpointID[^>]*>[^<]+/g)?.map(x=>x.replace(/[0-9]/g,'#').slice(0,80)))
+     throw Error()
+    }
    }
    const form=new FormData()
    form.append('file',xml)
