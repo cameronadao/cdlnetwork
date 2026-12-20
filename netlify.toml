@@ -14,5 +14,5 @@
   schedule = "*/15 * * * *"
 
 [context."feature/crm-finance"]
-  command = "node scripts/superpdp-sandbox.mjs && mkdir -p sandbox-result && echo 'SUPER PDP sandbox authentication OK' > sandbox-result/index.html"
+  command = "node scripts/pdp-preview.mjs --initial-test"
   publish = "sandbox-result"

@@ -1,0 +1,30 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Finance · CDB Workspace</title>
+<style>body{background:#f4f6fb;color:#142642;margin:auto;padding:6vw 5vw;max-width:970px;font:16px/1.5 system-ui}header,section{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}strong{color:#3354bb}b{color:#17665a;background:#d7f3e8;padding:4px 12px;border-radius:20px}article,main{background:white;border:1px solid #dfe4ee;padding:22px;border-radius:16px;flex:1;margin:12px 0}output{display:block;font-size:32px;font-weight:650}button{background:#2548b1;color:white;padding:11px 18px;border:0;border-radius:8px;cursor:pointer}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:10px;border-bottom:1px solid #edf0f5}main{overflow:auto}p,small{color:#506179}h1{margin-bottom:0;letter-spacing:-.04em}</style>
+<header><strong>CDB Workspace　/　Finance</strong><b>Bac à sable</b></header>
+<h1>Facturation électronique</h1><p>SUPER PDP · Burger Queen · Données fictives, hors comptabilité</p>
+<section><article>Ventes<output>—</output></article><article>Achats<output>—</output></article><article>Événements<output>—</output></article></section>
+<main><header><strong>Journal des factures</strong><button>Actualiser</button></header><p role="status">Synchronisation…</p><table><thead><tr><th>Document</th><th>Flux</th><th>Traitement</th><th>Dernier code</th></tr></thead><tbody></tbody></table></main>
+<small>Les codes correspondent aux événements transmis par SUPER PDP. Ils ne confirment aucun paiement réel.</small>
+<script>
+const $=s=>document.querySelector(s)
+async function sync(){
+ if($('button').disabled)return
+ $('button').disabled=true
+ try{
+ const r=await fetch('/status.json',{cache:'no-store'})
+ if(!r.ok)throw Error()
+ const d=await r.json()
+ const values=['out','in'].map(k=>d.rows.filter(x=>x.direction===k).length).concat(d.events)
+ document.querySelectorAll('output').forEach((el,i)=>el.textContent=values[i])
+ $('tbody').replaceChildren()
+ for(const x of d.rows.slice().reverse()){
+ const row=$('tbody').insertRow()
+ for(const val of ['Test '+x.index,({out:'Vente',in:'Achat'})[x.direction]||'À classer',x.processed?'Analysé':'En attente',x.status||'—'])row.insertCell().textContent=val
+ }
+ $('p[role]').textContent=(d.rows.length?'':'Aucune facture. ')+'Relevé du '+new Date(d.at).toLocaleString('fr-FR')
+ }catch{$('p[role]').textContent='Synchronisation indisponible. Les données affichées peuvent être anciennes.'}
+ finally{$('button').disabled=false}
+}
+$('button').onclick=sync
+sync()
+</script></html>
