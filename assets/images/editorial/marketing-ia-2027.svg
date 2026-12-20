@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">Marketing et IA 2027</title><desc id="desc">Illustration d’un parcours marketing, de la création à la mesure des résultats.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#132b39"/><stop offset="1" stop-color="#09141f"/></linearGradient>
+ <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#27485a"/><stop offset="1" stop-color="#142d3c"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f8cf82"/><stop offset="1" stop-color="#ba774b"/></linearGradient>
+ <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#a3c4d2" stroke-opacity=".1"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/><rect width="1200" height="800" fill="url(#grid)"/>
+<path d="M-50 690L1200 310" stroke="#7ab5bc" stroke-opacity=".12" stroke-width="120"/>
+<g font-family="Arial,sans-serif"><text x="70" y="78" fill="#e1bb7d" font-size="21" letter-spacing="5">CDB PROJECTS</text><text x="70" y="145" fill="#f3e7d2" font-size="46" font-weight="700">AI MARKETING</text><text x="70" y="193" fill="#90b6c3" font-size="24" letter-spacing="4">STRATEGY / 2027</text></g>
+<ellipse cx="631" cy="694" rx="415" ry="38" fill="#000" opacity=".45" filter="url(#shadow)"/>
+<g transform="translate(145 282) rotate(-5 290 180)">
+ <rect width="590" height="360" rx="18" fill="url(#panel)" stroke="#668491" stroke-width="2"/>
+ <path d="M0 50H590" stroke="#668491" stroke-opacity=".7"/>
+ <g fill="#e1bb7d"><circle cx="23" cy="25" r="5"/><circle cx="41" cy="25" r="5"/><circle cx="59" cy="25" r="5"/></g>
+ <g stroke="#7697a4" stroke-opacity=".4"><path d="M54 112H540M54 172H540M54 232H540M54 292H540"/></g>
+ <g fill="#5a8996"><rect x="74" y="225" width="48" height="69" rx="5"/><rect x="159" y="190" width="48" height="104" rx="5"/><rect x="244" y="208" width="48" height="86" rx="5"/><rect x="329" y="150" width="48" height="144" rx="5"/><rect x="414" y="115" width="48" height="179" rx="5"/></g>
+ <rect x="499" y="78" width="35" height="216" rx="5" fill="url(#gold)"/>
+ <path d="M96 191L184 150 268 166 351 111 432 85 515 64" fill="none" stroke="#f4cb82" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(755 354) rotate(7 143 145)">
+ <rect width="290" height="292" rx="18" fill="#1d3848" stroke="#a88d60" stroke-width="2"/>
+ <circle cx="145" cy="126" r="73" fill="none" stroke="#4d7282" stroke-width="22"/>
+ <path d="M145 53A73 73 0 1 1 82 163" fill="none" stroke="url(#gold)" stroke-width="22" stroke-linecap="round"/>
+ <circle cx="145" cy="126" r="15" fill="#f4cb82"/>
+ <path d="M42 237H248M65 259H225" stroke="#83a6b0" stroke-width="6" stroke-linecap="round" opacity=".65"/>
+</g>
+<path d="M73 736H1127" stroke="#b48b59" stroke-opacity=".6"/>
+<text x="70" y="770" fill="#afc7cf" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">RESEARCH · CONTENT · MEASUREMENT</text>
+</svg>
