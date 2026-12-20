@@ -1,5 +1,6 @@
 // Source interne : legal-notice.html. Un contrôle de chiffres ne certifie pas l'inscription au RNE.
 export const seller=Object.freeze({
+ ownerConfirmedOn:'2026-12-20',
  name:'Cameron ADAO EI',brand:'CDB Projects',siren:'989337092',siret:'98933709200013',
  address:'30 rue des Prés-Saint-Martin, 91600 Savigny-sur-Orge, France'
 })
@@ -18,7 +19,7 @@ export function legalSettings(raw=process.env.CDB_FINANCE_CONFIG){
  const identity=c.identityVerified===true&&c.siret===seller.siret&&seller.siret.startsWith(seller.siren)&&validIdentifier(seller.siren)&&validIdentifier(seller.siret,14)
  const exempt=c.franchise293B===true
  const checks=[
-  ['Identité et établissement',identity],['Franchise en base de TVA',exempt],
+  ['Vérification administrative de l’établissement',identity],['Franchise en base de TVA',exempt],
   ['Séries et reprise des numéros',c.seriesVerified===true],
   ['Circuit de facturation électronique',c.eInvoicingChecked===true],
   ['Absence d’escompte confirmée',c.noEarlyDiscount===true],

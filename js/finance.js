@@ -55,6 +55,7 @@ globalThis.financePanel=async function(p,rs){
  const button=(el,label,fn)=>bind(add(el,'button',label,'alt'),fn)
  const config=section(root,'Paramètres de facturation')
  add(config,'p',[b.seller.name,b.seller.brand,'SIREN '+b.seller.siren,'SIRET '+b.seller.siret,b.seller.address].join(' · '))
+ if(b.seller.ownerConfirmedOn)add(config,'small','Identité, adresse et SIRET confirmés par le titulaire le '+targetLabel(b.seller.ownerConfirmedOn)+'.')
  for(const [name,ok] of b.checks)add(config,'p',name+' · '+(ok?'Confirmé':'À vérifier'))
  add(config,'small','Pénalités et indemnité de 40 € réservées aux clients professionnels.')
  for(const text of Object.values(b.terms))add(config,'p',text)

@@ -40,3 +40,11 @@ test('Particulier sans indemnité B2B, taux BCE ni SIREN acheteur',()=>{
  assert.doesNotMatch(pdf.terms,/40 €|BCE|recouvrement/)
  assert.doesNotMatch(pdf.scope,/SIREN/)
 })
+
+test('La confirmation du titulaire ne valide ni le registre ni la TVA ni l’émission',()=>{
+ const state=legalSettings('{}')
+ assert.equal(state.seller.ownerConfirmedOn,'2026-12-20')
+ assert.equal(state.exempt,false)
+ assert.equal(state.ready,false)
+ assert.ok(state.checks.every(([,ok])=>!ok))
+})

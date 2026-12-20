@@ -43,7 +43,7 @@ Sources officielles consultées
 
 ## Paramètres de facturation vérifiés dans la branche
 
-Le profil interne reprend legal-notice.html. Les contrôles de longueur, de chiffres et de rattachement SIRET au SIREN sont positifs. Ils ne prouvent ni le statut actif ni la TVA. Aucun retour exploitable des registres publics pour établir la situation individuelle. Demander l’extrait RNE actualisé et le régime fiscal actuel avant de confirmer le profil.
+Le titulaire a confirmé le 20 décembre 2026 son identité, son adresse et les identifiants figurant dans legal-notice.html. Cette déclaration est distincte du contrôle administratif. Les contrôles de longueur, de chiffres et de rattachement SIRET au SIREN sont positifs. Ils ne prouvent ni le statut actif ni la TVA. Aucun retour exploitable des registres publics pour établir la situation individuelle. Demander l’extrait RNE actualisé et le régime fiscal actuel avant de confirmer le profil.
 
 Le paramètre serveur CDB_FINANCE_CONFIG reste désactivé par défaut. Les contrôles indépendants portent sur le SIRET du modèle, identityVerified, franchise293B, seriesVerified, eInvoicingChecked, noEarlyDiscount et enabled. Ne confirmer noEarlyDiscount que si aucun escompte n’est consenti. Les anciennes chaînes de texte libre payment, discount et penalty n’autorisent plus l’émission. Ne pas activer ce profil en cas de TVA collectée. La branche ne modifie aucun paramètre distant.
 
@@ -60,4 +60,4 @@ La mention de franchise suit le régime confirmé avec référence à l’articl
 
 Commande de test locale : node --test tests/*.test.mjs
 
-179 tests réussis, sans appel bancaire réel. Cas couverts dont 100 %, 50/50, centime impair, remises, émission concurrente, doublons, clôture, avoir, contestation, remboursement, simulation, authentification, prévisualisation et PDF figé. Six PDF fictifs contrôlés avec pdfinfo. Extraction de la facture finale et vérification de la structure ZIP/XML du XLSX. Recette visuelle sur navigateur et iPhone, contrôle dans Excel, tests des services réels, validation comptable et reprise historique encore nécessaires.
+180 tests réussis, sans appel bancaire réel. Cas couverts dont 100 %, 50/50, centime impair, remises, émission concurrente, doublons, clôture, avoir, contestation, remboursement, simulation, authentification, prévisualisation et PDF figé. Six PDF fictifs contrôlés avec pdfinfo. Extraction de la facture finale et vérification de la structure ZIP/XML du XLSX. Recette visuelle sur navigateur et iPhone, contrôle dans Excel, tests des services réels, validation comptable et reprise historique encore nécessaires.
