@@ -366,6 +366,7 @@ export default async function(req,context){
   if(/\b(?:30|60|90)\s*(?:j(?:ours?)?|days?)\b/i.test([doc.terms,doc.clauses].join(' ')))return fail('Paiement différé interdit. Précise le calendrier dans la mission.',400)
   const full=doc.deposit===100
   doc.policy=doc.lang==='EN'?(full?'100% due upon signing both quote and contract.':'50% due upon signing both quote and contract, 50% upon completion.')+' Work begins after the first cleared payment. Final delivery requires full payment.':(full?'100 % à la signature du devis et du contrat.':'50 % à la signature du devis et du contrat, 50 % à la finalisation.')+' Démarrage après encaissement du premier règlement. Livraison définitive après encaissement intégral.'
+  if(legalSettings().noEarlyDiscount)doc.policy+=doc.lang==='EN'?' No early payment discount.':' Escompte pour paiement anticipé : néant.'
  }
  Object.assign(doc,{kind:a.kind,date,ref:'APERÇU'})
  pdfDoc(doc) // valider les caractères et la composition avant de réserver une référence

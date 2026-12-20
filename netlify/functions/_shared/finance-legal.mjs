@@ -18,19 +18,20 @@ export function legalSettings(raw=process.env.CDB_FINANCE_CONFIG){
  try{const x=JSON.parse(raw||'{}');if(x&&typeof x==='object')c=x}catch{}
  const identity=c.identityVerified===true&&c.siret===seller.siret&&seller.siret.startsWith(seller.siren)&&validIdentifier(seller.siren)&&validIdentifier(seller.siret,14)
  const exempt=c.franchise293B===true
+ const noEarlyDiscount=c.noEarlyDiscount===undefined||c.noEarlyDiscount===true
  const checks=[
   ['Vérification administrative de l’établissement',identity],['Franchise en base de TVA',exempt],
   ['Séries et reprise des numéros',c.seriesVerified===true],
   ['Circuit de facturation électronique',c.eInvoicingChecked===true],
-  ['Absence d’escompte confirmée',c.noEarlyDiscount===true],
+  ['Absence d’escompte confirmée',noEarlyDiscount],
   ['Émission autorisée',c.enabled===true]
  ]
  const terms={
   payment:'Paiement au comptant selon le devis et le contrat signés.',
-  discount:c.noEarlyDiscount===true?'Escompte pour paiement anticipé : néant.':'Escompte pour paiement anticipé à confirmer.',
+  discount:noEarlyDiscount?'Escompte pour paiement anticipé : néant.':'Escompte pour paiement anticipé à confirmer.',
   penalty
  }
- return {checks,ready:checks.every(([,ok])=>ok),terms,exempt,seller}
+ return {noEarlyDiscount,checks,ready:checks.every(([,ok])=>ok),terms,exempt,seller}
 }
 export function vatNotice(date,en,exempt){
  if(!exempt)return en?'VAT treatment pending confirmation.':'Régime de TVA à confirmer.'

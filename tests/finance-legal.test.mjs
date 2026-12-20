@@ -46,5 +46,12 @@ test('La confirmation du titulaire ne valide ni le registre ni la TVA ni l’ém
  assert.equal(state.seller.ownerConfirmedOn,'2026-12-20')
  assert.equal(state.exempt,false)
  assert.equal(state.ready,false)
- assert.ok(state.checks.every(([,ok])=>!ok))
+ assert.equal(state.checks.filter(([,ok])=>ok).length,1)
+})
+
+test('Aucun escompte par défaut, sans autorisation d’émettre',()=>{
+ const state=legalSettings('{}')
+ assert.equal(state.terms.discount,'Escompte pour paiement anticipé : néant.')
+ assert.equal(state.ready,false)
+ assert.equal(legalSettings('{"noEarlyDiscount":false}').noEarlyDiscount,false)
 })
