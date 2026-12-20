@@ -31,11 +31,22 @@
   }
 
   function updateArticleMetadata(language) {
-    const canonicalPage = new URL(window.location.pathname, window.location.origin);
+    const localizedPage = currentArticle.id === 'the-ai-marketing-edge-strategie-2027' && currentArticle.url?.[language];
+    const canonicalPage = new URL(localizedPage || window.location.pathname, window.location.origin);
     canonicalPage.searchParams.set('lang', language);
     const canonicalUrl = canonicalPage.href;
     const supportedLanguages = Object.keys(currentArticle.title || {}).filter((value) => value === 'en' || value === 'fr');
     window.CDL_I18N?.setSeoLanguages(supportedLanguages.length ? supportedLanguages : [language]);
+    if (localizedPage) {
+      for (const lang of ['fr','en']) {
+        let alternate = document.head.querySelector('link[rel="alternate"][hreflang="'+lang+'"]');
+        if (!alternate) {
+          alternate = document.createElement('link'); alternate.rel = 'alternate'; alternate.hreflang = lang;
+          document.head.append(alternate);
+        }
+        alternate.href = new URL(currentArticle.url[lang], window.location.origin).href;
+      }
+    }
     const headline = text(currentArticle.title, language);
     const seoTitle = text(currentArticle.seoTitle, language) || `${headline} | CDB Projects`;
     const description = text(currentArticle.metaDescription, language) || text(currentArticle.summary, language);
@@ -246,7 +257,7 @@
     const backLabels = article.querySelectorAll('.article-detail-back span,.article-detail-end a:first-child span');
     backLabels.forEach((item) => { item.textContent = t({ fr: 'Tous les articles', en: 'All articles' }); });
     const productLink = article.querySelector('.article-detail-product-link');
-    const isAiArticle = ['adapter-strategie-marketing-ere-ia', 'choisir-premier-chantier-ia-marketing'].includes(currentArticle.id);
+    const isAiArticle = ['adapter-strategie-marketing-ere-ia', 'choisir-premier-chantier-ia-marketing', 'the-ai-marketing-edge-strategie-2027'].includes(currentArticle.id);
     const isDiscographyArticle = currentArticle.id === 'analyser-discographie-nourrir-creativite';
     const isFamilyHostingArticle = currentArticle.id === 'organiser-grand-repas-famille-sans-epuisement';
     const isChefMethodArticle = currentArticle.id === 'arreter-dependre-recettes-cuisiner-methode';
