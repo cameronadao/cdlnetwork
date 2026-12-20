@@ -59,7 +59,8 @@ globalThis.financePanel=async function(p,rs){
  for(const [name,ok] of b.checks)add(config,'p',name+' · '+(ok?'Confirmé':'À vérifier'))
  add(config,'small','Pénalités et indemnité de 40 € réservées aux clients professionnels.')
  for(const text of Object.values(b.terms))add(config,'p',text)
- const filters=add(root,'div','','pair')
+ const options=section(root,'Filtres et dates')
+ const filters=add(options,'div','','pair')
  const from=ctrl(filters,'Du'),to=ctrl(filters,'Au')
  from.type=to.type='date'
  const list=Object.values(b.jobs)
@@ -67,7 +68,9 @@ globalThis.financePanel=async function(p,rs){
  choice(filters,'Devise',['EUR'],false)
  const year=b.today.slice(0,4),month=b.today.slice(0,7),quarter=year+'-'+String(1+3*Math.floor((Number(month.slice(5))-1)/3)).padStart(2,'0')
  shortcuts(root,[['Mois',month+'-01'],['Trimestre',quarter+'-01'],['Année',year+'-01-01'],['Tout','']],v=>{from.value=v;to.value=v?b.today:'';draw()})
+ const period=add(root,'small','','financePeriod')
  const result=add(root,'section','')
+ root.append(config)
  for(const e of [from,to,client,serviceFilter,status])e.onchange=draw
  const fetchPDF=async d=>(await call('pdf',{doc:d.id})).pdf
  function action(box,label,id,op,values=()=>({})){
@@ -135,9 +138,10 @@ globalThis.financePanel=async function(p,rs){
  }
  function draw(){
   result.replaceChildren()
+  period.textContent=[from.value||to.value?(from.value?targetLabel(from.value):'Début')+' – '+(to.value?targetLabel(to.value):'Aujourd’hui'):'Tout l’historique',client.value,serviceFilter.value,status.value].filter(Boolean).join(' · ')
   if(from.value&&to.value&&from.value>to.value){add(result,'p','Période invalide.');return}
   const x=report(b,{from:from.value,to:to.value,client:client.value,service:serviceFilter.value,status:status.value})
-  const grid=add(result,'div','','pair')
+  const grid=add(result,'div','','financeMetrics')
   for(const [name,n] of [['Signé',x.total],['Facturé après avoirs',x.billed],['Encaissé après remboursements',x.received],['Restant à encaisser',x.due],['Acomptes attendus',x.pending('advance')],['Soldes attendus',x.pending('balance')],['Frais',x.fees],['Net reçu',x.net],['Remboursé',x.refunds],['À régulariser',x.over],['Panier moyen signé',x.average]]){
    const cell=add(grid,'div','','memo');add(cell,'small',name);add(cell,'h2',eur(n))
   }
