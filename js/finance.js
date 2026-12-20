@@ -85,6 +85,30 @@ globalThis.financePanel=async function(p,rs){
   if(!/^\d{1,10}([.,]\d{1,2})?$/.test(input.value.trim()))throw Error('Montant en euros avec deux décimales maximum.')
   return Math.round(Number(input.value.replace(',','.'))*100)
  }
+ const audit=section(root,'Rapprocher un relevé Stripe ou Revolut')
+ add(audit,'small','CSV local · 2 000 lignes maximum. Utilise les montants bruts en euros, les frais positifs et les dates AAAA-MM-JJ. Vérifie le relevé réel avant toute confirmation.')
+ const channel=choice(audit,'Source du fichier',['Stripe','Virement Revolut','Lien Revolut'],false)
+ channel.selectedIndex=-1
+ const file=ctrl(audit,'Relevé CSV');file.type='file';file.accept='.csv,text/csv'
+ button(audit,'Modèle CSV',()=>CDBExport.save(CDBExport.csv([CDBMatch.template]),'Releve-CDB.csv'))
+ const suggestions=add(audit,'div','')
+ let generation=0
+ file.onchange=channel.onchange=()=>{generation++;suggestions.replaceChildren()}
+ button(audit,'Comparer sans enregistrer',async()=>{
+  const selected=file.files[0],source=channel.value,version=++generation
+  suggestions.replaceChildren()
+  if(!selected||!source||selected.size>2000000)throw Error('Choisis la source et un fichier CSV de 2 Mo maximum.')
+  const matches=CDBMatch.match(await selected.text(),b,source)
+  if(generation!==version)return
+  const proposed=matches.filter(t=>!t.reason)
+  add(suggestions,'p',proposed.length+' proposition(s) sur '+matches.length+' mouvements. Aucun encaissement enregistré.')
+  for(const t of matches){
+   if(t.reason){add(suggestions,'small','Mouvement '+t.line+' · '+t.invoice+' · '+t.reason);continue}
+   const item=section(suggestions,t.invoice+' · '+b.jobs[t.job].client+' · '+eur(t.cents))
+   add(item,'p',[t.date,t.method,t.bank,'Frais '+eur(t.fee),'Net '+eur(t.cents-t.fee)].join(' · '))
+   action(item,'Confirmer sur relevé réel · '+t.invoice+' · '+eur(t.cents),t.job,'confirmed',()=>({doc:t.doc,cents:t.cents,fee:t.fee,method:t.method,date:t.date,bank:t.bank,currency:'EUR',proof:'Rapprochement manuel CSV'}))
+  }
+ })
  function detail(d){
   const j=b.jobs[d.job],el=section(result,(d.ref||labels[d.kind])+' · '+j.client+' · '+d.status+' · '+eur(d.cents))
   add(el,'p',labels[d.kind]+' · '+j.contract+' · '+(d.date||d.created)+(d.sent?' · Envoyée':'')+(d.late?' · En retard':''))

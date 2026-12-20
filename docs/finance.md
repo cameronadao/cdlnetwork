@@ -61,3 +61,9 @@ La mention de franchise suit le régime confirmé avec référence à l’articl
 Commande de test locale : node --test tests/*.test.mjs
 
 181 tests réussis, sans appel bancaire réel. Cas couverts dont 100 %, 50/50, centime impair, remises, émission concurrente, doublons, clôture, avoir, contestation, remboursement, simulation, authentification, prévisualisation et PDF figé. Six PDF fictifs contrôlés avec pdfinfo. Extraction de la facture finale et vérification de la structure ZIP/XML du XLSX. Recette visuelle sur navigateur et iPhone, contrôle dans Excel, tests des services réels, validation comptable et reprise historique encore nécessaires.
+
+## Rapprochement assisté des prestations
+
+Dans Finance, choisir Stripe, Virement Revolut ou Lien Revolut puis un relevé CSV homogène. Le fichier reste en mémoire locale, avec un maximum de 2 Mo et 2 000 mouvements. Colonnes du modèle à renseigner dans l’ordre souhaité : ID, Date, Facture, Montant, Frais, Currency, Status. Dates AAAA-MM-JJ ou JJ/MM/AAAA, EUR, montants bruts et frais positifs ou nuls en euros sans séparateur de milliers. Utiliser uniquement des relevés réels, le statut Succeeded pour Stripe ou Completed pour Revolut. Adapter les colonnes si nécessaire. Ne jamais substituer la date de création à la date d’encaissement.
+
+La comparaison est indicative. Elle ne vérifie pas l’authenticité du fichier. Vérifier le mouvement sur le relevé original. Seule la ligne validée individuellement est transmise au registre, sous réserve de configuration active. Après actualisation, comparer à nouveau le relevé pour traiter les autres lignes. Les tests incluent 5 contrôles complémentaires depuis la première version du profil fiscal, pour un total de 185 tests.
