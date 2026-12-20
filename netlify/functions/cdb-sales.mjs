@@ -1,3 +1,4 @@
+import {legalSettings,seller,vatNotice} from './_shared/finance-legal.mjs'
 import {finance,guard,FinanceError,financeRows,commercialNumber} from './_shared/finance.mjs'
 import {schedule} from './_shared/finance-policy.mjs'
 import analytics from '../../js/analytics.js'
@@ -506,16 +507,16 @@ export function pdfDoc(d){
  room(size+5);print(38,y,line,size,b,color);y+=size+5
  }}
  start()
- para('Cameron ADAO EI    /    CDB Projects    /    SIRET 989 337 092 00013',10,true)
- if(d.finance)para('SIREN 989 337 092',9)
+ para(seller.name+'    /    '+seller.brand+'    /    SIRET '+seller.siret,10,true)
+ para('SIREN '+seller.siren,9)
  if(d.ref.endsWith('-APERÇU'))para('BROUILLON / DRAFT',11,true)
- para('30 rue des Prés-Saint-Martin, 91600 Savigny-sur-Orge, France',9,false,muted)
+ para(seller.address,9,false,muted)
  y+=10;para(t('CLIENT','CLIENT'),9,true,green);para(d.client,11,true,ink,65);para(d.email);para(d.address)
  if(d.parent)para(t('Devis accepté ','Accepted quote ')+d.parent,10,true)
  if(d.type)para(d.type==='recurring'?t('Contrat récurrent · mensualités prévues au devis','Recurring agreement · monthly fees as quoted'):t('Contrat ponctuel','One-off agreement'),10,false,muted)
  if(d.finance){
  if(!d.finance.ref)para('BROUILLON SANS VALEUR COMPTABLE',11,true)
- if(['advance','full','balance'].includes(d.finance.kind))para('Échéance au comptant : '+d.date)
+ if(['advance','full','balance'].includes(d.finance.kind))para('Échéance au comptant : '+d.finance.dueDate)
  }else if(d.invoice){para(t('Simulation sans valeur comptable','Simulation only'),11,true);para(t('Échéance ','Due ')+d.invoice.due)}
  else if(d.start)para(t('Date de début ','Start date ')+d.start,10,false,muted)
  else para(t('Valable jusqu’au ','Valid until ')+d.until,10,true)
@@ -536,12 +537,13 @@ export function pdfDoc(d){
  total(t('Total ponctuel','One-off total'),d.net,true)
  if(d.finance){
  if(d.finance.kind==='balance')total('Acompte déduit',-d.advance)
- total(d.finance.kind==='credit'?'Montant à créditer':d.finance.kind==='advance'?'Acompte facturé HT = TTC':'Total facturé HT = TTC',d.finance.cents,true)
+ const label=d.finance.kind==='credit'?'Montant à créditer':d.finance.kind==='advance'?'Acompte facturé':'Total facturé'
+ total(label+(legalSettings().exempt?' HT = TTC':''),d.finance.cents,true)
  }else if(d.invoice){room(65);total(d.invoice.part==='advance'?t('Acompte TEST','TEST deposit'):t('Solde TEST','TEST balance'),d.invoice.cents,true);para(t('Hors mensualités et commissions','Excludes monthly fees and commissions'))}
  else if(d.deposit===100)total(t('À la signature','On signature'),d.net)
  else if(d.advance){total(t('Acompte','Deposit')+' ('+d.deposit+' %)',d.advance);total(t('Solde','Balance'),d.balance)}
  if(d.monthly)total(t('En supplément par mois','Additional monthly fee'),d.monthly,true)
- para(t('TVA non applicable, art. 293 B du CGI.','VAT not applicable under Article 293 B of the French Tax Code.'),9,false,muted)
+ para(vatNotice(d.date,en,legalSettings().exempt),9,false,muted)
  if(d.lines.some(l=>l.rate[6]))para(t('Commission en supplément. RDV avec décideur et besoin confirmé, hors reports et absences. Pour les pourcentages, seul le premier contrat signé pendant la mission ou dans les 90 jours suivants est retenu, sur les encaissements HT des 12 premiers mois nets des remboursements, hors renouvellements.','Commission extra. Meetings require a decision maker and a confirmed need. No-shows and postponements excluded. Percentage applies only to the first contract signed during the assignment or within 90 days thereafter, on the first 12 months of receipts net of tax and refunds, excluding renewals.'),9)
  }
  // Layout text in blocks before drawing. Lists move as a unit when they fit on a page.

@@ -1,3 +1,4 @@
+import {legalSettings,validIdentifier,recovery} from './finance-legal.mjs'
 import {randomUUID,createHash} from 'node:crypto'
 import {rights,schedule,sum,gate} from './finance-policy.mjs'
 const key='finance/v1/ledger'
@@ -21,8 +22,8 @@ export function info(b,d,today){
  const due=invoice(d)&&d.ref?d.cents-credit-paid:0
  const flags=b.flags[d.ref]||{}
  const disputed=flags.dispute||b.flows.some(t=>t.invoice===d.ref&&t.type==='dispute'&&!b.flows.some(u=>u.parent===t.id&&u.type==='resolved'))
- const status=!d.ref?d.review?'À valider':'Brouillon':!invoice(d)?flags.sent?'Envoyée':'Émise':disputed?'Contestée':credit===d.cents?'Rectifiée par avoir':due<=0?'Réglée':paid>0?'Partiellement réglée':today>d.date?'Échue et non réglée':flags.sent?'En attente de règlement':'Émise'
- return {...d,paid,credit,due,status,sent:flags.sent,late:due>0&&today>d.date}
+ const status=!d.ref?d.review?'À valider':'Brouillon':!invoice(d)?flags.sent?'Envoyée':'Émise':disputed?'Contestée':credit===d.cents?'Rectifiée par avoir':due<=0?'Réglée':paid>0?'Partiellement réglée':today>(d.dueDate||d.date)?'Échue et non réglée':flags.sent?'En attente de règlement':'Émise'
+ return {...d,paid,credit,due,status,sent:flags.sent,late:due>0&&today>(d.dueDate||d.date)}
 }
 function number(b,kind,today){
  check(!b.last||today>=b.last,'Chronologie invalide.')
@@ -48,11 +49,14 @@ export function change(b,a,r,now,source){
   check(!source.monthly&&source.lines?.length&&!source.lines.some(l=>l.rate[6])&&!Object.keys(r.payments||{}).length,'Récurrence, commission ou paiement historique à rapprocher séparément.')
   check(validDate(a.date,today)&&a.date>=source.date,'Date de double signature invalide.')
   check(a.customerType==='Pro'||a.customerType==='Particulier','Type de client requis.')
-  check(a.customerType!=='Pro'||/^\d{9}$/.test(a.siren),'SIREN client requis.')
+  const siren=String(a.siren??r.registry?.siren??'').replace(/\s/g,'')
+  check(a.customerType!=='Pro'||validIdentifier(siren),'SIREN professionnel français invalide. Vérifie les neuf chiffres.')
+  check([source.client,source.address].every(s=>typeof s==='string'&&s.trim()),'Nom et adresse du client requis.')
+  const billingAddress=a.billingAddress?field(a.billingAddress,400):''
   let parts
   try{parts=schedule(source)}catch(e){throw new FinanceError(e.message)}
   check(!/\b(?:30|60|90)\s*(?:j(?:ours?)?|days?)\b/i.test([source.terms,source.clauses].join(' ')),'Échéancier historique incompatible. Vérifier le contrat.')
-  job=b.jobs[id]={parts,total:source.net,quote:source.parent,contract:source.ref,client:source.client,service:r.service||source.lines[0].label||source.lines[0].rate[1],proof:field(a.proof),signed:a.date,customerType:a.customerType,siren:a.customerType==='Pro'?a.siren:'',order:a.order?field(a.order):'',source}
+  job=b.jobs[id]={parts,total:source.net,quote:source.parent,contract:source.ref,client:source.client,service:r.service||source.lines[0].label||source.lines[0].rate[1],proof:field(a.proof),signed:a.date,customerType:a.customerType,billingAddress,siren:a.customerType==='Pro'?siren:'',order:a.order?field(a.order):'',source}
   d=draft(parts.length===2?'advance':'full',parts[0])
   messages.push('Devis et contrat signés')
  }else{
@@ -80,6 +84,7 @@ export function change(b,a,r,now,source){
     if(d.kind==='balance')check(old.start&&old.paid===job.parts[0],'Acompte à contrôler.')
     if(d.kind==='credit')check(!b.docs.some(x=>x.kind==='balance'&&x.job===id&&x.parent===d.parent&&(!x.ref||info(b,x,today).credit!==x.cents)),'Corriger la facture finale en priorité.')
     d.ref=number(b,d.kind,today);d.date=today
+    if(invoice(d))d.dueDate=d.kind==='balance'?job.finished:job.signed
     messages.push(names[d.kind]+' · émission')
    }else{
     check(d.ref,'Émission préalable requise.')
@@ -132,8 +137,10 @@ export function documentData(b,d,today,terms){
  const record=['delivery','accept'].includes(d.kind)
  const reason=d.reason||''
  const pro=job.customerType==='Pro'
+ const dueDate=d.dueDate||(d.kind==='balance'?job.finished:job.signed)
  const notes=[job.contract+' · '+job.quote,'Signature : '+job.signed,
   'Opération : prestation de services · '+job.service,
+  job.billingAddress?'Adresse de facturation : '+job.billingAddress:'',
   pro?'SIREN client : '+job.siren:'',job.order?'Bon de commande : '+job.order:'',
   d.parent?'Référence initiale : '+d.parent+' du '+parent.date:'',
   d.kind==='balance'?'Acompte encaissé à déduire : '+eur(job.parts[0]):'',
@@ -141,21 +148,15 @@ export function documentData(b,d,today,terms){
   job.finished?'Finalisation : '+job.finished:'Prestation à réaliser selon le contrat signé.']
  const conditions=record?[reason,'Observations et réserves : ______________________________','Date et signature du client : _____________________________']:
  d.kind==='credit'?['Correction de la facture référencée. Cet avoir ne constate pas un remboursement.']:
- ['Exigible au comptant, le '+(d.date||today)+'.',terms.payment,terms.discount,pro?terms.penalty:'',pro?'Indemnité forfaitaire pour frais de recouvrement en cas de retard : 40 €.':'']
- return {...q,lang:'FR',kind:names[d.kind],ref:d.ref||'BROUILLON',date:d.date||today,finance:{...d,record},
+ ['Exigible au comptant le '+dueDate+'.',terms.payment,terms.discount,pro?terms.penalty:'',pro?recovery:'']
+ return {...q,lang:'FR',kind:names[d.kind],ref:d.ref||'BROUILLON',date:d.date||today,finance:{...d,record,dueDate},
   invoice:true,scope:notes.filter(Boolean).join('\n'),terms:conditions.filter(Boolean).join('\n'),clauses:'',type:'',parent:'',lines:record?[]:d.kind==='credit'?[{label:reason,qty:1,sub:d.cents,price:d.cents/100,rate:[]}]:q.lines,
   rebate:d.kind==='credit'?0:q.rebate,net:d.kind==='credit'?d.cents:q.net}
 }
-function settings(){
- let c={}
- try{c=JSON.parse(process.env.CDB_FINANCE_CONFIG||'{}')}catch{}
- const ready=c?.enabled===true&&c.siret==='98933709200013'&&c.identityVerified===true&&c.franchise293B===true&&c.seriesVerified===true&&c.eInvoicingChecked===true&&[c.penalty,c.discount,c.payment].every(s=>typeof s==='string'&&s.trim()&&s.length<400)
- return {ready,terms:ready?{payment:c.payment,discount:c.discount,penalty:c.penalty}:{payment:'Coordonnées à valider',discount:'Escompte à valider',penalty:'Pénalités à valider'}}
-}
 export async function finance(db,a,now,pdf,session){
  const entry=await db.getWithMetadata(key,{type:'json'}),b=entry?.data||blank()
- const today=day(now),{ready,terms}=settings()
- if(a.op==='list')return {ready,terms,today,version:b.version,jobs:Object.fromEntries(Object.entries(b.jobs).map(([id,{source,proof,...j}])=>[id,{...j,...rights(b,id)}])),docs:b.docs.map(d=>info(b,d,today)),flows:b.flows,audit:b.audit}
+ const today=day(now),{ready,terms,seller,checks}=legalSettings()
+ if(a.op==='list')return {ready,terms,seller,checks,today,version:b.version,jobs:Object.fromEntries(Object.entries(b.jobs).map(([id,{source,proof,...j}])=>[id,{...j,...rights(b,id)}])),docs:b.docs.map(d=>info(b,d,today)),flows:b.flows,audit:b.audit}
  if(a.op==='pdf'){
   const d=b.docs.find(x=>x.id===a.doc)
   check(d,'Document introuvable.')

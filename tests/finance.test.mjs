@@ -35,7 +35,7 @@ const id='a'.repeat(64),now=Date.parse('2026-12-20T12:00Z'),date='2026-12-20'
 const r={id,revision:1,stage:'Signé',docs:[{kind:'Contrat',key:'k',ref:'CTR-ancien'},{kind:'Devis',ref:'DEV-ancien'}]}
 const terms={payment:'Virement',discount:'Escompte test',penalty:'Pénalités test'}
 const q={kind:'Contrat',date,client:'Client fictif',address:'Adresse test',email:'test@example.com',ref:'CTR-ancien',parent:'DEV-ancien',net:280001,advance:140001,balance:140000,deposit:50,lines:[{label:'Refonte',rate:[],qty:1,price:2850.01,sub:285001}],fixed:285001,rebate:5000,discountMode:'fixed'}
-const bind={op:'bind',quote:q.parent,contract:q.ref,proof:'test',date,customerType:'Pro',siren:'123456789',confirm:true}
+const bind={op:'bind',quote:q.parent,contract:q.ref,proof:'test',date,customerType:'Pro',siren:'123456782',confirm:true}
 const flow={op:'confirmed',date,method:'Virement Revolut',bank:'abc',currency:'EUR',fee:10,cents:q.advance}
 function setup(source=q){
  const b=blank()
@@ -109,7 +109,7 @@ test('Registre concurrent, contrôle de configuration, PDF archivé et verrou se
   delete process.env.CDB_FINANCE_CONFIG
   await assert.rejects(run({...bind,version:0,revision:1}))
   await assert.rejects(guard(db,r,{action:'project',project:'En production'}))
-  process.env.CDB_FINANCE_CONFIG=JSON.stringify({...terms,enabled:true,siret:'98933709200013',identityVerified:true,seriesVerified:true,eInvoicingChecked:true,franchise293B:true})
+  process.env.CDB_FINANCE_CONFIG=JSON.stringify({...terms,enabled:true,siret:'98933709200013',identityVerified:true,seriesVerified:true,eInvoicingChecked:true,franchise293B:true,noEarlyDiscount:true})
   const results=await Promise.allSettled([1,2].map(()=>run({...bind,version:0,revision:1})))
   assert.equal(results.filter(x=>x.status==='fulfilled').length,1)
   const doc=(await run({op:'list'})).docs[0].id

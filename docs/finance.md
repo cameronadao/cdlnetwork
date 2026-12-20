@@ -41,14 +41,23 @@ Sources officielles consultées
 - https://bofip.impots.gouv.fr/bofip/142-PGP.html
 - https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation
 
-Le paramètre serveur CDB_FINANCE_CONFIG est absent par défaut. Il nécessite enabled, identityVerified, franchise293B, seriesVerified et eInvoicingChecked confirmés, le SIRET du modèle, et les textes validés payment, discount et penalty. Ces textes sont visibles par les utilisateurs du CRM et sur les documents. Aucune clé dans ces champs. Si les séries existent déjà hors CRM, reprendre les derniers compteurs avant activation. Les indicateurs de validation ne remplacent pas les justificatifs ni la connexion à une plateforme agréée.
+## Paramètres de facturation vérifiés dans la branche
+
+Le profil interne reprend legal-notice.html. Les contrôles de longueur, de chiffres et de rattachement SIRET au SIREN sont positifs. Ils ne prouvent ni le statut actif ni la TVA. Aucun retour exploitable des registres publics pour établir la situation individuelle. Demander l’extrait RNE actualisé et le régime fiscal actuel avant de confirmer le profil.
+
+Le paramètre serveur CDB_FINANCE_CONFIG reste désactivé par défaut. Les contrôles indépendants portent sur le SIRET du modèle, identityVerified, franchise293B, seriesVerified, eInvoicingChecked, noEarlyDiscount et enabled. Ne confirmer noEarlyDiscount que si aucun escompte n’est consenti. Les anciennes chaînes de texte libre payment, discount et penalty n’autorisent plus l’émission. Ne pas activer ce profil en cas de TVA collectée. La branche ne modifie aucun paramètre distant.
+
+La mention de franchise suit le régime confirmé avec référence à l’article L. 223-3 du CIBS depuis le 1er septembre 2026. Si la situation est inconnue, le PDF indique que la TVA reste à confirmer. Les factures professionnelles utilisent par défaut le taux de refinancement de la BCE majoré de dix points, sous réserve de cohérence avec les clauses négociées. Les particuliers ne reçoivent ni cette clause ni l’indemnité forfaitaire. Les nouveaux documents distinguent date d’émission et échéance contractuelle. Une émission tardive ne reporte pas la date de règlement.
+
+- https://www.impots.gouv.fr/professionnel/questions/je-suis-micro-entrepreneur-ou-la-tete-dune-micro-entreprise-ai-je-des
+- https://entreprendre.service-public.gouv.fr/vosdroits/F23211
 
 ## Fichiers et essais
 
 - workspace.html, css/workspace-ui.css, js/workspace.js, js/sales-cycle.js, js/analytics.js, js/finance.js et js/finance-export.js pour les vues et exports.
-- netlify/functions/cdb-sales.mjs et netlify/functions/_shared/finance.mjs, finance-policy.mjs, data-management.mjs et signatures.mjs pour l’API, les contrôles, le stockage et les PDF.
-- tests/analytics.test.mjs, tests/finance-api.test.mjs et tests/finance.test.mjs pour les contrôles complémentaires.
+- netlify/functions/cdb-sales.mjs et netlify/functions/_shared/finance.mjs, finance-policy.mjs, finance-legal.mjs, data-management.mjs et signatures.mjs pour l’API, les contrôles, le stockage et les PDF.
+- tests/analytics.test.mjs, tests/finance-api.test.mjs, tests/finance-legal.test.mjs et tests/finance.test.mjs pour les contrôles complémentaires.
 
 Commande de test locale : node --test tests/*.test.mjs
 
-175 tests réussis, sans appel bancaire réel. Cas couverts dont 100 %, 50/50, centime impair, remises, émission concurrente, doublons, clôture, avoir, contestation, remboursement, simulation, authentification, prévisualisation et PDF figé. Six PDF fictifs contrôlés avec pdfinfo. Extraction de la facture finale et vérification de la structure ZIP/XML du XLSX. Recette visuelle sur navigateur et iPhone, contrôle dans Excel, tests des services réels, validation comptable et reprise historique encore nécessaires.
+179 tests réussis, sans appel bancaire réel. Cas couverts dont 100 %, 50/50, centime impair, remises, émission concurrente, doublons, clôture, avoir, contestation, remboursement, simulation, authentification, prévisualisation et PDF figé. Six PDF fictifs contrôlés avec pdfinfo. Extraction de la facture finale et vérification de la structure ZIP/XML du XLSX. Recette visuelle sur navigateur et iPhone, contrôle dans Excel, tests des services réels, validation comptable et reprise historique encore nécessaires.

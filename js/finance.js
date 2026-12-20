@@ -54,7 +54,9 @@ globalThis.financePanel=async function(p,rs){
  }
  const button=(el,label,fn)=>bind(add(el,'button',label,'alt'),fn)
  const config=section(root,'Paramètres de facturation')
- add(config,'p','CDB Projects · EI · SIRET 989 337 092 00013 · Profil du modèle à confirmer. Franchise de TVA uniquement. Modification côté serveur.')
+ add(config,'p',[b.seller.name,b.seller.brand,'SIREN '+b.seller.siren,'SIRET '+b.seller.siret,b.seller.address].join(' · '))
+ for(const [name,ok] of b.checks)add(config,'p',name+' · '+(ok?'Confirmé':'À vérifier'))
+ add(config,'small','Pénalités et indemnité de 40 € réservées aux clients professionnels.')
  for(const text of Object.values(b.terms))add(config,'p',text)
  const filters=add(root,'div','','pair')
  const from=ctrl(filters,'Du'),to=ctrl(filters,'Au')
@@ -141,9 +143,12 @@ globalThis.financePanel=async function(p,rs){
    add(el,'p',quote+' · '+contract)
    const date=ctrl(el,'Date des deux signatures');date.type='date'
    const proof=ctrl(el,'Référence du justificatif de double signature')
-   const clientType=choice(el,'Type de client',['Particulier','Pro'],false),siren=ctrl(el,'SIREN pour un professionnel'),order=ctrl(el,'Bon de commande éventuel')
+   const clientType=choice(el,'Type de client',['Particulier','Pro'],false),siren=ctrl(el,'SIREN pour un professionnel','input',r.registry?.siren||''),order=ctrl(el,'Bon de commande éventuel')
+   const billingAddress=ctrl(el,'Adresse de facturation si différente')
    clientType.selectedIndex=-1
-   const values=()=>({date:date.value,proof:proof.value,contract,quote,customerType:clientType.value,siren:siren.value,order:order.value})
+   clientType.onchange=()=>{siren.parentElement.hidden=clientType.value!=='Pro'}
+   clientType.onchange()
+   const values=()=>({date:date.value,proof:proof.value,contract,quote,customerType:clientType.value,siren:siren.value,order:order.value,billingAddress:billingAddress.value})
    add(el,'small','Si SignWell confirme les deux références dans une enveloppe réelle, la preuve et la date sont récupérées automatiquement. Sinon, indique le justificatif externe.')
    button(el,'Aperçu sans enregistrement',()=>pdfModal('Simulation',async()=>(await call('preview',{id:r.id,revision:r.revision||0,version:b.version,confirm:true,...values()})).pdf))
    action(el,'Attester les signatures et créer le brouillon',r.id,'bind',values)
