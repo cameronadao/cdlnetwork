@@ -47,3 +47,7 @@
 .article-detail-related li a{display:block;height:100%;padding:16px;background:#fff;border:1px solid var(--border);color:var(--black);font-size:13px;font-weight:700;line-height:1.5}
 .article-detail-related li a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.article-detail-related ul{grid-template-columns:1fr}}
+
+.article-detail-aside img[src$="/the-ai-marketing-edge-cover.png"]{aspect-ratio:396/612;object-fit:contain}
+
+.article-detail-aside img[src$="-photo.webp"]{aspect-ratio:3/2;object-fit:cover}

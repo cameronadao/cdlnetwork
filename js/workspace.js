@@ -65,7 +65,7 @@ async function flushEdits(state){
  try{await state.running}finally{state.running=null}
 }
 async function api(action,values={}){
- if(!['sessionCheck','quickEdit','login','verify','logout'].includes(action)){
+ if(!['pdpFinance','superpdpCheck','sessionCheck','quickEdit','login','verify','logout'].includes(action)){
  for(let state of pending.values()){
  let own=state.r.id===values.id&&values.revision===(state.r.revision||0)
  await flushEdits(state)

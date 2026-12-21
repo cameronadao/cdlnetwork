@@ -120,8 +120,61 @@ globalThis.financePanel=async function(p,rs){
   return el
  }
  const button=(el,label,fn)=>bind(add(el,'button',label,'alt'),fn)
+ const production=globalThis.location?.origin==='https://cdbprojects.com'
+ const exchange=async values=>{
+  const response=await api('pdpFinance',values)
+  const messages={validation:'Validation UBL non confirmée. Aucun envoi.',profile:'Vérifie le profil professionnel français, l’adresse et le routage.',disabled:'Émission désactivée ou registre modifié. Actualise la page.',review:'Confirmation expirée ou dossier modifié. Recommence le contrôle.',uncertain:'Envoi à vérifier dans SUPER PDP. Ne pas renvoyer.'}
+  if(response.error)throw Error(messages[response.error]||'Synchronisation indisponible.')
+  return response
+ }
+ if(production){
+  const journal=add(root,'section','','memo')
+  add(journal,'h2','SUPER PDP · Journal électronique')
+  const syncStatus=add(journal,'p','Chargement…')
+  syncStatus.setAttribute('role','status')
+  const rows=add(journal,'div','')
+  let pending=false
+  async function refresh(){
+   if(pending||!journal.isConnected)return
+   pending=true
+   try{
+    const snapshot=await exchange({op:'sync'})
+    if(!journal.isConnected)return
+    const purchases=snapshot.rows.filter(x=>x.direction==='in').length
+    syncStatus.textContent='Achats : '+purchases+' · Ventes : '+(snapshot.rows.length-purchases)+' · '+snapshot.events+' événements · '+new Date(snapshot.at).toLocaleString('fr-FR')
+    rows.replaceChildren()
+    const table=add(rows,'table',''),head=add(table,'tr','')
+    for(const text of ['Référence','Flux','Statut SUPER PDP'])add(head,'th',text)
+    for(const item of snapshot.rows.slice().reverse()){
+     const tr=add(table,'tr','')
+     const local=b.docs.find(d=>d.pdp?.id===item.id)
+     for(const text of [local?.ref||item.number||'#'+item.id,item.direction==='in'?'Achat':'Vente',item.status||'En attente'])add(tr,'td',text)
+    }
+   }catch{syncStatus.textContent='Synchronisation indisponible. Les données affichées peuvent être anciennes.'}
+   finally{pending=false}
+  }
+  button(journal,'Actualiser les factures',refresh)
+  add(journal,'small','Les statuts de transmission ne confirment aucun paiement. Actualisation toutes les cinq minutes pendant la consultation.')
+  refresh()
+  const timer=setInterval(()=>{if(!journal.isConnected)clearInterval(timer);else if(!document.hidden)refresh()},300000)
+ }
  const config=section(root,'Paramètres de facturation')
  add(config,'p',[b.seller.name,b.seller.brand,'SIREN '+b.seller.siren,'SIRET '+b.seller.siret,b.seller.address].join(' · '))
+ if(globalThis.location?.origin==='https://cdbprojects.com'){
+  const status=add(config,'p','Ce contrôle consulte uniquement le compte SUPER PDP. Aucune facture ne sera envoyée.')
+  status.setAttribute('role','status')
+  const check=add(config,'button','Vérifier la connexion SUPER PDP','alt')
+  check.type='button'
+  check.onclick=async()=>{
+   check.disabled=true
+   status.textContent='Vérification en cours…'
+   const messages={verified:'Connexion confirmée pour Adao Cameron · Production.',blocked:'Contrôle réservé au site publié.',missing:'Identifiants de production manquants.',application:'Identifiant d’application inattendu.',oauth:'Authentification non confirmée.',company:'Entreprise inattendue. Vérifie le compte SUPER PDP.'}
+   const failure='Connexion non vérifiée. Réessaie plus tard.'
+   try{const result=await api('superpdpCheck',{});status.textContent=messages[result.status]||failure}
+   catch{status.textContent=failure}
+   finally{check.disabled=false}
+  }
+ }
  if(b.seller.ownerConfirmedOn)add(config,'small','Identité, adresse et SIRET confirmés par le titulaire le '+targetLabel(b.seller.ownerConfirmedOn)+'.')
  for(const [name,ok] of b.checks)add(config,'p',name+' · '+(ok?'Confirmé':'À vérifier'))
  add(config,'small','Pénalités et indemnité de 40 € réservées aux clients professionnels.')
@@ -194,7 +247,36 @@ globalThis.financePanel=async function(p,rs){
   if(!b.ready)return
   const run=(label,op,values=()=>({}))=>action(el,label,d.job,op,()=>({doc:d.id,...values()}))
   if(!d.ref){run(d.review?'Émettre définitivement sans envoi':'Soumettre à validation',d.review?'issue':'review');return}
-  if(!d.sent){
+  if(d.pdp)add(el,'p',d.pdp.state==='pending'?'Envoi à vérifier directement dans SUPER PDP. Toute nouvelle tentative est bloquée.':'Dépôt SUPER PDP nº '+d.pdp.id)
+  if(production&&!d.sent&&!d.pdp&&j.customerType==='Pro'&&['advance','full','balance','credit'].includes(d.kind)){
+   const box=section(el,'Transmission électronique · France')
+   add(box,'p',j.client+' · SIREN '+j.siren+' · '+(j.billingAddress||'Vérifie l’adresse du PDF.'))
+   const endpoint=ctrl(box,'Adresse électronique vérifiée dans l’annuaire (0225)')
+   const street=ctrl(box,'Rue de facturation'),zip=ctrl(box,'Code postal'),city=ctrl(box,'Ville')
+   const info=add(box,'p','La validation transmet les données à SUPER PDP pour contrôle uniquement.')
+   const approval=add(box,'div','')
+   const values=()=>({doc:d.id,version:b.version,endpoint:endpoint.value.trim(),street:street.value.trim(),zip:zip.value.trim(),city:city.value.trim()})
+   for(const input of [endpoint,street,zip,city])input.oninput=()=>approval.replaceChildren()
+   button(box,'Contrôler le fichier UBL sans envoyer',async()=>{
+    approval.replaceChildren()
+    const payload=values()
+    const v=await exchange({...payload,op:'prepare'})
+    if(JSON.stringify(payload)!==JSON.stringify(values()))return
+    const summary=[labels[d.kind],v.ref,v.client,v.endpoint,eur(v.cents),payload.street,payload.zip,payload.city].join(' · ')
+    info.textContent='Fichier validé · '+summary
+    const typed=ctrl(approval,'Recopie la référence '+v.ref+' pour autoriser cet envoi réel')
+    button(approval,'Envoyer réellement via SUPER PDP',async()=>{
+     if(typed.value!==v.ref)throw Error('Référence incorrecte.')
+     if(!confirm('Transmettre définitivement ce document ?\n'+summary))return
+     approval.replaceChildren()
+     info.textContent='Transmission en cours. En cas d’interruption, vérifie SUPER PDP avant toute autre action.'
+     const receipt=await exchange({...payload,op:'send',ticket:v.ticket,confirm:typed.value})
+     info.textContent='Dépôt enregistré nº '+receipt.submitted
+     await load()
+    })
+   })
+  }
+  if(!d.sent&&!d.pdp){
    const proof=ctrl(el,'Référence de l’envoi externe')
    run('Confirmer l’envoi déjà effectué','sent',()=>({proof:proof.value}))
   }

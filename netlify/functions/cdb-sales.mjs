@@ -154,6 +154,14 @@ export default async function(req,context){
  }
  const session='session/'+hash((req.headers.get('cookie')||'').match(/(?:^|; *)__Host-cdbsales=([a-f0-9]{64})/)?.[1]||'')
  if(!((await get(db,session))?.until>now))return fail('Connexion requise',401)
+ if(a.action==='superpdpCheck'){
+  const {checkSuperPdp}=await import('./_shared/superpdp-production.mjs')
+  return reply({status:await checkSuperPdp(context)})
+ }
+ if(a.action==='pdpFinance'){
+  const {pdp}=await import('./_shared/pdp-finance.mjs')
+  return reply(await pdp(db,a,context,session))
+ }
  if(a.action==='finance'){
   try{return reply(await finance(db,a,now,pdfDoc,session))}catch(e){return fail(e instanceof FinanceError?e.message:'Opération financière non confirmée.',409)}
  }

@@ -6,11 +6,12 @@ import {fileURLToPath,pathToFileURL} from 'node:url'
 import {getStore} from '@netlify/blobs'
 const stores=['cdb-sales-v1','cdb-prospects-v1']
 const allowed=[
- /^(?:lead\/|doc\/|sent\/|signature\/|sw\/(?:env|file|usage|hook|notice)\/|dm\/audit\/|finance\/(?:pdf|commercial)\/|finance\/v1\/ledger$|settings\/sales-goals$)/,
+ /^(?:lead\/|doc\/|sent\/|signature\/|sw\/(?:env|file|usage|hook|notice)\/|dm\/audit\/|finance\/(?:pdf|commercial|pdp)\/|finance\/v1\/ledger$|settings\/sales-goals$)/,
  /^(?:list\/(?:contacts|accounts)|meta\/(?:history|tomb-contacts|tomb-accounts))$/
 ]
 const sha=x=>createHash('sha256').update(x).digest('hex')
-const ensure=(ok,message)=>{if(!ok)throw Error(message)}
+class BackupCheck extends Error {}
+const ensure=(ok,message)=>{if(!ok)throw new BackupCheck(message)}
 const header=Buffer.from('CDB-CRM-1\n')
 async function inventory(dbs){
  const list=[]
@@ -42,6 +43,7 @@ export function restore(snapshot){
  for(const [i,key,value] of snapshot.entries){
   ensure([0,1].includes(i)&&typeof key==='string'&&allowed[i].test(key)&&!maps[i].has(key)&&typeof value==='string','Entrée inattendue ou dupliquée.')
   const record=key.startsWith('finance/pdf/')?value:JSON.parse(value)
+  if(/^finance\/pdp\/(archive|ubl)\//.test(key))ensure(sha(record.content)===key.split('/').pop(),'Archive SUPER PDP altérée.')
   if(key.startsWith('finance/pdf/'))ensure(sha(value)===key.slice(12)&&value.startsWith('JVBER'),'PDF financier altéré.')
   if(key.startsWith('doc/')||key.startsWith('sw/file/')){
    const pdf=Buffer.from(record.pdf||'','base64')
@@ -67,6 +69,11 @@ export function restore(snapshot){
  }
  ensure(leads,'Aucun dossier. Vérifier le site source.')
  if(book){
+  for(const hash of sales.get('finance/pdp/index')?.hashes||[])ensure(sales.has('finance/pdp/archive/'+hash),'Donnée SUPER PDP manquante.')
+  for(const f of Object.values(book.flags||{}))if(f.pdp){
+   ensure(sales.has('finance/pdp/ubl/'+f.pdp.hash),'UBL manquant.')
+   if(f.pdp.state==='submitted')ensure(sales.get('finance/pdp/receipt/'+f.pdp.hash)?.id===f.pdp.id,'Accusé SUPER PDP absent.')
+  }
   const refs=new Map(),seq=new Map(),banks=new Set()
   for(const id of Object.keys(book.jobs))ensure(sales.get('lead/'+id)?.financeLocked,'Contrat financier sans fiche.')
   for(const d of book.docs){
@@ -119,5 +126,15 @@ async function main(){
  console.log(JSON.stringify(open(readFileSync(path),key).summary))
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
- main().catch(()=>{console.error('Sauvegarde ou contrôle impossible. Vérifier les accès, la clé, la destination et la cohérence des dossiers.');process.exitCode=1})
+ main().catch(error=>{
+  const status=error?.statusCode??error?.status??error?.response?.status
+  const code=error?.cause?.code??error?.code
+  const detail=error instanceof BackupCheck ? error.message
+   : Number.isInteger(status) ? 'Netlify HTTP '+status
+   : ['ENOTFOUND','ECONNRESET','ETIMEDOUT','EACCES','EEXIST','ENOSPC','EPERM','ENOENT'].includes(code) ? code
+   : error instanceof SyntaxError ? 'Format JSON illisible.'
+   : 'Vérifier la connexion, les accès et la clé.'
+  console.error('Sauvegarde ou contrôle impossible. '+detail)
+  process.exitCode=1
+ })
 }

@@ -23,7 +23,7 @@ export function info(b,d,today){
  const flags=b.flags[d.ref]||{}
  const disputed=flags.dispute||b.flows.some(t=>t.invoice===d.ref&&t.type==='dispute'&&!b.flows.some(u=>u.parent===t.id&&u.type==='resolved'))
  const status=!d.ref?d.review?'À valider':'Brouillon':!invoice(d)?flags.sent?'Envoyée':'Émise':disputed?'Contestée':credit===d.cents?'Rectifiée par avoir':due<=0?'Réglée':paid>0?'Partiellement réglée':today>(d.dueDate||d.date)?'Échue et non réglée':flags.sent?'En attente de règlement':'Émise'
- return {...d,paid,credit,due,status,sent:flags.sent,late:due>0&&today>(d.dueDate||d.date)}
+ return {...d,paid,credit,due,status,pdp:flags.pdp,sent:flags.sent,late:due>0&&today>(d.dueDate||d.date)}
 }
 function number(b,kind,today){
  check(!b.last||today>=b.last,'Chronologie invalide.')
@@ -92,7 +92,7 @@ export function change(b,a,r,now,source){
     if(a.op==='sent'&&['delivery','accept'].includes(d.kind))check(old.deliver,'Livraison bloquée.')
     const flags=b.flags[d.ref]??={}
     if(a.op==='sent'){
-     check(!flags.sent,'Envoi déjà enregistré.')
+     check(!flags.sent&&!flags.pdp,'Envoi déjà enregistré.')
      flags.sent=now;flags.evidence=field(a.proof)
      messages.push(invoice(d)?'Facture envoyée':'Document envoyé')
     }else if(a.op==='credit'){

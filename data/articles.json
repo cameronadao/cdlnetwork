@@ -1,5 +1,419 @@
 [
   {
+    "id": "the-ai-marketing-edge-strategie-2027",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Marketing et IA en 2027 : comment transformer votre stratégie",
+      "en": "The AI Marketing Edge: How to Transform Your Strategy in 2027"
+    },
+    "seoTitle": {
+      "fr": "Marketing et IA en 2027 : stratégie et plan d’action | CDB Projects",
+      "en": "AI Marketing Strategy 2027: A Practical Guide | CDB Projects"
+    },
+    "summary": {
+      "fr": "Construisez une stratégie marketing assistée par l’IA avec des contenus utiles, des données fiables et un plan de test sur 90 jours.",
+      "en": "Build an AI-assisted marketing strategy with useful content, reliable data and a 90-day testing plan."
+    },
+    "metaDescription": {
+      "fr": "Guide marketing IA 2027 pour PME et indépendants. Visibilité, contenus, publicité, e-mails, mesure et plan d’action sur 90 jours.",
+      "en": "A practical 2027 AI marketing guide for small businesses. Search, content, ads, email, measurement and a 90-day action plan."
+    },
+    "category": {
+      "fr": "Marketing digital · Intelligence artificielle",
+      "en": "Digital Marketing · Artificial Intelligence"
+    },
+    "publishedAt": "2026-12-20",
+    "image": "/assets/images/the-ai-marketing-edge-couverture.JPG",
+    "imageAlt": {
+      "fr": "Visuel marketing IA : une professionnelle devant un réseau numérique",
+      "en": "AI marketing visual with a professional and a digital network"
+    },
+    "url": {
+      "fr": "/article-marketing-ia-strategie-2027.html?lang=fr",
+      "en": "/article-ai-marketing-strategy-2027.html?lang=en"
+    },
+    "productUrl": "https://payhip.com/buy?link=81CMy",
+    "status": "published",
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "Pour préparer 2027, une petite entreprise peut commencer par une question simple. À quelle étape les clients hésitent-ils, et quelle information les aiderait à avancer ? L’IA peut accélérer la recherche, la création et le suivi. Sa valeur se mesure ensuite dans les résultats obtenus et le temps réellement économisé.",
+          "en": "As you plan for 2027, start with a practical question. Where do customers hesitate, and what information would help them move forward? AI can speed up research, production and follow-up. Measure its value through outcomes and time actually saved."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ce guide relie les principaux usages de l’IA marketing à un plan de travail. Les exemples sont fictifs et les objectifs proposés servent de points de départ. Adaptez-les à votre activité, à vos données et à vos moyens.",
+          "en": "This guide connects common AI marketing uses to a working plan. The examples are fictional and the suggested targets are starting points. Adapt them to your business, data and resources."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "1. Choisir les usages qui répondent à un problème",
+          "en": "1. Choose uses that solve a problem"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Distinguez la génération de texte et d’images, l’analyse de données et l’automatisation de tâches. Un modèle génératif peut proposer des variantes d’annonce. Une analyse prédictive estime une probabilité à partir d’un historique. Une automatisation déclenche une action selon une règle. Ces usages demandent des contrôles différents.",
+          "en": "Separate text and image generation, data analysis and task automation. A generative model can draft ad variations. Predictive analysis estimates a probability from historical data. Automation triggers an action under a rule. Each use needs different controls."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Cartographiez le parcours de découverte, comparaison, achat et fidélisation. Pour chaque étape, notez une question client, une friction et un indicateur. Priorisez un problème fréquent pour lequel vous disposez de données et d’une personne responsable.",
+          "en": "Map discovery, evaluation, purchase and retention. For each stage, record one customer question, one friction point and one metric. Prioritize a frequent problem for which you have data and a responsible owner."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "2. Être visible dans la recherche classique et les réponses IA",
+          "en": "2. Be discoverable in search and AI answers"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Créez une page par besoin important avec une réponse claire dès le début, des exemples originaux et des liens vers les pages complémentaires. Google indique que ses fonctionnalités de recherche générative reposent sur ses systèmes de recherche fondamentaux. Une page accessible à l’indexation et utile reste une base essentielle. Aucune structure ne garantit une citation.",
+          "en": "Create a page for each important need with a clear answer up front, original examples and links to supporting pages. Google says its generative search features build on its core search systems. An indexable, useful page remains essential. No page structure guarantees a citation."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour un studio de création, une page sur les sites vitrines peut expliquer le périmètre, les délais à confirmer et les étapes de validation. Reliez-la à un article comparant les options. Vérifiez les titres, le texte alternatif des images et les données structurées pertinentes qui décrivent réellement la page.",
+          "en": "For a creative studio, a brochure-site page can explain scope, timelines to confirm and approval steps. Link it to an article comparing options. Check headings, image alternatives and relevant structured data that accurately describes the page."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "3. Construire une base de données exploitable",
+          "en": "3. Build a usable data foundation"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Rassemblez les données utiles provenant de votre site, de vos formulaires et de votre outil de relation client. Définissez les événements, les sources et les responsables. Évitez les doublons et documentez les champs manquants. Pour une petite liste, une segmentation simple peut être plus fiable qu’un score prédictif.",
+          "en": "Bring together useful data from your site, forms and customer relationship tool. Define events, sources and owners. Remove duplicates and document missing fields. With a small list, simple segmentation can be more reliable than a predictive score."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Un score de prospect doit être évalué sur des résultats passés qui n’ont pas servi à le construire. Comparez-le à une règle simple, par exemple la présence d’une demande de devis. Vérifiez les erreurs et les écarts entre groupes avant d’en faire un critère de priorité commerciale.",
+          "en": "Evaluate a lead score against past outcomes that were not used to build it. Compare it with a simple rule such as a quote request. Review errors and differences between groups before using the score to prioritize sales work."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "4. Produire des contenus reconnaissables",
+          "en": "4. Produce recognizable content"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Préparez un brief avec le public, l’offre, les preuves disponibles, le ton et le format. Demandez deux ou trois pistes de texte ou de visuel. Une personne vérifie les faits, les droits d’utilisation, la cohérence de marque et les promesses commerciales avant diffusion. Conservez les sources et les versions validées.",
+          "en": "Write a brief covering audience, offer, available evidence, tone and format. Request two or three copy or visual directions. A person checks facts, usage rights, brand consistency and commercial claims before publishing. Keep sources and approved versions."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour les images, décrivez précisément les produits et évitez de présenter un rendu généré comme une photo réelle. Ajoutez un texte alternatif utile. Si vous testez une mise en scène virtuelle, vérifiez les détails du produit et indiquez la nature du visuel lorsque le contexte l’exige.",
+          "en": "For images, describe products accurately and avoid presenting a generated rendering as a real photograph. Add useful alternative text. If testing a virtual scene, check product details and disclose the nature of the visual when the context calls for it."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Préparer un catalogue pour la recherche visuelle",
+          "en": "Prepare a catalogue for visual search"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour une boutique, associez chaque photo à une référence stable, une couleur et une description exacte. Montrez le produit sous plusieurs angles lorsque cela aide à le reconnaître. Contrôlez les variantes après chaque mise à jour du catalogue. Une image générée qui modifie la forme ou la matière peut créer une attente trompeuse au moment de l’achat.",
+          "en": "For a shop, associate each photo with a stable product reference, color and accurate description. Show multiple angles when they help identify the item. Check variants after catalogue updates. A generated image that changes the shape or material can create a misleading expectation at purchase."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "5. Tester la publicité avec des limites claires",
+          "en": "5. Test advertising with clear limits"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une plateforme publicitaire peut ajuster les enchères ou répartir des créations. Fixez un budget maximal, une conversion précise et une période d’observation. Testez une variable à la fois lorsque c’est possible. Surveillez les placements et les dépenses avant d’augmenter le budget.",
+          "en": "An ad platform can adjust bids or distribute creatives. Set a maximum budget, a specific conversion and an observation period. Test one variable at a time when possible. Monitor placements and spend before increasing the budget."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Comparez aussi le ciblage contextuel et les audiences constituées avec vos données autorisées. Les possibilités dépendent de la plateforme, du navigateur et des choix des personnes. Les ventes attribuées par un tableau de bord restent des estimations. Un test avec groupe témoin peut aider à mesurer l’effet supplémentaire d’une campagne.",
+          "en": "Also compare contextual targeting with audiences built from data you are permitted to use. Options depend on the platform, browser and people’s choices. Dashboard-attributed sales are estimates. A holdout test can help assess a campaign’s incremental effect."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "6. Personnaliser les e-mails et les réponses",
+          "en": "6. Personalize email and support"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Commencez par des parcours compréhensibles, comme un message de bienvenue ou une réponse à une demande de devis. Séparez les messages nécessaires au service des campagnes commerciales. En France, les règles de prospection électronique varient selon le destinataire et la situation. Consultez la CNIL et prévoyez un moyen simple de s’opposer aux messages.",
+          "en": "Start with understandable journeys such as a welcome message or a response to a quote request. Separate service messages from marketing campaigns. Rules for electronic marketing in France depend on the recipient and circumstances. Consult the CNIL and provide a simple way to opt out."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Un assistant conversationnel peut répondre aux questions fréquentes à partir d’une base approuvée. Testez les questions ambiguës, les tarifs et les demandes hors périmètre. Affichez clairement qu’il s’agit d’un assistant et proposez un contact humain lorsque la réponse manque ou qu’une décision engage l’entreprise.",
+          "en": "A conversational assistant can answer frequent questions from an approved knowledge base. Test ambiguous questions, pricing and out-of-scope requests. Make the assistant’s role clear and offer a human contact when information is missing or a decision commits the business."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "7. Mesurer les résultats et les risques",
+          "en": "7. Measure outcomes and risks"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Suivez un indicateur commercial et un indicateur de qualité. Par exemple, comptez les demandes qualifiées et le nombre de corrections nécessaires avant publication. Calculez le coût complet en incluant abonnements, vérification et temps d’équipe. Comparez avec une période de référence comparable et notez les événements qui peuvent expliquer les écarts.",
+          "en": "Track one business metric and one quality metric. For example, count qualified inquiries and corrections required before publication. Include subscriptions, review and team time in total cost. Compare with a similar baseline period and note events that might explain differences."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Définissez qui peut envoyer quelles données à un fournisseur, combien de temps elles sont conservées et qui valide les décisions. Évitez les données sensibles dans les requêtes. Le cadre NIST propose une démarche de gestion des risques de l’IA générative. Adaptez le niveau de contrôle aux conséquences possibles et documentez les incidents.",
+          "en": "Define who may send which data to a provider, how long it is retained and who approves decisions. Avoid sensitive data in prompts. NIST provides a framework for managing generative AI risks. Match oversight to potential consequences and document incidents."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Lire un tableau de bord sans confondre corrélation et résultat",
+          "en": "Read a dashboard without confusing correlation with impact"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Si une campagne coûte 300 € et produit 15 demandes qualifiées, son coût publicitaire par demande est de 20 €. Ajoutez ensuite les frais de création et de suivi pour obtenir un coût complet. Une demande qualifiée ne constitue pas encore une vente. Suivez les ventes conclues et les délais de conversion pour interpréter le résultat. Cet exemple est fictif.",
+          "en": "If a campaign costs €300 and produces 15 qualified inquiries, the advertising cost per inquiry is €20. Add production and follow-up costs to obtain the full cost. A qualified inquiry is not yet a sale. Track closed sales and conversion delays to interpret the result. This example is fictional."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Quand les données sont dispersées, commencez par un export simple avec la date, le canal, la campagne et le statut commercial. Un tableur suffit pour vérifier les totaux. Si vous utilisez une base de données, demandez à votre équipe de contrôler les requêtes et les définitions des indicateurs avant de comparer plusieurs périodes.",
+          "en": "When data is scattered, begin with a simple export containing date, channel, campaign and sales status. A spreadsheet is enough to check totals. If you use a database, have your team review queries and metric definitions before comparing periods."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "8. Exemple de plan sur 90 jours",
+          "en": "8. An example 90-day plan"
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Plan de travail",
+          "en": "Working plan"
+        },
+        "headers": {
+          "fr": [
+            "Période",
+            "Travail",
+            "Décision"
+          ],
+          "en": [
+            "Period",
+            "Work",
+            "Decision"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Jours 1–30",
+              "Auditer les pages, les données et les questions clients",
+              "Choisir un cas d’usage et une référence"
+            ],
+            [
+              "Jours 31–60",
+              "Tester deux variantes sur un périmètre limité",
+              "Comparer qualité, coût et demandes"
+            ],
+            [
+              "Jours 61–90",
+              "Corriger puis étendre si le test le justifie",
+              "Documenter les résultats et le prochain test"
+            ]
+          ],
+          "en": [
+            [
+              "Days 1–30",
+              "Audit pages, data and customer questions",
+              "Choose a use case and baseline"
+            ],
+            [
+              "Days 31–60",
+              "Test two variants within a limited scope",
+              "Compare quality, cost and inquiries"
+            ],
+            [
+              "Days 61–90",
+              "Refine and expand if the test supports it",
+              "Document results and the next test"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Exemple fictif. Une boutique de thé compare deux versions d’une page de découverte. Elle conserve le même prix et le même public, puis suit les ajouts au panier et les commandes. Si le volume est faible, elle prolonge le test ou conclut que les données ne permettent pas de trancher.",
+          "en": "Fictional example. A tea shop compares two versions of a discovery page. It keeps price and audience constant, then tracks cart additions and orders. If volume is low, it extends the test or concludes that the evidence is inconclusive."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Questions fréquentes",
+          "en": "Frequently asked questions"
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Faut-il plusieurs outils d’IA ?",
+          "en": "Do you need several AI tools?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Commencez avec les outils déjà disponibles et un usage précis. Ajoutez un service lorsque son bénéfice attendu, ses coûts et ses conditions de traitement des données sont documentés.",
+          "en": "Start with existing tools and one specific use. Add a service when its expected benefit, costs and data-processing terms are documented."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Peut-on publier automatiquement ?",
+          "en": "Can you publish automatically?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Réservez l’automatisation aux contenus et règles déjà validés. Prévoyez une revue humaine pour les nouvelles promesses, les informations sensibles et les situations inhabituelles.",
+          "en": "Reserve automation for previously approved content and rules. Require human review for new claims, sensitive information and unusual situations."
+        }
+      },
+      {
+        "type": "h3",
+        "text": {
+          "fr": "Comment savoir si le projet fonctionne ?",
+          "en": "How do you know the project works?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Comparez l’indicateur choisi à la référence et vérifiez les coûts de contrôle. Si le résultat est incertain, notez les limites du test avant de décider de poursuivre.",
+          "en": "Compare the chosen metric with the baseline and include review costs. If the result is uncertain, record the test limitations before deciding whether to continue."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Votre prochaine étape",
+          "en": "Your next step"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Choisissez aujourd’hui une friction du parcours et inscrivez son indicateur dans un tableau. Planifiez une première revue dans trente jours. Le guide The AI Marketing Edge de CDB Projects approfondit les usages en recherche, analyse, création et conversation.",
+          "en": "Choose one customer friction point today and record its metric in a table. Schedule a first review in thirty days. CDB Projects’ The AI Marketing Edge guide explores search, analytics, creation and conversational use cases in more depth."
+        }
+      },
+      {
+        "type": "cta",
+        "text": {
+          "fr": "Pour approfondir ces usages, consultez le guide The AI Marketing Edge.",
+          "en": "Explore The AI Marketing Edge for a deeper look at these applications."
+        },
+        "button": {
+          "fr": "Découvrir le guide",
+          "en": "Explore the guide"
+        }
+      },
+      {
+        "type": "sources",
+        "title": {
+          "fr": "Sources et références",
+          "en": "Sources and references"
+        },
+        "items": [
+          {
+            "label": {
+              "fr": "CDL Network — article source sur le marketing et l’IA",
+              "en": "CDL Network — original AI marketing article"
+            },
+            "url": "https://cdlnetwork.wordpress.com/2026/07/10/the-ai-marketing-edge-how-to-transform-your-strategy-in-2026/"
+          },
+          {
+            "label": {
+              "fr": "Google Search Central — recherche générative",
+              "en": "Google Search Central — generative AI search"
+            },
+            "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+          },
+          {
+            "label": {
+              "fr": "CNIL — prospection électronique",
+              "en": "CNIL — electronic marketing rules"
+            },
+            "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
+          },
+          {
+            "label": {
+              "fr": "NIST — gestion des risques de l’IA générative",
+              "en": "NIST — generative AI risk management"
+            },
+            "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "prix-site-internet-professionnel-2027",
     "audience": "business-builder",
     "title": {
@@ -19,9 +433,10 @@
       "en": "Web Design"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/prix-site-internet-professionnel-2027.svg",
+    "image": "/assets/images/editorial/prix-site-internet-professionnel-2027-photo.webp",
     "imageAlt": {
-      "fr": "Un bureau lumineux avec un ordinateur affichant trois maquettes de site et une feuille de budget annotée"
+      "fr": "Deux professionnels examinent un budget de site web",
+      "en": "Two professionals review a website budget"
     },
     "url": {
       "fr": "/article-prix-site-internet-professionnel-2027.html?lang=fr",
@@ -291,9 +706,10 @@
       "en": "Web Design"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/choisir-prestataire-creation-site.svg",
+    "image": "/assets/images/editorial/choisir-prestataire-creation-site-photo.webp",
     "imageAlt": {
-      "fr": "Deux dossiers de devis ouverts à côté d’un ordinateur présentant un portfolio web"
+      "fr": "Un indépendant échange avec un spécialiste de la création web",
+      "en": "A business owner discusses a web design project"
     },
     "url": {
       "fr": "/article-choisir-prestataire-creation-site.html?lang=fr",
@@ -563,9 +979,10 @@
       "en": "Web Design"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/site-sur-mesure-ou-wordpress.svg",
+    "image": "/assets/images/editorial/site-sur-mesure-ou-wordpress-photo.webp",
     "imageAlt": {
-      "fr": "Deux plans de site côte à côte, l’un avec un éditeur de contenu et l’autre avec des composants modulaires"
+      "fr": "Un développeur compare des approches de création web",
+      "en": "A developer compares approaches to building a website"
     },
     "url": {
       "fr": "/article-site-sur-mesure-ou-wordpress.html?lang=fr",
@@ -841,9 +1258,10 @@
       "en": "Web Design"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/site-auto-entrepreneur.svg",
+    "image": "/assets/images/editorial/site-auto-entrepreneur-photo.webp",
     "imageAlt": {
-      "fr": "Un entrepreneur prépare sa vitrine en ligne sur un ordinateur portable dans son atelier"
+      "fr": "Une entrepreneuse travaille sur son site depuis son studio",
+      "en": "An entrepreneur works on a website from a studio"
     },
     "url": {
       "fr": "/article-site-auto-entrepreneur.html?lang=fr",
@@ -1119,9 +1537,10 @@
       "en": "Web Design"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/cout-maintenance-site-internet.svg",
+    "image": "/assets/images/editorial/cout-maintenance-site-internet-photo.webp",
     "imageAlt": {
-      "fr": "Un tableau de suivi mensuel sur écran avec une liste de sauvegardes et une calculatrice"
+      "fr": "Un spécialiste contrôle un site sur son écran",
+      "en": "A specialist reviews a website on a monitor"
     },
     "url": {
       "fr": "/article-cout-maintenance-site-internet.html?lang=fr",
@@ -1397,9 +1816,10 @@
       "en": "Artificial Intelligence"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/prix-video-publicitaire-ia.svg",
+    "image": "/assets/images/editorial/prix-video-publicitaire-ia-photo.webp",
     "imageAlt": {
-      "fr": "Un storyboard publicitaire en trois plans près d’un écran de montage vidéo et d’un produit cosmétique"
+      "fr": "Une équipe examine un montage publicitaire vidéo",
+      "en": "A creative team reviews a video advertisement"
     },
     "url": {
       "fr": "/article-prix-video-publicitaire-ia.html?lang=fr",
@@ -1669,9 +2089,10 @@
       "en": "Artificial Intelligence"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/photos-produits-sans-shooting.svg",
+    "image": "/assets/images/editorial/photos-produits-sans-shooting-photo.webp",
     "imageAlt": {
-      "fr": "Un flacon détouré au premier plan avec deux décors de studio et un nuancier de référence"
+      "fr": "Des produits de beauté sous les lumières d’un studio photo",
+      "en": "Beauty products under studio photography lights"
     },
     "url": {
       "fr": "/article-photos-produits-sans-shooting.html?lang=fr",
@@ -1941,9 +2362,10 @@
       "en": "Artificial Intelligence"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/ia-promouvoir-sa-marque.svg",
+    "image": "/assets/images/editorial/ia-promouvoir-sa-marque-photo.webp",
     "imageAlt": {
-      "fr": "Un calendrier de campagne avec déclinaisons de marque sur téléphone, ordinateur et carte imprimée"
+      "fr": "Une stratège prépare une campagne de marque",
+      "en": "A strategist plans a brand campaign"
     },
     "url": {
       "fr": "/article-ia-promouvoir-sa-marque.html?lang=fr",
@@ -2219,9 +2641,10 @@
       "en": "Artificial Intelligence"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/mannequin-virtuel-boutique.svg",
+    "image": "/assets/images/editorial/mannequin-virtuel-boutique-photo.webp",
     "imageAlt": {
-      "fr": "Une planche de référence de veste à côté d’une silhouette virtuelle habillée dans un studio sobre"
+      "fr": "Une directrice artistique examine des photos de mode sur écran",
+      "en": "An art director reviews fashion photographs on screen"
     },
     "url": {
       "fr": "/article-mannequin-virtuel-boutique.html?lang=fr",
@@ -2497,9 +2920,10 @@
       "en": "Artificial Intelligence"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/avantages-limites-publicite-ia.svg",
+    "image": "/assets/images/editorial/avantages-limites-publicite-ia-photo.webp",
     "imageAlt": {
-      "fr": "Deux variantes d’une annonce sur un écran avec une loupe examinant les détails du produit"
+      "fr": "Un analyste compare des créations publicitaires",
+      "en": "An analyst compares advertising concepts"
     },
     "url": {
       "fr": "/article-avantages-limites-publicite-ia.html?lang=fr",
@@ -2775,9 +3199,10 @@
       "en": "Digital Products"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/trouver-templates-canva-professionnels.svg",
+    "image": "/assets/images/editorial/trouver-templates-canva-professionnels-photo.webp",
     "imageAlt": {
-      "fr": "Des pages de planner modulaires sur une tablette avec un carnet et un calendrier"
+      "fr": "Une designer prépare des modèles de présentation",
+      "en": "A designer prepares presentation templates"
     },
     "url": {
       "fr": "/article-trouver-templates-canva-professionnels.html?lang=fr",
@@ -3047,9 +3472,10 @@
       "en": "Digital Products"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/outils-numeriques-lancer-entreprise.svg",
+    "image": "/assets/images/editorial/outils-numeriques-lancer-entreprise-photo.webp",
     "imageAlt": {
-      "fr": "Un bureau organisé avec ordinateur, tableau de tâches et calendrier de lancement"
+      "fr": "Un fondateur organise les outils de son entreprise",
+      "en": "A founder organizes business tools"
     },
     "url": {
       "fr": "/article-outils-numeriques-lancer-entreprise.html?lang=fr",
@@ -3319,9 +3745,10 @@
       "en": "Digital Products"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/creer-vendre-premier-produit-digital.svg",
+    "image": "/assets/images/editorial/creer-vendre-premier-produit-digital-photo.webp",
     "imageAlt": {
-      "fr": "Un ebook ouvert avec une checklist de lancement et une page de vente sur ordinateur"
+      "fr": "Une créatrice relit son premier ebook",
+      "en": "A creator reviews a first ebook"
     },
     "url": {
       "fr": "/article-creer-vendre-premier-produit-digital.html?lang=fr",
@@ -3591,9 +4018,10 @@
       "en": "Digital Products"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/automatiser-vente-livraison-ebooks.svg",
+    "image": "/assets/images/editorial/automatiser-vente-livraison-ebooks-photo.webp",
     "imageAlt": {
-      "fr": "Un parcours illustré de paiement confirmé vers un email contenant un ebook et un lien de téléchargement"
+      "fr": "Un vendeur suit les commandes de ses ebooks",
+      "en": "An ebook seller manages digital orders"
     },
     "url": {
       "fr": "/article-automatiser-vente-livraison-ebooks.html?lang=fr",
@@ -3863,9 +4291,10 @@
       "en": "Digital Products"
     },
     "publishedAt": "2026-12-16",
-    "image": "/assets/images/editorial/supports-marketing-lancer-marque.svg",
+    "image": "/assets/images/editorial/supports-marketing-lancer-marque-photo.webp",
     "imageAlt": {
-      "fr": "Une composition de lancement de marque avec fiche produit, email et publication sociale assortis"
+      "fr": "Des supports de lancement de marque sur une table",
+      "en": "Brand launch materials arranged on a table"
     },
     "url": {
       "fr": "/article-supports-marketing-lancer-marque.html?lang=fr",
