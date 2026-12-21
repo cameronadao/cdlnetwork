@@ -150,6 +150,10 @@ export default async function(req,context){
  }
  const session='session/'+hash((req.headers.get('cookie')||'').match(/(?:^|; *)__Host-cdbsales=([a-f0-9]{64})/)?.[1]||'')
  if(!((await get(db,session))?.until>now))return fail('Connexion requise',401)
+ if(a.action==='superpdpCheck'){
+  const {checkSuperPdp}=await import('./_shared/superpdp-production.mjs')
+  return reply({status:await checkSuperPdp(context)})
+ }
  if(['pushKey','pushOn','pushOff','pushStatus','pushTest'].includes(a.action)){
  const result=await device(db,a)
  return result?reply(result):fail('Abonnement indisponible sur cet appareil.',400)

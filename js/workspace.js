@@ -65,7 +65,7 @@ async function flushEdits(state){
  try{await state.running}finally{state.running=null}
 }
 async function api(action,values={}){
- if(!['sessionCheck','quickEdit','login','verify','logout'].includes(action)){
+ if(!['superpdpCheck','sessionCheck','quickEdit','login','verify','logout'].includes(action)){
  for(let state of pending.values()){
  let own=state.r.id===values.id&&values.revision===(state.r.revision||0)
  await flushEdits(state)
@@ -1354,6 +1354,24 @@ function subscriptionPanel(p,rs){
 }
 
 function billingPanel(p,rs){
+ if(globalThis.location?.origin==='https://cdbprojects.com'){
+  const config=add(p,'section','','memo')
+  add(config,'h2','SUPER PDP · Production')
+  const status=add(config,'p','Ce contrôle consulte uniquement le compte SUPER PDP. Aucune facture ne sera envoyée.')
+  status.setAttribute('role','status')
+  const check=add(config,'button','Vérifier la connexion SUPER PDP','alt')
+  check.type='button'
+  check.onclick=async()=>{
+   check.disabled=true
+   status.textContent='Vérification en cours…'
+   const messages={verified:'Connexion confirmée pour Adao Cameron · Production.',blocked:'Contrôle réservé au site publié.',missing:'Identifiants de production manquants.',application:'Identifiant d’application inattendu.',oauth:'Authentification non confirmée.',company:'Entreprise inattendue. Vérifie le compte SUPER PDP.'}
+   const failure='Connexion non vérifiée. Réessaie plus tard.'
+   try{const result=await api('superpdpCheck',{});status.textContent=messages[result.status]||failure}
+   catch{status.textContent=failure}
+   finally{check.disabled=false}
+  }
+ }
+
  const entries=rs.filter(r=>!r.archived&&billingStages.includes(r.stage)).flatMap(r=>{
   const q=r.docs?.find(d=>d.kind==='Devis')
   return Object.values(r.testBilling||{}).filter(b=>b.ref===q?.ref).map(b=>({r,b}))
