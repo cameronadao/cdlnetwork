@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders } from './_shared/commerce.mjs';
+import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders, isNonProduction } from './_shared/commerce.mjs';
 
 const stripeDeliveryProducts = {
   "etsy-4633981573": {
@@ -155,6 +155,7 @@ function brandedDeliveryEmail(product, links, session) {
 }
 
 export default async function stripeWebhook(request) {
+  if (isNonProduction(request)) return jsonResponse({ error: 'Preview fulfillment is disabled.' }, 503);
   if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
   const hostname = new URL(request.url).hostname;
   const preview = process.env.CONTEXT === 'deploy-preview' || /^[a-z0-9-]+--cdbprojects\.netlify\.app$/i.test(hostname);

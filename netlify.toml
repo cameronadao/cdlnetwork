@@ -1,3 +1,10 @@
+[build]
+  command = "node scripts/build-localized-routes.mjs"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"

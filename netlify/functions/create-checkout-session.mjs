@@ -1,10 +1,11 @@
 import {
   getDeliveryAssets, getProductAssets, getProducts, getSiteUrl, getStripeProducts,
-  jsonResponse, requiredEnvironment, stripeRequest
+  jsonResponse, requiredEnvironment, stripeRequest, isNonProduction
 } from './_shared/commerce.mjs';
 
 export default async function createCheckoutSession(request) {
   if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
+  if (isNonProduction(request)) return jsonResponse({ error: 'Checkout is disabled in previews.' }, 503);
   const missing = requiredEnvironment();
   if (missing.length) return jsonResponse({ error: 'Direct checkout is not configured yet.' }, 503);
 

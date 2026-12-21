@@ -1,9 +1,10 @@
 import {
-  createSignedDownloads, jsonResponse, requiredEnvironment, stripeRequest
+  createSignedDownloads, jsonResponse, requiredEnvironment, stripeRequest, isNonProduction
 } from './_shared/commerce.mjs';
 
 export default async function orderDownload(request) {
   if (request.method !== 'GET') return jsonResponse({ error: 'Method not allowed.' }, 405);
+  if (isNonProduction(request)) return jsonResponse({ error: 'Delivery is disabled in previews.' }, 503);
   const missing = requiredEnvironment();
   if (missing.length) return jsonResponse({ error: 'Secure delivery is not configured yet.' }, 503);
   const sessionId = new URL(request.url).searchParams.get('session_id') || '';

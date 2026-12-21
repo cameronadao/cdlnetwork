@@ -48,7 +48,8 @@
     try {
       const consent = JSON.parse(decodeURIComponent(entry.slice(COOKIE_NAME.length + 1)));
       if (consent.version !== CONSENT_VERSION || typeof consent.changedAt !== 'string') return null;
-      if (Date.now() - Date.parse(consent.changedAt) >= SIX_MONTHS_SECONDS * 1000) return null;
+      const age = Date.now() - Date.parse(consent.changedAt);
+      if (!Number.isFinite(age) || age < 0 || age >= SIX_MONTHS_SECONDS * 1000) return null;
       return {
         necessary: true,
         analytics: consent.analytics === true,
@@ -183,12 +184,27 @@
   }
 
   function activate(consent) {
+    // Keep preview visits out of production analytics and advertising accounts.
+    if (!['cdbprojects.com', 'www.cdbprojects.com'].includes(location.hostname)) return;
     if (consent.analytics) {
       loadGoogleTagManager();
       loadClarity();
     }
     if (consent.marketing) loadMetaPixel();
   }
+
+  // Only fixed, non-personal fields may enter the measurement data layer.
+  window.CDLMeasurement = Object.freeze({
+    event(name, fields = {}) {
+      if (!['cdb_view_item', 'cdb_begin_checkout', 'cdb_generate_lead'].includes(name) ||
+          !['cdbprojects.com', 'www.cdbprojects.com'].includes(location.hostname) || !readConsent()?.analytics) return;
+      const payload = { event: name };
+      if (typeof fields.item_id === 'string' && /^[a-z0-9_-]{1,180}$/i.test(fields.item_id)) payload.item_id = fields.item_id;
+      if (['home_contact', 'ecommerce_modal', 'services_page'].includes(fields.lead_source)) payload.lead_source = fields.lead_source;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(payload);
+    }
+  });
 
   function removeFirstPartyTrackingCookies() {
     const names = document.cookie.split(';').map((value) => value.trim().split('=')[0]);
