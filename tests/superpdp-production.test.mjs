@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {checkSuperPdp as check} from '../netlify/functions/_shared/superpdp-production.mjs'
 const ctx={deploy:{context:'production',published:true},site:{id:'19d3e1ef-4882-44ff-a458-0bcba6fbc791'}}
-const env={SUPERPDP_CLIENT_ID:'01a2964b-9a59-7a5e-aa6c-eb19013f4c6d',SUPERPDP_CLIENT_SECRET:'fixture'}
+const env={SUPERPDP_CLIENT_ID:'00000000-0000-4000-8000-000000000001',SUPERPDP_CLIENT_SECRET:'fixture'}
 test('no calls outside published CDB or with wrong credentials',async()=>{
  let calls=0
  for(const [c,e] of [[{},env],[{...ctx,site:{}},env],[{...ctx,deploy:{context:'deploy-preview',published:true}},env],[{...ctx,deploy:{context:'production',published:false}},env],[ctx,{}],[ctx,{...env,SUPERPDP_CLIENT_ID:'test'}]]){
