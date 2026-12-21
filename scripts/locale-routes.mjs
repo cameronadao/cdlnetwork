@@ -22,6 +22,10 @@ const pages = [
   ['templates.html','modeles','templates'],
   ['workbooks-guides.html','guides-cahiers','workbooks-guides'],
   ['ontourwithcam.html','ontourwithcam','ontourwithcam'],
+  ['pricing/tarifs.html','tarifs','pricing'],
+  ['free-products.html','produits-gratuits','free-products'],
+  ['visual-identity-beauty-salon.html','identite-visuelle-salon','beauty-salon-identity'],
+  ['conseils-apres-soin-beaute-support-ecrit.html','conseils-apres-soin-beaute','beauty-aftercare-guide'],
   ['creation-site-vitrine.html','creation-site-vitrine','website-design'],
   ['creation-site-ecommerce.html','creation-site-ecommerce','ecommerce-website'],
   ['site-internet-independant.html','site-internet-independant','website-for-independents'],
@@ -71,8 +75,9 @@ export async function makeMatrix() {
   for (const article of articles) {
     const files = {}, routes = {}, aliases = [];
     for (const lang of ['fr','en']) {
-      if (!article.url?.[lang] || !article.title?.[lang]) continue;
-      const file = legacyPath(article.url[lang]).slice(1);
+      const source = typeof article.url === 'string' ? article.url : article.url?.[lang];
+      if (!source || !article.title?.[lang]) continue;
+      const file = legacyPath(source).slice(1);
       files[lang] = file;
       routes[lang] = pathFor(lang,'articles/'+(lang==='fr' ? slug(article.id) : slug(article.title.en)));
       aliases.push('/'+file);

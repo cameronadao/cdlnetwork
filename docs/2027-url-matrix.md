@@ -22,6 +22,10 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/modeles/` | `/en/templates/` | `templates.html` |
 | page | `/fr/guides-cahiers/` | `/en/workbooks-guides/` | `workbooks-guides.html` |
 | page | `/fr/ontourwithcam/` | `/en/ontourwithcam/` | `ontourwithcam.html` |
+| page | `/fr/tarifs/` | `/en/pricing/` | `pricing/tarifs.html` |
+| page | `/fr/produits-gratuits/` | `/en/free-products/` | `free-products.html` |
+| page | `/fr/identite-visuelle-salon/` | `/en/beauty-salon-identity/` | `visual-identity-beauty-salon.html` |
+| page | `/fr/conseils-apres-soin-beaute/` | `/en/beauty-aftercare-guide/` | `conseils-apres-soin-beaute-support-ecrit.html` |
 | page | `/fr/creation-site-vitrine/` | `/en/website-design/` | `creation-site-vitrine.html` |
 | page | `/fr/creation-site-ecommerce/` | `/en/ecommerce-website/` | `creation-site-ecommerce.html` |
 | page | `/fr/site-internet-independant/` | `/en/website-for-independents/` | `site-internet-independant.html` |
@@ -74,8 +78,22 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/valider-idee-entreprise-methode-fondations/` | `/en/articles/how-to-validate-a-business-idea-and-build-strong-foundations/` | `valider-idee-entreprise-methode-fondations.html` |
 | article | `/fr/articles/consultation-client-facialiste-methode-structurer/` | `/en/articles/how-to-structure-a-professional-client-consultation-in-a-facial-studio/` | `consultation-client-facialiste-methode-structurer.html` |
 | article | `/fr/articles/livret-accueil-client-institut-beaute/` | `/en/articles/beauty-client-welcome-guide-set-expectations-before-the-first-visit/` | `article-livret-accueil-client-institut-beaute.html` |
+| article | `/fr/articles/conseils-apres-soin-beaute-support-ecrit/` | — | `conseils-apres-soin-beaute-support-ecrit.html` |
 | article | `/fr/articles/carte-tarifs-beaute-reference-unique/` | `/en/articles/beauty-price-lists-one-source-of-truth-for-every-channel/` | `article-carte-tarifs-beaute-reference-unique.html` |
 | article | `/fr/articles/identite-visuelle-institut-beaute/` | `/en/articles/build-a-consistent-visual-identity-for-your-beauty-business-a-practical-guide/` | `identite-visuelle-institut-beaute.html, visual-identity-beauty-salon.html` |
+| article | `/fr/articles/routine-developpement-personnel-durable/` | `/en/articles/how-to-build-a-personal-growth-routine-that-lasts-a-practical-guide/` | `article-routine-developpement-personnel.html` |
+| article | `/fr/articles/adapter-strategie-marketing-ere-ia/` | `/en/articles/how-to-adapt-your-marketing-strategy-in-the-age-of-ai-without-falling-behind/` | `article-strategie-marketing-ia.html` |
+| article | `/fr/articles/analyser-discographie-nourrir-creativite/` | `/en/articles/how-to-analyze-a-discography-for-creative-inspiration-without-getting-lost-in-rumors/` | `article-analyser-discographie.html` |
+| article | `/fr/articles/initier-enfants-science-experiences-maison/` | `/en/articles/how-to-introduce-children-to-science-at-home-with-simple-experiments/` | `article-science-enfants-maison.html` |
+| article | `/fr/articles/organiser-grand-repas-famille-sans-epuisement/` | `/en/articles/how-to-host-a-large-family-meal-without-burning-out-a-step-by-step-method/` | `article-organiser-repas-famille.html` |
+| article | `/fr/articles/arreter-dependre-recettes-cuisiner-methode/` | `/en/articles/how-to-stop-relying-on-recipes-and-cook-with-a-method/` | `article-cuisiner-avec-methode.html` |
+| article | `/fr/articles/choisir-premier-chantier-ia-marketing/` | `/en/articles/ai-marketing-how-to-choose-your-first-project-without-piling-on-tools/` | `article-choisir-chantier-ia-marketing.html` |
+| article | `/fr/articles/faceless-instagram-proof-before-passive-income/` | `/en/articles/faceless-instagram-prove-value-before-promising-passive-income/` | `article-instagram-sans-visage-preuve-valeur.html` |
+| article | `/fr/articles/travel-budget-separate-commitments-estimates/` | `/en/articles/travel-budgeting-separate-commitments-from-estimates-to-avoid-overspending/` | `article-budget-voyage-engagements-estimations.html` |
+| article | `/fr/articles/sell-plr-products-personalization-proof/` | `/en/articles/selling-plr-products-turn-a-massive-catalog-into-a-credible-offer/` | `article-vendre-produits-plr.html` |
+| article | `/fr/articles/instagram-beaute-identite-visuelle-reconnaissable/` | `/en/articles/beauty-instagram-build-a-recognizable-visual-identity-not-just-a-template-catalog/` | `article-instagram-beaute-identite-visuelle.html` |
+| article | `/fr/articles/beauty-training-structure-progression-before-templates/` | `/en/articles/how-to-structure-beauty-training-progression-before-templates/` | `article-structurer-formation-beaute-progression.html` |
+| article | `/fr/articles/beauty-brand-identity-consistent-touchpoints/` | `/en/articles/beauty-salon-brand-identity-keep-every-touchpoint-consistent/` | `identite-visuelle-institut-beaute-coherence-supports.html` |
 | article | `/fr/articles/campagne-noel-librairie-precommandes-retrait/` | `/en/articles/how-to-plan-a-christmas-bookshop-campaign-from-preorders-to-collection/` | `article-campagne-noel-librairie.html` |
 | article | `/fr/articles/promotion-noel-coffret-ou-remise/` | `/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/` | `article-promotion-noel-coffret-ou-remise.html` |
 | product | `/fr/produits/ultimate-guide-stress-free-christmas/` | `/en/products/ultimate-guide-stress-free-christmas/` | `/product.html?id=ultimate-guide-stress-free-christmas` |
