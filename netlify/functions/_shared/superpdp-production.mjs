@@ -1,5 +1,5 @@
 // Fixed CDB tenant. Never return credentials, tokens or upstream response bodies.
-export async function checkSuperPdp(context,env=process.env,request=fetch){
+export async function checkSuperPdp(context,env=process.env,request=fetch,consume){
  if(context?.deploy?.context!=='production'||context.deploy.published!==true||
     context.site?.id!=='19d3e1ef-4882-44ff-a458-0bcba6fbc791')return 'blocked'
  const id=env.SUPERPDP_CLIENT_ID,secret=env.SUPERPDP_CLIENT_SECRET
@@ -20,6 +20,7 @@ export async function checkSuperPdp(context,env=process.env,request=fetch){
   const company=await res.json()
   if(company?.id!==144506||company.sandbox===true||company.is_sandbox===true||
      (company.siren!=null&&String(company.siren)!=='989337092'))return 'company'
+  if(consume)await consume(token)
   return 'verified'
  }catch{return 'unavailable'}
 }

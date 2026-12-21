@@ -172,7 +172,7 @@ export async function syncLead(db,x,now){
   const same=r.signature&&r.signature.env===info.env&&r.signature.status===info.status&&r.signature.archived===info.archived
   let text=''
   if(x.mode==='live'&&contract&&!r.archived){
-   if(signed&&['Devis accepté','Contrat envoyé'].includes(r.stage)){r.stage='Signé';r.due=null;delete r.cadence;text='Signature confirmée par SignWell'}
+   if(signed&&['Devis accepté','Contrat envoyé'].includes(r.stage)){r.stage='Signé';r.closedAt=now;r.due=null;delete r.cadence;text='Signature confirmée par SignWell'}
    else if(sent&&r.stage==='Devis accepté'){r.stage='Contrat envoyé';r.due=now+2*86400000;r.cadence={start:now,index:0,stage:'Contrat envoyé',days:[2,5]};text='Envoi pour signature confirmé par SignWell'}
   }
   if(same&&!text)return r
