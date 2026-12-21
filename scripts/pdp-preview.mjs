@@ -39,3 +39,10 @@ const ui=source.replace('async function api(action,values={}){',`async function 
 if(!ui.includes("financePanel(mount,rs)")||!ui.includes("Aperçu isolé")||!ui.includes('let view=13'))throw Error('CRM preview unavailable')
 await writeFile('sandbox-result/js/workspace.js',ui)
 await writeFile('sandbox-result/workspace.html',html.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="connect-src https://deploy-preview-69--cdbprojects.netlify.app/status.json https://deploy-preview-69--cdbprojects.netlify.app/cases.json https://deploy-preview-69--cdbprojects.netlify.app/.netlify/functions/pdp-preview; form-action \'none\'; frame-src \'self\'; worker-src \'none\'">').replace('<header><img src="/assets/images/logo.png" alt="CDB Projects">','<div style="background:#fff0bf;text-align:center;padding:12px">Bac à sable · Dossiers fictifs · Enregistrement désactivé</div><header>'))
+
+import {validateExamples} from './pdp-validation.mjs'
+if(process.env.CONTEXT==='deploy-preview'&&process.env.REVIEW_ID==='69'){
+ const checks=await validateExamples(process.env)
+ await writeFile('sandbox-result/ubl-check.json',JSON.stringify(checks))
+ console.log('UBL validation',JSON.stringify(checks))
+}

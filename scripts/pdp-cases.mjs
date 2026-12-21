@@ -1,7 +1,7 @@
 import {blank,change,documentData} from '../netlify/functions/_shared/finance.mjs'
 import {rights} from '../netlify/functions/_shared/finance-policy.mjs'
 
-export function cases(){
+export function cases(inspect){
  const book=blank(),date='2026-12-20',now=Date.parse(date+'T12:00Z')
  const examples=[]
  for(const [service,net,deposit] of [['Conception web',280001,50],['Audit digital',35000,100]]){
@@ -35,5 +35,6 @@ export function cases(){
   save('Avoir de 50 € · remboursement à traiter')
   examples.push({service,deposit,net,steps})
  }
+ if(inspect)inspect(book)
  return examples
 }
