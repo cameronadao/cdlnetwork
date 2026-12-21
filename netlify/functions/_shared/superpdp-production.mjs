@@ -4,7 +4,7 @@ export async function checkSuperPdp(context,env=process.env,request=fetch){
     context.site?.id!=='19d3e1ef-4882-44ff-a458-0bcba6fbc791')return 'blocked'
  const id=env.SUPERPDP_CLIENT_ID,secret=env.SUPERPDP_CLIENT_SECRET
  if(!id?.trim()||!secret?.trim())return 'missing'
- if(id!=='01a2964b-9a59-7a5e-aa6c-eb19013f4c6d')return 'application'
+ if(!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id))return 'application'
  const options={redirect:'error',signal:AbortSignal.timeout(8000)}
  try{
   const auth=await request('https://api.superpdp.tech/oauth2/token',{
