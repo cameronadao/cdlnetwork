@@ -91,3 +91,9 @@ Le périmètre comprend les dossiers, les documents et leurs corbeilles, les arc
 5. Conserver une copie chiffrée indépendante avec contrôle d’accès, rotation et vérifications périodiques. Ne jamais écraser le registre en service avec une copie antérieure. La restauration distante et le rapprochement des écritures postérieures exigent un plan séparé et une validation préalable.
 
 Essais sur deux magasins fictifs, avec PDF du générateur et copie chiffrée temporaire. Contrôle du déchiffrement, de la restauration en mémoire, des liens, des compteurs et des droits de livraison. Vérification du refus de doublons, de données manquantes, de clé erronée et de modification concurrente. Aucun contrôle de sauvegarde réelle effectué.
+
+## Contrôle de mise en service du 21 décembre 2026
+
+Les cinq exemples UBL fictifs de la PR 69 ont passé la validation du bac à sable. Le journal de production se synchronise à l’ouverture du panneau Finance puis toutes les cinq minutes quand il est visible. Un événement de transmission ne valide aucun paiement.
+
+En l’absence de CDB_FINANCE_CONFIG, les écritures restent bloquées. Vérifier le registre, les séries FAC et AVR et les dossiers avant toute activation. Le dépôt électronique exige en plus CDB_PDP_SEND réglé sur enabled en production, une facture émise, un contrôle UBL valide, la saisie de la référence et une confirmation explicite. En cas de dépôt incertain, consulter SUPER PDP et rapprocher la référence avant toute nouvelle tentative.
