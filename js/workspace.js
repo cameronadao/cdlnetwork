@@ -635,10 +635,67 @@ $('qualFilter').onchange=list;criteria.qualification[1].forEach(v=>opt($('qualFi
 $('filter').onchange=list;$('search').oninput=list;$('scope').onchange=list
 let zoConfigured=false,connections={},autoBrief=false
 const briefed=new Set()
+function strategyGoalsPanel(p,today){
+ const box=add(p,'section','','memo');add(box,'h2','Objectifs stratégiques · business plan')
+ add(box,'p','Prévisions modifiables, distinctes des signatures du CRM. Ne compte que les activités CDB Projects, hors tests et revenus externes à CDB.')
+ const status=add(box,'small','Chargement du plan…'),body=add(box,'div','')
+ api('strategyGoals').then(initial=>{
+  if(!box.isConnected)return
+  let saved=initial,selected=String(Math.max(2027,Number(today.slice(0,4)))),dirty=false
+  status.textContent='Référence : scénario central · objectifs hypothétiques, non acquis.'
+  const periods=add(body,'div','','pair'),year=ctrl(periods,'Année','select'),span=ctrl(periods,'Période','select')
+  const option=(el,name,value)=>{const o=add(el,'option',name);o.value=value}
+  for(let y=2027;y<=2035;y++)option(year,String(y),String(y))
+  if(![...year.options].some(o=>o.value===selected))selected='2027'
+  year.value=selected
+  option(span,'Année complète','');for(let q=1;q<=4;q++)option(span,'Trimestre '+q,'-Q'+q)
+  for(let m=1;m<=12;m++){const name=new Intl.DateTimeFormat('fr-FR',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2027,m-1,1)));option(span,name,'-'+String(m).padStart(2,'0'))}
+  const overview=add(body,'div',''),form=add(body,'div','')
+  const labels=['Commandes numériques payantes','Projets clients','Chiffre d’affaires HT','Encaissements clients hors TVA']
+  const format=(n,i)=>i<2?String(n):money(n/100)
+  const empty=()=>[null,null,null,null]
+  function show(){
+   dirty=false;overview.replaceChildren();form.replaceChildren()
+   const annual=saved.periods[year.value]?.targets||empty()
+   add(overview,'small',annual[2]===null?'Aucun objectif annuel renseigné.':'Repère annuel : '+format(annual[2],2)+' HT · moyenne indicative '+money(annual[2]/1200)+' HT/mois.')
+   const data=saved.periods[selected]||{targets:empty(),actual:empty()},fields=[]
+   add(form,'p','Réalisé : renseigne uniquement des totaux consolidés et vérifiés (site, marketplaces et prestations), sans doublons. Chaque période se renseigne séparément ; les totaux annuels ne sont pas additionnés automatiquement.')
+   for(let i=0;i<labels.length;i++){
+    const card=add(form,'div','','memo');add(card,'h3',labels[i])
+    const grid=add(card,'div','','pair'),target=ctrl(grid,'Objectif'+(i>=2?' (€)':''),'input',data.targets[i]===null?'':data.targets[i]/(i>=2?100:1)),actual=ctrl(grid,'Réalisé vérifié'+(i>=2?' (€)':''),'input',data.actual[i]===null?'':data.actual[i]/(i>=2?100:1))
+    for(const el of [target,actual]){el.type='number';el.step=i<2?'1':'0.01';el.max=i<2?'10000000':'100000000';el.min=el===actual&&i>=2?'-100000000':'0'}
+    const summary=add(card,'p',''),bar=add(card,'progress','');bar.setAttribute('aria-label','Progression '+labels[i]);fields.push({target,actual})
+    const update=()=>{
+     const t=target.value===''?null:Math.round(target.valueAsNumber*(i<2?1:100)),a=actual.value===''?null:Math.round(actual.valueAsNumber*(i<2?1:100))
+     const known=Number.isFinite(t)&&Number.isFinite(a)
+     bar.hidden=!(known&&t>0);bar.max=t>0?t:1;bar.value=known?Math.max(0,Math.min(t,a)):0
+     summary.textContent=(Number.isFinite(a)?format(a,i)+' réalisé':'Réalisé non renseigné')+(known?' · reste '+format(Math.max(0,t-a),i)+(t>0?' · '+Math.round(a/t*100)+' %':''):'')
+    }
+    target.oninput=actual.oninput=()=>{dirty=true;update()};update()
+   }
+   add(form,'small','Encaissements : montants clients effectivement reçus, hors TVA et remboursements déduits, avant charges ; les objectifs peuvent différer du CA. Ils ne représentent ni le solde bancaire ni le bénéfice.')
+   const actions=add(form,'div','','pair'),cancel=add(actions,'button','Annuler les modifications','alt'),save=add(actions,'button','Enregistrer la période')
+   cancel.onclick=show
+   bind(save,async()=>{
+    const read=(k)=>fields.map((f,i)=>f[k].value===''?null:Math.round(f[k].valueAsNumber*(i<2?1:100)))
+    if(!fields.every(f=>f.target.reportValidity()&&f.actual.reportValidity()))return
+    const period=selected;year.disabled=span.disabled=cancel.disabled=true
+    try{saved=await api('saveStrategyGoals',{period,targets:read('target'),actual:read('actual'),revision:saved.revision});if(box.isConnected){show();say('Objectifs et résultats enregistrés.')}}finally{year.disabled=span.disabled=cancel.disabled=false}
+   })
+  }
+  function change(){
+   if(dirty){year.value=selected.slice(0,4);span.value=selected.slice(4);say('Enregistre ou annule les modifications avant de changer de période.');return}
+   selected=year.value+span.value;show()
+  }
+  year.onchange=span.onchange=change;show()
+ }).catch(e=>{status.textContent=e.message})
+}
+
 function analyticsPanel(p,rs,deals){
  const today=CDBDay.day(Date.now()),month=today.slice(0,7),year=today.slice(0,4)
  const ids=new Set(deals.map(r=>r.id))
  const rows=rs.map(r=>({...r,deal:ids.has(r.id),origin:r.source||r.form,offer:service(r)}))
+ strategyGoalsPanel(p,today)
  const filter=add(p,'div','','pair'),from=ctrl(filter,'Du','input',month+'-01'),to=ctrl(filter,'Au','input',today)
  from.type=to.type='date'
  shortcuts(p,[['Mois en cours',month+'-01'],['Année en cours',year+'-01-01'],['Tout l’historique','']],start=>{from.value=start;to.value=today;draw()})
@@ -1554,3 +1611,4 @@ bind($('disableAlerts'),async()=>{
 })
 
 load().catch(e=>{if(e.message!=='Connexion requise')say(e.message)})
+
