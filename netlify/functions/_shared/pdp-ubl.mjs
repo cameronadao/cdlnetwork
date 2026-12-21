@@ -6,6 +6,7 @@ function party(role,name,id,endpoint,street,zip,city){
  return `<cac:Accounting${role}Party><cac:Party>
 <cbc:EndpointID schemeID="0225">${endpoint}</cbc:EndpointID>
 <cac:PostalAddress><cbc:StreetName>${xml(street)}</cbc:StreetName><cbc:CityName>${xml(city)}</cbc:CityName><cbc:PostalZone>${zip}</cbc:PostalZone><cac:Country><cbc:IdentificationCode>FR</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
+${role==='Supplier'?'<cac:PartyTaxScheme><cbc:CompanyID>'+id+'</cbc:CompanyID><cac:TaxScheme><cbc:ID>TAX</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>':''}
 <cac:PartyLegalEntity><cbc:RegistrationName>${xml(name)}</cbc:RegistrationName><cbc:CompanyID schemeID="0002">${id}</cbc:CompanyID></cac:PartyLegalEntity>
 </cac:Party></cac:Accounting${role}Party>`
 }
@@ -21,13 +22,17 @@ export function ubl(book,d,{endpoint,street,zip,city}){
  const {terms}=legalSettings(),notice=vatNotice(d.date,false,true)
  const type=credit?'CreditNote':'Invoice',qty=credit?'Credited':'Invoiced'
  const title=({advance:'Acompte 50 %',balance:'Facture finale',full:'Prestation',credit:'Avoir'})[d.kind]
- const note=[notice,j.quote,j.contract,credit?d.reason:[terms.payment,terms.discount,terms.penalty,recovery].join(' ')].join(' · ')
+ const note=[notice,j.quote,j.contract,credit?d.reason:terms.payment].join(' · ')
  return `<?xml version="1.0" encoding="UTF-8"?>
 <${type} xmlns="urn:oasis:names:specification:ubl:schema:xsd:${type}-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
 <cbc:CustomizationID>urn:cen.eu:en16931:2017</cbc:CustomizationID>
+<cbc:ProfileID>${balance?'S4':'S1'}</cbc:ProfileID>
 <cbc:ID>${xml(d.ref)}</cbc:ID><cbc:IssueDate>${d.date}</cbc:IssueDate>
 ${credit?'':'<cbc:DueDate>'+d.dueDate+'</cbc:DueDate>'}
 <cbc:${type}TypeCode>${credit?381:d.kind==='advance'?386:380}</cbc:${type}TypeCode>
+<cbc:Note>#PMT#${xml(recovery)}</cbc:Note>
+<cbc:Note>#PMD#${xml(terms.penalty)}</cbc:Note>
+<cbc:Note>#AAB#${xml(terms.discount)}</cbc:Note>
 <cbc:Note>${xml(note)}</cbc:Note><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
 <cbc:BuyerReference>${xml(j.quote)}</cbc:BuyerReference>
 ${j.order?'<cac:OrderReference><cbc:ID>'+xml(j.order)+'</cbc:ID></cac:OrderReference>':''}
