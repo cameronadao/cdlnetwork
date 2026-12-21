@@ -47,6 +47,7 @@
           if (liveHost.has(location.hostname) && window.CDLConsent?.getChoice()?.analytics === true) {
             window.dataLayer = window.dataLayer || [];
             window.dataLayer.push({event:'cdl_project_inquiry_accepted', form_name:'project-inquiry', lead_source:source});
+            window.CDLMeasurement?.event('cdb_generate_lead', {lead_source:source});
           }
         } catch { /* Analytics cannot interfere with confirmation. */ }
       } else {

@@ -31,20 +31,24 @@
   }
 
   function updateArticleMetadata(language) {
+    const routeRoot = document.documentElement.dataset;
+    const route = routeRoot[language === 'fr' ? 'cdbRouteFr' : 'cdbRouteEn'];
     const localizedPage = currentArticle.id === 'the-ai-marketing-edge-strategie-2027' && currentArticle.url?.[language];
-    const canonicalPage = new URL(localizedPage || window.location.pathname, window.location.origin);
-    canonicalPage.searchParams.set('lang', language);
+    const canonicalPage = new URL(route || localizedPage || window.location.pathname, route ? 'https://cdbprojects.com' : window.location.origin);
+    if (!route) canonicalPage.searchParams.set('lang', language);
     const canonicalUrl = canonicalPage.href;
     const supportedLanguages = Object.keys(currentArticle.title || {}).filter((value) => value === 'en' || value === 'fr');
     window.CDL_I18N?.setSeoLanguages(supportedLanguages.length ? supportedLanguages : [language]);
-    if (localizedPage) {
+    if (route || localizedPage) {
       for (const lang of ['fr','en']) {
+        const alternateRoute = routeRoot[lang === 'fr' ? 'cdbRouteFr' : 'cdbRouteEn'];
+        if (route && !alternateRoute) continue;
         let alternate = document.head.querySelector('link[rel="alternate"][hreflang="'+lang+'"]');
         if (!alternate) {
           alternate = document.createElement('link'); alternate.rel = 'alternate'; alternate.hreflang = lang;
           document.head.append(alternate);
         }
-        alternate.href = new URL(currentArticle.url[lang], window.location.origin).href;
+        alternate.href = new URL(alternateRoute || currentArticle.url[lang], alternateRoute ? 'https://cdbprojects.com' : window.location.origin).href;
       }
     }
     const headline = text(currentArticle.title, language);

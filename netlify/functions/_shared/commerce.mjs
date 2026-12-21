@@ -12,6 +12,14 @@ export function jsonResponse(body, status = 200) {
   });
 }
 
+// Preview and branch deployments must never create or fulfill live orders.
+export function isNonProduction(request, environment = process.env) {
+  const context = environment.CONTEXT;
+  const host = new URL(request.url).hostname;
+  return Boolean((context && context !== 'production') ||
+    /--[^.]+\.netlify\.app$/i.test(host) || host === 'localhost' || host === '127.0.0.1');
+}
+
 export async function getProducts() {
   return JSON.parse(await readFile(productsPath, 'utf8'));
 }

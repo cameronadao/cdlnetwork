@@ -145,7 +145,7 @@
   };
 
   async function loadProduct() {
-    const id = new URLSearchParams(window.location.search).get('id');
+    const id = document.documentElement.dataset.cdbProductSeoId || new URLSearchParams(window.location.search).get('id');
     if (!id) {
       showState('Product not found', 'This product link is missing an identifier. Return to the digital products collection and choose a product.');
       return;
@@ -218,6 +218,7 @@
       return;
     }
     product = await syncEtsyPrice(product);
+    window.CDLMeasurement?.event('cdb_view_item', {item_id:product.id});
     if (Object.hasOwn(stripePurchaseUrls, product.id)) {
       product = { ...product, purchaseUrl: stripePurchaseUrls[product.id] };
     }

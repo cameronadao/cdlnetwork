@@ -22,7 +22,10 @@
     return document.documentElement.lang?.toLowerCase().startsWith('fr') ? 'fr' : 'en';
   }
 
-  const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+  const routeRoot = document.documentElement.dataset;
+  const routeLanguage = routeRoot.cdbRouteFr || routeRoot.cdbRouteEn
+    ? document.documentElement.lang : null;
+  const requestedLanguage = routeLanguage || new URLSearchParams(window.location.search).get('lang');
   let language = requestedLanguage === 'fr' || requestedLanguage === 'en' ? requestedLanguage : detectSystemLanguage();
 
   if (requestedLanguage !== 'fr' && requestedLanguage !== 'en') {
@@ -39,6 +42,8 @@
   let seoLanguages = serverProductId ? serverLocales : ['en', 'fr'];
 
   function canonicalLocaleUrl(nextLanguage = language) {
+    const route = routeRoot[nextLanguage === 'fr' ? 'cdbRouteFr' : 'cdbRouteEn'];
+    if (route) return new URL(route, 'https://cdbprojects.com');
     const current = new URL(window.location.href);
     const serverProduct = current.pathname === '/product.html' && Boolean(serverProductId);
     const canonical = new URL(current.pathname === '/index.html' ? '/' : current.pathname,
@@ -64,7 +69,7 @@
 
   function syncLocaleSeo() {
     const current = new URL(window.location.href);
-    if (current.searchParams.get('lang') !== language) {
+    if (!routeLanguage && current.searchParams.get('lang') !== language) {
       current.searchParams.set('lang', language);
       window.history.replaceState(window.history.state, '', `${current.pathname}${current.search}${current.hash}`);
     }
@@ -121,6 +126,18 @@
       try {
         const url = new URL(href, window.location.origin);
         if (url.origin !== window.location.origin) return;
+        if (routeLanguage) {
+          // Leave forms, files, checkout and historical unmapped links untouched.
+          const maps = window.CDB_LOCALE_ROUTES;
+          const productId = url.pathname === '/product.html' ? url.searchParams.get('id') : null;
+          const pair = productId ? maps?.products?.[productId] : maps?.aliases?.[url.pathname];
+          if (!pair?.[language]) return;
+          url.pathname = pair[language];
+          url.searchParams.delete('lang');
+          if (productId) url.searchParams.delete('id');
+          anchor.setAttribute('href', url.pathname + url.search + url.hash);
+          return;
+        }
         url.searchParams.set('lang', language);
         anchor.setAttribute('href', `${url.pathname}${url.search}${url.hash}`);
       } catch (error) {
@@ -195,6 +212,17 @@
 
   function setLanguage(nextLanguage) {
     if (nextLanguage !== 'en' && nextLanguage !== 'fr') return;
+    if (routeLanguage) {
+      const target = routeRoot[nextLanguage === 'fr' ? 'cdbRouteFr' : 'cdbRouteEn'];
+      if (!target || nextLanguage === language) return;
+      try { localStorage.setItem(languageStorageKey, nextLanguage); } catch {}
+      const destination = new URL(target, location.origin);
+      const current = new URL(location.href);
+      for (const [key,value] of current.searchParams) if (key !== 'lang') destination.searchParams.append(key,value);
+      destination.hash = current.hash;
+      location.assign(destination.href);
+      return;
+    }
     language = nextLanguage;
     try {
       localStorage.setItem(languageStorageKey, language);

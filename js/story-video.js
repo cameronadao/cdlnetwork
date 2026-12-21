@@ -2,6 +2,29 @@
   const video = document.getElementById('story-video-player');
   const sound = document.getElementById('story-video-sound');
   if (!video) return;
+  const mobile = window.matchMedia('(max-width: 767px)');
+  const requested = new URLSearchParams(location.search).get('lang');
+  let language = window.CDL_I18N?.language || requested || document.documentElement.lang;
+  function selectSource() {
+    const source = language === 'en'
+      ? (mobile.matches ? video.dataset.enMobile : video.dataset.enDesktop)
+      : video.dataset.fr;
+    const current = video.querySelector('source');
+    if (!source || !current || current.getAttribute('src') === source) return;
+    const position = video.currentTime;
+    const wasPlaying = !video.paused || video.autoplay;
+    current.src = source;
+    video.load();
+    video.addEventListener('loadedmetadata', () => {
+      if (position > 0 && position < video.duration) video.currentTime = position;
+      if (wasPlaying) start();
+    }, { once: true });
+  }
+  document.addEventListener('cdl:languagechange', (event) => {
+    language = event.detail.language;
+    selectSource();
+  });
+  mobile.addEventListener('change', selectSource);
   const panel = video.closest('[data-fullscreen-on-entry]');
   if (panel) {
     const story = panel.closest('.story-page');
@@ -40,6 +63,7 @@
       video.play().catch(() => {});
     });
   };
+  selectSource();
   if (video.hasAttribute('data-play-when-visible') && 'IntersectionObserver' in window) {
     let started = false;
     let resume = false;
