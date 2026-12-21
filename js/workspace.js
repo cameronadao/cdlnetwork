@@ -654,25 +654,64 @@ function strategyGoalsPanel(p,today){
   const labels=['Commandes numériques payantes','Projets clients','Chiffre d’affaires HT','Encaissements clients hors TVA']
   const format=(n,i)=>i<2?String(n):money(n/100)
   const empty=()=>[null,null,null,null]
+  let chartMetric=2,chartScope='years'
+  function chart(parent){
+   const panel=add(parent,'div','','strategy-chart');add(panel,'h3','Évolution des objectifs et du réalisé')
+   const controls=add(panel,'div','','pair'),metric=ctrl(controls,'Indicateur','select'),scope=ctrl(controls,'Vue graphique','select')
+   labels.forEach((label,i)=>option(metric,label,String(i)));metric.value=String(chartMetric)
+   option(scope,'Trimestres de l’année','quarters');option(scope,'Mois de l’année','months');option(scope,'Années du business plan','years');scope.value=chartScope
+   const plot=add(panel,'div','','strategy-plot')
+   function draw(){
+    chartMetric=Number(metric.value);chartScope=scope.value;plot.replaceChildren()
+    const i=chartMetric,y=year.value
+    let keys=chartScope==='years'?Array.from({length:Math.max(4,Number(y)-2026)},(_,n)=>[String(2027+n),String(2027+n)]):chartScope==='months'?Array.from({length:12},(_,n)=>[y+'-'+String(n+1).padStart(2,'0'),new Intl.DateTimeFormat('fr-FR',{month:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2027,n,1)))]):Array.from({length:4},(_,n)=>[y+'-Q'+(n+1),'T'+(n+1)])
+    const rows=keys.map(([key,label])=>({label,t:saved.periods[key]?.targets[i]??null,a:saved.periods[key]?.actual[i]??null}))
+    const finite=v=>Number.isFinite(v),max=Math.max(1,...rows.flatMap(r=>[r.t,r.a]).filter(finite))
+    if(!rows.some(r=>finite(r.t)||finite(r.a)))add(plot,'p','Aucune donnée enregistrée pour cette vue.')
+    const legend=add(plot,'div','','strategy-legend');add(legend,'span','Objectif','strategy-key target');add(legend,'span','Réalisé vérifié','strategy-key actual')
+    for(const row of rows){
+     const group=add(plot,'div','','strategy-chart-row');add(group,'strong',row.label,'strategy-chart-label')
+     const bars=add(group,'div','','strategy-chart-bars')
+     for(const [kind,v,label] of [['target',row.t,'Objectif'],['actual',row.a,'Réalisé vérifié']]){
+      const line=add(bars,'div','','strategy-chart-line'),track=add(line,'div','','strategy-chart-track');track.setAttribute('aria-hidden','true')
+      const fill=add(track,'div','','strategy-chart-fill '+kind);fill.style.width=(finite(v)?Math.max(0,Math.min(100,v/max*100)):0)+'%'
+      add(line,'span',finite(v)?format(v,i):'—','strategy-chart-value').setAttribute('aria-label',row.label+' · '+label+' : '+(finite(v)?format(v,i):'non renseigné'))
+     }
+    }
+    if(rows.some(r=>r.a<0))add(plot,'small','Les réalisations négatives sont indiquées par leur montant ; elles ne génèrent pas de barre positive.')
+    add(plot,'small','Graphique des valeurs enregistrées. Les tirets indiquent des valeurs non renseignées ; les périodes ne sont pas cumulées automatiquement.')
+   }
+   metric.onchange=scope.onchange=draw;draw()
+  }
   function show(){
    dirty=false;overview.replaceChildren();form.replaceChildren()
    const annual=saved.periods[year.value]?.targets||empty()
    add(overview,'small',annual[2]===null?'Aucun objectif annuel renseigné.':'Repère annuel : '+format(annual[2],2)+' HT · moyenne indicative '+money(annual[2]/1200)+' HT/mois.')
    const data=saved.periods[selected]||{targets:empty(),actual:empty()},fields=[]
    add(form,'p','Réalisé : renseigne uniquement des totaux consolidés et vérifiés (site, marketplaces et prestations), sans doublons. Chaque période se renseigne séparément ; les totaux annuels ne sont pas additionnés automatiquement.')
+   const cards=add(form,'div','','strategy-cards')
    for(let i=0;i<labels.length;i++){
-    const card=add(form,'div','','memo');add(card,'h3',labels[i])
+    const card=add(cards,'div','','memo strategy-card');add(card,'h3',labels[i])
+    const visual=add(card,'div','','strategy-visual'),ring=add(visual,'div','','strategy-ring');ring.setAttribute('aria-hidden','true')
+    const center=add(ring,'strong','—','strategy-percent'),indicators=add(visual,'div','','strategy-values')
+    const realized=add(indicators,'strong','—'),realizedLabel=add(indicators,'small','Réalisé vérifié'),targetValue=add(indicators,'span','Objectif : —','strategy-target')
     const grid=add(card,'div','','pair'),target=ctrl(grid,'Objectif'+(i>=2?' (€)':''),'input',data.targets[i]===null?'':data.targets[i]/(i>=2?100:1)),actual=ctrl(grid,'Réalisé vérifié'+(i>=2?' (€)':''),'input',data.actual[i]===null?'':data.actual[i]/(i>=2?100:1))
     for(const el of [target,actual]){el.type='number';el.step=i<2?'1':'0.01';el.max=i<2?'10000000':'100000000';el.min=el===actual&&i>=2?'-100000000':'0'}
-    const summary=add(card,'p',''),bar=add(card,'progress','');bar.setAttribute('aria-label','Progression '+labels[i]);fields.push({target,actual})
+    const summary=add(card,'p','','strategy-summary');fields.push({target,actual})
     const update=()=>{
      const t=target.value===''?null:Math.round(target.valueAsNumber*(i<2?1:100)),a=actual.value===''?null:Math.round(actual.valueAsNumber*(i<2?1:100))
-     const known=Number.isFinite(t)&&Number.isFinite(a)
-     bar.hidden=!(known&&t>0);bar.max=t>0?t:1;bar.value=known?Math.max(0,Math.min(t,a)):0
-     summary.textContent=(Number.isFinite(a)?format(a,i)+' réalisé':'Réalisé non renseigné')+(known?' · reste '+format(Math.max(0,t-a),i)+(t>0?' · '+Math.round(a/t*100)+' %':''):'')
+     const known=Number.isFinite(t)&&Number.isFinite(a),ratio=known&&t>0?a/t*100:null
+     center.textContent=ratio===null?'—':Math.round(ratio).toLocaleString('fr-FR')+' %'
+     ring.style.setProperty('--progress',ratio===null?'0%':Math.max(0,Math.min(100,ratio))+'%')
+     ring.classList.toggle('unknown',ratio===null)
+     realized.textContent=Number.isFinite(a)?format(a,i):'—'
+     realizedLabel.textContent=Number.isFinite(a)?'Réalisé vérifié':'Réalisé non renseigné'
+     targetValue.textContent='Objectif : '+(Number.isFinite(t)?format(t,i):'—')
+     summary.textContent=ratio!==null?Math.round(ratio).toLocaleString('fr-FR')+' % atteint · reste '+format(Math.max(0,t-a),i):!Number.isFinite(a)?'Progression non calculée : aucun réalisé vérifié.':!Number.isFinite(t)?'Progression non calculée : aucun objectif renseigné.':'Progression non calculée : objectif nul.'
     }
     target.oninput=actual.oninput=()=>{dirty=true;update()};update()
    }
+   chart(form)
    add(form,'small','Encaissements : montants clients effectivement reçus, hors TVA et remboursements déduits, avant charges ; les objectifs peuvent différer du CA. Ils ne représentent ni le solde bancaire ni le bénéfice.')
    const actions=add(form,'div','','pair'),cancel=add(actions,'button','Annuler les modifications','alt'),save=add(actions,'button','Enregistrer la période')
    cancel.onclick=show
