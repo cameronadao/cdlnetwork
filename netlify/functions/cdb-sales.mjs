@@ -169,6 +169,32 @@ export default async function(req,context){
  const result=await device(db,a)
  return result?reply(result):fail('Abonnement indisponible sur cet appareil.',400)
  }
+ // Strategic targets are private; the initial reference is supplied only at function runtime.
+ if(['strategyGoals','saveStrategyGoals'].includes(a.action)){
+  const key='settings/strategy-goals-v1',entry=await db.getWithMetadata(key,{type:'json'})
+  const validPeriod=k=>typeof k==='string'&&/^20[0-9]{2}(?:-Q[1-4]|-(?:0[1-9]|1[0-2]))?$/.test(k)
+  const validValues=(v,actual=false)=>Array.isArray(v)&&v.length===4&&v.every((n,i)=>n===null||(Number.isSafeInteger(n)&&n>=(actual&&i>=2?-10000000000:0)&&n<=(i<2?10000000:10000000000)))
+  const initial={periods:{},revision:0}
+  if(!entry&&env.CDB_STRATEGY_GOALS_V1){
+   try{
+    const seed=JSON.parse(env.CDB_STRATEGY_GOALS_V1)
+    if(!Array.isArray(seed)||seed.length>100)throw Error()
+    for(const [period,sales,projects,ca,cash] of seed){
+     const targets=[sales,projects,ca*100,cash*100]
+     if(!validPeriod(period)||!validValues(targets))throw Error()
+     initial.periods[period]={targets,actual:[null,null,null,null]}
+    }
+   }catch{return fail('Référence stratégique indisponible. Vérifie la configuration.',500)}
+  }
+  const saved=entry?.data||initial
+  if(a.action==='strategyGoals')return reply(saved)
+  if(a.revision!==saved.revision)return fail('Objectifs modifiés. Actualise le tableau.',409)
+  if(!validPeriod(a.period)||!validValues(a.targets)||!validValues(a.actual,true))return fail('Objectifs ou résultats invalides.',400)
+  const periods={...saved.periods,[a.period]:{targets:a.targets,actual:a.actual}}
+  const next={periods,revision:saved.revision+1}
+  const write=await db.setJSON(key,next,entry?{onlyIfMatch:entry.etag}:{onlyIfNew:true})
+  return write.modified?reply(next):fail('Actualise les objectifs.',409)
+ }
  if(['salesGoals','saveGoals'].includes(a.action)){
   const key='settings/sales-goals',entry=await db.getWithMetadata(key,{type:'json'})
   const saved=entry?.data||{goals:{},revision:0}
@@ -614,3 +640,4 @@ export function pdfDoc(d){
  obj.forEach((s,i)=>{xref+=String(file.length).padStart(10,'0')+' 00000 n \n';file+=(i+1)+' 0 obj\n'+s+'\nendobj\n'})
  return Buffer.from(file+xref+'trailer\n<< /Size '+(obj.length+1)+' /Root 1 0 R >>\nstartxref\n'+file.length+'\n%%EOF\n').toString('base64')
 }
+
