@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile, access } from 'node:fs/pro
 import { resolve, dirname, join } from 'node:path';
 import { makeMatrix, origin } from './locale-routes.mjs';
 import { applySeo, seoFor, WRITTEN_IN } from './seo.mjs';
+import { renderArticle, articleSchema, breadcrumbSchema } from './article-html.mjs';
 import { renderProductSeo } from '../netlify/_shared/product-seo.mjs';
 
 const root = process.cwd();
@@ -50,6 +51,45 @@ export function translateHtml(html, lang, dictionaries) {
   });
 }
 
+// Drop the blocks written for the other language: visitors never see them (CSS hides
+// them), but they give crawlers mixed text and two main headings.
+export function keepLanguage(html, lang) {
+  const other = lang==='fr' ? 'en' : 'fr';
+  const open = new RegExp('<([a-z][a-z0-9]*)\\b[^>]*\\sdata-(?:home-lang|service-lang|pricing-language)="'+other+'"[^>]*>','i');
+  for (let found; (found = open.exec(html));) {
+    const tags = new RegExp('<(/?)'+found[1]+'\\b[^>]*>','gi');
+    tags.lastIndex = found.index;
+    let depth = 0, end = -1;
+    for (let tag; (tag = tags.exec(html));) {
+      depth += tag[1] ? -1 : 1;
+      if (!depth) { end = tags.lastIndex; break; }
+    }
+    if (end<0) throw Error('Unclosed '+other+' block: '+found[0]);
+    html = html.slice(0,found.index)+html.slice(end);
+  }
+  // The pricing page hides French until its script runs.
+  return html.replace(/(<[a-z][^>]*\sdata-pricing-language="[^"]*"[^>]*?)\shidden(?=[\s>])/gi,'$1');
+}
+
+// Point links straight at the page of the same language instead of an old address.
+export function localizeLinks(html, lang, map) {
+  return html.replace(/(<a\b[^>]*?\shref=")([^"]*)"/gi,(all,start,raw)=>{
+    const href = raw.replace(/&amp;/g,'&');
+    if (!/^(?:https:\/\/cdbprojects\.com)?\/(?!\/)/.test(href)) return all;
+    const url = new URL(href,origin), id = url.pathname==='/product.html' && url.searchParams.get('id');
+    const target = (id ? map.products[id] : map.aliases[url.pathname])?.[lang];
+    if (!target) return all;
+    url.searchParams.delete('lang');
+    if (id) url.searchParams.delete('id');
+    return start+escape(target+url.search+url.hash)+'"';
+  });
+}
+
+const alternates = routes => [
+  ...Object.entries(routes).map(([l,p])=>'<link rel="alternate" hreflang="'+l+'" href="'+origin+p+'">'),
+  '<link rel="alternate" hreflang="x-default" href="'+origin+(routes.fr||routes.en)+'">'
+];
+
 const markMain = (html,main) => html.replace(/<html\b/i,'<html '+Object.entries(main)
   .map(([l,p])=>'data-cdb-main-'+l+'="'+escape(p)+'"').join(' '));
 
@@ -62,6 +102,19 @@ for (const entry of entries) {
       .replace(/(<link\b[^>]*rel="canonical"[^>]*href=")[^"]*"/i,(_,start)=>start+canonical+'"')
       .replace(/(<meta\s+property="og:url"\s+content=")[^"]*"/i,(_,start)=>start+canonical+'"');
     await writeFile(join(output,file),html);
+  } else if (entry.kind!=='product') {
+    // Historical address: same content, but search engines are sent to the routes.
+    for (const file of new Set(Object.values(entry.files))) {
+      let html = await readFile(file,'utf8');
+      const written = html.match(/<html\b[^>]*\slang="(fr|en)/i)?.[1];
+      const canonical = origin+(entry.routes[written] || entry.routes.fr || entry.routes.en);
+      html = html.replace(/<link\b[^>]*(?:rel="canonical"|hreflang="[^"]+")[^>]*>\s*/gi,'')
+        .replace(/(<meta\s+property="og:url"\s+content=")[^"]*"/i,(_,start)=>start+canonical+'"')
+        .replace(/<html\b/i,'<html '+Object.entries(entry.routes).map(([l,p])=>'data-cdb-alt-'+l+'="'+escape(p)+'"').join(' '))
+        .replace('</head>',()=>['<link rel="canonical" href="'+canonical+'">',...alternates(entry.routes),
+          '<script src="/js/locale-routes.js"></script>'].join('\n')+'\n</head>');
+      await writeFile(join(output,file),html);
+    }
   }
   for (const [lang,route] of Object.entries(entry.routes)) {
     let html = await readFile(entry.files[lang],'utf8');
@@ -70,7 +123,10 @@ for (const entry of entries) {
       html = renderProductSeo(html,product,lang);
       if (!html.includes('data-cdb-product-seo-id=')) throw Error('Product template failed: '+entry.id);
     }
-    html = translateHtml(html,lang,translations);
+    const article = entry.kind==='product' ? null : articles.find(a=>html.includes('data-article-id="'+a.id+'"')) ||
+      (entry.kind==='article' ? articles.find(a=>Object.values(typeof a.url==='string' ? {a:a.url} : a.url||{}).some(u=>new URL(u,origin).pathname==='/'+entry.files[lang])) : null);
+    if (article) html = renderArticle(html,article,lang);
+    html = localizeLinks(translateHtml(keepLanguage(html,lang),lang,translations),lang,client);
     html = html.replace(/<html\b[^>]*>/i, tag => {
       tag = tag.replace(/\s(?:lang|data-cdb-route-fr|data-cdb-route-en)="[^"]*"/g,'');
       return tag.slice(0,-1)+' lang="'+lang+'" '+Object.entries(entry.routes)
@@ -82,13 +138,16 @@ for (const entry of entries) {
     const canonical = origin+(entry.main?.[lang] || route);
     const head = [
       '<link rel="canonical" href="'+canonical+'">',
-      ...(entry.main ? [] : [
-        ...Object.entries(entry.routes).map(([l,p])=>'<link rel="alternate" hreflang="'+l+'" href="'+origin+p+'">'),
-        '<link rel="alternate" hreflang="x-default" href="'+origin+(entry.routes.fr||entry.routes.en)+'">'
-      ]),
+      ...(entry.main ? [] : alternates(entry.routes)),
+      ...(article && entry.kind==='article' ? [articleSchema(html,article,lang,canonical)] : []),
+      ...(entry.kind==='page' ? [] : [breadcrumbSchema([
+        [lang==='fr' ? 'Accueil' : 'Home',origin+'/'+lang+'/'],
+        entry.kind==='product' ? [lang==='fr' ? 'Boutique' : 'Shop',origin+(lang==='fr' ? '/fr/boutique/' : '/en/shop/')]
+          : ['Articles',origin+'/'+lang+'/articles/'],
+        [decode(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)[1].replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim(),canonical]])]),
       '<script src="/js/locale-routes.js"></script>'
-    ].join('\n');
-    html = html.replace('</head>',head+'\n</head>');
+    ].filter(Boolean).join('\n');
+    html = html.replace('</head>',()=>head+'\n</head>');
     html = html.replace(/(<meta\s+property="og:url"\s+content=")[^"]*"/i,'$1'+canonical+'"');
     const oldUrl = entry.kind==='product'
       ? origin+'/product.html?id='+entry.id+'&lang='+lang
@@ -100,6 +159,13 @@ for (const entry of entries) {
   }
 }
 await writeFile(join(output,'js/locale-routes.js'),'window.CDB_LOCALE_ROUTES = '+JSON.stringify(client).replace(/</g,'\\u003c')+';\n');
+// An old address with an explicit language moves for good to its page. Without a language
+// it stays online, because the browser then chooses between French and English.
+const moved = entries.filter(e=>e.kind!=='product').flatMap(entry=>['fr','en'].flatMap(lang=>{
+  const target = entry.main?.[lang] || entry.routes[lang];
+  return target ? entry.aliases.map(alias=>alias+' lang='+lang+' '+target+' 301!') : [];
+}));
+await writeFile(join(output,'_redirects'),moved.join('\n')+'\n'+await readFile('_redirects','utf8'));
 await writeFile(join(output,'data/locale-routes.json'),JSON.stringify(client));
 const xmlEscape = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 // Secondary addresses are left out: only the main address of an article is listed.
@@ -118,7 +184,8 @@ for (const block of historical.match(/<url>[\s\S]*?<\/url>/g) || []) {
   if (entries.some(e=>e.main && '/'+e.files.fr===url.pathname)) continue;
   const lang = url.searchParams.get('lang');
   const pair = url.pathname === '/product.html' ? client.products[url.searchParams.get('id')] : client.aliases[url.pathname];
-  if (pair?.[lang] || mapped.has(xmlEscape(raw))) continue;
+  // A page with routes is listed there. Price sheets are downloads, not landing pages.
+  if ((lang ? pair?.[lang] : pair) || url.pathname.endsWith('.pdf') || mapped.has(xmlEscape(raw))) continue;
   urls.push('  '+block.trim());
   mapped.add(xmlEscape(raw));
 }

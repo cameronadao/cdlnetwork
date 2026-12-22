@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { measurePurchase } from './_shared/purchase-measurement.mjs';
-import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders, isNonProduction } from './_shared/commerce.mjs';
+import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders, isNonProduction, resolveCatalogId } from './_shared/commerce.mjs';
 
 const stripeDeliveryProducts = {
   "etsy-4633981573": {
@@ -288,19 +288,56 @@ function emailMarkup(product, links, locale, hasConfirmationPage, session) {
   return { subject: `Your download: ${title}`, html: `${greeting}<p>Thank you for your purchase!</p><h1>${title}</h1><p>Your private download links expire in 24 hours.${renewalEn}</p><ul>${downloads}</ul><p>CDB Projects</p>` };
 }
 
-function brandedDeliveryEmail(product, links, session) {
-  const title = escapeHtml(product.translations?.fr?.title || product.title);
+// The language chosen at checkout wins, then the billing country. French is the default.
+const FRENCH_COUNTRIES = new Set(['FR', 'BE', 'LU', 'MC', 'CH', 'GP', 'MQ', 'GF', 'RE', 'YT', 'PF', 'NC', 'PM', 'WF', 'BL', 'MF',
+  'CI', 'SN', 'CM', 'BJ', 'TG', 'ML', 'BF', 'NE', 'GA', 'CG', 'CD', 'MG', 'GN', 'TD', 'CF', 'KM', 'DJ', 'HT', 'TN', 'DZ', 'MA']);
+export function deliveryLocale(session) {
+  const chosen = String(session.metadata?.locale || session.locale || '').slice(0, 2).toLowerCase();
+  if (chosen === 'fr' || chosen === 'en') return chosen;
+  const country = session.customer_details?.address?.country;
+  return country && !FRENCH_COUNTRIES.has(country) ? 'en' : 'fr';
+}
+
+const EMAIL_COPY = {
+  fr: {
+    subject: 'Votre téléchargement', hello: 'Bonjour', ready: 'Votre produit est prêt',
+    intro: (title) => `Merci pour votre achat chez <strong>CDB Projects</strong> ! Votre produit numérique <strong>${title}</strong> est prêt. Cliquez sur le bouton ci-dessous pour accéder à vos fichiers.`,
+    download: 'Télécharger', single: 'Télécharger mon produit',
+    expiry: (many) => many ? 'Les liens de téléchargement expirent dans 24 heures.' : 'Le lien de téléchargement expire dans 24 heures.',
+    save: 'Nous vous conseillons d’enregistrer vos fichiers sur votre appareil pour les retrouver facilement.',
+    renew: 'Lien expiré ? Obtenez-en un nouveau',
+    help: (order) => `Vous avez une question ou un souci avec le téléchargement ? Répondez à cet e-mail en indiquant votre numéro de commande ${order}. Nous vous aiderons à accéder à vos fichiers.`,
+    regards: 'Cordialement'
+  },
+  en: {
+    subject: 'Your download', hello: 'Hello', ready: 'Your product is ready',
+    intro: (title) => `Thank you for your purchase from <strong>CDB Projects</strong>! Your digital product <strong>${title}</strong> is ready. Use the button below to access your files.`,
+    download: 'Download', single: 'Download my product',
+    expiry: (many) => many ? 'The download links expire in 24 hours.' : 'The download link expires in 24 hours.',
+    save: 'We recommend saving your files to your device so you can find them easily.',
+    renew: 'Link expired? Get a new one',
+    help: (order) => `Do you have a question or a problem with your download? Reply to this email and include your order number ${order}. We will help you access your files.`,
+    regards: 'Kind regards'
+  }
+};
+
+function brandedDeliveryEmail(product, links, session, locale) {
+  const copy = EMAIL_COPY[locale];
+  const plainTitle = product.translations?.[locale]?.title || product.title;
+  const title = escapeHtml(plainTitle);
+  // The order reference stays in the fragment: it is never sent to a server log or to analytics.
+  const renewal = `https://cdbprojects.com/order-confirmation.html?lang=${locale}#session_id=${encodeURIComponent(session.id)}`;
   const multipleFiles = links.length > 1;
   const firstName = deliveryFirstName(session);
-  const greeting = firstName ? `Bonjour ${escapeHtml(firstName)},` : 'Bonjour,';
+  const greeting = `${copy.hello}${firstName ? ` ${escapeHtml(firstName)}` : ''},`;
   const orderReference = escapeHtml(session.id);
   const downloads = links.map((link) => `
     <tr><td style="padding:0 0 12px;">
-      <a href="${escapeHtml(link.url)}" style="display:inline-block;background:#080808;border:1px solid #080808;padding:12px 18px;color:#ffffff;font-weight:700;text-decoration:none;">${multipleFiles ? `Télécharger ${escapeHtml(link.name)}` : 'Télécharger mon produit'}</a>
+      <a href="${escapeHtml(link.url)}" style="display:inline-block;background:#080808;border:1px solid #080808;padding:12px 18px;color:#ffffff;font-weight:700;text-decoration:none;">${multipleFiles ? `${copy.download} ${escapeHtml(link.name)}` : copy.single}</a>
     </td></tr>`).join('');
   return {
-    subject: `Votre téléchargement : ${product.translations?.fr?.title || product.title}`,
-    html: `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CDB Projects</title></head>
+    subject: `${copy.subject}${locale === 'fr' ? ' ' : ''}: ${plainTitle}`,
+    html: `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CDB Projects</title></head>
     <body style="margin:0;padding:0;background:#f5f5f5;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f5f5f5"><tr><td align="center" style="padding:24px 12px;">
         <!--[if mso]><table role="presentation" width="620"><tr><td><![endif]-->
@@ -312,17 +349,18 @@ function brandedDeliveryEmail(product, links, session) {
             </tr></table>
           </td></tr>
           <tr><td bgcolor="#080808" style="padding:24px;color:#ffffff;">
-            <h1 style="margin:0;font-size:30px;line-height:36px;">Votre produit est prêt</h1>
+            <h1 style="margin:0;font-size:30px;line-height:36px;">${copy.ready}</h1>
           </td></tr>
           <tr><td style="padding:28px 24px 16px;color:#171816;font-size:16px;line-height:25px;">
             <p style="margin:0 0 12px;">${greeting}</p>
-            <p style="margin:0 0 18px;">Merci pour votre achat chez <strong>CDB Projects</strong> ! Votre produit numérique <strong>${title}</strong> est prêt. Cliquez sur le bouton ci-dessous pour accéder à vos fichiers.</p>
+            <p style="margin:0 0 18px;">${copy.intro(title)}</p>
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${downloads}</table>
-            <p style="margin:0;">${multipleFiles ? 'Les liens de téléchargement expirent dans 24 heures.' : 'Le lien de téléchargement expire dans 24 heures.'} Nous vous conseillons d’enregistrer vos fichiers sur votre appareil pour les retrouver facilement.</p>
+            <p style="margin:0;">${copy.expiry(multipleFiles)} ${copy.save}</p>
+            <p style="margin:12px 0 0;"><a href="${escapeHtml(renewal)}" style="color:#171816;">${copy.renew}</a></p>
           </td></tr>
           <tr><td style="padding:8px 24px 28px;color:#171816;font-size:14px;line-height:22px;">
-            <p style="margin:0 0 12px;">Vous avez une question ou un souci avec le téléchargement ? Répondez à cet e-mail en indiquant votre numéro de commande <strong style="overflow-wrap:anywhere;word-break:break-all;">${orderReference}</strong>. Nous vous aiderons à accéder à vos fichiers.</p>
-            <p style="margin:0 0 8px;">Cordialement,<br><strong>CDB Projects</strong><br><a href="https://cdbprojects.com/" style="color:#171816;">cdbprojects.com</a><br><a href="tel:+33767468194" style="color:#171816;">+33 7 67 46 81 94</a></p>
+            <p style="margin:0 0 12px;">${copy.help(`<strong style="overflow-wrap:anywhere;word-break:break-all;">${orderReference}</strong>`)}</p>
+            <p style="margin:0 0 8px;">${copy.regards},<br><strong>CDB Projects</strong><br><a href="https://cdbprojects.com/" style="color:#171816;">cdbprojects.com</a><br><a href="tel:+33767468194" style="color:#171816;">+33 7 67 46 81 94</a></p>
             <p style="margin:0 0 12px;font-size:11px;font-weight:700;">CRÉER. CONSTRUIRE. GRANDIR. │ <span lang="en">CREATE. BUILD. GROW.</span></p>
             <a href="https://cdbprojects.com/"><img src="https://cdbprojects.com/assets/images/logo.png" alt="CDB Projects" width="64" height="64" style="display:block;border:0;border-radius:50%;"></a>
           </td></tr>
@@ -331,6 +369,27 @@ function brandedDeliveryEmail(product, links, session) {
       </td></tr></table>
     </body></html>`
   };
+}
+
+// A paid order that cannot be delivered must never stay silent. One message per order and problem.
+async function alertOwner(session, productId, reason) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return;
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'idempotency-key': `cdb-alert-${reason}-${session.id}` },
+      body: JSON.stringify({
+        from: 'CDB Projects <downloads@transactional.cdbprojects.com>', to: [REPLY_TO],
+        subject: 'Commande payée à livrer manuellement',
+        text: `Une commande payée n’a pas été livrée automatiquement.\n\nCommande : ${session.id}\nProduit : ${productId || 'inconnu'}\nMotif : ${reason}\n\nOuvrez la commande dans Stripe pour retrouver le client.`
+      }),
+      signal: AbortSignal.timeout(4000)
+    });
+    if (!response.ok) console.error('Owner alert was refused:', response.status);
+  } catch (error) {
+    console.error('Owner alert failed:', error.name);
+  }
 }
 
 export default async function stripeWebhook(request) {
@@ -344,6 +403,7 @@ export default async function stripeWebhook(request) {
   const signature = request.headers.get('stripe-signature') || '';
   if (!isValidSignature(rawBody, signature, secret)) return jsonResponse({ error: 'Invalid Stripe signature.' }, 400);
 
+  let paid;
   try {
     const event = JSON.parse(rawBody);
     if (preview && event.livemode !== false) return jsonResponse({ received: true });
@@ -352,8 +412,11 @@ export default async function stripeWebhook(request) {
     }
     const session = event.data?.object;
     if (!session || session.payment_status !== 'paid' || session.mode !== 'payment') return jsonResponse({ received: true });
-    const catalogId = session.metadata?.cdb_catalog_id;
-    const classicLink = Boolean(session.payment_link && catalogId);
+    const soldId = session.metadata?.cdb_catalog_id;
+    const classicLink = Boolean(session.payment_link && soldId);
+    // Older payment links carry the ID of a retired listing: deliver the product that replaced it.
+    const catalogId = classicLink && !Object.hasOwn(stripeDeliveryProducts, soldId)
+      ? resolveCatalogId(soldId, await getProducts()) : soldId;
     if (!preview && classicLink && event.livemode !== true) return jsonResponse({ received: true });
     if (preview && !classicLink) return jsonResponse({ received: true });
     if (classicLink) await measurePurchase(session);
@@ -362,10 +425,14 @@ export default async function stripeWebhook(request) {
       : null;
     const isJuniorExplorer = classicLink && catalogId === 'the-ultimate-junior-explorer-collection';
     if (classicLink && !stripeDeliveryProduct && !isJuniorExplorer && catalogId !== 'the-bible-explained-a-complete-guide-to-the-66-books') {
-      return jsonResponse({ received: true });
+      // Retrying cannot help here: no file is linked to this product.
+      console.error('Paid order without a delivery file:', soldId);
+      await alertOwner(session, soldId, 'no-delivery-file');
+      return jsonResponse({ received: true, delivered: false });
     }
     const productId = classicLink ? catalogId : session.metadata?.product_id;
     const email = session.customer_details?.email;
+    paid = { session, productId };
     if (!productId || !email) throw new Error('Paid session is missing product or customer email.');
 
     const orders = await supabaseRequest(`orders?stripe_session_id=eq.${encodeURIComponent(session.id)}&select=stripe_session_id,delivered_at`);
@@ -383,9 +450,9 @@ export default async function stripeWebhook(request) {
     const [links, products] = await Promise.all([createSignedDownloads(productId), getProducts()]);
     const product = products.find((item) => item.id === productId) || stripeDeliveryProduct;
     if (!product) throw new Error(`Product ${productId} was not found.`);
-    const message = isJuniorExplorer || stripeDeliveryProduct
-      ? brandedDeliveryEmail(product, links, session)
-      : emailMarkup(product, links, classicLink || session.metadata?.locale === 'fr' ? 'fr' : 'en', !classicLink, session);
+    const message = classicLink
+      ? brandedDeliveryEmail(product, links, session, deliveryLocale(session))
+      : emailMarkup(product, links, deliveryLocale(session), !classicLink, session);
     const sender = classicLink && !preview
       ? 'CDB Projects <downloads@transactional.cdbprojects.com>'
       : process.env.RESEND_FROM_EMAIL;
@@ -420,6 +487,7 @@ export default async function stripeWebhook(request) {
     return jsonResponse({ received: true, delivered: true });
   } catch (error) {
     console.error('Stripe webhook fulfillment failed:', error);
+    if (paid) await alertOwner(paid.session, paid.productId, 'delivery-error');
     return jsonResponse({ error: 'Order fulfillment will be retried.' }, 500);
   }
 }

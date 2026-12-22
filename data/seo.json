@@ -449,6 +449,26 @@
         "title": "Mobile Message Service Terms",
         "description": "Terms and conditions that apply to the CDB Projects mobile message service and its subscribers."
       }
+    },
+    "contact.html": {
+      "fr": {
+        "title": "Contact et demande de devis",
+        "description": "Demandez un devis, un audit ou une assistance à CDB Projects. Retrouvez aussi notre e-mail, notre téléphone et l’aide pour vos téléchargements."
+      },
+      "en": {
+        "title": "Contact and Quote Requests",
+        "description": "Request a quote, an audit or support from CDB Projects. You will also find our email, our phone number and help with your downloads."
+      }
+    },
+    "website-redesign.html": {
+      "fr": {
+        "title": "Refonte web : forfaits et méthode",
+        "description": "Comparez les options de refonte de CDB Projects : ce qui est conservé, ce qui est repensé et comment se déroule le passage à votre nouveau site."
+      },
+      "en": {
+        "title": "Web Redesign Options and Process",
+        "description": "Compare the CDB Projects redesign options: what stays, what is reworked, and how the move to your new website is organized step by step."
+      }
     }
   },
   "products": {

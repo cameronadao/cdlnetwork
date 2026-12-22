@@ -2,8 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { WRITTEN_IN } from './seo.mjs';
 import { supportedLocales } from '../netlify/_shared/product-seo.mjs';
 
-// Each pair is a stable public URL. Historical URLs are kept as aliases for
-// link generation only. No HTTP redirects are installed by this migration.
+// Each pair is a stable public URL. A historical URL with an explicit language
+// redirects to its route; without one it stays available (see build-localized-routes).
 const pages = [
   ['index.html','',''],
   ['prestations.html','prestations','services'],
@@ -17,6 +17,8 @@ const pages = [
   ['bundles-collections.html','collections','bundles-collections'],
   ['courses-learning.html','formations','courses-learning'],
   ['digital-systems.html','systemes-numeriques','digital-systems'],
+  ['website-redesign.html','refonte-web','web-redesign'],
+  ['contact.html','contact','contact'],
   ['landing-page.html','landing-page','landing-page'],
   ['maintenance.html','maintenance','maintenance'],
   ['planners-journals.html','planners-journaux','planners-journals'],

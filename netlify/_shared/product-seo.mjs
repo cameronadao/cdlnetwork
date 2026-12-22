@@ -5,12 +5,20 @@ const LOCALES = ['en', 'fr'];
 const list = value => Array.isArray(value) ? value : value ? [value] : [];
 const matches = (item, id) => item?.id === id || list(item?.aliasIds).includes(id);
 const local = new Map(catalog.flatMap(item => [[item.id,item],...list(item.aliasIds).map(alias=>[alias,item])]));
+const routePath = (id, lang) => '/' + lang + (lang === 'fr' ? '/produits/' : '/products/') + id + '/';
+// Products of the local catalogue have their own page per language. Feed products do not.
+const hasRoute = (id, lang) => local.get(id)?.id === id && local.get(id).status === 'published' &&
+  /^[a-z0-9][a-z0-9-]*$/.test(id) && supportedLocales(local.get(id)).includes(lang);
 const canonicalUrl = (id, lang) => {
+  if (hasRoute(id, lang)) return ORIGIN + routePath(id, lang);
   const url = new URL('/product.html', ORIGIN);
   url.searchParams.set('id', id);
   url.searchParams.set('lang', lang);
   return url.href;
 };
+// These prices are halved in the browser until this date: publish no price that differs from the page.
+const SALE_ENDS = Date.parse('2026-12-27T00:00:00+01:00');
+const ON_SALE = new Set(['ultimate-guide-stress-free-christmas','apple-books-6838911853']);
 const esc = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
@@ -58,7 +66,10 @@ export function renderProductSeo(html, product, requestedLang) {
   const schema = JSON.stringify({
     '@context':'https://schema.org', '@type':'Product', name, description:summary,
     ...(image ? {image:[image.href]} : {}), sku:product.id, url:canonical,
-    brand:{'@type':'Brand',name:'CDB Projects'}
+    brand:{'@type':'Brand',name:'CDB Projects'},
+    ...(local.get(product.id) === product && Number.isFinite(product.price) && /^[A-Z]{3}$/.test(product.currency || '') &&
+      !(ON_SALE.has(product.id) && Date.now() < SALE_ENDS) ? {offers:{'@type':'Offer',price:product.price,priceCurrency:product.currency,
+        availability:'https://schema.org/'+(product.availability === 'out_of_stock' ? 'OutOfStock' : 'InStock'),url:canonical}} : {})
   }).replace(/</g,'\\u003c');
 
   const head = [
@@ -116,12 +127,29 @@ export async function resolveProduct(id, origin, fetcher = fetch) {
     return null;
   }
 }
+// The page itself explains that the product is missing: keep it, with the right status.
+function notFound(response) {
+  const headers = new Headers(response.headers);
+  for (const header of ['etag','last-modified']) headers.delete(header);
+  headers.set('x-robots-tag','noindex');
+  headers.set('cache-control','no-store');
+  return new Response(response.body,{status:response.status === 200 ? 404 : response.status,headers});
+}
 export default async function handle(request, context) {
   const url = new URL(request.url);
+  // Without a product there is nothing to show or index.
+  if (request.method === 'GET' && url.pathname === '/product.html' && !url.searchParams.get('id')) return notFound(await context.next());
   const id = url.searchParams.get('id'), lang = url.searchParams.get('lang');
   if (request.method !== 'GET' || url.pathname !== '/product.html' ||
       url.searchParams.getAll('id').length !== 1 || url.searchParams.getAll('lang').length > 1 ||
-      !id || (!local.has(id) && !feedPath(id))) return;
+      !id) return;
+  if (!local.has(id) && !feedPath(id)) return notFound(await context.next());
+  const known = local.get(id);
+  if (known && hasRoute(known.id, lang)) {
+    const target = new URL(routePath(known.id, lang), url.origin);
+    for (const [key, value] of url.searchParams) if (key !== 'id' && key !== 'lang') target.searchParams.append(key, value);
+    return new Response(null, {status:301, headers:{location:target.href,'cache-control':'public, max-age=3600'}});
+  }
   const [product,response] = await Promise.all([resolveProduct(id,url.origin), context.next()]);
   if (product?.status !== 'published' || response.status !== 200 || !response.headers.get('content-type')?.includes('text/html')) return response;
   const before = await response.text();

@@ -6520,6 +6520,8 @@ body.free-download-open { overflow: hidden; }
 @media(max-width:600px){.discovery-heading{align-items:start;flex-direction:column}.discovery-feature-grid,.directory-grid{grid-template-columns:1fr}.directory-jumps a{white-space:normal}}
 
 @media(max-width:900px){.header .nav-menu .offer-nav-link{color:#e4c78d!important;text-decoration-color:#e4c78d}}
+/* The mobile menu is dark: its links need a light colour to stay readable. */
+@media(max-width:900px){.header .nav-menu .nav-link{color:#e6e3dc}.header .nav-menu .nav-link:hover,.header .nav-menu .nav-link:focus-visible,.header .nav-menu .nav-link.active{color:#fff}}
 
 .directory-heading-link { color: inherit; text-decoration: none; }
 .directory-heading-link:hover, .directory-heading-link:focus-visible { text-decoration: underline; text-underline-offset: .18em; }
@@ -6541,4 +6543,14 @@ body.free-download-open { overflow: hidden; }
 
 .skip-link:focus {
     top: 12px;
+}
+
+/* Home: a full sentence needs a calmer size than the former three-word heading. */
+.hero .hero-value {
+    max-width: 14em;
+    font-size: clamp(36px, 4.4vw, 64px);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    overflow-wrap: normal;
+    text-wrap: balance;
 }

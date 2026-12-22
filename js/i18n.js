@@ -44,10 +44,15 @@
   const routed = Boolean(routeLanguage);
   const mainRoute = (nextLanguage) => routeRoot[nextLanguage === 'fr' ? 'cdbMainFr' : 'cdbMainEn'];
 
+  // Historical address of a page that now has one route per language.
+  const altRoute = (nextLanguage) => routeRoot[nextLanguage === 'fr' ? 'cdbAltFr' : 'cdbAltEn'];
+  const hasRoutes = routed || Boolean(altRoute('fr') || altRoute('en'));
+
   function canonicalLocaleUrl(nextLanguage = language) {
     if (mainRoute(nextLanguage)) return new URL(mainRoute(nextLanguage), 'https://cdbprojects.com');
     const route = routeRoot[nextLanguage === 'fr' ? 'cdbRouteFr' : 'cdbRouteEn'];
     if (route) return new URL(route, 'https://cdbprojects.com');
+    if (altRoute(nextLanguage)) return new URL(altRoute(nextLanguage), 'https://cdbprojects.com');
     const current = new URL(window.location.href);
     const serverProduct = current.pathname === '/product.html' && Boolean(serverProductId);
     const canonical = new URL(current.pathname === '/index.html' ? '/' : current.pathname,
@@ -73,7 +78,7 @@
 
   function syncLocaleSeo() {
     const current = new URL(window.location.href);
-    if (!routeLanguage && current.searchParams.get('lang') !== language) {
+    if (!hasRoutes && current.searchParams.get('lang') !== language) {
       current.searchParams.set('lang', language);
       window.history.replaceState(window.history.state, '', `${current.pathname}${current.search}${current.hash}`);
     }
@@ -92,7 +97,7 @@
 
     // A secondary address lists no alternates; a route lists only languages that exist.
     const hasLocale = (locale) => !mainRoute(language) && seoLanguages.includes(locale)
-      && (!routed || Boolean(routeRoot[locale === 'fr' ? 'cdbRouteFr' : 'cdbRouteEn']));
+      && (!hasRoutes || Boolean(altRoute(locale) || routeRoot[locale === 'fr' ? 'cdbRouteFr' : 'cdbRouteEn']));
     for (const locale of ['en', 'fr']) {
       let link = document.head.querySelector(`link[rel="alternate"][hreflang="${locale}"]`);
       if (hasLocale(locale)) {
@@ -108,7 +113,7 @@
       }
     }
     let defaultLink = document.head.querySelector('link[rel="alternate"][hreflang="x-default"]');
-    const defaultLocale = hasLocale('en') ? 'en' : (serverProductId || routed) && hasLocale(seoLanguages[0]) ? seoLanguages[0]
+    const defaultLocale = hasRoutes && hasLocale('fr') ? 'fr' : hasLocale('en') ? 'en' : (serverProductId || routed) && hasLocale(seoLanguages[0]) ? seoLanguages[0]
       : routed && hasLocale('fr') ? 'fr' : null;
     if (defaultLocale) {
       if (!defaultLink) {
@@ -134,9 +139,9 @@
       try {
         const url = new URL(href, window.location.origin);
         if (url.origin !== window.location.origin) return;
-        if (routeLanguage) {
+        const maps = window.CDB_LOCALE_ROUTES;
+        if (routeLanguage || maps) {
           // Leave forms, files, checkout and historical unmapped links untouched.
-          const maps = window.CDB_LOCALE_ROUTES;
           const productId = url.pathname === '/product.html' ? url.searchParams.get('id') : null;
           const pair = productId ? maps?.products?.[productId] : maps?.aliases?.[url.pathname];
           if (!pair?.[language]) return;

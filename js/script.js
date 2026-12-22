@@ -967,9 +967,11 @@ if (!document.querySelector('script[data-cdb-santa-loader]')) {
 
 ;(()=>{
  function place(){
- const path=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')
+ // A localized route behaves like the original page it was built from.
+ const source=Object.entries(window.CDB_LOCALE_ROUTES?.aliases||{}).find(([alias,routes])=>!alias.endsWith('.html')&&Object.values(routes).includes(location.pathname))?.[0]
+ const path=(source||location.pathname).replace(/\.html$/,'').replace(/\/$/,'')
  const fr=document.documentElement.lang.startsWith('fr')
- const footer=[...document.querySelectorAll('.footer-column')].find(e=>e.querySelector('a[href*="privacy-policy"]'))
+ const footer=[...document.querySelectorAll('.footer-column')].find(e=>e.querySelector('a[href*="privacy-policy"],a[href*="confidentialite"]'))
  function add(root,slug,label){
    if(!root || root.querySelector('[data-cdb-link="'+slug+'"]'))return
    const a=document.createElement('a')
