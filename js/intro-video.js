@@ -39,8 +39,21 @@
     else updateIntroVideo();
   }
 
-  document.addEventListener('cdl:languagechange', updateIntroVideo);
-  mobileViewport.addEventListener('change', updateIntroVideo);
-  reducedMotion.addEventListener('change', updateMotionPreference);
-  updateMotionPreference();
+  function start() {
+    document.addEventListener('cdl:languagechange', updateIntroVideo);
+    mobileViewport.addEventListener('change', updateIntroVideo);
+    reducedMotion.addEventListener('change', updateMotionPreference);
+    updateMotionPreference();
+    // Without autoplay the visitor still needs a file to play.
+    if (reducedMotion.matches) updateIntroVideo();
+  }
+
+  // The film sits below the message: download it only when it is about to be seen.
+  if (!('IntersectionObserver' in window)) { start(); return; }
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    start();
+  }, { rootMargin: '200px' });
+  observer.observe(video);
 })();

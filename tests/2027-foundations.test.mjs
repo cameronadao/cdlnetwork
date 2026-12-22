@@ -156,3 +156,9 @@ test('UX-09: mobile menu links are light on the dark mobile panel', async () => 
   const css = await (await import('node:fs/promises')).readFile(new URL('../css/style.css', import.meta.url), 'utf8');
   assert.match(css, /@media\(max-width:900px\)\{\.header \.nav-menu \.nav-link\{color:#e6e3dc\}/);
 });
+
+test('UX-01: the home message comes before the studio film', async () => {
+  const html = await (await import('node:fs/promises')).readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.ok(html.indexOf('class="hero-value"') < html.indexOf('class="intro-film"'));
+  assert.match(html, /class="intro-film-video"[^>]*preload="none"/);
+});
