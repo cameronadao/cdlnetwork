@@ -25,7 +25,7 @@ const GALLERY_OVERRIDES = {
   }
 };
 const FASHION_BEAUTY_LISTING_IDS = new Set(['4624836019', '4624733718', '4623813287', '4623387359', '4623375699']);
-const HIDDEN_LISTING_IDS = new Set(['4475628519', '4475159726']);
+const HIDDEN_LISTING_IDS = new Set(['4475628519', '4475159726', '4516622469']);
 const AUDIENCE_OVERRIDES = {
   '4561064631': ['Business Builder', 'Specialists'],
   '4561057643': ['Business Builder', 'Specialists'],
@@ -212,6 +212,9 @@ const snapshots = {
   }
 };
 
+// A listing hidden since the last save must not come back through the saved copy.
+const readSaved = async (store) => (await store.read()).filter((product) => !HIDDEN_LISTING_IDS.has(String(product.etsyListingId)));
+
 const isVisible = (listing, shopId) => String(listing?.shop_id) === shopId && listing.state === 'active' &&
   !HIDDEN_LISTING_IDS.has(String(listing.listing_id || ''));
 
@@ -246,7 +249,7 @@ async function readCatalogue(client, store) {
     const ids = active.map((listing) => String(listing.listing_id));
     const { found, gone } = await client.listings(ids, (listing) => Array.isArray(listing?.images) && listing.images.length > 0);
     const missing = active.filter((listing) => !found.has(String(listing.listing_id)) && !gone.has(String(listing.listing_id)));
-    const saved = missing.length ? new Map((await store.read()).map((product) => [product.etsyListingId, product])) : new Map();
+    const saved = missing.length ? new Map((await readSaved(store)).map((product) => [product.etsyListingId, product])) : new Map();
     const products = active.map((listing) => {
       const id = String(listing.listing_id);
       if (gone.has(id)) return null;
@@ -263,7 +266,7 @@ async function readCatalogue(client, store) {
     return json({ products, count: products.length }, 200, 'complete');
   } catch (error) {
     console.warn('Etsy catalogue unavailable:', error.message);
-    const products = await store.read();
+    const products = await readSaved(store);
     return products.length
       ? json({ products, count: products.length }, 200, 'fallback')
       : json({ error: 'Etsy products are temporarily unavailable.' }, 502);
@@ -279,7 +282,7 @@ async function readOne(client, store, id) {
   } catch (error) {
     if (error.status === 404) return json({ products: [], count: 0 }, 200, 'fallback');
     console.warn('Etsy listing unavailable:', error.message);
-    const product = (await store.read()).find((item) => item.etsyListingId === id);
+    const product = (await readSaved(store)).find((item) => item.etsyListingId === id);
     return product
       ? json({ products: [product], count: 1 }, 200, 'fallback')
       : json({ error: 'Etsy products are temporarily unavailable.' }, 502);

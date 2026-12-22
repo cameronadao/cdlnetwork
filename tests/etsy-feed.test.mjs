@@ -106,3 +106,14 @@ test('a product page survives an Etsy failure but not a removed listing', async 
   assert.equal((await run(store, '?listing_id=1003')).count, 0);
   assert.equal((await run(store, '?listing_id=abc')).status, 400);
 });
+
+test('a retired listing stays hidden, even in the saved copy', async () => {
+  const retired = '4516622469', ids = ['1000', retired];
+  etsy({ids});
+  assert.deepEqual((await run(memory())).products.map(p => p.etsyListingId), ['1000']);
+  assert.equal((await run(memory(), '?listing_id=' + retired)).count, 0);
+  const saved = ids.map(id => ({etsyListingId: id, title: 'Saved ' + id}));
+  etsy({ids, shop: () => reply({}, 500), single: () => reply({}, 500)});
+  assert.deepEqual((await run(memory(saved))).products.map(p => p.etsyListingId), ['1000']);
+  assert.notEqual((await run(memory(saved), '?listing_id=' + retired)).count, 1);
+});
