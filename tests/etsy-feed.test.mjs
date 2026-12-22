@@ -138,3 +138,19 @@ test('the replaced Bible Study Toolkit listing is hidden and its old address ope
   assert.equal(kept.id, 'etsy-4556210697');
   assert.deepEqual(kept.aliasIds, ['etsy-4555880902']);
 });
+
+test('the product page shows the language of the product, not the language of the Etsy shop', async () => {
+  const texts = {
+    1001: 'This planner is made for you and your team, with the tools to grow.',
+    1002: 'Ce guide est fait pour vous et pour les équipes, avec une méthode simple.',
+    4617045137: 'Ce guide n’est pas un livre. Fichier PDF, téléchargement instantané pour vous et les équipes.',
+    4626092201: 'Les fiches pour vous et les équipes.'
+  };
+  etsy({ids: Object.keys(texts), batch: ids => reply({results: ids.map(id => ({...listing(id), language: 'fr', description: texts[id]}))})});
+  const products = Object.fromEntries((await run(memory())).products.map(p => [p.etsyListingId, p]));
+  assert.equal(products[1001].language, 'en');
+  assert.equal(products[1002].language, 'fr');
+  assert.equal(products[4617045137].language, 'en');
+  assert.match(products[4617045137].description, /Fichier Word/);
+  assert.deepEqual(products[4626092201].language, ['en', 'fr']);
+});

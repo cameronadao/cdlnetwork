@@ -64,6 +64,34 @@ export const STRIPE_PRICES = {
   '4561064631': 9.59,
   '4556203420': 5.99
 };
+// Language of the files when the description is written in another one, or when both editions are included.
+const FILE_LANGUAGES = {
+  '4633981573': ['en', 'fr'],
+  '4633927809': ['en', 'fr'],
+  '4633863816': ['en', 'fr'],
+  '4626092201': ['en', 'fr'],
+  '4624836019': ['en', 'fr'],
+  '4624733718': 'en',
+  '4623387359': 'en',
+  '4623098079': 'en',
+  '4617045137': 'en'
+};
+// Listing texts that announced something else than the files.
+const TEXT_CORRECTIONS = {
+  '4556004965': [
+    ['Complete Digital Book (300+ pages) in PDF and EPUB formats', 'Two PDFs in English: the complete book, The Ritual Architecture (151 pages), and a 30-slide workshop companion'],
+    ['60+ Ready-to-Use Rituals', '55 Ready-to-Use Rituals'],
+    ['Over 60 rituals', '55 rituals'],
+    ['You will receive PDF and EPUB files', 'You will receive two PDF files']
+  ],
+  '4617045137': [
+    ['PDF marketing digital', 'Marketing digital'],
+    ['Ce guide de 56 pages n’est pas', 'Ce guide n’est pas'],
+    ['Un PDF de 56 pages, structuré', 'Un document Word modifiable de 54 pages en anglais, structuré'],
+    ['Lisez le “Quick Start” (2 pages)', 'Lisez la Partie I (“Desk Quick Reference”)'],
+    ['Fichier PDF, téléchargement', 'Fichier Word (.docx), téléchargement']
+  ]
+};
 // Old listing ID -> the listing that replaces it.
 const REPLACED_LISTING_IDS = { '4555880902': '4556210697' };
 const AUDIENCE_OVERRIDES = {
@@ -113,6 +141,18 @@ const displayPrice = (listing) => {
 const forStripe = (text) => text
   .replace('after purchase through your Etsy account', 'after purchase through the link sent by email')
   .replace('from your Etsy purchases', 'from the link in your email');
+
+const correctText = (id, text) => (TEXT_CORRECTIONS[id] || []).reduce((result, [from, to]) => result.replace(from, to), text);
+
+// Etsy only gives the shop's language, so the description tells which one the product is in.
+function productLanguage(id, description, shopLanguage) {
+  if (Object.hasOwn(FILE_LANGUAGES, id)) return FILE_LANGUAGES[id];
+  const count = (words) => (description.match(new RegExp(`(?<![\\p{L}])(?:${words})(?![\\p{L}])`, 'giu')) || []).length;
+  const english = count('the|and|for|your|you|with|of|to');
+  const french = count('le|la|les|des|pour|et|vous|une');
+  if (english === french) return shopLanguage;
+  return english > french ? 'en' : 'fr';
+}
 
 function classifyListing(listing) {
   const text = [listing.title, ...(listing.tags || [])].join(' ').toLowerCase();
@@ -222,8 +262,8 @@ function normalizeListing(listing) {
   if (!/^\d+$/.test(listingId) || !price || !listing.title || !cover || listing.listing_type !== 'download') return null;
   const languageCode = String(listing.language || 'en').toLowerCase().slice(0, 2);
   const language = ['en', 'fr'].includes(languageCode) ? languageCode : 'en';
-  const titleText = String(listing.title).trim();
-  const originalDescription = String(listing.description || '').trim().slice(0, 3000);
+  const titleText = correctText(listingId, String(listing.title).trim());
+  const originalDescription = correctText(listingId, String(listing.description || '').trim()).slice(0, 3000);
   const description = Object.hasOwn(STRIPE_PRICES, listingId) ? forStripe(originalDescription) : originalDescription;
   const shortDescription = (description.split(/\n\s*\n|[.!?]\s/)[0] || titleText).slice(0, 220);
   const listingUrl = `https://www.etsy.com/${language}/listing/${listingId}`;
@@ -237,7 +277,7 @@ function normalizeListing(listing) {
     shortDescription,
     description: description || shortDescription,
     ...classifyListing(listing),
-    language,
+    language: productLanguage(listingId, description, language),
     price: price.amount,
     currency: price.currency,
     formats: ['Digital download'],
