@@ -201,8 +201,8 @@
    * Only the fields listed here can leave the site. Never add contact details.
    */
   const GA4_ID = 'G-DE2BFDVDKV';
-  const EVENTS = ['view_item_list', 'select_item', 'view_item', 'add_to_wishlist', 'add_to_cart', 'remove_from_cart',
-    'view_cart', 'begin_checkout', 'generate_lead', 'free_download_request'];
+  const EVENTS = ['view_item_list', 'select_item', 'view_item', 'add_to_wishlist',
+    'begin_checkout', 'generate_lead', 'free_download_request'];
   const LABELS = {
     item_list_id: /^[a-z0-9_]{1,40}$/,
     checkout_platform: /^(stripe|etsy|payhip|apple_books)$/,
