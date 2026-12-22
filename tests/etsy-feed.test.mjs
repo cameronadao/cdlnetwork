@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {etsyClient} from '../netlify/functions/_shared/etsy.mjs';
 import {readFileSync} from 'node:fs';
 import {handleEtsyProducts, STRIPE_PRICES} from '../netlify/functions/etsy-products.mjs';
+import {ENGLISH_LISTINGS} from '../netlify/functions/_shared/etsy-english.mjs';
 
 const realFetch = globalThis.fetch, realWarn = console.warn;
 afterEach(() => { globalThis.fetch = realFetch; console.warn = realWarn; });
@@ -164,4 +165,12 @@ test('a listing described in French offers its English text on the English page 
   assert.match(products[id].translations.en.description, /^Your price list should look like your studio/);
   assert.equal(products[id].translations.en.shortDescription, 'Your price list should look like your studio, not like a Word document.');
   assert.equal('translations' in products[1000], false);
+});
+
+test('every English listing text is complete, in English and short enough for a card', () => {
+  for (const [id, {title, description}] of Object.entries(ENGLISH_LISTINGS)) {
+    assert(Object.hasOwn(STRIPE_PRICES, id), id);
+    assert(description.split('\n\n')[0].length <= 160, id);
+    assert.doesNotMatch(`${title || ''} ${description}`, /(?<!\p{L})(?:vous|votre|les|des|pour|avec)(?!\p{L})|&#39;|\[/u, id);
+  }
 });
