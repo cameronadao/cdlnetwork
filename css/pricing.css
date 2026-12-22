@@ -37,3 +37,4 @@
 
 .pricing-price-summary{margin:.35rem 0 .8rem;font-weight:700;color:var(--gold,#c6a56b);line-height:1.45}
 .pricing-card .pricing-price-summary{min-height:0;font-size:.94rem}
+@media (max-width:900px){.pricing-kicker,.pricing-card-top{font-size:12px}}

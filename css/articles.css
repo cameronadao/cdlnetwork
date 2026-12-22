@@ -45,3 +45,5 @@
 .content-pagination button:hover:not(:disabled) { background:var(--black); color:var(--white); }
 .content-pagination button:disabled { opacity:.45; cursor:not-allowed; }
 .content-pagination span { color:var(--gray-dark); font-size:12px; }
+
+@media (max-width:900px){.articles-eyebrow,.article-card-meta,.article-card-read,.articles-state-mark{font-size:12px}}

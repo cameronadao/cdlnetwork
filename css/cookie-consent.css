@@ -60,3 +60,5 @@
 @media (prefers-reduced-motion: reduce) {
   .cdl-cookie-button, .cdl-cookie-switch span, .cdl-cookie-switch span::after { transition: none; }
 }
+
+@media (max-width:900px){.cdl-cookie-eyebrow{font-size:12px!important}}

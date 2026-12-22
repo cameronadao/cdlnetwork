@@ -52,3 +52,5 @@
 
 .article-detail-aside img[src$="-photo.webp"]{aspect-ratio:3/2;object-fit:cover}
 .article-detail-aside img[src*="/editorial/"]:not([src$="-photo.webp"]){height:auto;aspect-ratio:1200/676;object-fit:contain}
+
+@media (max-width:900px){.article-detail-category{font-size:12px}}

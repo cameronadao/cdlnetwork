@@ -133,3 +133,5 @@
   .payhip-success-next { padding: 18px; }
   .payhip-success-button { width: 100%; }
 }
+
+@media (max-width:900px){.payhip-success-brand span,.payhip-success-card .eyebrow{font-size:12px}}
