@@ -1,3 +1,5 @@
+import { etsyClient, readEtsyApiKey } from './_shared/etsy.mjs';
+
 const ETSY_LISTING_IDS = new Set(['4517484275', '4622518758', '4622702952', '4617847784']);
 
 function json(body, status, cache = false) {
@@ -9,14 +11,6 @@ function json(body, status, cache = false) {
     headers['cache-control'] = 'no-store';
   }
   return new Response(JSON.stringify(body), { status, headers });
-}
-
-function readEtsyApiKey() {
-  try {
-    return Netlify.env.get('ETSY_API_KEY') || process.env.ETSY_API_KEY || '';
-  } catch {
-    return process.env.ETSY_API_KEY || '';
-  }
 }
 
 function normalizePrice(price, taxable = true) {
@@ -43,20 +37,12 @@ export default async function etsyPrices(request) {
     .filter((id) => ETSY_LISTING_IDS.has(id));
   const listingIds = [...new Set(requestedIds.length ? requestedIds : ETSY_LISTING_IDS)];
 
-  const results = await Promise.allSettled(listingIds.map(async (listingId) => {
-    const response = await fetch(`https://openapi.etsy.com/v3/application/listings/${listingId}`, {
-      headers: { 'x-api-key': apiKey, accept: 'application/json' }
-    });
-    if (!response.ok) throw new Error(`Etsy listing request failed (${response.status}).`);
-    const listing = await response.json();
+  const { found } = await etsyClient(apiKey).listings(listingIds);
+  const prices = {};
+  for (const [listingId, listing] of found) {
     const price = normalizePrice(listing.price, listing.is_taxable !== false);
-    if (String(listing.listing_id) !== listingId || !price) throw new Error('Etsy returned invalid listing data.');
-    return [listingId, price];
-  }));
-
-  const prices = Object.fromEntries(results
-    .filter((result) => result.status === 'fulfilled')
-    .map((result) => result.value));
+    if (price) prices[listingId] = price;
+  }
   if (!Object.keys(prices).length) return json({ error: 'Etsy prices are temporarily unavailable.' }, 502);
   return json({ prices }, 200, true);
 }
