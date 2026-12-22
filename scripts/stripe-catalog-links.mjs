@@ -288,6 +288,188 @@ const catalogue = [
     899,
     "eur",
     "txcd_10302000"
+  ],
+  [
+    "etsy-4556776979",
+    "AI Marketing Tracker Workbook, Digital Planner, 90-Day Business Planner, Marketing Analytics",
+    599,
+    "eur",
+    "txcd_10000000"
+  ],
+  [
+    "etsy-4556772568",
+    "Marketing Planner AI System | Complete EDGEWORK Toolkit | 10 Files | Digital Marketing",
+    1199,
+    "eur",
+    "txcd_10000000"
+  ],
+  [
+    "etsy-4556212319",
+    "Faith Entrepreneur Ideas | Bible-Based Business Concepts | Premium Product Strategies | Faith Economy Toolkit",
+    1199,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4556217542",
+    "Bible Companion Guide | Scripture Study Resource | 66 Books Explained | Biblical Scholarship | Modern Bible Reading",
+    959,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4556209108",
+    "Pastoral Competency Assessment | Biblical Literacy Test | Theological Reasoning | Ministry Development Tool",
+    359,
+    "eur",
+    "txcd_10503000"
+  ],
+  [
+    "etsy-4556205590",
+    "Strategic Transformation Roadmap | Executive Leadership Framework | AI Governance Model | Business Strategy",
+    599,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4556013869",
+    "Bible Overview Study Deck | 66 Books Framework | Scripture Reading Guide | Biblical Storyline Tool",
+    1199,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4555999487",
+    "AI Prompt System for Church Leaders | Christian Ministry Tool | Sermon Writing Prompts | Worship Planning Guide",
+    1799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4555903023",
+    "Bible Study SOP System, Ministry Operations Handbook, Hermeneutics Guide, Christian Leadership Printable",
+    1799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4555877747",
+    "The Bible, The Method, The Skill: A Three-Part System for Reading, Understanding, and Applying Scripture",
+    1559,
+    "eur",
+    "txcd_10000000"
+  ],
+  [
+    "etsy-4555870638",
+    "Bible Study Operating System, 66 Book Engagement Checklist, Scripture Study Planner, Christian Printable",
+    599,
+    "eur",
+    "txcd_10503000"
+  ],
+  [
+    "etsy-4555858270",
+    "Bible Reading Tracker Journal, Scripture Study Planner, Christian Devotional Printable, 66 Books",
+    1559,
+    "eur",
+    "txcd_10503000"
+  ],
+  [
+    "etsy-4575801449",
+    "Bible Study Guide | Q&A Companion to the 66 Books | Bible Questions Answered | Digital Download PDF | Christian Study Resource",
+    599,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4568038770",
+    "Bible Study Guide Manual, Operating System for Scripture, Christian Ministry Resource, Digital PDF for Pastors",
+    599,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4567219720",
+    "Bible Study Guide Bundle, 66 Books Scripture Mastery Handbook, Christian Bible Reference Digital Download",
+    599,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4561114970",
+    "AI Marketing Complete Library | Strategy + Procedures + Guidebook + ROI Calculator",
+    1199,
+    "eur",
+    "txcd_10000000"
+  ],
+  [
+    "etsy-4561108822",
+    "AI Marketing Complete Library | Strategy + Procedures + ROI Calculator | 343 Pages + Templates",
+    959,
+    "eur",
+    "txcd_10000000"
+  ],
+  [
+    "etsy-4561070649",
+    "AI Marketing Complete Library | Strategy + Handbook + ROI Calculator Excel | 147 Pages + Templates",
+    599,
+    "eur",
+    "txcd_10000000"
+  ],
+  [
+    "etsy-4561064631",
+    "AI Marketing Strategy Framework | ROI Calculator Excel | 90-Day CMO Action Plan",
+    959,
+    "eur",
+    "txcd_10000000"
+  ],
+  [
+    "etsy-4561057643",
+    "AI Marketing Strategy Framework | 90-Day Executive Action Plan | CMO Digital Transformation Guide",
+    959,
+    "eur",
+    "txcd_10000000"
+  ],
+  [
+    "etsy-4561074930",
+    "AI Marketing Toolkit: 260 Digital Cards for Generative AI & SEO Strategy",
+    959,
+    "eur",
+    "txcd_10000000"
+  ],
+  [
+    "etsy-4479121975",
+    "The Complete AI Marketing & SEO Mastery Bundle | 4 Guide Set for Modern Marketers",
+    119,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4569411589",
+    "Content Marketing Guide | Viral Content Strategy Workbook | Marketing Blueprint PDF",
+    959,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4556210697",
+    "Bible Study Toolkit | 66 Books System | Scripture Framework | Biblical Literacy | Teaching Resource",
+    1079,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4556203420",
+    "Christian Planner | Bible Reading Plan | Intentional Living | Scripture Through the Year | Faith Planner",
+    599,
+    "eur",
+    "txcd_10503000"
+  ],
+  [
+    "etsy-4561127334",
+    "AI Marketing Quick Start Guide for Small Business Owners | Content System",
+    599,
+    "eur",
+    "txcd_10302000"
   ]
 ];
 

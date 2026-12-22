@@ -25,7 +25,46 @@ const GALLERY_OVERRIDES = {
   }
 };
 const FASHION_BEAUTY_LISTING_IDS = new Set(['4624836019', '4624733718', '4623813287', '4623387359', '4623375699']);
-const HIDDEN_LISTING_IDS = new Set(['4475628519', '4475159726', '4516622469']);
+const HIDDEN_LISTING_IDS = new Set(['4475628519', '4475159726', '4516622469', '4555880902']);
+// Sold through Stripe: the page must show the amount Stripe charges, whatever the Etsy price becomes.
+export const STRIPE_PRICES = {
+  '4633981573': 9.60,
+  '4633927809': 10.79,
+  '4633863816': 5.88,
+  '4626092201': 8.40,
+  '4624836019': 13.20,
+  '4542956167': 3.59,
+  '4479266755': 1.08,
+  '4556776979': 5.99,
+  '4556772568': 11.99,
+  '4556212319': 11.99,
+  '4556210697': 10.79,
+  '4556217542': 9.59,
+  '4556209108': 3.59,
+  '4556205590': 5.99,
+  '4556013869': 11.99,
+  '4555999487': 17.99,
+  '4555903023': 17.99,
+  '4555877747': 15.59,
+  '4555870638': 5.99,
+  '4555858270': 15.59,
+  '4575801449': 5.99,
+  '4568038770': 5.99,
+  '4567219720': 5.99,
+  '4561127334': 5.99,
+  '4561057643': 9.59,
+  '4561074930': 9.59,
+  '4479121975': 1.19,
+  '4569411589': 9.59,
+  '4517829497': 3.43,
+  '4569454342': 8.39,
+  '4561114970': 11.99,
+  '4561108822': 9.59,
+  '4561070649': 5.99,
+  '4561064631': 9.59
+};
+// Old listing ID -> the listing that replaces it.
+const REPLACED_LISTING_IDS = { '4555880902': '4556210697' };
 const AUDIENCE_OVERRIDES = {
   '4561064631': ['Business Builder', 'Specialists'],
   '4561057643': ['Business Builder', 'Specialists'],
@@ -62,6 +101,17 @@ function priceForDisplay(price, taxable = true) {
   const gross = currency === 'EUR' && taxable ? base * 1.2 : base;
   return { amount: Math.round((gross + Number.EPSILON) * 100) / 100, currency };
 }
+
+const displayPrice = (listing) => {
+  const id = String(listing?.listing_id || '');
+  return Object.hasOwn(STRIPE_PRICES, id)
+    ? { amount: STRIPE_PRICES[id], currency: 'EUR' }
+    : priceForDisplay(listing?.price, listing?.is_taxable !== false);
+};
+// Files bought through Stripe arrive by email, not in an Etsy account.
+const forStripe = (text) => text
+  .replace('after purchase through your Etsy account', 'after purchase through the link sent by email')
+  .replace('from your Etsy purchases', 'from the link in your email');
 
 function classifyListing(listing) {
   const text = [listing.title, ...(listing.tags || [])].join(' ').toLowerCase();
@@ -162,7 +212,7 @@ function classifyListing(listing) {
 }
 function normalizeListing(listing) {
   const listingId = String(listing?.listing_id || '');
-  const price = priceForDisplay(listing?.price, listing?.is_taxable !== false);
+  const price = displayPrice(listing);
   const image = Array.isArray(listing?.images) ? listing.images[0] : null;
   const originalCover = image?.url_fullxfull || image?.url_570xN || '';
   const covers = COVER_OVERRIDES[listingId];
@@ -172,12 +222,15 @@ function normalizeListing(listing) {
   const languageCode = String(listing.language || 'en').toLowerCase().slice(0, 2);
   const language = ['en', 'fr'].includes(languageCode) ? languageCode : 'en';
   const titleText = String(listing.title).trim();
-  const description = String(listing.description || '').trim().slice(0, 3000);
+  const originalDescription = String(listing.description || '').trim().slice(0, 3000);
+  const description = Object.hasOwn(STRIPE_PRICES, listingId) ? forStripe(originalDescription) : originalDescription;
   const shortDescription = (description.split(/\n\s*\n|[.!?]\s/)[0] || titleText).slice(0, 220);
   const listingUrl = `https://www.etsy.com/${language}/listing/${listingId}`;
   const publishedTimestamp = Number(listing.original_creation_timestamp || listing.creation_timestamp || 0);
+  const aliasIds = Object.keys(REPLACED_LISTING_IDS).filter((id) => REPLACED_LISTING_IDS[id] === listingId).map((id) => `etsy-${id}`);
   return {
     id: `etsy-${listingId}`,
+    ...(aliasIds.length ? { aliasIds } : {}),
     etsyListingId: listingId,
     title: titleText,
     shortDescription,
@@ -255,7 +308,7 @@ async function readCatalogue(client, store) {
       if (gone.has(id)) return null;
       const detail = found.get(id);
       if (detail) return isVisible(detail, shopId) ? normalizeListing(detail) : null;
-      const previous = saved.get(id), price = priceForDisplay(listing.price, listing.is_taxable !== false);
+      const previous = saved.get(id), price = displayPrice(listing);
       return normalizeListing(listing) || (previous && price ? { ...previous, price: price.amount, currency: price.currency } : null);
     }).filter(Boolean);
     if (missing.length) {
@@ -296,7 +349,7 @@ export async function handleEtsyProducts(request, { store = snapshots, client } 
   const apiKey = readEtsyApiKey();
   if (!client && !apiKey.includes(':')) return json({ error: 'Etsy product sync is not configured.' }, 503);
   const etsy = client || etsyClient(apiKey);
-  return requestedId ? readOne(etsy, store, requestedId) : readCatalogue(etsy, store);
+  return requestedId ? readOne(etsy, store, REPLACED_LISTING_IDS[requestedId] || requestedId) : readCatalogue(etsy, store);
 }
 
 export default (request) => handleEtsyProducts(request);
