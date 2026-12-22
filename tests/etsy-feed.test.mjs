@@ -175,15 +175,16 @@ test('every English listing text is complete, in English and short enough for a 
   }
 });
 
-test('the startup kit shows its own cover in each language', async () => {
-  const id = '4626092201';
-  etsy({ids: [id]});
-  const [product] = (await run(memory())).products;
-  for (const lang of ['fr', 'en']) {
-    assert.match(product.covers[lang], new RegExp(`business-startup-kit-cover-${lang}\\.jpg$`));
-    assert(readFileSync(new URL('..' + product.covers[lang], import.meta.url)).length > 1000);
-  }
-});
+for (const [id, name] of [['4626092201', 'business-startup-kit'], ['4617045137', 'ai-marketing-desk-guide'], ['4623387359', 'beauty-studio-welcome-guide']]) {
+  test(`${name} shows its own cover in each language`, async () => {
+    etsy({ids: [id]});
+    const [product] = (await run(memory())).products;
+    for (const lang of ['fr', 'en']) {
+      assert(product.covers[lang].endsWith(`/${name}-cover-${lang}.jpg`));
+      assert(readFileSync(new URL('..' + product.covers[lang], import.meta.url)).length > 1000);
+    }
+  });
+}
 
 test('characters encoded by Etsy are shown as plain text', async () => {
   etsy({ids: ['1000'], batch: () => reply({results: [{...listing('1000'), title: 'L&#39;id&eacute;e &amp; l&#39;offre', description: 'Le &quot;kit&quot; d&#39;essai &lt;b&gt;'}]})});

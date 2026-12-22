@@ -8,6 +8,14 @@ const MAX_LISTINGS = 1000;
 const SNAPSHOT_KEY = 'catalogue';
 const SNAPSHOT_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 const COVER_OVERRIDES = {
+  '4623387359': {
+    fr: '/assets/images/beauty-studio-welcome-guide-cover-fr.jpg',
+    en: '/assets/images/beauty-studio-welcome-guide-cover-en.jpg'
+  },
+  '4617045137': {
+    fr: '/assets/images/ai-marketing-desk-guide-cover-fr.jpg',
+    en: '/assets/images/ai-marketing-desk-guide-cover-en.jpg'
+  },
   '4626092201': {
     fr: '/assets/images/business-startup-kit-cover-fr.jpg',
     en: '/assets/images/business-startup-kit-cover-en.jpg'
@@ -101,6 +109,23 @@ const FILE_LANGUAGES = {
 };
 // Listing texts that announced something else than the files.
 const TEXT_CORRECTIONS = {
+  '4512199632': [
+    ['Easy to Use – Fillable sections; print at home or keep digitally.', 'Easy to Use – Clear sections to fill in; print at home or keep digitally.'],
+    ['Instant Access – Download immediately after purchase – no waiting, no shipping.', 'Digital Access – Your download link arrives by email after payment. Nothing is shipped.'],
+    ['Format: PDF (printable or fillable with a PDF reader)\n', 'Format: 2 PDF files to print\n\n'],
+    ['Instant download – Etsy will email you the link', '\nDownload: we email you the link after payment\n'],
+    ['Size: US Letter (8.5×11″) – fits any printer', '\nSize: A4 portrait (core guide) and 16:9 landscape (bonus template). Choose “Fit to page” to print on US Letter.\n'],
+    ['Download the PDF after purchase.\nFill it out on your computer (Adobe Reader free) or print and write by hand.', 'Download both PDFs after purchase.\n\nPrint them and write by hand, or add your text on screen with a PDF app that lets you type on a page.']
+  ],
+  '4479266755': [
+    ['Purchase the listing.\nAfter payment, you’ll receive an instant download link from Etsy.\nDownload the PDF file to your computer or mobile device.\nPrint at home', 'Complete your purchase.\n\nAfter payment, you’ll receive your download link by email.\n\nDownload the ZIP file to your computer, then unzip it.\n\nPrint at home']
+  ],
+  '4542956167': [
+    ['Modern Marketer PDF', 'Modern Marketer EPUB'],
+    ['1 Digital PDF File — 221 pages of actionable video marketing strategies', '1 EPUB ebook in English, to read in Apple Books, Kobo or another ebook app'],
+    ['You will receive a PDF file immediately after purchase.', 'You will receive a link to an EPUB file by email after payment.'],
+    ['Purchase this listing\nGo to &quot;Purchases&quot; in your Etsy account\nClick &quot;Download Files&quot; next to the order\nSave the PDF to your device\nOpen and start reading immediately!\n', 'Complete your purchase\n\nOpen the download link we send you by email\n\nSave the EPUB file to your device\n\nOpen it in your ebook app and start reading\n\n']
+  ],
   '4633981573': [
     ['Téléchargez le ZIP depuis vos achats Etsy dans un navigateur après confirmation du paiement, puis décompressez-le.', 'Après le paiement, vous recevez le lien de téléchargement par e-mail. Ouvrez-le dans un navigateur, puis décompressez le ZIP.']
   ],
