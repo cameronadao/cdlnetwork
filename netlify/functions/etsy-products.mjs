@@ -25,7 +25,9 @@ const GALLERY_OVERRIDES = {
   }
 };
 const FASHION_BEAUTY_LISTING_IDS = new Set(['4624836019', '4624733718', '4623813287', '4623387359', '4623375699']);
-const HIDDEN_LISTING_IDS = new Set(['4475628519', '4475159726', '4516622469', '4555880902', '4556025451']);
+const HIDDEN_LISTING_IDS = new Set(['4475628519', '4475159726', '4516622469', '4555880902', '4556025451',
+  // Same content as products sold on the site: their old addresses are aliases in data/products.json.
+  '4556201877', '4467515140', '4467518386']);
 // Sold through Stripe: the page must show the amount Stripe charges, whatever the Etsy price becomes.
 export const STRIPE_PRICES = {
   '4633981573': 9.60,
@@ -137,7 +139,6 @@ const AUDIENCE_OVERRIDES = {
   '4556937409': 'Specialists',
   '4556212319': 'Spirituality',
   '4556210697': 'Spirituality',
-  '4556201877': 'Spirituality',
   '4556203420': 'Spirituality'
 };
 
