@@ -34,12 +34,13 @@
     try {
       const data = JSON.parse(localStorage.getItem(key) || '{}');
       const list = a => Array.isArray(a) ? [...new Map(a.map(validItem).filter(Boolean).map(x => [x.id,x])).values()] : [];
-      return {cart:list(data.cart), favorites:list(data.favorites), giftDismissed:!!data.giftDismissed};
-    } catch { return {cart:[],favorites:[],giftDismissed:false}; }
+      // The site no longer has a cart: items saved there earlier are kept as favorites.
+      return {favorites:list([].concat(data.favorites || [], data.cart || []))};
+    } catch { return {favorites:[]}; }
   };
-  let state = read(), tab = 'cart', dialog, navButton, notice;
+  let state = read(), dialog, notice;
   const save = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch {} refresh(); };
-  const parse = el => { try { return validItem(JSON.parse(el.dataset.storeAdd || el.dataset.storeFavorite)); } catch { return null; } };
+  const parse = el => { try { return validItem(JSON.parse(el.dataset.storeBuy || el.dataset.storeFavorite)); } catch { return null; } };
   const measure = (name, items, fields) => { if (items.length) window.CDLMeasurement?.event(name, {...fields, items}); };
   const platforms = {'buy.stripe.com':'stripe','etsy.com':'etsy','cdbproject.etsy.com':'etsy','payhip.com':'payhip','books.apple.com':'apple_books','itunes.apple.com':'apple_books'};
   const upsert = (list,item) => {
@@ -49,8 +50,8 @@
   };
   const refresh = () => {
     document.querySelectorAll('[data-store-open]').forEach(button => {
-      button.querySelector('[data-store-count]').textContent = state.cart.length;
-      button.setAttribute('aria-label', tr('Panier et favoris','Cart and favorites') + ' · ' + state.cart.length);
+      button.querySelector('[data-store-count]').textContent = state.favorites.length;
+      button.setAttribute('aria-label', tr('Mes favoris','My favorites') + ' · ' + state.favorites.length);
     });
     document.querySelectorAll('[data-store-favorite]').forEach(button => {
       const item = parse(button), saved = item && state.favorites.some(x => x.id === item.id);
@@ -72,129 +73,48 @@
   const ensureDialog = () => {
     if (dialog) return;
     dialog = document.createElement('dialog'); dialog.className = 'store-drawer';
-    dialog.setAttribute('aria-label',tr('Panier et favoris','Cart and favorites'));
     document.body.append(dialog);
     dialog.addEventListener('click', event => {
       if (event.target === dialog) { dialog.close(); return; }
-      const checkout = event.target.closest('a[data-store-checkout]');
-      if (checkout) {
-        checkout.href = window.CDLMeasurement?.stripeUrl(checkout.href) || checkout.href;
-        measure('begin_checkout', state.cart.filter(x => x.id === checkout.dataset.storeCheckout), {checkout_platform:platforms[checkout.hostname.replace(/^www\./,'')]});
-      }
       const button = event.target.closest('button');
       if (!button) return;
       if (button.dataset.storeClose !== undefined) dialog.close();
-      if (button.dataset.storeTab) { tab = button.dataset.storeTab; render(); }
       if (button.dataset.storeRemove) {
-        if (tab === 'cart') measure('remove_from_cart', state.cart.filter(x => x.id === button.dataset.storeRemove));
-        state[tab] = state[tab].filter(x => x.id !== button.dataset.storeRemove);
-        if (!state.cart.length) state.giftDismissed = false;
+        state.favorites = state.favorites.filter(x => x.id !== button.dataset.storeRemove);
         save();
       }
-      if (button.dataset.storeMove) {
-        const item = state.favorites.find(x => x.id === button.dataset.storeMove);
-        if (item?.checkout) { measure('add_to_cart',[item]); upsert(state.cart,item); state.favorites = state.favorites.filter(x => x.id !== item.id); tab = 'cart'; save(); }
-      }
-      if (button.dataset.storeGiftRemove !== undefined) { state.giftDismissed = true; save(); }
-      if (button.dataset.storeStripe) checkoutStripe(button);
-    });
-    dialog.addEventListener('dragstart', event => {
-      const row = event.target.closest('[data-store-row]');
-      if (row) event.dataTransfer.setData('text/plain', JSON.stringify({id:row.dataset.storeRow,from:tab}));
-    });
-    dialog.addEventListener('dragover', event => { if (event.target.closest('[data-store-tab]')) event.preventDefault(); });
-    dialog.addEventListener('drop', event => {
-      const dest = event.target.closest('[data-store-tab]')?.dataset.storeTab;
-      if (!dest) return;
-      event.preventDefault(); moveDropped(event, dest);
     });
   };
-  function moveDropped(event, dest) {
-    try {
-      const {id,from} = JSON.parse(event.dataTransfer.getData('text/plain'));
-      if (!['cart','favorites'].includes(from) || from === dest) return;
-      const item = state[from].find(x => x.id === id);
-      if (!item || (dest === 'cart' && !item.checkout)) return;
-      upsert(state[dest],item); state[from] = state[from].filter(x => x.id !== id);
-      if (!state.cart.length) state.giftDismissed = false;
-      tab = dest; save();
-    } catch {}
-  }
   function render() {
     ensureDialog();
-    const list = state[tab];
-    const rows = list.map(item => {
+    dialog.setAttribute('aria-label',tr('Mes favoris','My favorites'));
+    const rows = state.favorites.map(item => {
       const detail = '/product.html?id=' + encodeURIComponent(item.id);
-      let action = '';
-      if (tab === 'cart') {
-        const checkout = item.checkouts?.[fr()?'fr':'en'] || item.checkout;
-        const url = validLink(checkout?.url);
-        action = checkout?.type === 'stripe'
-          ? `<button type="button" class="store-row-action" data-store-stripe="${esc(item.id)}">${tr('Payer ce produit','Pay for this item')}</button>`
-          : url ? `<a class="store-row-action" data-store-checkout="${esc(item.id)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${tr('Continuer sur la plateforme','Continue to platform')} ↗</a>` : '';
-      } else {
-        action = item.checkout
-          ? `<button type="button" class="store-row-action" data-store-move="${esc(item.id)}">${tr('Vers le panier','Move to cart')}</button>`
-          : `<a class="store-row-action" href="${detail}">${tr('Voir le produit','View product')} ↗</a>`;
-      }
-      return `<li class="store-row" draggable="true" data-store-row="${esc(item.id)}">
+      const url = validLink((item.checkouts?.[fr()?'fr':'en'] || item.checkout)?.url);
+      const action = url
+        ? `<a class="store-row-action" data-store-buy="${esc(JSON.stringify(item))}" href="${esc(url)}"${/^https:\/\/buy\.stripe\.com\//.test(url) ? '' : ' target="_blank" rel="noopener noreferrer"'}>${tr('Acheter maintenant','Buy now')}</a>`
+        : `<a class="store-row-action" href="${detail}">${tr('Voir le produit','View product')} ↗</a>`;
+      return `<li class="store-row">
         ${item.cover ? `<img src="${esc(item.cover)}" alt="" loading="lazy">` : ''}
         <div><a class="store-row-title" href="${detail}">${esc(item.title)}</a><p>${esc(money(item))}</p>${action}
         <button type="button" class="store-remove" data-store-remove="${esc(item.id)}">${tr('Retirer','Remove')}</button></div></li>`;
     }).join('');
-    const totals = new Map();
-    state.cart.forEach(x => totals.set(x.currency,(totals.get(x.currency) || 0) + x.price));
-    const total = [...totals].map(([currency,price]) => esc(money({currency,price}))).join(' + ');
     dialog.innerHTML = `<div class="store-drawer-inner">
-      <header><h2>${tr('Votre sélection','Your selection')}</h2><button type="button" data-store-close aria-label="${tr('Fermer','Close')}">×</button></header>
-      <div class="store-tabs" role="group" aria-label="${tr('Sélection','Selection')}">
-        <button type="button" data-store-tab="cart" aria-pressed="${tab === 'cart'}">${tr('Panier','Cart')} (${state.cart.length})</button>
-        <button type="button" data-store-tab="favorites" aria-pressed="${tab === 'favorites'}">${tr('Favoris','Favorites')} (${state.favorites.length})</button>
-      </div>
-      ${rows ? `<ul class="store-list">${rows}</ul>` : `<p class="store-empty">${tab === 'cart' ? tr('Votre panier est vide.','Your cart is empty.') : tr('Aucun favori enregistré.','No saved favorites.')}</p>`}
-      ${tab === 'cart' && list.length ? `<div class="store-cart-summary"><p><strong>${tr('Total indicatif','Estimated total')} · ${total}</strong></p>
-        <p>${tr('Livraison numérique sans frais physiques. Chaque produit est payé sur sa plateforme. Le prix final est confirmé au paiement.','Digital delivery has no physical shipping fees. Each item is paid for on its platform. The final price is confirmed at checkout.')}</p>
-        ${!state.giftDismissed ? `<div class="store-gift"><strong>🎁 ${tr('Bonus offert','Free bonus')}</strong><p>${tr('Checklist de projet numérique','Digital project checklist')}</p><a href="/assets/downloads/cdb-project-checklist.html?lang=${fr() ? 'fr' : 'en'}" download="CDB-Project-Checklist.html">${tr('Télécharger le bonus','Download bonus')} ↧</a> <button type="button" class="store-remove" data-store-gift-remove>${tr('Retirer','Remove')}</button></div>` : ''}</div>` : ''}
+      <header><h2>${tr('Mes favoris','My favorites')}</h2><button type="button" data-store-close aria-label="${tr('Fermer','Close')}">×</button></header>
+      ${rows ? `<ul class="store-list">${rows}</ul>` : `<p class="store-empty">${tr('Aucun favori enregistré.','No saved favorites.')}</p>`}
     </div>`;
   }
-  const open = which => {
-    tab = which; ensureDialog(); render();
-    if (dialog.open) return;
-    dialog.showModal();
-    if (which === 'cart') measure('view_cart', state.cart);
+  const open = () => {
+    ensureDialog(); render();
+    if (!dialog.open) dialog.showModal();
   };
-  async function checkoutStripe(button) {
-    button.disabled = true;
-    try {
-      const response = await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({productId:button.dataset.storeStripe,locale:fr() ? 'fr' : 'en'})});
-      const result = await response.json();
-      if (!response.ok || !result.url) throw Error();
-      measure('begin_checkout', state.cart.filter(x => x.id === button.dataset.storeStripe), {checkout_platform:'stripe'});
-      location.assign(result.url);
-    } catch { button.disabled = false; announce(tr('Paiement indisponible. Réessayez.','Checkout unavailable. Please try again.')); }
-  }
-  function fly(button) {
-    if (!navButton || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const img = document.querySelector('.product-gallery-image, .product-detail-cover');
-    if (!img) return;
-    const destination = document.querySelector('.store-mobile-nav')?.getBoundingClientRect().width
-      ? document.querySelector('.store-mobile-nav') : navButton;
-    const a = img.getBoundingClientRect(), b = destination.getBoundingClientRect();
-    const clone = img.cloneNode(); clone.className = 'store-flying'; clone.removeAttribute('id');
-    Object.assign(clone.style,{left:(a.left+a.width/2-24)+'px',top:(a.top+a.height/2-30)+'px'});
-    document.body.append(clone);
-    const animation = clone.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.25)`,opacity:.2}],{duration:550,easing:'ease-in-out'});
-    return animation.finished.catch(()=>{}).finally(()=>clone.remove());
-  }
   function init() {
     const nav = document.querySelector('.nav-menu');
     if (nav && !nav.querySelector('[data-store-open]')) {
-      navButton = document.createElement('button'); navButton.type = 'button'; navButton.className = 'store-nav-button';
+      const navButton = document.createElement('button'); navButton.type = 'button'; navButton.className = 'store-nav-button';
       navButton.dataset.storeOpen = '';
-      navButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2 11h12l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span data-store-count>0</span>';
+      navButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7.5-4.6-9-9.2C1.9 7.3 4.2 4.5 7.2 4.5c2 0 3.7 1.1 4.8 2.9 1.1-1.8 2.8-2.9 4.8-2.9 3 0 5.3 2.8 4.2 6.3C19.5 15.4 12 20 12 20z"/></svg><span data-store-count>0</span>';
       nav.insertBefore(navButton, nav.querySelector('.nav-cta') || null);
-      navButton.addEventListener('dragover', e => e.preventDefault());
-      navButton.addEventListener('drop', e => { e.preventDefault(); moveDropped(e,'cart'); open('cart'); });
       const toggle = document.querySelector('.menu-toggle');
       if (toggle) {
         const mobileButton = navButton.cloneNode(true);
@@ -212,11 +132,11 @@
       let observer;
       const enhance = () => {
         observer?.disconnect();
-        const add = target.querySelector('.store-actions [data-store-add]');
+        const buy = target.querySelector('.store-actions .product-detail-buy');
         const sticky = target.querySelector('.store-sticky');
-        if (add && sticky && 'IntersectionObserver' in window) {
+        if (buy && sticky && 'IntersectionObserver' in window) {
           observer = new IntersectionObserver(([entry]) => { sticky.hidden = entry.isIntersecting; },{threshold:0});
-          observer.observe(add);
+          observer.observe(buy);
         }
         refresh();
       };
@@ -225,15 +145,13 @@
     }
   }
   document.addEventListener('click', event => {
-    const add = event.target.closest('[data-store-add]');
+    const buy = event.target.closest('a[data-store-buy]');
     const favorite = event.target.closest('[data-store-favorite]');
-    if (event.target.closest('[data-store-open]')) { open('cart'); return; }
-    if (add) {
-      const item = parse(add); if (!item?.checkout) return;
-      measure('add_to_cart',[item]);
-      upsert(state.cart,item); save();
-      const animation = fly(add);
-      if (animation) animation.then(()=>open('cart')); else open('cart');
+    if (event.target.closest('[data-store-open]')) { open(); return; }
+    if (buy) {
+      const item = parse(buy);
+      if (item) measure('begin_checkout',[item],{checkout_platform:platforms[buy.hostname.replace(/^www\./,'')]});
+      buy.href = window.CDLMeasurement?.stripeUrl(buy.href) || buy.href;
       return;
     }
     if (favorite) {
@@ -242,7 +160,7 @@
       if (exists) state.favorites = state.favorites.filter(x => x.id !== item.id);
       else { measure('add_to_wishlist',[item]); upsert(state.favorites,item); }
       save(); announce(exists ? tr('Retiré des favoris','Removed from favorites') : tr('Ajouté aux favoris','Saved to favorites'));
-      if (!exists) { open('favorites'); }
+      if (!exists) open();
       return;
     }
     const zoom = event.target.closest('[data-store-zoom]');

@@ -21,8 +21,8 @@ function browser({analytics, host = 'cdbprojects.com', ga = '; _ga=GA1.1.111.222
 
 test('an accepted event reaches GA4 with its value and without contact details', () => {
   const b = browser({analytics: true});
-  b.m.event('add_to_cart', {items: [item], email: 'a@example.test', lead_source: 'a@example.test'});
-  assert.deepEqual(b.events(), [['event', 'add_to_cart', {send_to: 'G-DE2BFDVDKV', items: [{item_id: 'demo-kit', index: 0, quantity: 1, item_name: 'Demo', price: 5.39}], currency: 'EUR', value: 5.39}]]);
+  b.m.event('begin_checkout', {items: [item], email: 'a@example.test', lead_source: 'a@example.test'});
+  assert.deepEqual(b.events(), [['event', 'begin_checkout', {send_to: 'G-DE2BFDVDKV', items: [{item_id: 'demo-kit', index: 0, quantity: 1, item_name: 'Demo', price: 5.39}], currency: 'EUR', value: 5.39}]]);
   assert.equal(b.loaded.length, 1);
 });
 test('nothing is sent or loaded after a refusal, before a choice, on a preview or for an unknown event', () => {

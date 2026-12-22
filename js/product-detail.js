@@ -304,6 +304,8 @@
       checkouts: {fr:window.CDB_STORE_LINKS?.resolve(product,'fr'),en:window.CDB_STORE_LINKS?.resolve(product,'en')}
     };
     const itemData = escapeHtml(JSON.stringify(item));
+    if (checkoutLink) checkoutLink.dataset.storeBuy = JSON.stringify(item);
+    const buyButton = checkoutLink || checkoutButton;
     if (measuredProduct !== product.id) {
       measuredProduct = product.id;
       window.CDLMeasurement?.event('view_item', { items: [{ ...item, price: product.isFree === true ? 0 : item.price }] });
@@ -311,7 +313,7 @@
     const commerceActions = unavailable
       ? `<div class="store-unavailable"><p>${fr ? 'Temporairement indisponible' : 'Temporarily unavailable'}</p><button class="product-detail-buy" type="button" data-restock-id="${escapeHtml(product.id)}">${fr ? 'Me prévenir du retour' : 'Notify me when available'}</button></div>`
       : paid && item.checkout
-        ? `<div class="store-actions"><button class="product-detail-buy" type="button" data-store-add="${itemData}">${fr ? 'Ajouter au panier' : 'Add to cart'} · ${formatPrice(item.price, item.currency)}</button><button class="store-heart" type="button" data-store-favorite="${itemData}" aria-label="${fr ? 'Ajouter aux favoris' : 'Save to favorites'}">♡</button></div><div class="store-sticky" hidden><span>${escapeHtml(t(rawTitle))}</span><button type="button" data-store-add="${itemData}">${fr ? 'Ajouter au panier' : 'Add to cart'} · ${formatPrice(item.price, item.currency)}</button></div>`
+        ? `<div class="store-actions">${checkoutSource.innerHTML}<button class="store-heart" type="button" data-store-favorite="${itemData}" aria-label="${fr ? 'Ajouter aux favoris' : 'Save to favorites'}">♡</button></div><div class="store-sticky" hidden><span>${escapeHtml(t(rawTitle))}</span>${buyButton.outerHTML}</div>`
         : purchaseButton;
     const covers = product.covers || {};
     const coverOptions = covers.fr && covers.en && covers.fr !== covers.en

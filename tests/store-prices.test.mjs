@@ -45,7 +45,7 @@ test('Christmas checkout links carry the discount only while the sale is display
   assert.equal(during.resolve({id: 'the-chefs-method'}, 'fr').url, during.stripe['the-chefs-method']);
 });
 
-test('saved carts recover the current price and link', () => {
+test('saved favorites recover the current price and link', () => {
   const old = {id: 'etsy-4633927809', price: 5.4, checkouts: {fr: {type: 'link', url: 'https://buy.stripe.com/old'}}};
   assert.equal(during.refreshItem(old).price, 5.39);
   assert.match(during.refreshItem(old).checkouts.fr.url, /4Vy0l\?prefilled_promo_code=NOEL$/);

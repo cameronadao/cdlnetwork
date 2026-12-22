@@ -74,7 +74,7 @@
 
   // Christmas sale: the discount is a Stripe promotion code, so the checkout link
   // must carry it for the amount charged to match the price displayed.
-  // Amounts are the regular prices, used for carts saved before the price was stored.
+  // Amounts are the regular prices, used for favorites saved before the price was stored.
   const christmas = {
     endsAt: Date.parse('2026-12-27T00:00:00+01:00'),
     codes: {fr:'NOEL',en:'CHRISTMAS'},
@@ -97,7 +97,7 @@
     if (isChristmasSale(id)) url.searchParams.set('prefilled_promo_code', christmas.codes[locale] || christmas.codes.en);
     return {type:'link',url:url.href};
   };
-  // Saved carts keep a copy of the price and link: bring both up to date.
+  // Saved favorites keep a copy of the price and link: bring both up to date.
   const refreshItem = item => {
     const updated = {...item};
     if (Object.hasOwn(stripe, item.id)) {
