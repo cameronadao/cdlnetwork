@@ -170,6 +170,12 @@ const stripeDeliveryProducts = {
   },
   "etsy-4556203420": {
     "title": "The Alabaster Year Planner"
+  },
+  "etsy-4556004965": {
+    "title": "Rituals: The Ritual Architecture"
+  },
+  "etsy-4617045137": {
+    "title": "AI Marketing Desk Guide 2026"
   }
 };
 
