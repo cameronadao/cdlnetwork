@@ -77,7 +77,9 @@ export const STRIPE_PRICES = {
   '4623813287': 17.40,
   '4623375699': 14.40,
   '4624733718': 14.40,
-  '4623387359': 18.00
+  '4623387359': 18.00,
+  '4556937409': 15.59,
+  '4535762176': 2.04
 };
 // Language of the files when the description is written in another one, or when both editions are included.
 const FILE_LANGUAGES = {
@@ -93,6 +95,11 @@ const FILE_LANGUAGES = {
 };
 // Listing texts that announced something else than the files.
 const TEXT_CORRECTIONS = {
+  '4556937409': [
+    ['• 166 pages', '• 167 pages'],
+    ['Kituba au format PDF', 'Kituba aux formats PDF et EPUB'],
+    ['Format : PDF (166 pages)', 'Formats : PDF (167 pages) et EPUB']
+  ],
   '4556004965': [
     ['Complete Digital Book (300+ pages) in PDF and EPUB formats', 'Two PDFs in English: the complete book, The Ritual Architecture (151 pages), and a 30-slide workshop companion'],
     ['60+ Ready-to-Use Rituals', '55 Ready-to-Use Rituals'],
