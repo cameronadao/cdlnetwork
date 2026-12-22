@@ -51,6 +51,7 @@
     "etsy-4561108822": "https://buy.stripe.com/cNi14naPWa6237adjJ4Vy0V",
     "etsy-4561070649": "https://buy.stripe.com/aFa14n9LS91YbDG5Rh4Vy0W",
     "etsy-4561064631": "https://buy.stripe.com/28E7sLgaga62bDGbbB4Vy0X",
+    "etsy-4556203420": "https://buy.stripe.com/dRm14n4rydie5fi6Vl4Vy13",
     // Two Stripe products, so the checkout shows the title in the visitor's language.
     "apple-books-6838911853": {fr:"https://buy.stripe.com/aFa3cv3nuemi0Z23J94Vy0D",en:"https://buy.stripe.com/7sY00jaPWemifTWa7x4Vy0E"},
     "faceless-marketing-faceless-instagram-ebook-template": {fr:"https://buy.stripe.com/aFa8wP1fmcea6jmcfF4Vy03",en:"https://buy.stripe.com/28E9ATgagguqgY0a7x4Vy02"}
