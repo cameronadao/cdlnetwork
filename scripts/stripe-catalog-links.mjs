@@ -589,6 +589,20 @@ const catalogue = [
     799,
     "eur",
     "txcd_10302000"
+  ],
+  [
+    "the-shop-in-their-pocket",
+    "The Shop in Their Pocket (EPUB ebook, English)",
+    899,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "la-boutique-dans-leur-poche",
+    "La boutique dans leur poche (ebook EPUB, français)",
+    899,
+    "eur",
+    "txcd_10302000"
   ]
 ];
 

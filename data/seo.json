@@ -621,6 +621,16 @@
         "description": "A 10-PDF bundle on marketing in the age of AI, from search intent to semantic SEO."
       }
     },
+    "the-shop-in-their-pocket": {
+      "en": {
+        "title": "The Shop in Their Pocket: Mobile Store Guide",
+        "description": "Test your shop on a phone, find what stops buyers, and repair it. 18 chapters, 12 tools, and a 12-week plan for independent sellers."
+      },
+      "fr": {
+        "title": "La boutique dans leur poche : guide mobile",
+        "description": "Testez votre boutique sur un téléphone, trouvez ce qui bloque et réparez-le. 18 chapitres, 12 outils et un plan de 12 semaines."
+      }
+    },
     "the-chefs-method": {
       "fr": {
         "description": "Une méthode pour cuisiner sans dépendre des recettes : comprendre la chaleur, le sel et les saveurs, et savoir corriger un plat."

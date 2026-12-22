@@ -78,6 +78,12 @@ const stripeDeliveryProducts = {
   "apple-books-6843050582": {
     "title": "De la bibliothèque au catalogue"
   },
+  "the-shop-in-their-pocket": {
+    "title": "The Shop in Their Pocket"
+  },
+  "la-boutique-dans-leur-poche": {
+    "title": "La boutique dans leur poche"
+  },
   "apple-books-6843301285": {
     "title": "Follow Through"
   },

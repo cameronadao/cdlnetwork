@@ -101,6 +101,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/beauty-brand-identity-consistent-touchpoints/` | `/en/articles/beauty-salon-brand-identity-keep-every-touchpoint-consistent/` | `identite-visuelle-institut-beaute-coherence-supports.html` |
 | article | `/fr/articles/campagne-noel-librairie-precommandes-retrait/` | `/en/articles/how-to-plan-a-christmas-bookshop-campaign-from-preorders-to-collection/` | `article-campagne-noel-librairie.html` |
 | article | `/fr/articles/promotion-noel-coffret-ou-remise/` | `/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/` | `article-promotion-noel-coffret-ou-remise.html` |
+| product | `/fr/produits/the-shop-in-their-pocket/` | `/en/products/the-shop-in-their-pocket/` | `/product.html?id=the-shop-in-their-pocket` |
 | product | `/fr/produits/ultimate-guide-stress-free-christmas/` | `/en/products/ultimate-guide-stress-free-christmas/` | `/product.html?id=ultimate-guide-stress-free-christmas` |
 | product | `/fr/produits/apple-books-6838911853/` | `/en/products/apple-books-6838911853/` | `/product.html?id=apple-books-6838911853` |
 | product | `/fr/produits/beauty-feed-method-30-day-workbook/` | `/en/products/beauty-feed-method-30-day-workbook/` | `/product.html?id=beauty-feed-method-30-day-workbook` |
