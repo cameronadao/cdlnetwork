@@ -52,3 +52,13 @@ test('each article page loads its own article', async () => {
     }
   }
 });
+
+test('six articles have one main address, shared by their older addresses', async () => {
+  const secondary = entries.filter(entry=>entry.main);
+  assert.equal(secondary.length,6);
+  const articleRoutes = new Set(entries.filter(e=>e.kind==='article').flatMap(e=>Object.values(e.routes)));
+  for (const entry of secondary) for (const lang of ['fr','en']) assert.ok(articleRoutes.has(entry.main[lang]),entry.files[lang]);
+  const main = file => secondary.find(e=>e.files.fr===file).main;
+  assert.match(main('visual-identity-beauty-salon.html').fr,/^\/en\/articles\//);
+  assert.match(main('conseils-apres-soin-beaute-support-ecrit.html').en,/^\/fr\/articles\//);
+});

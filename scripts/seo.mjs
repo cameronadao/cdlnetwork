@@ -5,7 +5,7 @@ export const TITLE_MAX = 65;
 
 // These static articles exist in one language only, whatever route serves them.
 // Their title stays in the language of the text the visitor actually reads.
-const WRITTEN_IN = {
+export const WRITTEN_IN = {
   'visual-identity-beauty-salon.html':'en',
   'identite-visuelle-institut-beaute.html':'fr',
   'conseils-apres-soin-beaute-support-ecrit.html':'fr'

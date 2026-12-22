@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { WRITTEN_IN } from './seo.mjs';
 import { supportedLocales } from '../netlify/_shared/product-seo.mjs';
 
 // Each pair is a stable public URL. Historical URLs are kept as aliases for
@@ -83,6 +84,13 @@ export async function makeMatrix() {
       aliases.push('/'+file);
     }
     if (Object.keys(files).length) entries.push({kind:'article',files,routes,aliases:[...new Set(aliases)]});
+  }
+  // Six articles are also reachable at an older page address. The article route is
+  // the main address: the other one stays online but points search engines to it.
+  for (const page of entries.filter(e=>e.kind==='page')) for (const lang of ['fr','en']) {
+    const file = page.files[lang], written = WRITTEN_IN[file] || lang;
+    const main = entries.find(e=>e.kind==='article' && e.files[written]===file)?.routes[written];
+    if (main) (page.main ||= {})[lang] = main;
   }
   const productRoutes = {};
   for (const product of products.filter(p=>p.status==='published')) {
