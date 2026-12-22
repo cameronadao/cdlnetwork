@@ -23,10 +23,13 @@ test('Resonance and First Date use their own links, the only ones the webhook de
   // The previous links belong to Etsy listings 4467516257 and 4467528404: other price, no delivery.
   assert.equal(during.stripe['the-resonance-blueprint'], 'https://buy.stripe.com/00w7sL1fmdieazCbbB4Vy07');
   assert.equal(during.stripe['the-art-of-the-first-date-masterclass-guide'], 'https://buy.stripe.com/8x228r3nu5PMbDGbbB4Vy04');
-  assert.equal(new Set(Object.values(during.stripe)).size, Object.keys(during.stripe).length);
+  const urls = Object.values(during.stripe).flatMap(link => typeof link === 'string' ? link : Object.values(link));
+  assert.equal(new Set(urls).size, urls.length);
   const webhook = read('netlify/functions/stripe-webhook.mjs');
   const files = JSON.parse(read('netlify/functions/_shared/delivery-assets.json'));
-  for (const id of Object.keys(during.stripe)) assert(webhook.includes(`"${id}": {`) && files[id]?.length, id);
+  // French editions sold under their own Stripe product.
+  const french = ['apple-books-6838908579', 'marketing-sans-visage-faceless-instagram-ebook-template-fr'];
+  for (const id of [...Object.keys(during.stripe), ...french]) assert(webhook.includes(`"${id}": {`) && files[id]?.length, id);
 });
 
 test('Christmas checkout links carry the discount only while the sale is displayed', () => {
@@ -49,4 +52,17 @@ test('saved carts recover the current price and link', () => {
   assert.equal(after.refreshItem(old).price, 10.79);
   assert.equal(after.refreshItem(old).checkouts.fr.url, after.stripe[old.id]);
   assert.match(during.refreshItem({id: 'the-resonance-blueprint', price: 9.99}).checkout.url, /4Vy07$/);
+});
+
+test('products moved from Apple Books, Payhip and Etsy open Stripe in the right language', () => {
+  const simplified = 'apple-books-6838911853', faceless = 'faceless-marketing-faceless-instagram-ebook-template';
+  assert.match(during.resolve({id: simplified}, 'fr').url, /4Vy0D\?prefilled_promo_code=NOEL$/);
+  assert.match(during.resolve({id: simplified}, 'en').url, /4Vy0E\?prefilled_promo_code=CHRISTMAS$/);
+  assert.equal(during.halfPrice(8.99), 4.49);
+  assert.match(after.resolve({id: simplified}, 'fr').url, /4Vy0D$/);
+  assert.equal(during.halfPrice(6.99), 3.49);
+  assert.match(during.resolve({id: faceless}, 'fr').url, /4Vy03$/);
+  assert.match(during.resolve({id: faceless}, 'en').url, /4Vy02$/);
+  for (const product of JSON.parse(read('data/products.json')))
+    if (product.status === 'published' && product.price > 0) assert.equal(new URL(during.resolve(product, 'fr').url).hostname, 'buy.stripe.com', product.id);
 });

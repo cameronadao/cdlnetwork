@@ -3,7 +3,7 @@
     "id": "ultimate-guide-stress-free-christmas",
     "title": "The Ultimate Guide to a Stress-free Christmas",
     "shortDescription": "A digital guide to help you plan and enjoy a calmer Christmas.",
-    "description": "**Hosting, travelling, gifts, budget: in December, everything lands at once.**\n\nThis guide helps you make decisions in an order that lightens the rest. Its 25 short chapters can be read as you need them, even if you start late.\n\n**What the guide helps you do**\n\n- Decide what matters to you this year\n- Prepare the meal and your journeys\n- Share out the tasks\n- Plan for last-minute changes\n\n**Tools included**\n\n- 28 tools to copy into a notebook or a notes app\n- A four-week countdown\n- A budget sheet\n- A backup plan\n\nThe guide is sold on Apple Books, in English or in French.",
+    "description": "**Hosting, travelling, gifts, budget: in December, everything lands at once.**\n\nThis guide helps you make decisions in an order that lightens the rest. Its 25 short chapters can be read as you need them, even if you start late.\n\n**What the guide helps you do**\n\n- Decide what matters to you this year\n- Prepare the meal and your journeys\n- Share out the tasks\n- Plan for last-minute changes\n\n**Tools included**\n\n- 28 tools to copy into a notebook or a notes app\n- A four-week countdown\n- A budget sheet\n- A backup plan\n\nYou receive two EPUB files: one in English and one in French.",
     "category": "Learning & Guides",
     "subcategory": "HOLIDAYS",
     "productGroup": "Learning & Guides",
@@ -30,13 +30,13 @@
       "en": {
         "title": "The Ultimate Guide to a Stress-free Christmas",
         "shortDescription": "A digital guide to help you plan and enjoy a calmer Christmas.",
-        "description": "**Hosting, travelling, gifts, budget: in December, everything lands at once.**\n\nThis guide helps you make decisions in an order that lightens the rest. Its 25 short chapters can be read as you need them, even if you start late.\n\n**What the guide helps you do**\n\n- Decide what matters to you this year\n- Prepare the meal and your journeys\n- Share out the tasks\n- Plan for last-minute changes\n\n**Tools included**\n\n- 28 tools to copy into a notebook or a notes app\n- A four-week countdown\n- A budget sheet\n- A backup plan\n\nThe guide is sold on Apple Books, in English or in French.",
+        "description": "**Hosting, travelling, gifts, budget: in December, everything lands at once.**\n\nThis guide helps you make decisions in an order that lightens the rest. Its 25 short chapters can be read as you need them, even if you start late.\n\n**What the guide helps you do**\n\n- Decide what matters to you this year\n- Prepare the meal and your journeys\n- Share out the tasks\n- Plan for last-minute changes\n\n**Tools included**\n\n- 28 tools to copy into a notebook or a notes app\n- A four-week countdown\n- A budget sheet\n- A backup plan\n\nYou receive two EPUB files: one in English and one in French.",
         "subcategory": "HOLIDAYS"
       },
       "fr": {
         "title": "Le Guide ultime pour un Noël sans stress",
         "shortDescription": "Un guide numérique pour préparer et vivre un Noël plus serein.",
-        "description": "**Recevoir, voyager, offrir, tenir le budget : en décembre, tout arrive en même temps.**\n\nCe guide vous aide à prendre les décisions dans un ordre qui allège le reste. Ses 25 chapitres courts se lisent selon vos besoins, même si vous commencez tard.\n\n**Ce que le guide vous aide à faire**\n\n- Choisir ce qui compte pour vous cette année\n- Préparer le repas et les trajets\n- Répartir les tâches\n- Prévoir les changements de dernière minute\n\n**Les outils inclus**\n\n- 28 outils à recopier dans un carnet ou une application de notes\n- Un compte à rebours sur quatre semaines\n- Une fiche budget\n- Un plan de repli\n\nLe guide est vendu sur Apple Books, en français ou en anglais.",
+        "description": "**Recevoir, voyager, offrir, tenir le budget : en décembre, tout arrive en même temps.**\n\nCe guide vous aide à prendre les décisions dans un ordre qui allège le reste. Ses 25 chapitres courts se lisent selon vos besoins, même si vous commencez tard.\n\n**Ce que le guide vous aide à faire**\n\n- Choisir ce qui compte pour vous cette année\n- Préparer le repas et les trajets\n- Répartir les tâches\n- Prévoir les changements de dernière minute\n\n**Les outils inclus**\n\n- 28 outils à recopier dans un carnet ou une application de notes\n- Un compte à rebours sur quatre semaines\n- Une fiche budget\n- Un plan de repli\n\nVous recevez deux fichiers EPUB : l’un en français, l’autre en anglais.",
         "subcategory": "HOLIDAYS"
       }
     },
@@ -63,6 +63,57 @@
         "/assets/images/christmas-guide-gallery-fr-6.jpg",
         "/assets/images/christmas-guide-gallery-fr-7.jpg"
       ]
+    }
+  },
+  {
+    "id": "apple-books-6838911853",
+    "title": "Christmas, Simplified: A 30-Day Plan for Holiday Spending, Hosting and Traditions",
+    "shortDescription": "A 30-day guide to Christmas spending, hosting and traditions.",
+    "description": "**Prepare Christmas at your own pace, in 30 days.**\n\nThis plan helps you make decisions about spending, gifts, meals and traditions, a little at a time.\n\n**What’s inside**\n\n- 14 short chapters\n- A 30-day plan\n- 10-minute checkpoints along the way\n\n**Files**\n\nYou receive two EPUB files: one in English and one in French.",
+    "category": "Learning & Guides",
+    "subcategory": "HOLIDAYS",
+    "productGroup": "Learning & Guides",
+    "productFamily": "learning-guides",
+    "productType": "guidebook",
+    "audience": "Family & Niches Market",
+    "author": "CDB Projects",
+    "language": [
+      "en",
+      "fr"
+    ],
+    "price": 8.99,
+    "currency": "EUR",
+    "isFree": false,
+    "formats": [
+      "EPUB"
+    ],
+    "publishedAt": "2026-11-24T21:00:58Z",
+    "status": "published",
+    "aliasIds": [
+      "apple-books-6838908579"
+    ],
+    "purchaseUrl": {
+      "en": "https://books.apple.com/us/book/christmas-simplified-a-30-day-plan-for-holiday/id6838911853?uo=4",
+      "fr": "https://books.apple.com/fr/book/no%C3%ABl-simplifi%C3%A9-un-plan-de-30-jours-pour-les/id6838908579?uo=4"
+    },
+    "translations": {
+      "en": {
+        "title": "Christmas, Simplified: A 30-Day Plan for Holiday Spending, Hosting and Traditions",
+        "shortDescription": "A 30-day guide to Christmas spending, hosting and traditions.",
+        "description": "**Prepare Christmas at your own pace, in 30 days.**\n\nThis plan helps you make decisions about spending, gifts, meals and traditions, a little at a time.\n\n**What’s inside**\n\n- 14 short chapters\n- A 30-day plan\n- 10-minute checkpoints along the way\n\n**Files**\n\nYou receive two EPUB files: one in English and one in French.",
+        "subcategory": "HOLIDAYS"
+      },
+      "fr": {
+        "title": "Noël, simplifié : un plan de 30 jours pour les dépenses de vacances, l'hébergement et les traditions",
+        "shortDescription": "Un guide de 30 jours pour gérer le budget, les repas et les traditions de Noël.",
+        "description": "**Préparez Noël à votre rythme, en 30 jours.**\n\nCe plan vous aide à prendre les décisions sur le budget, les cadeaux, les repas et les traditions, un peu à la fois.\n\n**Ce que contient le guide**\n\n- 14 chapitres courts\n- Un plan sur 30 jours\n- Des points d’étape de 10 minutes\n\n**Les fichiers**\n\nVous recevez deux fichiers EPUB : l’un en français, l’autre en anglais.",
+        "subcategory": "HOLIDAYS"
+      }
+    },
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/f4/7c/6f/f47c6ff4-95ac-f5a5-a9d8-d0749af73cba/a0865e37-1c70-4f92-af10-a3cbe74ac92c_cover_image.png/600x600bb.jpg",
+    "covers": {
+      "en": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/f4/7c/6f/f47c6ff4-95ac-f5a5-a9d8-d0749af73cba/a0865e37-1c70-4f92-af10-a3cbe74ac92c_cover_image.png/600x600bb.jpg",
+      "fr": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/25/0c/37/250c3709-4357-3424-54bc-6ec54736ec6f/b8d63640-6cfd-45b9-99ce-e25d3c3ffb91_cover_image.png/600x600bb.jpg"
     }
   },
   {
@@ -240,8 +291,7 @@
     "price": 14.99,
     "currency": "EUR",
     "formats": [
-      "EPUB",
-      "PDF"
+      "ZIP"
     ],
     "publishedAt": "2026-11-06T20:38:15+01:00",
     "cover": "/assets/images/faceless-marketing-instagram-cover.png",
@@ -497,7 +547,6 @@
     "price": 14.99,
     "currency": "EUR",
     "formats": [
-      "PDF",
       "EPUB"
     ],
     "publishedAt": "2026-11-07T12:00:00+01:00",
@@ -622,8 +671,7 @@
     "price": 24.99,
     "currency": "EUR",
     "formats": [
-      "PDF",
-      "EPUB"
+      "ZIP"
     ],
     "publishedAt": "2026-11-07T16:00:00+01:00",
     "cover": "/assets/images/o_1jkq171li1st1r8f19hn11cred17.png.avif",

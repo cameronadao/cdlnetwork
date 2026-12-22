@@ -19,7 +19,14 @@
     "digitals-planners-journals-canva-templates": "https://buy.stripe.com/dRm6oHcY4fqm4be6Vl4Vy05",
     "walking-with-jesus-through-lent-46-day-devotional-ash-wednesday-resurrection-sunday": "https://buy.stripe.com/cNi4gz5vC2DAbDG1B14Vy06",
     "etsy-4542956167": "https://buy.stripe.com/00waEX4ry1zwbDGgvV4Vy0s",
-    "etsy-4479266755": "https://buy.stripe.com/28E4gz3nu1zwazC0wX4Vy0p"
+    "etsy-4479266755": "https://buy.stripe.com/28E4gz3nu1zwazC0wX4Vy0p",
+    "ultimate-guide-stress-free-christmas": "https://buy.stripe.com/aFa00jaPWemi0Z24Nd4Vy00",
+    "the-ai-marketing-edge": "https://buy.stripe.com/7sYdR90bifqm4bea7x4Vy0c",
+    "the-ai-marketing-edge-bundle": "https://buy.stripe.com/3cI9ATcY4ba6azC2F54Vy0d",
+    "cdl-master-library-400000-digital-products": "https://buy.stripe.com/9B600jbU0cea0Z23J94Vy08",
+    // Two Stripe products, so the checkout shows the title in the visitor's language.
+    "apple-books-6838911853": {fr:"https://buy.stripe.com/aFa3cv3nuemi0Z23J94Vy0D",en:"https://buy.stripe.com/7sY00jaPWemifTWa7x4Vy0E"},
+    "faceless-marketing-faceless-instagram-ebook-template": {fr:"https://buy.stripe.com/aFa8wP1fmcea6jmcfF4Vy03",en:"https://buy.stripe.com/28E9ATgagguqgY0a7x4Vy02"}
   };
 
   // Christmas sale: the discount is a Stripe promotion code, so the checkout link
@@ -32,7 +39,8 @@
       'etsy-4633981573': 9.60,
       'etsy-4633927809': 10.79,
       'etsy-4633863816': 5.88,
-      'ultimate-guide-stress-free-christmas': 6.99
+      'ultimate-guide-stress-free-christmas': 6.99,
+      'apple-books-6838911853': 8.99
     }
   };
   const isChristmasSale = (id, now = Date.now()) => now < christmas.endsAt && Object.hasOwn(christmas.products, id);
@@ -42,7 +50,7 @@
     return Number.isFinite(cents) && cents > 0 ? (cents - Math.round(cents / 2)) / 100 : amount;
   };
   const stripeLink = (id, locale) => {
-    const url = new URL(stripe[id]);
+    const url = new URL(stripe[id][locale] || stripe[id].en || stripe[id]);
     if (isChristmasSale(id)) url.searchParams.set('prefilled_promo_code', christmas.codes[locale] || christmas.codes.en);
     return {type:'link',url:url.href};
   };
