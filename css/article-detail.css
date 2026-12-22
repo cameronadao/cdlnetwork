@@ -51,3 +51,4 @@
 .article-detail-aside img[src$="/the-ai-marketing-edge-cover.png"]{aspect-ratio:396/612;object-fit:contain}
 
 .article-detail-aside img[src$="-photo.webp"]{aspect-ratio:3/2;object-fit:cover}
+.article-detail-aside img[src*="/editorial/"]:not([src$="-photo.webp"]){height:auto;aspect-ratio:1200/676;object-fit:contain}

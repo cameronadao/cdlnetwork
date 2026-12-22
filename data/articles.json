@@ -37,6 +37,10 @@
       "en": "/creation-site-vitrine"
     },
     "status": "published",
+    "productLabel": {
+      "fr": "Découvrir la création de site vitrine",
+      "en": "Explore business website design"
+    },
     "sections": [
       {
         "type": "lead",
@@ -348,6 +352,10 @@
       "en": "/business-development"
     },
     "status": "published",
+    "productLabel": {
+      "fr": "Découvrir le développement commercial",
+      "en": "Explore business development"
+    },
     "sections": [
       {
         "type": "lead",
