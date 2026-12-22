@@ -1,0 +1,108 @@
+import {test, afterEach} from 'node:test';
+import assert from 'node:assert/strict';
+import {etsyClient} from '../netlify/functions/_shared/etsy.mjs';
+import {handleEtsyProducts} from '../netlify/functions/etsy-products.mjs';
+
+const realFetch = globalThis.fetch, realWarn = console.warn;
+afterEach(() => { globalThis.fetch = realFetch; console.warn = realWarn; });
+
+const IDS = Array.from({length: 73}, (_, i) => String(1000 + i));
+const listing = (id, images = true) => ({
+  listing_id: Number(id), shop_id: 7, state: 'active', listing_type: 'download', title: 'Product ' + id,
+  description: 'Text', language: 'en', is_taxable: true, price: {amount: 499, divisor: 100, currency_code: 'EUR'},
+  ...(images ? {images: [{url_fullxfull: `https://i.etsystatic.com/${id}.jpg`}]} : {})
+});
+const reply = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {status, headers});
+
+// `single` and `batch` decide how the fake Etsy answers each kind of call.
+function etsy({ids = IDS, batch = wanted => reply({results: wanted.map(id => listing(id))}), single = id => reply(listing(id)), shop} = {}) {
+  const calls = [];
+  console.warn = () => {};
+  globalThis.fetch = async url => {
+    const {pathname, searchParams} = new URL(url);
+    calls.push(pathname);
+    if (pathname.endsWith('/listings/4622518758')) return reply({shop_id: 7});
+    if (pathname.endsWith('/listings/batch')) return batch(searchParams.get('listing_ids').split(','), calls);
+    if (pathname.endsWith('/listings/active')) return shop ? shop() : reply({count: ids.length, results: ids.map(id => listing(id, false))});
+    return single(pathname.split('/').pop(), calls);
+  };
+  return calls;
+}
+const memory = (products = []) => ({products, writes: 0, async read() { return this.products; }, async write(p) { this.products = p; this.writes += 1; }});
+const run = async (store, query = '') => {
+  const response = await handleEtsyProducts(new Request('https://cdbprojects.com/api/etsy-products' + query),
+    {store, client: etsyClient('key:secret', {backoff: 1, budget: 3000})});
+  return {status: response.status, cdn: response.headers.get('netlify-cdn-cache-control'), ...await response.json()};
+};
+
+test('the whole shop is read in three calls and saved', async () => {
+  const calls = etsy(), store = memory();
+  const result = await run(store);
+  assert.equal(result.count, 73);
+  assert.equal(result.products[0].price, 5.99);
+  assert.equal(calls.length, 3);
+  assert.equal(store.writes, 1);
+  assert.match(result.cdn, /s-maxage=300/);
+});
+
+test('rate-limited calls are retried', async () => {
+  let refusals = 2;
+  etsy({batch: ids => refusals-- > 0 ? reply({}, 429, {'retry-after': '0'}) : reply({results: ids.map(id => listing(id))})});
+  assert.equal((await run(memory())).count, 73);
+});
+
+test('listings missing from the group call are read one by one, never more than three at once', async () => {
+  let active = 0, peak = 0;
+  etsy({
+    batch: ids => reply({results: ids.slice(20).map(id => listing(id))}),
+    single: async id => { peak = Math.max(peak, ++active); await new Promise(r => setTimeout(r, 2)); active -= 1; return reply(listing(id)); }
+  });
+  const store = memory();
+  assert.equal((await run(store)).count, 73);
+  assert(peak <= 3, String(peak));
+  assert.equal(store.writes, 1);
+});
+
+test('listings Etsy refuses keep their saved details with the current price', async () => {
+  etsy();
+  const store = memory();
+  await run(store);
+  store.products[0].price = 1;
+  etsy({batch: ids => reply({results: ids.slice(5).map(id => listing(id))}), single: () => reply({}, 429)});
+  const result = await run(store);
+  assert.equal(result.count, 73);
+  assert.equal(result.products[0].cover, 'https://i.etsystatic.com/1000.jpg');
+  assert.equal(result.products[0].price, 5.99);
+  assert.equal(store.writes, 1, 'an incomplete answer must not replace the saved copy');
+  assert.match(result.cdn, /s-maxage=30$/);
+});
+
+test('an unavailable shop serves the saved copy, or an error without one', async () => {
+  etsy();
+  const store = memory();
+  await run(store);
+  etsy({shop: () => reply({}, 503)});
+  assert.equal((await run(store)).count, 73);
+  assert.equal((await run(memory())).status, 502);
+});
+
+test('removed listings disappear', async () => {
+  etsy();
+  const store = memory();
+  await run(store);
+  etsy({ids: IDS.slice(1)});
+  const result = await run(store);
+  assert.equal(result.count, 72);
+  assert(!result.products.some(p => p.etsyListingId === IDS[0]));
+});
+
+test('a product page survives an Etsy failure but not a removed listing', async () => {
+  etsy();
+  const store = memory();
+  await run(store);
+  etsy({single: () => reply({}, 429)});
+  assert.equal((await run(store, '?listing_id=1003')).products[0].id, 'etsy-1003');
+  etsy({single: () => reply({}, 404)});
+  assert.equal((await run(store, '?listing_id=1003')).count, 0);
+  assert.equal((await run(store, '?listing_id=abc')).status, 400);
+});

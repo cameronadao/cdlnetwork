@@ -1,8 +1,11 @@
+import { getStore } from '@netlify/blobs';
+import { etsyClient, readEtsyApiKey } from './_shared/etsy.mjs';
+
 const SHOP_SEED_LISTING_ID = '4622518758';
-const ETSY_API_BASE = 'https://openapi.etsy.com/v3/application';
 const PAGE_SIZE = 100;
 const MAX_LISTINGS = 1000;
-const DETAIL_BATCH_SIZE = 8;
+const SNAPSHOT_KEY = 'catalogue';
+const SNAPSHOT_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 const COVER_OVERRIDES = {
   '4633863816': {
     fr: '/assets/images/christmas-business-marketing-kit-cover-fr.jpg',
@@ -37,31 +40,16 @@ const AUDIENCE_OVERRIDES = {
   '4556203420': 'Spirituality'
 };
 
-function json(body, status = 200, cache = false) {
-  const headers = { 'content-type': 'application/json; charset=utf-8' };
-  if (cache) {
-    headers['cache-control'] = 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600';
-    headers['netlify-cdn-cache-control'] = 'public, s-maxage=300, stale-while-revalidate=3600';
-  } else {
-    headers['cache-control'] = 'no-store';
-  }
+const CACHE = {
+  complete: ['public, max-age=60, s-maxage=300, stale-while-revalidate=3600', 'public, s-maxage=300, stale-while-revalidate=3600'],
+  // A fallback answer is kept briefly so the next visit asks Etsy again.
+  fallback: ['public, max-age=0, s-maxage=30', 'public, s-maxage=30']
+};
+
+function json(body, status = 200, cache = '') {
+  const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': CACHE[cache]?.[0] || 'no-store' };
+  if (CACHE[cache]) headers['netlify-cdn-cache-control'] = CACHE[cache][1];
   return new Response(JSON.stringify(body), { status, headers });
-}
-
-function readEtsyApiKey() {
-  try {
-    return Netlify.env.get('ETSY_API_KEY') || process.env.ETSY_API_KEY || '';
-  } catch {
-    return process.env.ETSY_API_KEY || '';
-  }
-}
-
-async function etsyGet(path, apiKey) {
-  const response = await fetch(`${ETSY_API_BASE}${path}`, {
-    headers: { 'x-api-key': apiKey, accept: 'application/json' }
-  });
-  if (!response.ok) throw new Error(`Etsy request failed (${response.status}).`);
-  return response.json();
 }
 
 function priceForDisplay(price, taxable = true) {
@@ -210,58 +198,104 @@ function normalizeListing(listing) {
   };
 }
 
-export default async function etsyProducts(request) {
-  if (request.method !== 'GET') return json({ error: 'Method not allowed.' }, 405);
-  const apiKey = readEtsyApiKey();
-  if (!apiKey || !apiKey.includes(':')) return json({ error: 'Etsy product sync is not configured.' }, 503);
+// Last complete catalogue, used only when Etsy does not answer.
+const snapshots = {
+  async read() {
+    try {
+      const saved = await getStore('etsy-products').get(SNAPSHOT_KEY, { type: 'json' });
+      return Array.isArray(saved?.products) && Date.now() - saved.savedAt < SNAPSHOT_MAX_AGE ? saved.products : [];
+    } catch { return []; }
+  },
+  async write(products) {
+    try { await getStore('etsy-products').setJSON(SNAPSHOT_KEY, { savedAt: Date.now(), products }); }
+    catch (error) { console.warn('Etsy snapshot was not saved:', error.message); }
+  }
+};
 
+const isVisible = (listing, shopId) => String(listing?.shop_id) === shopId && listing.state === 'active' &&
+  !HIDDEN_LISTING_IDS.has(String(listing.listing_id || ''));
+
+async function readShopId(client) {
+  // Without its status, so a missing seed is never read as a missing product.
+  const seed = await client.get(`/listings/${SHOP_SEED_LISTING_ID}`)
+    .catch((error) => { throw new Error(`Shop lookup: ${error.message}`); });
+  const shopId = String(seed?.shop_id || '');
+  if (!/^\d+$/.test(shopId)) throw new Error('Etsy shop could not be identified.');
+  return shopId;
+}
+
+async function readActiveListings(client, shopId) {
+  const listings = new Map();
+  for (let offset = 0; offset < MAX_LISTINGS; offset += PAGE_SIZE) {
+    const page = await client.get(`/shops/${shopId}/listings/active?limit=${PAGE_SIZE}&offset=${offset}&sort_on=created&sort_order=desc`);
+    const results = Array.isArray(page.results) ? page.results : [];
+    for (const listing of results) listings.set(String(listing.listing_id), listing);
+    if (!results.length || offset + results.length >= (Number(page.count) || 0)) break;
+  }
+  return [...listings.values()];
+}
+
+async function readCatalogue(client, store) {
   try {
-    const seed = await etsyGet(`/listings/${SHOP_SEED_LISTING_ID}`, apiKey);
-    const shopId = String(seed?.shop_id || '');
-    if (!/^\d+$/.test(shopId)) return json({ error: 'Etsy shop could not be identified.' }, 502);
+    const shopId = await readShopId(client);
+    const active = (await readActiveListings(client, shopId))
+      .filter((listing) => isVisible(listing, shopId) && listing.listing_type === 'download');
+    if (!active.length) throw new Error('Etsy returned an empty shop.');
 
-    const params = new URL(request.url).searchParams;
-    const requestedId = (params.get('listing_id') || '').replace(/^etsy-/, '');
-    let listings = [];
-    let total = 0;
-    if (requestedId) {
-      if (!/^\d+$/.test(requestedId)) return json({ error: 'Invalid Etsy listing ID.' }, 400);
-      const listing = await etsyGet(`/listings/${requestedId}?includes=Images`, apiKey);
-      if (String(listing.shop_id) !== shopId || listing.state !== 'active') return json({ products: [] }, 200, true);
-      listings = [listing];
-    } else {
-      for (let offset = 0; offset < MAX_LISTINGS; offset += PAGE_SIZE) {
-        const page = await etsyGet(`/shops/${shopId}/listings/active?limit=${PAGE_SIZE}&offset=${offset}&sort_on=created&sort_order=desc`, apiKey);
-        const results = Array.isArray(page.results) ? page.results : [];
-        listings.push(...results);
-        total = Number(page.count) || listings.length;
-        if (!results.length || listings.length >= total || listings.length >= MAX_LISTINGS) break;
-      }
-
-      // Etsy's shop listings response omits image objects even with includes=Images.
-      // Fetch each active digital listing's detail so the catalogue gets its real cover.
-      for (let index = 0; index < listings.length; index += DETAIL_BATCH_SIZE) {
-        const batch = listings.slice(index, index + DETAIL_BATCH_SIZE);
-        const details = await Promise.all(batch.map(async (listing) => {
-          if (listing.state !== 'active' || listing.listing_type !== 'download') return listing;
-          try {
-            return await etsyGet(`/listings/${listing.listing_id}?includes=Images`, apiKey);
-          } catch {
-            return listing;
-          }
-        }));
-        listings.splice(index, batch.length, ...details);
-      }
+    // The shop list has no images, so read each listing's details to get its cover.
+    const ids = active.map((listing) => String(listing.listing_id));
+    const { found, gone } = await client.listings(ids, (listing) => Array.isArray(listing?.images) && listing.images.length > 0);
+    const missing = active.filter((listing) => !found.has(String(listing.listing_id)) && !gone.has(String(listing.listing_id)));
+    const saved = missing.length ? new Map((await store.read()).map((product) => [product.etsyListingId, product])) : new Map();
+    const products = active.map((listing) => {
+      const id = String(listing.listing_id);
+      if (gone.has(id)) return null;
+      const detail = found.get(id);
+      if (detail) return isVisible(detail, shopId) ? normalizeListing(detail) : null;
+      const previous = saved.get(id), price = priceForDisplay(listing.price, listing.is_taxable !== false);
+      return normalizeListing(listing) || (previous && price ? { ...previous, price: price.amount, currency: price.currency } : null);
+    }).filter(Boolean);
+    if (missing.length) {
+      console.warn(`Etsy catalogue: ${missing.length} of ${active.length} listings without details.`);
+      return json({ products, count: products.length }, 200, 'fallback');
     }
-
-    const products = listings
-      .filter((listing) => String(listing.shop_id) === shopId && listing.state === 'active' && !HIDDEN_LISTING_IDS.has(String(listing.listing_id || '')))
-      .map(normalizeListing)
-      .filter(Boolean);
-    return json({ products, count: products.length }, 200, true);
-  } catch {
-    return json({ error: 'Etsy products are temporarily unavailable.' }, 502);
+    await store.write(products);
+    return json({ products, count: products.length }, 200, 'complete');
+  } catch (error) {
+    console.warn('Etsy catalogue unavailable:', error.message);
+    const products = await store.read();
+    return products.length
+      ? json({ products, count: products.length }, 200, 'fallback')
+      : json({ error: 'Etsy products are temporarily unavailable.' }, 502);
   }
 }
+
+async function readOne(client, store, id) {
+  try {
+    const [shopId, listing] = await Promise.all([readShopId(client), client.get(`/listings/${id}?includes=Images`)]);
+    if (!isVisible(listing, shopId)) return json({ products: [], count: 0 }, 200, 'complete');
+    const product = normalizeListing(listing);
+    return json({ products: product ? [product] : [], count: product ? 1 : 0 }, 200, 'complete');
+  } catch (error) {
+    if (error.status === 404) return json({ products: [], count: 0 }, 200, 'fallback');
+    console.warn('Etsy listing unavailable:', error.message);
+    const product = (await store.read()).find((item) => item.etsyListingId === id);
+    return product
+      ? json({ products: [product], count: 1 }, 200, 'fallback')
+      : json({ error: 'Etsy products are temporarily unavailable.' }, 502);
+  }
+}
+
+export async function handleEtsyProducts(request, { store = snapshots, client } = {}) {
+  if (request.method !== 'GET') return json({ error: 'Method not allowed.' }, 405);
+  const requestedId = (new URL(request.url).searchParams.get('listing_id') || '').replace(/^etsy-/, '');
+  if (requestedId && !/^\d+$/.test(requestedId)) return json({ error: 'Invalid Etsy listing ID.' }, 400);
+  const apiKey = readEtsyApiKey();
+  if (!client && !apiKey.includes(':')) return json({ error: 'Etsy product sync is not configured.' }, 503);
+  const etsy = client || etsyClient(apiKey);
+  return requestedId ? readOne(etsy, store, requestedId) : readCatalogue(etsy, store);
+}
+
+export default (request) => handleEtsyProducts(request);
 
 export const config = { path: '/api/etsy-products', method: 'GET' };
