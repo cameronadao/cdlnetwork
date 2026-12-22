@@ -174,3 +174,20 @@ test('every English listing text is complete, in English and short enough for a 
     assert.doesNotMatch(`${title || ''} ${description}`, /(?<!\p{L})(?:vous|votre|les|des|pour|avec)(?!\p{L})|&#39;|\[/u, id);
   }
 });
+
+test('the startup kit shows its own cover in each language', async () => {
+  const id = '4626092201';
+  etsy({ids: [id]});
+  const [product] = (await run(memory())).products;
+  for (const lang of ['fr', 'en']) {
+    assert.match(product.covers[lang], new RegExp(`business-startup-kit-cover-${lang}\\.jpg$`));
+    assert(readFileSync(new URL('..' + product.covers[lang], import.meta.url)).length > 1000);
+  }
+});
+
+test('characters encoded by Etsy are shown as plain text', async () => {
+  etsy({ids: ['1000'], batch: () => reply({results: [{...listing('1000'), title: 'L&#39;id&eacute;e &amp; l&#39;offre', description: 'Le &quot;kit&quot; d&#39;essai &lt;b&gt;'}]})});
+  const [product] = (await run(memory())).products;
+  assert.equal(product.title, "L'id&eacute;e & l'offre");
+  assert.equal(product.description, 'Le "kit" d\'essai &lt;b&gt;');
+});
