@@ -191,3 +191,12 @@ test('characters encoded by Etsy are shown as plain text', async () => {
   assert.equal(product.title, "L'id&eacute;e & l'offre");
   assert.equal(product.description, 'Le "kit" d\'essai &lt;b&gt;');
 });
+
+test('corrected listing texts match the delivered files', async () => {
+  const id = '4624836019';
+  etsy({ids: [id], batch: () => reply({results: [{...listing(id), title: 'Salon Client Guide | Editable Canva', description: '1 fichier PowerPoint (20 pages, format A4 portrait) — à convertir en PDF pour l&#39;envoi client, ou à personnaliser'}]})});
+  const [product] = (await run(memory())).products;
+  assert.equal(product.title, 'Salon Client Guide | Editable PowerPoint');
+  assert.match(product.description, /24 pages par langue, au format portrait 4:5/);
+  assert.doesNotMatch(product.description, /20 pages|A4/);
+});

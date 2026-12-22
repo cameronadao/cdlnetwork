@@ -101,6 +101,23 @@ const FILE_LANGUAGES = {
 };
 // Listing texts that announced something else than the files.
 const TEXT_CORRECTIONS = {
+  '4633981573': [
+    ['Téléchargez le ZIP depuis vos achats Etsy dans un navigateur après confirmation du paiement, puis décompressez-le.', 'Après le paiement, vous recevez le lien de téléchargement par e-mail. Ouvrez-le dans un navigateur, puis décompressez le ZIP.']
+  ],
+  '4617847784': [
+    ['Appel à l&#39;action : Téléchargez', 'Téléchargez']
+  ],
+  '4624836019': [
+    ['Editable Canva', 'Editable PowerPoint'],
+    ['avec plaisir. 20 pages avec', 'avec plaisir. 24 pages avec'],
+    ['1 fichier PowerPoint (20 pages, format A4 portrait) — à convertir en PDF pour l&#39;envoi client, ou à personnaliser', '2 fichiers PowerPoint modifiables : un en français, un en anglais\n\n24 pages par langue, au format portrait 4:5, à personnaliser puis à convertir en PDF pour l&#39;envoi à vos clientes\n'],
+    ['politique « plus-one »', 'venue avec un proche'],
+    ['(cils, sourcils, ongles, peau), aftercare, menu', '(cils, sourcils, ongles, peau), conseils après le soin, menu'],
+    ['confidentialité, récapitulatif', 'droit à l&#39;image, récapitulatif, messages de confirmation, de rappel et de remerciement\n'],
+    ['ateliers beauté contemporains', 'ateliers beauté contemporains\n'],
+    ['Langue : anglais/français (les intitulés sont en anglais).', 'Langues : français et anglais, un fichier complet pour chaque langue.'],
+    ['fichiers disponibles immédiatement après l&#39;achat', 'le lien est envoyé par e-mail après le paiement']
+  ],
   '4626092201': [
     ['avec des exemples concrets pour vous montrer le chemin', 'avec des exemples illustratifs pour vous montrer le chemin'],
     ['1 fichier PowerPoint (19 pages, format A4 paysage) — à imprimer ou à personnaliser', '2 fichiers PowerPoint modifiables : un en français, un en anglais\n\n150 modèles dans chaque langue, au format A4 portrait, à imprimer ou à personnaliser'],
@@ -123,6 +140,7 @@ const TEXT_CORRECTIONS = {
     ['You will receive PDF and EPUB files', 'You will receive two PDF files']
   ],
   '4617045137': [
+    ['Appel à l’action : Téléchargez', 'Téléchargez'],
     ['PDF marketing digital', 'Marketing digital'],
     ['Ce guide de 56 pages n’est pas', 'Ce guide n’est pas'],
     ['Un PDF de 56 pages, structuré', 'Un document Word modifiable de 54 pages en anglais, structuré'],
@@ -145,6 +163,7 @@ const TEXT_CORRECTIONS = {
     ['Planche d&#39;impression A4 (8 cartes par page) avec traits de coupe', 'Format des cartes : 5 × 7 pouces (12,7 × 17,8 cm), une par page']
   ],
   '4623387359': [
+    ['Appel à l&#39;action : Téléchargez', 'Téléchargez'],
     ['Ce PDF de 19 pages', 'Ce PDF de 24 pages'],
     ['Un guide de 19 pages', 'Un guide de 24 pages'],
     ['PDF, 19 pages, ratio A4', 'PDF, 24 pages, format paysage 16:9']
