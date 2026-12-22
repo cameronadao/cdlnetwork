@@ -665,3 +665,12 @@ html[lang="fr"] [data-service-lang="en"], html[lang="en"] [data-service-lang="fr
         gap: 18px;
     }
 }
+
+/* Phones and small tablets: labels stay readable. */
+@media (max-width: 900px) {
+  .landing-eyebrow, .landing-note, .landing-art-caption, .landing-feature-grid article > span, .landing-process li > span,
+  .landing-work-type, .landing-image-link, .landing-image-link b, .landing-case-caption, .landing-case-caption a, .landing-case-caption span, .web-service-number, .web-service-link,
+  .service-offering > span, .case-study-label { font-size: 12px; }
+  .landing-art-top, .landing-art-footer, .landing-art-top span, .landing-art-footer span, .landing-art-nav, .landing-art-nav b, .landing-art-content small,
+  .landing-art-content > span, .landing-art-mark, .web-design-art-content small, .web-design-art-content ol { font-size: 11px; }
+}

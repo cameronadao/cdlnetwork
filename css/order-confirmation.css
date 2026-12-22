@@ -7,3 +7,5 @@
 .order-downloads { display:grid; gap:10px; margin:26px 0; }
 .order-download-link { display:block; padding:15px 20px; background:var(--black); color:var(--white); font-size:13px; font-weight:700; }
 .order-back-link { display:inline-block; margin-top:18px; color:var(--black); font-size:12px; font-weight:700; }
+
+@media (max-width:900px){.order-confirmation-card .eyebrow{font-size:12px}}

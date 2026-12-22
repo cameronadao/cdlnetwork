@@ -6560,3 +6560,111 @@ body.free-download-open { overflow: hidden; }
 .testimonials .section-heading > p, .testimonials .testimonial-product span { color: #a3a3a3; }
 .footer-review { margin: 0 0 24px; font-size: 13px; }
 .footer-review a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Phones and small tablets: no text below 11px, labels at 12px, reading text at 14px or more. */
+@media (max-width: 900px) {
+  .eyebrow, .section-tag, .section-label, .category-eyebrow, .category-small-label, .category-section-label,
+  .category-final-cta > span, .mega-heading, .catalog-intro .section-tag, .catalog-filter-panel label,
+  .product-detail-copy .eyebrow, .product-detail-state .eyebrow, .product-detail-meta dt,
+  .services-cta .section-tag, .product-category, .catalog-card-category, .price-discount-badge,
+  .language-switch button, .footer-column h4, .footer-payments h4, .footer-payment-note, .footer-bottom p,
+  .portfolio-caption p, .portfolio-caption > span, .testimonial-label, .testimonial-source,
+  .testimonials .testimonial-product span, .ai-home-grid article > span, .hero-proof-links a,
+  .hero-proof-links .proof-index, .pillar-number, .pillar-label, .value-index { font-size: 12px; }
+  .eyebrow, .section-tag, .section-label, .footer-column h4, .testimonial-label { letter-spacing: 1.2px; }
+  .footer-bottom p, .footer-payment-note { line-height: 1.6; letter-spacing: .3px; }
+  .visual-top, .visual-bottom, .visual-label, .visual-circle small, .card-index, .card-footer span,
+  .art-caption, .browser-header, .browser-brand, .browser-button, .ai-art-panel span, .ai-art-panel small,
+  .resource-sheet span, .resource-sheet small, .portfolio-live-badge, .portfolio-video-kicker,
+  .store-promo-event, .store-promo-dates, .store-promo-timer-label, .store-promo-units small,
+  .christmas-sale-unit-label { font-size: 11px; }
+  .visual-top, .visual-bottom, .visual-label, .card-footer span, .ai-art-panel span, .ai-art-panel small,
+  .resource-sheet span, .resource-sheet small { letter-spacing: .4px; }
+}
+
+@media (max-width: 600px) {
+  .hero-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .hero-buttons .btn { height: auto; padding: 10px; gap: 6px; font-size: 14px; }
+  .hero-buttons .btn > span[aria-hidden="true"] { font-size: 14px; }
+
+  .intro-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .intro-content h2 { font-size: clamp(28px, 8vw, 34px); }
+  .intro-content p { font-size: 15px; line-height: 1.65; }
+  .intro-grid .text-link { font-size: 14px; }
+
+  .card-index { min-height: 0; padding: 8px 10px; line-height: 1.4; letter-spacing: .5px; }
+  .card-footer { flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; padding-top: 12px; }
+  .round-arrow { width: 32px; height: 32px; font-size: 14px; }
+  .art-document { width: 128px; height: 168px; }
+  .art-document-front { padding: 12px; }
+  .art-document-front strong { font-size: 19px; }
+  .art-document-front span, .art-document-front small { font-size: 11px; line-height: 1.25; }
+  .art-caption { font-size: 11px; }
+  .browser-header { height: 26px; }
+
+  .products#products .products-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .products#products .product-card { min-height: 0; padding: 20px 16px; }
+  .products#products .product-number { font-size: 12px; }
+  .products#products .product-category { margin: 8px 0 0; font-size: 12px; line-height: 1.4; }
+  .products#products .product-card h3 { margin: 6px 0 0; font-size: 19px; line-height: 1.3; }
+  /* The former narrow cards opened a floating panel on touch; full-width cards show everything. */
+  .products#products .product-card:is(:hover, :focus, :focus-visible, :active) > div { position: static; width: auto; min-height: 0; max-height: none; padding: 0; overflow: visible; background: none; box-shadow: none; }
+  .products#products .product-card:is(:hover, :focus, :focus-visible, :active) .product-number { position: static; }
+
+  .portfolio-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .portfolio-image { height: auto; }
+  .portfolio-caption { gap: 12px; padding-top: 14px; }
+  .portfolio-caption h3 { font-size: 19px; }
+  .portfolio-caption p { font-size: 14px; line-height: 1.6; }
+  .portfolio-case-link { font-size: 14px; }
+  .portfolio-live-badge { left: 10px; top: 10px; padding: 7px 9px; }
+
+  .testimonials-grid { --testimonial-gap: 12px; --testimonial-card-width: 88%; }
+  .testimonial-card { padding: 22px; }
+  .testimonial-card blockquote { font-size: 15px; line-height: 1.65; }
+  .testimonial-product h3 { font-size: 14px; line-height: 1.45; }
+
+  .pillar-content p, .value-card p { font-size: 14px; line-height: 1.55; }
+  .value-card h4 { font-size: 15px; }
+
+  .catalog-card h2 { font-size: 14px; line-height: 1.35; }
+  .catalog-card-category { font-size: 11px; letter-spacing: .3px; }
+  .catalog-card-footer, .catalog-card-footer a, .catalog-card-footer span { font-size: 12px; }
+}
+
+@media (max-width: 900px) {
+  .footer-column a, .footer-brand p { font-size: 14px; }
+  .price-original { font-size: 12px; }
+}
+
+@media (max-width: 600px) {
+  /* Two shop columns: titles no longer break in the middle of a word. */
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .catalog-card-body { padding: 12px 11px; }
+  .catalog-card h2 { font-size: 15px; }
+  .catalog-card-footer, .catalog-card-footer a, .catalog-card-footer span { font-size: 13px; }
+
+  .section-heading > p, .section-heading > div + p, .resources-content p { font-size: 15px; }
+  .services-inline-cta .text-link { font-size: 14px; }
+
+  .visual-main .label-one, .visual-main .label-two { margin-top: -22px; }
+  .art-document-front strong { font-size: 16px; }
+  .browser-window { height: 172px; }
+  .browser-content { padding: 14px; }
+  .browser-title { font-size: 24px; }
+  .expertise-ai-card .ai-art-panel { padding: 14px; }
+  .expertise-ai-card .ai-art-panel strong { font-size: 28px; }
+  .portfolio-video-kicker { top: 24%; }
+  .portfolio-video-title { top: 36%; }
+  .resource-visual { overflow: hidden; }
+  .resource-sheet { flex: 0 0 150px; width: 150px; height: 205px; padding: 16px; }
+  .resource-sheet strong, .resource-sheet.sheet-one strong { font-size: 18px; }
+  .sheet-one { transform: rotate(-6deg); }
+  .sheet-two { transform: rotate(6deg); }
+}
+
+@media (max-width: 360px) {
+  .visual-main .label-one, .visual-main .label-two { max-width: 44%; margin-top: -34px; }
+  .resource-sheet { flex-basis: 132px; width: 132px; padding: 13px; }
+  .resource-sheet strong, .resource-sheet.sheet-one strong { font-size: 16px; }
+}
