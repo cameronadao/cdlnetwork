@@ -100,6 +100,12 @@
   bookingTypes.forEach(({ namespace }) => {
     window.Cal('init', namespace, { origin: 'https://app.cal.com' });
     window.Cal.ns[namespace]('ui', { hideEventTypeDetails: false, layout: 'month_view' });
+    // Follow-up and support appointments come from existing clients, not new leads.
+    if (/^(suivi|assistance)-/.test(namespace)) return;
+    window.Cal.ns[namespace]('on', {
+      action: 'bookingSuccessfulV2',
+      callback: () => window.CDLMeasurement?.event('generate_lead', { lead_source: 'booking' })
+    });
   });
 
   const modal = document.createElement('div');

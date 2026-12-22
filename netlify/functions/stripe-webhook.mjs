@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { measurePurchase } from './_shared/purchase-measurement.mjs';
 import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders, isNonProduction } from './_shared/commerce.mjs';
 
 const stripeDeliveryProducts = {
@@ -177,6 +178,7 @@ export default async function stripeWebhook(request) {
     const classicLink = Boolean(session.payment_link && catalogId);
     if (!preview && classicLink && event.livemode !== true) return jsonResponse({ received: true });
     if (preview && !classicLink) return jsonResponse({ received: true });
+    if (classicLink) await measurePurchase(session);
     const stripeDeliveryProduct = classicLink && Object.hasOwn(stripeDeliveryProducts, catalogId)
       ? stripeDeliveryProducts[catalogId]
       : null;

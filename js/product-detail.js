@@ -1,5 +1,6 @@
 (function () {
   const target = document.getElementById('product-detail-content');
+  let measuredProduct = '';
   if (!target) return;
 
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -207,7 +208,6 @@
       return;
     }
     product = await syncEtsyPrice(product);
-    window.CDLMeasurement?.event('cdb_view_item', {item_id:product.id});
     const locale = window.CDL_I18N?.language || 'en';
     if (Object.hasOwn(window.CDB_STORE_LINKS.stripe, product.id)) {
       product = { ...product, purchaseUrl: window.CDB_STORE_LINKS.resolve(product, locale).url };
@@ -304,6 +304,10 @@
       checkouts: {fr:window.CDB_STORE_LINKS?.resolve(product,'fr'),en:window.CDB_STORE_LINKS?.resolve(product,'en')}
     };
     const itemData = escapeHtml(JSON.stringify(item));
+    if (measuredProduct !== product.id) {
+      measuredProduct = product.id;
+      window.CDLMeasurement?.event('view_item', { items: [{ ...item, price: product.isFree === true ? 0 : item.price }] });
+    }
     const commerceActions = unavailable
       ? `<div class="store-unavailable"><p>${fr ? 'Temporairement indisponible' : 'Temporarily unavailable'}</p><button class="product-detail-buy" type="button" data-restock-id="${escapeHtml(product.id)}">${fr ? 'Me prévenir du retour' : 'Notify me when available'}</button></div>`
       : paid && item.checkout
@@ -416,6 +420,7 @@
             const response = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
             if (!response.ok) throw new Error(`Form submission returned ${response.status}`);
             status.textContent = downloadCopy.ready;
+            window.CDLMeasurement?.event('free_download_request', { items: [{ id: product.id, title: rawTitle }] });
             const link = document.createElement('a');
             link.href = freeDownloadButton.dataset.downloadUrl;
             link.download = freeDownloadButton.dataset.downloadName || 'download';

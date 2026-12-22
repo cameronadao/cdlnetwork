@@ -1,20 +1,29 @@
-/* Only the two explicitly marked project inquiry forms use confirmed measurement. */
+/* Sends every project inquiry form and measures it only once Netlify confirms receipt. */
 (() => {
   'use strict';
-  const allowed = new Set(['home_contact', 'ecommerce_modal']);
   const path = '/project-inquiry-confirmation';
-  const liveHost = new Set(['cdbprojects.com', 'www.cdbprojects.com']);
   const copy = {
     en: { pending:'Sending your inquiry…', accepted:'Your inquiry was received. We’ll get back to you.', uncertain:'We couldn’t confirm receipt. Your details are still here. If in doubt, contact us before sending again.' },
     fr: { pending:'Envoi de votre demande…', accepted:'Votre demande a bien été reçue. Nous reviendrons vers vous.', uncertain:'Nous n’avons pas pu confirmer la réception. Vos informations sont toujours là. En cas de doute, contactez-nous avant de renvoyer votre demande.' }
   };
-  document.querySelectorAll('form[name="project-inquiry"][data-cdb-confirmed-lead]').forEach(form => {
-    const source = form.dataset.cdbConfirmedLead;
-    const status = form.querySelector('[data-cdb-inquiry-status]');
+  document.querySelectorAll('form[name="project-inquiry"]').forEach(form => {
+    const source = form.dataset.cdbConfirmedLead || 'site_form';
     const button = form.querySelector('button[type="submit"]');
-    if (!allowed.has(source) || !status || !button || typeof fetch !== 'function') return;
+    if (!button || typeof fetch !== 'function') return;
+    let status = form.querySelector('[data-cdb-inquiry-status]');
+    if (!status) {
+      status = document.createElement('p');
+      status.dataset.cdbInquiryStatus = '';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      status.tabIndex = -1;
+      status.hidden = true;
+      form.append(status);
+    }
     let pending = false;
     form.addEventListener('submit', async event => {
+      // cookie-consent.js holds the form briefly when the optional Google box is ticked, then submits it again.
+      if (event.defaultPrevented) return;
       event.preventDefault();
       if (pending) return;
       const fields = new FormData(form);
@@ -43,13 +52,9 @@
       if (accepted) {
         form.reset();
         display('accepted');
-        try {
-          if (liveHost.has(location.hostname) && window.CDLConsent?.getChoice()?.analytics === true) {
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({event:'cdl_project_inquiry_accepted', form_name:'project-inquiry', lead_source:source});
-            window.CDLMeasurement?.event('cdb_generate_lead', {lead_source:source});
-          }
-        } catch { /* Analytics cannot interfere with confirmation. */ }
+        // Tag Manager already counted the inquiry when the optional Google box was ticked.
+        if (!form.dataset.cdlUserDataSent) window.CDLMeasurement?.event('generate_lead', { lead_source: source });
+        delete form.dataset.cdlUserDataSent;
       } else {
         display('uncertain');
       }

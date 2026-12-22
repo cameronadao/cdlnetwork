@@ -40,6 +40,8 @@
   let state = read(), tab = 'cart', dialog, navButton, notice;
   const save = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch {} refresh(); };
   const parse = el => { try { return validItem(JSON.parse(el.dataset.storeAdd || el.dataset.storeFavorite)); } catch { return null; } };
+  const measure = (name, items, fields) => { if (items.length) window.CDLMeasurement?.event(name, {...fields, items}); };
+  const platforms = {'buy.stripe.com':'stripe','etsy.com':'etsy','cdbproject.etsy.com':'etsy','payhip.com':'payhip','books.apple.com':'apple_books','itunes.apple.com':'apple_books'};
   const upsert = (list,item) => {
     const old = list.find(x => x.id === item.id);
     if (old) Object.assign(old, item, {checkout:item.checkout || old.checkout});
@@ -74,18 +76,24 @@
     document.body.append(dialog);
     dialog.addEventListener('click', event => {
       if (event.target === dialog) { dialog.close(); return; }
+      const checkout = event.target.closest('a[data-store-checkout]');
+      if (checkout) {
+        checkout.href = window.CDLMeasurement?.stripeUrl(checkout.href) || checkout.href;
+        measure('begin_checkout', state.cart.filter(x => x.id === checkout.dataset.storeCheckout), {checkout_platform:platforms[checkout.hostname.replace(/^www\./,'')]});
+      }
       const button = event.target.closest('button');
       if (!button) return;
       if (button.dataset.storeClose !== undefined) dialog.close();
       if (button.dataset.storeTab) { tab = button.dataset.storeTab; render(); }
       if (button.dataset.storeRemove) {
+        if (tab === 'cart') measure('remove_from_cart', state.cart.filter(x => x.id === button.dataset.storeRemove));
         state[tab] = state[tab].filter(x => x.id !== button.dataset.storeRemove);
         if (!state.cart.length) state.giftDismissed = false;
         save();
       }
       if (button.dataset.storeMove) {
         const item = state.favorites.find(x => x.id === button.dataset.storeMove);
-        if (item?.checkout) { upsert(state.cart,item); state.favorites = state.favorites.filter(x => x.id !== item.id); tab = 'cart'; save(); }
+        if (item?.checkout) { measure('add_to_cart',[item]); upsert(state.cart,item); state.favorites = state.favorites.filter(x => x.id !== item.id); tab = 'cart'; save(); }
       }
       if (button.dataset.storeGiftRemove !== undefined) { state.giftDismissed = true; save(); }
       if (button.dataset.storeStripe) checkoutStripe(button);
@@ -123,7 +131,7 @@
         const url = validLink(checkout?.url);
         action = checkout?.type === 'stripe'
           ? `<button type="button" class="store-row-action" data-store-stripe="${esc(item.id)}">${tr('Payer ce produit','Pay for this item')}</button>`
-          : url ? `<a class="store-row-action" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${tr('Continuer sur la plateforme','Continue to platform')} ↗</a>` : '';
+          : url ? `<a class="store-row-action" data-store-checkout="${esc(item.id)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${tr('Continuer sur la plateforme','Continue to platform')} ↗</a>` : '';
       } else {
         action = item.checkout
           ? `<button type="button" class="store-row-action" data-store-move="${esc(item.id)}">${tr('Vers le panier','Move to cart')}</button>`
@@ -149,13 +157,19 @@
         ${!state.giftDismissed ? `<div class="store-gift"><strong>🎁 ${tr('Bonus offert','Free bonus')}</strong><p>${tr('Checklist de projet numérique','Digital project checklist')}</p><a href="/assets/downloads/cdb-project-checklist.html?lang=${fr() ? 'fr' : 'en'}" download="CDB-Project-Checklist.html">${tr('Télécharger le bonus','Download bonus')} ↧</a> <button type="button" class="store-remove" data-store-gift-remove>${tr('Retirer','Remove')}</button></div>` : ''}</div>` : ''}
     </div>`;
   }
-  const open = which => { tab = which; ensureDialog(); render(); if (!dialog.open) dialog.showModal(); };
+  const open = which => {
+    tab = which; ensureDialog(); render();
+    if (dialog.open) return;
+    dialog.showModal();
+    if (which === 'cart') measure('view_cart', state.cart);
+  };
   async function checkoutStripe(button) {
     button.disabled = true;
     try {
       const response = await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({productId:button.dataset.storeStripe,locale:fr() ? 'fr' : 'en'})});
       const result = await response.json();
       if (!response.ok || !result.url) throw Error();
+      measure('begin_checkout', state.cart.filter(x => x.id === button.dataset.storeStripe), {checkout_platform:'stripe'});
       location.assign(result.url);
     } catch { button.disabled = false; announce(tr('Paiement indisponible. Réessayez.','Checkout unavailable. Please try again.')); }
   }
@@ -216,6 +230,7 @@
     if (event.target.closest('[data-store-open]')) { open('cart'); return; }
     if (add) {
       const item = parse(add); if (!item?.checkout) return;
+      measure('add_to_cart',[item]);
       upsert(state.cart,item); save();
       const animation = fly(add);
       if (animation) animation.then(()=>open('cart')); else open('cart');
@@ -225,7 +240,7 @@
       const item = parse(favorite); if (!item) return;
       const exists = state.favorites.some(x => x.id === item.id);
       if (exists) state.favorites = state.favorites.filter(x => x.id !== item.id);
-      else upsert(state.favorites,item);
+      else { measure('add_to_wishlist',[item]); upsert(state.favorites,item); }
       save(); announce(exists ? tr('Retiré des favoris','Removed from favorites') : tr('Ajouté aux favoris','Saved to favorites'));
       if (!exists) { open('favorites'); }
       return;
