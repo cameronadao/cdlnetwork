@@ -568,6 +568,27 @@ const catalogue = [
     1199,
     "eur",
     "txcd_10302000"
+  ],
+  [
+    "apple-books-6843050582",
+    "De la bibliothèque au catalogue",
+    999,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "apple-books-6843052713",
+    "From Library to Catalog",
+    999,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "apple-books-6843301285",
+    "Follow Through",
+    799,
+    "eur",
+    "txcd_10302000"
   ]
 ];
 

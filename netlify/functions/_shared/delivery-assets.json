@@ -918,5 +918,31 @@
       "name": "Bible_Study_Card_Deck.pdf",
       "path": "etsy-4556199127_Bible_Study_Card_Deck.pdf"
     }
+  ],
+  "apple-books-6843052713": [
+    {
+      "name": "From_Library_to_Catalog_EN.epub",
+      "path": "From_Library_to_Catalog_EN.epub"
+    },
+    {
+      "name": "De_la_Bibliotheque_au_Catalogue_FR.epub",
+      "path": "De_la_Bibliotheque_au_Catalogue_FR.epub"
+    }
+  ],
+  "apple-books-6843050582": [
+    {
+      "name": "De_la_Bibliotheque_au_Catalogue_FR.epub",
+      "path": "De_la_Bibliotheque_au_Catalogue_FR.epub"
+    },
+    {
+      "name": "From_Library_to_Catalog_EN.epub",
+      "path": "From_Library_to_Catalog_EN.epub"
+    }
+  ],
+  "apple-books-6843301285": [
+    {
+      "name": "Follow_Through_EN.epub",
+      "path": "Follow_Through_EN.epub"
+    }
   ]
 }

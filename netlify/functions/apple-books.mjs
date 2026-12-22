@@ -12,6 +12,12 @@ const REQUESTED_BOOK_LANGUAGES = {
   '6843052713': 'en',
   '6843050582': 'fr'
 };
+// Sold through Stripe: show the amount Stripe charges, even if Apple's price changes.
+const STRIPE_PRICES = {
+  '6843301285': 7.99,
+  '6843052713': 9.99,
+  '6843050582': 9.99
+};
 const EXCLUDED_BOOK_IDS = new Set(['6843734154']);
 // Add each future translated Apple Books pair here; the product page selects
 // its copy and purchase link from the visitor's active language.
@@ -46,7 +52,8 @@ function toProduct(book) {
   const cover = /^https:\/\/[^/]+\.mzstatic\.com\//i.test(book.artworkUrl100 || '')
     ? book.artworkUrl100.replace(/\/100x100bb\./, '/600x600bb.')
     : undefined;
-  const price = typeof book.price === 'number' && book.price >= 0 ? book.price : undefined;
+  const stripePrice = STRIPE_PRICES[appleBooksId];
+  const price = stripePrice ?? (typeof book.price === 'number' && book.price >= 0 ? book.price : undefined);
 
   return {
     id: `apple-books-${appleBooksId}`,
@@ -69,7 +76,7 @@ function toProduct(book) {
       productType: 'guidebook'
     } : {}),
     price,
-    currency: book.currency,
+    currency: stripePrice ? 'EUR' : book.currency,
     isFree: price === 0
   };
 }

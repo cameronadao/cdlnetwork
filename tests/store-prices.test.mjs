@@ -28,7 +28,7 @@ test('Resonance and First Date use their own links, the only ones the webhook de
   const webhook = read('netlify/functions/stripe-webhook.mjs');
   const files = JSON.parse(read('netlify/functions/_shared/delivery-assets.json'));
   // French editions sold under their own Stripe product.
-  const french = ['apple-books-6838908579', 'marketing-sans-visage-faceless-instagram-ebook-template-fr'];
+  const french = ['apple-books-6838908579', 'apple-books-6843050582', 'marketing-sans-visage-faceless-instagram-ebook-template-fr'];
   for (const id of [...Object.keys(during.stripe), ...french]) assert(webhook.includes(`"${id}": {`) && files[id]?.length, id);
 });
 
@@ -60,6 +60,11 @@ test('products moved from Apple Books, Payhip and Etsy open Stripe in the right 
   assert.match(during.resolve({id: simplified}, 'en').url, /4Vy0E\?prefilled_promo_code=CHRISTMAS$/);
   assert.equal(during.halfPrice(8.99), 4.49);
   assert.match(after.resolve({id: simplified}, 'fr').url, /4Vy0D$/);
+  assert.match(during.resolve({id: 'apple-books-6843052713'}, 'fr').url, /4Vy1j$/);
+  assert.match(during.resolve({id: 'apple-books-6843052713'}, 'en').url, /4Vy1k$/);
+  const applePrices = read('netlify/functions/apple-books.mjs').match(/const STRIPE_PRICES = \{([\s\S]*?)\};/)[1];
+  for (const [, id, price] of applePrices.matchAll(/'(\d+)': ([\d.]+)/g))
+    assert.equal(Math.round(price * 100), stripeCents[`apple-books-${id}`], id);
   assert.equal(during.halfPrice(6.99), 3.49);
   assert.match(during.resolve({id: faceless}, 'fr').url, /4Vy03$/);
   assert.match(during.resolve({id: faceless}, 'en').url, /4Vy02$/);
