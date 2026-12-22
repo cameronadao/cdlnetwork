@@ -64,49 +64,57 @@
   const forms = [...document.querySelectorAll('form.project-form')];
   if (!forms.length) return;
 
-  const calScript = document.createElement('script');
-  calScript.src = 'https://app.cal.com/embed/embed.js';
-  calScript.async = true;
-  calScript.dataset.cdlCalEmbed = 'true';
-  (function (C, A, L) {
-    const enqueue = (api, args) => api.q.push(args);
-    const d = C.document;
-    C.Cal = C.Cal || function () {
-      const cal = C.Cal;
-      const args = arguments;
-      if (!cal.loaded) {
-        cal.ns = {};
-        cal.q = cal.q || [];
-        d.head.appendChild(calScript);
-        cal.loaded = true;
-      }
-      if (args[0] === L) {
-        const api = function () { enqueue(api, arguments); };
-        const namespace = args[1];
-        api.q = api.q || [];
-        if (typeof namespace === 'string') {
-          cal.ns[namespace] = cal.ns[namespace] || api;
-          enqueue(cal.ns[namespace], args);
-          enqueue(cal, ['initNamespace', namespace]);
-        } else enqueue(cal, args);
-        return;
-      }
-      enqueue(cal, args);
-    };
-  })(window, 'https://app.cal.com/embed/embed.js', 'init');
+  // Cal.com is requested only once the visitor asks to book.
+  let calRequested = false;
+  function loadCal(onReady, onError) {
+    if (calRequested) return;
+    calRequested = true;
+    const calScript = document.createElement('script');
+    calScript.src = 'https://app.cal.com/embed/embed.js';
+    calScript.async = true;
+    calScript.dataset.cdlCalEmbed = 'true';
+    calScript.addEventListener('load', onReady);
+    calScript.addEventListener('error', onError);
+    (function (C, A, L) {
+      const enqueue = (api, args) => api.q.push(args);
+      const d = C.document;
+      C.Cal = C.Cal || function () {
+        const cal = C.Cal;
+        const args = arguments;
+        if (!cal.loaded) {
+          cal.ns = {};
+          cal.q = cal.q || [];
+          d.head.appendChild(calScript);
+          cal.loaded = true;
+        }
+        if (args[0] === L) {
+          const api = function () { enqueue(api, arguments); };
+          const namespace = args[1];
+          api.q = api.q || [];
+          if (typeof namespace === 'string') {
+            cal.ns[namespace] = cal.ns[namespace] || api;
+            enqueue(cal.ns[namespace], args);
+            enqueue(cal, ['initNamespace', namespace]);
+          } else enqueue(cal, args);
+          return;
+        }
+        enqueue(cal, args);
+      };
+    })(window, 'https://app.cal.com/embed/embed.js', 'init');
 
-  window.Cal.config = window.Cal.config || {};
-  window.Cal.config.forwardQueryParams = true;
-  bookingTypes.forEach(({ namespace }) => {
-    window.Cal('init', namespace, { origin: 'https://app.cal.com' });
-    window.Cal.ns[namespace]('ui', { hideEventTypeDetails: false, layout: 'month_view' });
-    // Follow-up and support appointments come from existing clients, not new leads.
-    if (/^(suivi|assistance)-/.test(namespace)) return;
-    window.Cal.ns[namespace]('on', {
-      action: 'bookingSuccessfulV2',
-      callback: () => window.CDLMeasurement?.event('generate_lead', { lead_source: 'booking' })
+    window.Cal.config = window.Cal.config || {};
+    window.Cal.config.forwardQueryParams = true;
+    bookingTypes.forEach(({ namespace }) => {
+      window.Cal('init', namespace, { origin: 'https://app.cal.com' });
+      window.Cal.ns[namespace]('ui', { hideEventTypeDetails: false, layout: 'month_view' });
+      // Follow-up and support appointments come from existing clients, not new leads.
+      if (/^(suivi|assistance)-/.test(namespace)) return;
+      window.Cal.ns[namespace]('on', {
+        action: 'bookingSuccessfulV2',
+        callback: () => window.CDLMeasurement?.event('generate_lead', { lead_source: 'booking' })
+      });
     });
-  });
+  }
 
   const modal = document.createElement('div');
   modal.className = 'cal-booking-modal';
@@ -140,6 +148,18 @@
     modal.hidden = false;
     document.body.classList.add('has-contact-modal');
     requestAnimationFrame(() => modal.querySelector('.cal-booking-close').focus());
+    const buttons = [...options.querySelectorAll('.cal-booking-option')];
+    if (!calRequested) buttons.forEach((button) => { button.disabled = true; });
+    loadCal(
+      () => buttons.forEach((button) => { button.disabled = false; }),
+      () => buttons.forEach((button) => {
+        // The calendar could not load here: open the booking page instead.
+        const url = `https://cal.com/${button.dataset.calLink}`;
+        button.disabled = false;
+        button.removeAttribute('data-cal-link');
+        button.addEventListener('click', () => window.open(url, '_blank', 'noopener'));
+      })
+    );
   };
   const closeBookingModal = () => {
     if (modal.hidden) return;

@@ -162,3 +162,16 @@ test('UX-01: the home message comes before the studio film', async () => {
   assert.ok(html.indexOf('class="hero-value"') < html.indexOf('class="intro-film"'));
   assert.match(html, /class="intro-film-video"[^>]*preload="none"/);
 });
+
+test('DATA-03: Trustpilot, Kit and Cal.com are never requested on page load', async () => {
+  const { readFile, readdir } = await import('node:fs/promises');
+  const root = new URL('../', import.meta.url);
+  for (const file of (await readdir(root)).filter(name => name.endsWith('.html'))) {
+    const html = await readFile(new URL(file, root), 'utf8');
+    assert.doesNotMatch(html, /<script[^>]*src="[^"]*(trustpilot|kit\.com|cal\.com)/i, file);
+    assert.doesNotMatch(html, /invitejs\.trustpilot/, file);
+  }
+  const booking = await readFile(new URL('js/contact-modal.js', root), 'utf8');
+  assert.match(booking, /function loadCal\(/);
+  assert.match(await readFile(new URL('js/script.js', root), 'utf8'), /addEventListener\('toggle'/);
+});

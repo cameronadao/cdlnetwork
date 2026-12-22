@@ -32,6 +32,7 @@ const pages = [
   ['creation-site-vitrine.html','creation-site-vitrine','website-design'],
   ['creation-site-ecommerce.html','creation-site-ecommerce','ecommerce-website'],
   ['site-internet-independant.html','site-internet-independant','website-for-independents'],
+  ['site-internet-beaute-formation.html','site-internet-beaute-formation','website-for-beauty-and-training'],
   ['refonte-site-internet.html','refonte-site-internet','website-redesign'],
   ['maintenance-site-internet.html','maintenance-site-internet','website-maintenance'],
   ['creation-landing-page.html','creation-landing-page','landing-page-design'],
