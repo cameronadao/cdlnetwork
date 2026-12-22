@@ -162,7 +162,7 @@
         });
         if (response.ok) {
           const payload = await response.json();
-          product = Array.isArray(payload.products) ? payload.products.find((item) => item.id === id) : null;
+          product = Array.isArray(payload.products) ? payload.products.find((item) => item.id === id || asValues(item.aliasIds).includes(id)) : null;
         }
       } catch (error) {
         console.error('Unable to load the Etsy product:', error);

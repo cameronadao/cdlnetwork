@@ -1,7 +1,8 @@
 import {test, afterEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {etsyClient} from '../netlify/functions/_shared/etsy.mjs';
-import {handleEtsyProducts} from '../netlify/functions/etsy-products.mjs';
+import {readFileSync} from 'node:fs';
+import {handleEtsyProducts, STRIPE_PRICES} from '../netlify/functions/etsy-products.mjs';
 
 const realFetch = globalThis.fetch, realWarn = console.warn;
 afterEach(() => { globalThis.fetch = realFetch; console.warn = realWarn; });
@@ -116,4 +117,24 @@ test('a retired listing stays hidden, even in the saved copy', async () => {
   etsy({ids, shop: () => reply({}, 500), single: () => reply({}, 500)});
   assert.deepEqual((await run(memory(saved))).products.map(p => p.etsyListingId), ['1000']);
   assert.notEqual((await run(memory(saved), '?listing_id=' + retired)).count, 1);
+});
+
+test('listings sold through Stripe show the amount Stripe charges, even if the Etsy price changes', async () => {
+  const source = readFileSync(new URL('../js/store-links.js', import.meta.url), 'utf8');
+  const linked = [...source.matchAll(/^    "etsy-(\d+)": "https/gm)].map(match => match[1]);
+  assert.deepEqual(Object.keys(STRIPE_PRICES).sort(), linked.sort());
+  const cents = Object.fromEntries(JSON.parse(readFileSync(new URL('../scripts/stripe-catalog-links.mjs', import.meta.url), 'utf8')
+    .match(/const catalogue = (\[[\s\S]*?\n\]);/)[1]).map(([id,, amount]) => [id, amount]));
+  for (const id of linked) assert.equal(Math.round(STRIPE_PRICES[id] * 100), cents['etsy-' + id], id);
+  etsy({ids: ['4556210697', '1001']});
+  const {products} = await run(memory());
+  assert.deepEqual(products.map(p => p.price), [10.79, 5.99]);
+});
+
+test('the replaced Bible Study Toolkit listing is hidden and its old address opens the kept one', async () => {
+  etsy({ids: ['4556210697', '4555880902']});
+  assert.deepEqual((await run(memory())).products.map(p => p.id), ['etsy-4556210697']);
+  const [kept] = (await run(memory(), '?listing_id=4555880902')).products;
+  assert.equal(kept.id, 'etsy-4556210697');
+  assert.deepEqual(kept.aliasIds, ['etsy-4555880902']);
 });

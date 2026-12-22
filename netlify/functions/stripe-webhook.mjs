@@ -86,6 +86,87 @@ const stripeDeliveryProducts = {
   },
   "cdl-master-library-400000-digital-products": {
     "title": "CDL Master Library"
+  },
+  "etsy-4556776979": {
+    "title": "AI Marketing Tracker Workbook"
+  },
+  "etsy-4556772568": {
+    "title": "EDGEWORK Marketing Planner Toolkit"
+  },
+  "etsy-4556212319": {
+    "title": "Faith Entrepreneur Ideas"
+  },
+  "etsy-4556210697": {
+    "title": "Bible Study Toolkit"
+  },
+  "etsy-4556217542": {
+    "title": "Bible Companion Guide"
+  },
+  "etsy-4556209108": {
+    "title": "Pastoral Competency Assessment"
+  },
+  "etsy-4556205590": {
+    "title": "Strategic Transformation Roadmap"
+  },
+  "etsy-4556013869": {
+    "title": "Bible Overview Study Deck"
+  },
+  "etsy-4555999487": {
+    "title": "The Sacred Prompt Library"
+  },
+  "etsy-4555903023": {
+    "title": "Bible Study SOP System"
+  },
+  "etsy-4555877747": {
+    "title": "The Bible, The Method, The Skill"
+  },
+  "etsy-4555870638": {
+    "title": "Bible Study Operating System"
+  },
+  "etsy-4555858270": {
+    "title": "Bible Reading Tracker Journal"
+  },
+  "etsy-4575801449": {
+    "title": "Bible Study Q&A Companion"
+  },
+  "etsy-4568038770": {
+    "title": "Bible Study Guide Manual"
+  },
+  "etsy-4567219720": {
+    "title": "Bible Study Guide Bundle"
+  },
+  "etsy-4561127334": {
+    "title": "AI Marketing Quick Start Guide"
+  },
+  "etsy-4561057643": {
+    "title": "AI Marketing Executive Action Plan"
+  },
+  "etsy-4561074930": {
+    "title": "AI Marketing Toolkit 260 Cards"
+  },
+  "etsy-4479121975": {
+    "title": "AI Marketing & SEO Mastery Bundle"
+  },
+  "etsy-4569411589": {
+    "title": "Content Marketing Guide"
+  },
+  "etsy-4517829497": {
+    "title": "The Travel Companion"
+  },
+  "etsy-4569454342": {
+    "title": "Online Business Startup Guide"
+  },
+  "etsy-4561114970": {
+    "title": "AI Marketing Complete Library Guidebook Edition"
+  },
+  "etsy-4561108822": {
+    "title": "AI Marketing Complete Library 343 Pages"
+  },
+  "etsy-4561070649": {
+    "title": "AI Marketing Complete Library 147 Pages"
+  },
+  "etsy-4561064631": {
+    "title": "AI Marketing Strategy Framework ROI Calculator"
   }
 };
 
