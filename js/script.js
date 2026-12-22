@@ -1,20 +1,24 @@
-/* Register Trustpilot's site-wide invitation integration. */
-if (!window.__cdbTrustpilotRegistered && window.TrustpilotObject !== 'tp') {
-    window.__cdbTrustpilotRegistered = true;
-    (function (w, d, s, r, n) {
-        w.TrustpilotObject = n;
-        w[n] = w[n] || function () {
-            (w[n].q = w[n].q || []).push(arguments);
-        };
-        const script = d.createElement(s);
-        script.async = true;
-        script.src = r;
-        script.type = 'text/javascript';
-        const firstScript = d.getElementsByTagName(s)[0];
-        firstScript.parentNode.insertBefore(script, firstScript);
-    })(window, document, 'script', 'https://invitejs.trustpilot.com/tp.min.js', 'tp');
-    window.tp('register', 'Za5MBexQazChn391');
-}
+/* Newsletter forms come from Kit: request one only when the visitor opens it. */
+document.addEventListener('toggle', (event) => {
+    const details = event.target;
+    if (!(details instanceof HTMLDetailsElement) || !details.open) return;
+    const slot = details.querySelector('[data-kit-form]:empty');
+    if (!slot) return;
+    const uid = slot.dataset.kitForm;
+    const form = document.createElement('script');
+    form.async = true;
+    form.dataset.uid = uid;
+    form.src = `https://cdbprojects.kit.com/${uid}/index.js`;
+    form.addEventListener('error', () => {
+        const link = document.createElement('a');
+        link.href = `https://cdbprojects.kit.com/${uid}`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = document.documentElement.lang === 'fr' ? 'Ouvrir le formulaire ↗' : 'Open the form ↗';
+        slot.replaceChildren(link);
+    });
+    slot.append(form);
+}, true);
 
 /* Load the shared privacy controls automatically on future pages using the site-wide script. */
 if (!document.querySelector('script[src="/js/cookie-consent.js"]')) {
@@ -980,7 +984,7 @@ if (!document.querySelector('script[data-cdb-santa-loader]')) {
  }
  add(footer,'partenariat',fr?'Partenariat':'Partnership')
  add(footer,'support',fr?'Assistance':'Support')
- if(!/^\/(prestations|pricing\/tarifs|web-design|landing-page|e-commerce|website-redesign|maintenance|ai-content|business-development|creation-site-vitrine|creation-site-ecommerce|site-internet-independant|refonte-site-internet|maintenance-site-internet|creation-landing-page|creation-site-internet-essonne|video-publicitaire-ia|photographie-produit-ia|visuels-publicitaires-ia|services-ia|mannequin-virtuel-ia|ugc-ia)$/.test(path))return
+ if(!/^\/(prestations|pricing\/tarifs|web-design|landing-page|e-commerce|website-redesign|maintenance|ai-content|business-development|creation-site-vitrine|creation-site-ecommerce|site-internet-independant|site-internet-beaute-formation|refonte-site-internet|maintenance-site-internet|creation-landing-page|creation-site-internet-essonne|video-publicitaire-ia|photographie-produit-ia|visuels-publicitaires-ia|services-ia|mannequin-virtuel-ia|ugc-ia)$/.test(path))return
  const main=document.querySelector('main')||document.querySelector('footer')?.parentElement
  if(!main||document.getElementById('cdb-actions'))return
  const row=document.createElement('nav');row.id='cdb-actions';row.ariaLabel=fr?'Votre projet':'Your project'

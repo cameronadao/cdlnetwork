@@ -283,7 +283,9 @@
     const isChristmasGuideArticle = currentArticle.id === 'noel-sans-stress-methode-organisation';
     if (productLink) {
       productLink.href = t(currentArticle.productUrl);
-      productLink.textContent = isChristmasCandleArticle
+      productLink.textContent = currentArticle.productLabel
+        ? `${t(currentArticle.productLabel)} ↗`
+        : isChristmasCandleArticle
         ? t({ fr: 'Acheter le Christmas Branding Kit ↗', en: 'Shop the Christmas Branding Kit ↗' })
         : isChristmasGuideArticle
         ? t({ fr: 'Découvrir le Guide ultime pour un Noël sans stress ↗', en: 'Explore The Ultimate Guide to a Stress-free Christmas ↗' })

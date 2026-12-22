@@ -210,6 +210,16 @@
         "description": "Give your freelance business a professional home that presents your expertise and makes it easy to send an inquiry."
       }
     },
+    "site-internet-beaute-formation.html": {
+      "fr": {
+        "title": "Site internet beauté et formation",
+        "description": "Institut, maquilleuse, formatrice : un site qui présente vos prestations, répond aux questions avant le rendez-vous et mène à la réservation."
+      },
+      "en": {
+        "title": "Websites for beauty and training",
+        "description": "Salon, makeup artist or trainer: a website that presents your services, answers questions before the appointment and leads to a booking."
+      }
+    },
     "refonte-site-internet.html": {
       "fr": {
         "title": "Refonte de site internet",

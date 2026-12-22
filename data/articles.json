@@ -1,5 +1,645 @@
 [
   {
+    "id": "site-vitrine-landing-page-ou-boutique",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Site vitrine, landing page ou boutique en ligne : lequel choisir ?",
+      "en": "Business website, landing page or online store: which one do you need?"
+    },
+    "seoTitle": {
+      "fr": "Site vitrine, landing page ou boutique ? | CDB Projects",
+      "en": "Website, landing page or store? | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Une action attendue, des questions à lever, un paiement à encaisser : trois critères pour choisir entre site vitrine, landing page et boutique en ligne.",
+      "en": "One action to prompt, questions to answer, a payment to collect: three ways to choose between a business website, a landing page and an online store."
+    },
+    "summary": {
+      "fr": "Le bon format dépend de ce que le visiteur doit pouvoir faire. Partez de cette action, puis comparez ce que chaque format demande à créer et à entretenir.",
+      "en": "The right format depends on what a visitor needs to do. Start with that action, then compare what each format takes to create and maintain."
+    },
+    "category": {
+      "fr": "Web Design",
+      "en": "Web Design"
+    },
+    "publishedAt": "2026-12-22",
+    "image": "/assets/images/editorial/site-vitrine-landing-page-ou-boutique.webp",
+    "imageAlt": {
+      "fr": "Trois maquettes côte à côte : une page unique, un site de plusieurs pages et une boutique",
+      "en": "Three wireframes side by side: a single page, a multi-page website and a store"
+    },
+    "url": {
+      "fr": "/article-site-vitrine-landing-page-ou-boutique.html?lang=fr",
+      "en": "/article-site-vitrine-landing-page-ou-boutique.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/creation-site-vitrine",
+      "en": "/creation-site-vitrine"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Découvrir la création de site vitrine",
+      "en": "Explore business website design"
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "« J’ai besoin d’un site » peut désigner trois projets très différents. Avant de comparer des prix, écrivez ce qu’un visiteur doit pouvoir faire en arrivant : demander un rendez-vous, comprendre vos services ou payer.",
+          "en": "“I need a website” can mean three very different projects. Before comparing prices, write down what a visitor should be able to do on arrival: ask for an appointment, understand your services or pay."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Commencer par une phrase",
+          "en": "Start with one sentence"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Complétez celle-ci : « Une personne qui arrive sur ma page doit pouvoir… ». Si vous écrivez une seule action, une page peut suffire. Si vous en écrivez trois, classez-les. La première décide du format, les autres peuvent attendre une deuxième étape.",
+          "en": "Complete this one: “Someone who lands on my page should be able to…”. If you write a single action, one page may be enough. If you write three, rank them. The first decides the format; the others can wait for a second stage."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les trois formats en un tableau",
+          "en": "The three formats at a glance"
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Comparaison des trois formats",
+          "en": "Comparison of the three formats"
+        },
+        "headers": {
+          "fr": [
+            "Format",
+            "Convient quand",
+            "À entretenir"
+          ],
+          "en": [
+            "Format",
+            "A good fit when",
+            "What to maintain"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Landing page",
+              "Une offre, un public, une action",
+              "Le texte de l’offre et sa date de validité"
+            ],
+            [
+              "Site vitrine",
+              "Plusieurs services et une confiance à construire",
+              "Les pages, les réalisations et les coordonnées"
+            ],
+            [
+              "Boutique en ligne",
+              "Le visiteur choisit et paie sans vous parler",
+              "Le catalogue, les prix, les livraisons et les retours"
+            ]
+          ],
+          "en": [
+            [
+              "Landing page",
+              "One offer, one audience, one action",
+              "The offer text and its end date"
+            ],
+            [
+              "Business website",
+              "Several services and trust to build",
+              "Pages, past work and contact details"
+            ],
+            [
+              "Online store",
+              "Visitors choose and pay without talking to you",
+              "Catalogue, prices, delivery and returns"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Quand une landing page suffit",
+          "en": "When a landing page is enough"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une landing page présente une seule offre et demande une seule action. Elle convient à un atelier, à une formation, à une campagne ou à un nouveau service que vous voulez tester. Le visiteur n’a pas de menu à explorer : il lit, il comprend, il répond.",
+          "en": "A landing page presents one offer and asks for one action. It suits a workshop, a course, a campaign or a new service you want to test. Visitors have no menu to explore: they read, they understand, they respond."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Sa limite est la même que sa force. Si vous y ajoutez trois services, votre parcours et une galerie, vous avez commencé un site vitrine sans l’organiser.",
+          "en": "Its limit is also its strength. If you add three services, your background and a gallery, you have started a business website without organising it."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Quand choisir un site vitrine",
+          "en": "When to choose a business website"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Le site vitrine aide une personne qui hésite. Elle veut vérifier ce que vous faites, voir des réalisations, connaître vos conditions et trouver un contact. Chaque service peut avoir sa page, ce qui permet aussi de répondre à des recherches différentes.",
+          "en": "A business website helps someone who is hesitating. They want to check what you do, see past work, know your terms and find a contact. Each service can have its own page, which also lets you answer different searches."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Trois pages suffisent souvent pour commencer : l’accueil, les services et le contact. Ajoutez une page quand une question revient, pas pour remplir un menu.",
+          "en": "Three pages are often enough to start: home, services and contact. Add a page when a question keeps coming back, not to fill a menu."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Quand passer à la boutique",
+          "en": "When to move to an online store"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une boutique se justifie quand la vente peut se conclure sans échange préalable. Le prix est fixe, le produit se comprend à l’écran et la livraison est prévue. Cela vaut pour des objets comme pour des fichiers numériques.",
+          "en": "A store makes sense when a sale can be completed without a conversation. The price is fixed, the product is clear on screen and delivery is planned. This applies to physical goods and to digital files."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Comptez aussi le travail qui suit la mise en ligne : photos, descriptions, stock, remboursements, messages après l’achat. Si vous vendez deux fichiers, une mise en vente simple peut être plus raisonnable qu’une boutique complète.",
+          "en": "Count the work that follows the launch too: photos, descriptions, stock, refunds and messages after a purchase. If you sell two files, a simple sales setup may be more sensible than a full store."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Exemple fictif : une formatrice et trois idées",
+          "en": "Fictional example: one trainer, three ideas"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Salomé forme des esthéticiennes. Elle imagine un site avec ses stages, un blog et la vente de ses supports. En classant ses actions, elle voit que la demande d’inscription au stage de mars passe avant tout.",
+          "en": "Salomé trains beauty therapists. She pictures a website with her courses, a blog and her workbooks for sale. When she ranks the actions, enrolment requests for the March course come first."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Elle commence donc par une page consacrée à ce stage, avec le programme, les prérequis et le formulaire. Le site vitrine vient ensuite, quand elle a trois formations à présenter. La vente des supports attend qu’ils aient été testés par un premier groupe.",
+          "en": "So she starts with one page for that course, with the programme, prerequisites and form. The business website follows once she has three courses to present. Workbook sales wait until a first group has tested them."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Comparer le coût complet",
+          "en": "Compare the full cost"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Chez CDB Projects, en décembre 2026, une landing page commence à 350 €, un site vitrine de trois pages à 990 € et une boutique à 1 690 €. La mise en vente de fichiers numériques est proposée à 390 €. Ces prix peuvent évoluer : la page des tarifs fait référence.",
+          "en": "At CDB Projects, in December 2026, a landing page starts at €350, a three-page website at €990 and an online store at €1,690. A digital-file sales setup is offered at €390. Prices may change: the pricing page is the reference."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ajoutez à chaque devis le nom de domaine, l’hébergement, les outils et le temps que vous passerez à tenir le contenu à jour. Un format plus petit, mais entretenu, rend plus de service qu’un grand site laissé en l’état.",
+          "en": "Add the domain name, hosting, tools and the time you will spend keeping content current to every quote. A smaller format that is looked after is more useful than a large website left as it is."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Garder la possibilité d’évoluer",
+          "en": "Keep room to grow"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une landing page peut devenir l’accueil d’un site. Une vitrine peut recevoir un paiement plus tard. Pour ne pas tout refaire, posez ces questions avant de signer.",
+          "en": "A landing page can become the home page of a website. A business website can take payments later. To avoid starting over, ask these questions before you sign."
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Le nom de domaine et les accès sont-ils à mon nom ?",
+            "Puis-je ajouter une page sans changer d’outil ?",
+            "Comment récupérer mes textes et mes images si je pars ?",
+            "Qui met à jour le site, et combien coûte une modification ?"
+          ],
+          "en": [
+            "Are the domain name and logins in my name?",
+            "Can I add a page without changing tools?",
+            "How do I get my text and images back if I leave?",
+            "Who updates the website, and what does a change cost?"
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "À faire aujourd’hui",
+          "en": "What to do today"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Écrivez la phrase du début, puis demandez à une personne extérieure ce qu’elle ferait sur votre page actuelle. Si sa réponse ne correspond pas à votre phrase, vous savez déjà quoi corriger en premier.",
+          "en": "Write the sentence from the beginning, then ask someone outside your business what they would do on your current page. If their answer does not match your sentence, you already know what to fix first."
+        }
+      },
+      {
+        "type": "relatedProducts",
+        "title": {
+          "fr": "Pour continuer",
+          "en": "Keep going"
+        },
+        "items": [
+          {
+            "title": {
+              "fr": "Création de landing page",
+              "en": "Landing page design"
+            },
+            "url": "/creation-landing-page"
+          },
+          {
+            "title": {
+              "fr": "Création de site vitrine",
+              "en": "Business website design"
+            },
+            "url": "/creation-site-vitrine"
+          },
+          {
+            "title": {
+              "fr": "Création de site e-commerce",
+              "en": "E-commerce website design"
+            },
+            "url": "/creation-site-ecommerce"
+          },
+          {
+            "title": {
+              "fr": "Consulter les tarifs",
+              "en": "See the prices"
+            },
+            "url": "/pricing/tarifs.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "organiser-prospection-b2b-relance-devis",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Prospection B2B et relance de devis : une méthode simple à tenir",
+      "en": "B2B outreach and quote follow-up: a simple routine you can keep"
+    },
+    "seoTitle": {
+      "fr": "Prospection B2B et relance de devis | CDB Projects",
+      "en": "B2B outreach and quote follow-up | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Une liste courte, un message utile et une date de relance prévue avant l’envoi du devis : une méthode de prospection B2B pour indépendants et TPE.",
+      "en": "A short list, a useful message and a follow-up date set before the quote goes out: a B2B outreach routine for freelancers and small businesses."
+    },
+    "summary": {
+      "fr": "Prospecter devient plus simple quand chaque contact a une raison, une date et une prochaine action. Voici une organisation qui tient dans un tableur et deux créneaux par semaine.",
+      "en": "Outreach gets easier when every contact has a reason, a date and a next action. Here is a routine that fits in a spreadsheet and two time slots a week."
+    },
+    "category": {
+      "fr": "Business Development",
+      "en": "Business Development"
+    },
+    "publishedAt": "2026-12-22",
+    "image": "/assets/images/editorial/organiser-prospection-b2b-relance-devis.webp",
+    "imageAlt": {
+      "fr": "Un tableau de suivi en quatre colonnes, du premier contact à la décision",
+      "en": "A four-column tracking board, from first contact to decision"
+    },
+    "url": {
+      "fr": "/article-organiser-prospection-b2b-relance-devis.html?lang=fr",
+      "en": "/article-organiser-prospection-b2b-relance-devis.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/business-development",
+      "en": "/business-development"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Découvrir le développement commercial",
+      "en": "Explore business development"
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "Le devis est parti il y a dix jours. Vous n’avez pas de réponse, et vous ne savez plus si vous deviez rappeler ou attendre. Le problème vient rarement du devis : la suite n’avait simplement pas de date.",
+          "en": "The quote went out ten days ago. You have no answer, and you no longer know whether you were meant to call or wait. The quote is rarely the problem: the next step simply had no date."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Choisir qui contacter, et pourquoi",
+          "en": "Choose who to contact, and why"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Commencez par une liste de dix entreprises, pas de cinq cents. Pour chacune, notez un signe visible qui rend votre message utile : une ouverture, un recrutement, une page qui ne fonctionne pas sur téléphone, un service nouveau sans page dédiée.",
+          "en": "Start with ten companies, not five hundred. For each one, note a visible sign that makes your message useful: an opening, a job advert, a page that does not work on a phone, a new service with no page of its own."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Si vous ne trouvez aucune raison d’écrire, retirez l’entreprise de la liste. Vous gagnerez du temps, et la personne aussi.",
+          "en": "If you cannot find a reason to write, take the company off the list. You will save time, and so will they."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Tenir un seul tableau",
+          "en": "Keep a single table"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Six colonnes suffisent. La dernière est la plus importante : elle dit ce que vous ferez, pas ce que vous espérez.",
+          "en": "Six columns are enough. The last one matters most: it says what you will do, not what you hope for."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Exemple fictif de suivi",
+          "en": "Fictional tracking example"
+        },
+        "headers": {
+          "fr": [
+            "Entreprise",
+            "Raison du contact",
+            "Statut",
+            "Prochaine action"
+          ],
+          "en": [
+            "Company",
+            "Reason for contact",
+            "Status",
+            "Next action"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Atelier Nacre",
+              "Nouveau service sans page",
+              "Message envoyé le 12 janvier",
+              "Envoyer un exemple le 19"
+            ],
+            [
+              "Cabinet Orme",
+              "Formulaire en panne",
+              "Échange prévu",
+              "Préparer trois questions pour jeudi"
+            ],
+            [
+              "Studio Lin",
+              "Devis envoyé",
+              "En attente de décision",
+              "Appeler le 21 à 10 h"
+            ]
+          ],
+          "en": [
+            [
+              "Atelier Nacre",
+              "New service with no page",
+              "Message sent 12 January",
+              "Send an example on the 19th"
+            ],
+            [
+              "Cabinet Orme",
+              "Broken contact form",
+              "Call booked",
+              "Prepare three questions for Thursday"
+            ],
+            [
+              "Studio Lin",
+              "Quote sent",
+              "Awaiting a decision",
+              "Call on the 21st at 10 am"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ajoutez la date du dernier échange et le nom de la personne. N’y notez pas d’information privée sans utilité pour l’échange professionnel.",
+          "en": "Add the date of the last exchange and the person’s name. Leave out private details that serve no purpose in a professional exchange."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Écrire un premier message court",
+          "en": "Write a short first message"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Un premier message tient en quatre phrases : ce que vous avez remarqué, pourquoi cela peut gêner, ce que vous proposez de montrer et une question facile.",
+          "en": "A first message fits in four sentences: what you noticed, why it may get in the way, what you could show and one easy question."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Exemple fictif : « Bonjour Claire, votre page “stages” renvoie vers une erreur depuis un téléphone. Une personne intéressée ne peut donc pas s’inscrire. Je peux vous envoyer une capture et deux façons de corriger. Est-ce bien vous qui gérez le site ? »",
+          "en": "Fictional example: “Hello Claire, your ‘courses’ page leads to an error on a phone, so someone who is interested cannot enrol. I can send you a screenshot and two ways to fix it. Are you the person who manages the website?”"
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Respecter le cadre",
+          "en": "Stay within the rules"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "En France, la CNIL distingue les particuliers des professionnels. Pour un professionnel, la prospection par e-mail peut s’appuyer sur l’intérêt légitime si l’objet du message est en rapport avec son métier. La personne doit être informée et pouvoir s’opposer simplement et gratuitement. D’autres pays appliquent d’autres règles : vérifiez avant d’écrire.",
+          "en": "In France, the data protection authority (CNIL) treats individuals and professionals differently. For professionals, email outreach may rely on legitimate interest when the subject relates to their job. The person must be informed and able to object easily and free of charge. Other countries have other rules: check before you write."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "En pratique, dites qui vous êtes, où vous avez trouvé l’adresse et comment ne plus recevoir de message. Quand une personne refuse, notez-le et arrêtez.",
+          "en": "In practice, say who you are, where you found the address and how to stop hearing from you. When someone declines, record it and stop."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Décider de la relance avant d’envoyer le devis",
+          "en": "Set the follow-up before you send the quote"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La relance gêne quand elle arrive sans prévenir. Annoncez-la : « Je vous envoie le devis aujourd’hui et je vous appelle mardi pour répondre à vos questions. » Notez la date au même moment.",
+          "en": "A follow-up feels awkward when it comes out of nowhere. Announce it: “I’m sending the quote today and I’ll call you on Tuesday to answer your questions.” Write the date down straight away."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Remplacez « Avez-vous eu le temps de regarder ? » par une question qui aide à décider : « Quel point vous retient encore ? » ou « Le calendrier vous convient-il ? ».",
+          "en": "Replace “Have you had time to look?” with a question that helps them decide: “What is still holding you back?” or “Does the timeline work for you?”"
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Jour 0 : devis envoyé, date d’appel annoncée.",
+            "Jour 4 : appel ou message, avec une question précise.",
+            "Jour 10 : une information utile, comme un exemple ou une option plus petite.",
+            "Jour 20 : un dernier message qui propose de clore le dossier."
+          ],
+          "en": [
+            "Day 0: quote sent, call date announced.",
+            "Day 4: a call or message with one specific question.",
+            "Day 10: something useful, such as an example or a smaller option.",
+            "Day 20: a last message offering to close the file."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ces délais sont un point de départ. Ajustez-les à la durée de décision habituelle de vos clients.",
+          "en": "These intervals are a starting point. Adjust them to how long your clients usually take to decide."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Réserver deux créneaux par semaine",
+          "en": "Book two slots a week"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Le mardi matin, cherchez de nouvelles entreprises et écrivez. Le jeudi matin, relancez et mettez le tableau à jour. Quarante-cinq minutes suffisent pour commencer. Une séance courte et régulière se tient mieux qu’une journée entière repoussée chaque mois.",
+          "en": "On Tuesday morning, look for new companies and write. On Thursday morning, follow up and update the table. Forty-five minutes is enough to begin. A short, regular session is easier to keep than a whole day postponed every month."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Lire vos chiffres avec prudence",
+          "en": "Read your numbers with care"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Après quatre semaines, comptez les messages envoyés, les réponses, les échanges tenus et les devis. Avec dix ou vingt contacts, un pourcentage ne prouve rien. Relisez plutôt les réponses : quelles raisons de contact ont lancé une vraie conversation ?",
+          "en": "After four weeks, count messages sent, replies, meetings held and quotes. With ten or twenty contacts, a percentage proves nothing. Reread the replies instead: which reasons for contact started a real conversation?"
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Quand déléguer",
+          "en": "When to delegate"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Déléguer aide quand votre offre est claire, que vous savez à qui elle s’adresse et que le temps manque. Sans cela, vous paieriez quelqu’un pour découvrir votre positionnement. Dans tous les cas, demandez un périmètre écrit : volume de contacts, définition d’un rendez-vous qualifié et suivi des refus. Personne ne peut promettre un nombre de ventes.",
+          "en": "Delegating helps when your offer is clear, you know who it is for and time is short. Otherwise you would be paying someone to work out your positioning. Either way, ask for a written scope: number of contacts, what counts as a qualified meeting and how refusals are recorded. Nobody can promise a number of sales."
+        }
+      },
+      {
+        "type": "relatedProducts",
+        "title": {
+          "fr": "Pour continuer",
+          "en": "Keep going"
+        },
+        "items": [
+          {
+            "title": {
+              "fr": "Développement commercial : missions et tarifs",
+              "en": "Business development: services and rates"
+            },
+            "url": "/business-development"
+          },
+          {
+            "title": {
+              "fr": "Ressources pour entrepreneurs",
+              "en": "Resources for entrepreneurs"
+            },
+            "url": "/ressources-entrepreneurs"
+          }
+        ]
+      },
+      {
+        "type": "sources",
+        "title": {
+          "fr": "Source",
+          "en": "Source"
+        },
+        "items": [
+          {
+            "label": {
+              "fr": "CNIL, La prospection commerciale par courrier électronique",
+              "en": "CNIL, Email marketing rules (in French)"
+            },
+            "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "the-ai-marketing-edge-strategie-2027",
     "audience": "business-builder",
     "title": {

@@ -7,7 +7,7 @@
     --black: #080808;
     --white: #ffffff;
     --gray: #f5f5f5;
-    --gray-dark: #777777;
+    --gray-dark: #6a6a6a;
     --border: #e5e5e5;
 
     --font-heading: 'Manrope', sans-serif;
@@ -6554,3 +6554,9 @@ body.free-download-open { overflow: hidden; }
     overflow-wrap: normal;
     text-wrap: balance;
 }
+
+/* Secondary text stays readable on both light and dark sections. */
+.services, .testimonials, .offer-page { --gray-dark: #a3a3a3; }
+.testimonials .section-heading > p, .testimonials .testimonial-product span { color: #a3a3a3; }
+.footer-review { margin: 0 0 24px; font-size: 13px; }
+.footer-review a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
