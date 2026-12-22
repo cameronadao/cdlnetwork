@@ -135,7 +135,7 @@
       const choice = form.querySelector('[data-cdl-user-data-consent]');
       const consent = readConsent();
       const email = form.querySelector('input[type="email"][name="email"]')?.value.trim().toLowerCase();
-      if (!choice?.checked || !consent?.analytics || !email || form.dataset.cdlUserDataSent === 'true') return;
+      if (!choice?.checked || !consent?.analytics || !email || form.dataset.cdlUserDataSent) return;
 
       event.preventDefault();
       form.dataset.cdlUserDataSent = 'true';
@@ -191,18 +191,74 @@
       loadClarity();
     }
     if (consent.marketing) loadMetaPixel();
+    const events = waiting.splice(0);
+    if (consent.analytics) events.forEach(([name, params]) => sendEvent(name, params));
   }
 
-  // Only fixed, non-personal fields may enter the measurement data layer.
+  /*
+   * Shop and lead measurement, sent straight to GA4 through the tag loaded above.
+   * Tag Manager has no trigger for these events: do not add one, it would count them twice.
+   * Only the fields listed here can leave the site. Never add contact details.
+   */
+  const GA4_ID = 'G-DE2BFDVDKV';
+  const EVENTS = ['view_item_list', 'select_item', 'view_item', 'add_to_wishlist', 'add_to_cart', 'remove_from_cart',
+    'view_cart', 'begin_checkout', 'generate_lead', 'free_download_request'];
+  const LABELS = {
+    item_list_id: /^[a-z0-9_]{1,40}$/,
+    checkout_platform: /^(stripe|etsy|payhip|apple_books)$/,
+    lead_source: /^(home_contact|ecommerce_modal|services_page|site_form|booking)$/
+  };
+  const waiting = [];
+  const isLive = () => ['cdbprojects.com', 'www.cdbprojects.com'].includes(location.hostname);
+  const amount = (value) => Number.isFinite(value) && value >= 0 ? Math.round(value * 100) / 100 : undefined;
+
+  function cleanItem(item, index) {
+    if (typeof item?.id !== 'string' || !/^[a-z0-9_-]{1,180}$/i.test(item.id)) return null;
+    const clean = { item_id: item.id, index, quantity: 1 };
+    if (typeof item.title === 'string') clean.item_name = item.title.slice(0, 100);
+    if (amount(item.price) !== undefined) clean.price = amount(item.price);
+    return clean;
+  }
+
+  function sendEvent(name, params) {
+    loadGoogleTagManager();
+    window.gtag('event', name, { send_to: GA4_ID, ...params });
+  }
+
   window.CDLMeasurement = Object.freeze({
     event(name, fields = {}) {
-      if (!['cdb_view_item', 'cdb_begin_checkout', 'cdb_generate_lead'].includes(name) ||
-          !['cdbprojects.com', 'www.cdbprojects.com'].includes(location.hostname) || !readConsent()?.analytics) return;
-      const payload = { event: name };
-      if (typeof fields.item_id === 'string' && /^[a-z0-9_-]{1,180}$/i.test(fields.item_id)) payload.item_id = fields.item_id;
-      if (['home_contact', 'ecommerce_modal', 'services_page'].includes(fields.lead_source)) payload.lead_source = fields.lead_source;
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push(payload);
+      try {
+        if (!EVENTS.includes(name) || !isLive()) return;
+        const params = {};
+        Object.entries(LABELS).forEach(([key, allowed]) => { if (allowed.test(fields[key] || '')) params[key] = fields[key]; });
+        const items = (fields.items || []).slice(0, 30).map(cleanItem).filter(Boolean);
+        if (fields.items) {
+          if (!items.length) return;
+          params.items = items;
+          const currency = fields.items[0].currency;
+          if (!['view_item_list', 'select_item'].includes(name) && /^[A-Z]{3}$/.test(currency || '') &&
+              fields.items.every((item) => item.currency === currency)) {
+            params.currency = currency;
+            params.value = amount(items.reduce((sum, item) => sum + (item.price || 0), 0));
+          }
+        }
+        const consent = readConsent();
+        if (consent?.analytics) sendEvent(name, params);
+        // No choice yet: keep the event in this page's memory only. It is sent on acceptance, dropped otherwise.
+        else if (!consent && waiting.length < 20) waiting.push([name, params]);
+      } catch { /* Measurement must never interrupt the site. */ }
+    },
+    // Lets the server link a paid Stripe order to this visit. Nothing is added without analytics consent.
+    stripeUrl(value) {
+      try {
+        const url = new URL(value);
+        if (url.hostname !== 'buy.stripe.com' || !isLive() || !readConsent()?.analytics) return value;
+        const client = document.cookie.match(/(?:^|; )_ga=GA\d\.\d\.(\d{1,20})\.(\d{1,20})(?:;|$)/);
+        if (!client) return value;
+        const session = document.cookie.match(new RegExp(`(?:^|; )_ga_${GA4_ID.slice(2)}=GS\\d\\.\\d\\.s?(\\d{1,20})`));
+        url.searchParams.set('client_reference_id', `cdbga_${client[1]}_${client[2]}_${session?.[1] || 0}`);
+        return url.href;
+      } catch { return value; }
     }
   });
 

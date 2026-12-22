@@ -18,7 +18,7 @@
       });
       const result = await response.json();
       if (!response.ok || !result.url) throw new Error(result.error || 'Checkout could not be opened.');
-      window.CDLMeasurement?.event('cdb_begin_checkout', {item_id:button.dataset.productId});
+      window.CDLMeasurement?.event('begin_checkout', { checkout_platform: 'stripe', items: [{ id: button.dataset.productId }] });
       window.location.assign(result.url);
     } catch (error) {
       console.error('Checkout could not be opened:', error);

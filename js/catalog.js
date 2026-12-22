@@ -558,6 +558,31 @@
     return `<article class="catalog-card">${cover}${favorite}<div class="catalog-card-body">${category ? `<p class="catalog-card-category">${escapeHtml(category)}</p>` : ''}<h2>${title}</h2>${description}<div class="catalog-card-footer">${price || '<span></span>'}<a href="/product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(t('View product'))} <span aria-hidden="true">↗</span></a></div></div></article>`;
   }
 
+  const listId = (location.pathname.replace(/\/$/, '').split('/').pop() || 'shop').replace(/\.html$/, '').replace(/[^a-z0-9]+/gi, '_').toLowerCase().slice(0, 40);
+  const measuredItem = (product) => {
+    const locale = window.CDL_I18N?.language || 'en';
+    const onSale = window.CDB_STORE_LINKS.isChristmasSale(product.id) || (window.CDB_SPIRITUALITY_SALE?.isActive() && window.CDB_SPIRITUALITY_SALE.appliesTo(product));
+    const price = product.isFree === true ? 0 : Number(product.price);
+    return { id: product.id, title: product.translations?.[locale]?.title || product.title, price: onSale && price > 0 ? discountedPrice(price) : price };
+  };
+  let shownItems = [], measuredList = '', listTimer;
+  // Waits for the filters to settle, so typing a search counts one list and not one per letter.
+  function measureList(items) {
+    shownItems = items;
+    clearTimeout(listTimer);
+    listTimer = setTimeout(() => {
+      const key = items.map((product) => product.id).join();
+      if (!key || key === measuredList) return;
+      measuredList = key;
+      window.CDLMeasurement?.event('view_item_list', { item_list_id: listId, items: items.map(measuredItem) });
+    }, 1000);
+  }
+  grid.addEventListener('click', (event) => {
+    const id = new URL(event.target.closest('a[href^="/product.html?id="]')?.href || location.href).searchParams.get('id');
+    const product = shownItems.find((item) => item.id === id);
+    if (product) window.CDLMeasurement?.event('select_item', { item_list_id: listId, items: [measuredItem(product)] });
+  });
+
   function render(products) {
     const matchesNow = products.filter((product) => product && product.status === 'published' && matches(product));
     const priceOf = (product) => {
@@ -596,6 +621,7 @@
     currentPage = Math.max(1, Math.min(currentPage, pageCount || 1));
     const pageItems = matchesNow.slice((currentPage - 1) * pageSize, currentPage * pageSize);
     grid.innerHTML = pageItems.map(card).join('');
+    measureList(pageItems);
     if (pagination) {
       pagination.hidden = pageCount <= 1;
       pagination.replaceChildren();
