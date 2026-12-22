@@ -547,6 +547,20 @@ const catalogue = [
     1800,
     "eur",
     "txcd_10302000"
+  ],
+  [
+    "etsy-4556937409",
+    "Apprendre le kituba | Guide de langue | Téléchargement numérique | Cours de langue d’Afrique centrale | Communication au Congo PDF",
+    1559,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4535762176",
+    "The AI Marketing Edge Playbook, SMB Marketing Guide, Digital Business Workbook, AI Prompts for Marketers, 90-Day Action Plan",
+    204,
+    "eur",
+    "txcd_10302000"
   ]
 ];
 

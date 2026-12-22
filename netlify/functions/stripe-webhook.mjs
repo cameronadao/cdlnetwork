@@ -209,6 +209,12 @@ const stripeDeliveryProducts = {
   },
   "etsy-4623387359": {
     "title": "Beauty Studio Welcome Guide"
+  },
+  "etsy-4556937409": {
+    "title": "Maîtriser le kituba"
+  },
+  "etsy-4535762176": {
+    "title": "The AI Marketing Edge Playbook"
   }
 };
 
