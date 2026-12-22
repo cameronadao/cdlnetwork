@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile, access } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
 import { makeMatrix, origin } from './locale-routes.mjs';
+import { applySeo, seoFor } from './seo.mjs';
 import { renderProductSeo } from '../netlify/_shared/product-seo.mjs';
 
 const root = process.cwd();
@@ -24,6 +25,8 @@ for (const dir of ['assets','css','js','data','pricing','en','newsletter']) {
 }
 const translations = JSON.parse(await readFile('data/translations.json','utf8'));
 const products = JSON.parse(await readFile('data/products.json','utf8'));
+const articles = JSON.parse(await readFile('data/articles.json','utf8'));
+const seo = JSON.parse(await readFile('data/seo.json','utf8'));
 const { entries, client } = await makeMatrix();
 const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const decode = s => s.replace(/&(?:amp|quot|apos|nbsp|lt|gt|#39);/g,x=>({
@@ -62,6 +65,7 @@ for (const entry of entries) {
         .map(([l,p])=>'data-cdb-route-'+l+'="'+escape(p)+'"').join(' ')+'>';
     });
     html = html.replace(/<link\b[^>]*(?:rel="canonical"|hreflang="[^"]+")[^>]*>/gi,'');
+    html = applySeo(html,lang,seoFor(entry,lang,{seo,articles}));
     const canonical = origin+route;
     const head = [
       '<link rel="canonical" href="'+canonical+'">',

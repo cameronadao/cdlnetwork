@@ -2,6 +2,11 @@
   const target = document.getElementById('product-detail-content');
   let measuredProduct = '';
   if (!target) return;
+  // Title and description written at build time for localized routes (data/seo.json, data/articles.json).
+  const builtSeo = document.documentElement.dataset.cdbSeo ? {
+    title: document.title,
+    description: document.head.querySelector('meta[name="description"]')?.content || ''
+  } : null;
 
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -96,18 +101,19 @@
     const imageOrigin = serverProduct ? 'https://cdbprojects.com' : window.location.origin;
     const image = coverPath ? new URL(coverPath, imageOrigin).href : new URL('/assets/images/logo-black.png', imageOrigin).href;
     const localized = product.translations?.[lang];
+    const seoTitle = builtSeo?.title || `${title} | CDB Projects`;
     const summary = String(localized?.shortDescription || localized?.description || product.shortDescription || description || '')
       .replace(/<[^>]*>/g, ' ').replace(/[#*_`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
     const canonical = document.head.querySelector('link[rel="canonical"]') || document.head.appendChild(document.createElement('link'));
     canonical.rel = 'canonical';
     canonical.href = canonicalUrl;
-    setMeta('meta', 'name', 'description', summary || `${title} — a digital product from CDB Projects.`);
-    setMeta('meta', 'property', 'og:title', `${title} | CDB Projects`);
-    setMeta('meta', 'property', 'og:description', summary);
+    setMeta('meta', 'name', 'description', builtSeo?.description || summary || `${title} — a digital product from CDB Projects.`);
+    setMeta('meta', 'property', 'og:title', seoTitle);
+    setMeta('meta', 'property', 'og:description', builtSeo?.description || summary);
     setMeta('meta', 'property', 'og:url', canonicalUrl);
     setMeta('meta', 'property', 'og:image', image);
-    setMeta('meta', 'name', 'twitter:title', `${title} | CDB Projects`);
-    setMeta('meta', 'name', 'twitter:description', summary);
+    setMeta('meta', 'name', 'twitter:title', seoTitle);
+    setMeta('meta', 'name', 'twitter:description', builtSeo?.description || summary);
     setMeta('meta', 'name', 'twitter:image', image);
     let structuredData = document.getElementById('product-structured-data');
     if (!structuredData) {
@@ -472,7 +478,7 @@
       document.addEventListener('visibilitychange', () => document.hidden ? stopTimer() : startTimer());
       startTimer();
     }
-    document.title = `${t(rawTitle)} | CDB Projects`;
+    document.title = builtSeo?.title || `${t(rawTitle)} | CDB Projects`;
     const schemaPrice = promoActive ? discountedPrice(product.price) : product.price;
     updateProductMetadata(product, t(rawTitle), plainDescription, coverPath, schemaPrice);
   }

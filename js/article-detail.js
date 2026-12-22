@@ -1,6 +1,11 @@
 (() => {
   const article = document.querySelector('[data-article-id]') || document.querySelector('article.article-detail');
   if (!article) return;
+  // Title and description written at build time for localized routes (data/seo.json, data/articles.json).
+  const builtSeo = document.documentElement.dataset.cdbSeo ? {
+    title: document.title,
+    description: document.head.querySelector('meta[name="description"]')?.content || ''
+  } : null;
   const title = article.querySelector('[data-article-title]');
   const summary = article.querySelector('[data-article-summary]');
   const category = article.querySelector('[data-article-category]');
@@ -52,8 +57,8 @@
       }
     }
     const headline = text(currentArticle.title, language);
-    const seoTitle = text(currentArticle.seoTitle, language) || `${headline} | CDB Projects`;
-    const description = text(currentArticle.metaDescription, language) || text(currentArticle.summary, language);
+    const seoTitle = builtSeo?.title || text(currentArticle.seoTitle, language) || `${headline} | CDB Projects`;
+    const description = builtSeo?.description || text(currentArticle.metaDescription, language) || text(currentArticle.summary, language);
     const image = new URL(currentArticle.image || '/assets/images/logo-black.png', window.location.origin).href;
     const canonical = document.head.querySelector('link[rel="canonical"]') || document.head.appendChild(document.createElement('link'));
     canonical.rel = 'canonical';
@@ -158,7 +163,7 @@
     title.textContent = t(currentArticle.title);
     summary.textContent = t(currentArticle.summary);
     category.textContent = t(currentArticle.category);
-    document.title = text(currentArticle.seoTitle, language) || `${t(currentArticle.title)} | CDB Projects`;
+    document.title = builtSeo?.title || text(currentArticle.seoTitle, language) || `${t(currentArticle.title)} | CDB Projects`;
     updateArticleMetadata(language);
     renderLinkedProductCover(language);
     if (currentArticle.publishedAt) {
