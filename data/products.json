@@ -902,7 +902,10 @@
     "productFamily": "learning-guides",
     "productType": "workbooks",
     "audience": "Lifestyle & Hobbyist",
-    "language": "en",
+    "language": [
+      "en",
+      "fr"
+    ],
     "price": 19.2,
     "currency": "EUR",
     "formats": [
@@ -947,7 +950,10 @@
     "productFamily": "templates-documents",
     "productType": "templates",
     "audience": "Lifestyle & Hobbyist",
-    "language": "fr",
+    "language": [
+      "en",
+      "fr"
+    ],
     "price": 16.8,
     "currency": "EUR",
     "formats": [
