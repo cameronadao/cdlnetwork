@@ -40,34 +40,34 @@ test('Christmas checkout links carry the discount only while the sale is display
     assert.equal(new URL(during.resolve({id}, 'fr').url).searchParams.get('prefilled_promo_code'), 'NOEL');
     assert.equal(new URL(during.resolve({id}, 'en').url).searchParams.get('prefilled_promo_code'), 'CHRISTMAS');
     assert.equal(after.isChristmasSale(id), false);
-    assert.equal(after.resolve({id}, 'fr').url, after.stripe[id]);
+    assert.equal(after.resolve({id}, 'fr').url, after.stripe[id] + '?locale=fr');
   }
-  assert.equal(during.resolve({id: 'the-chefs-method'}, 'fr').url, during.stripe['the-chefs-method']);
+  assert.equal(during.resolve({id: 'the-chefs-method'}, 'fr').url, during.stripe['the-chefs-method'] + '?locale=fr');
 });
 
 test('saved favorites recover the current price and link', () => {
   const old = {id: 'etsy-4633927809', price: 5.4, checkouts: {fr: {type: 'link', url: 'https://buy.stripe.com/old'}}};
   assert.equal(during.refreshItem(old).price, 5.39);
-  assert.match(during.refreshItem(old).checkouts.fr.url, /4Vy0l\?prefilled_promo_code=NOEL$/);
+  assert.match(during.refreshItem(old).checkouts.fr.url, /4Vy0l\?prefilled_promo_code=NOEL&locale=fr$/);
   assert.equal(after.refreshItem(old).price, 10.79);
-  assert.equal(after.refreshItem(old).checkouts.fr.url, after.stripe[old.id]);
-  assert.match(during.refreshItem({id: 'the-resonance-blueprint', price: 9.99}).checkout.url, /4Vy07$/);
+  assert.equal(after.refreshItem(old).checkouts.fr.url, after.stripe[old.id] + '?locale=fr');
+  assert.match(during.refreshItem({id: 'the-resonance-blueprint', price: 9.99}).checkout.url, /4Vy07\?locale=en$/);
 });
 
 test('products moved from Apple Books, Payhip and Etsy open Stripe in the right language', () => {
   const simplified = 'apple-books-6838911853', faceless = 'faceless-marketing-faceless-instagram-ebook-template';
-  assert.match(during.resolve({id: simplified}, 'fr').url, /4Vy0D\?prefilled_promo_code=NOEL$/);
-  assert.match(during.resolve({id: simplified}, 'en').url, /4Vy0E\?prefilled_promo_code=CHRISTMAS$/);
+  assert.match(during.resolve({id: simplified}, 'fr').url, /4Vy0D\?prefilled_promo_code=NOEL&locale=fr$/);
+  assert.match(during.resolve({id: simplified}, 'en').url, /4Vy0E\?prefilled_promo_code=CHRISTMAS&locale=en$/);
   assert.equal(during.halfPrice(8.99), 4.49);
-  assert.match(after.resolve({id: simplified}, 'fr').url, /4Vy0D$/);
-  assert.match(during.resolve({id: 'apple-books-6843052713'}, 'fr').url, /4Vy1j$/);
-  assert.match(during.resolve({id: 'apple-books-6843052713'}, 'en').url, /4Vy1k$/);
+  assert.match(after.resolve({id: simplified}, 'fr').url, /4Vy0D\?locale=fr$/);
+  assert.match(during.resolve({id: 'apple-books-6843052713'}, 'fr').url, /4Vy1j\?locale=fr$/);
+  assert.match(during.resolve({id: 'apple-books-6843052713'}, 'en').url, /4Vy1k\?locale=en$/);
   const applePrices = read('netlify/functions/apple-books.mjs').match(/const STRIPE_PRICES = \{([\s\S]*?)\};/)[1];
   for (const [, id, price] of applePrices.matchAll(/'(\d+)': ([\d.]+)/g))
     assert.equal(Math.round(price * 100), stripeCents[`apple-books-${id}`], id);
   assert.equal(during.halfPrice(6.99), 3.49);
-  assert.match(during.resolve({id: faceless}, 'fr').url, /4Vy03$/);
-  assert.match(during.resolve({id: faceless}, 'en').url, /4Vy02$/);
+  assert.match(during.resolve({id: faceless}, 'fr').url, /4Vy03\?locale=fr$/);
+  assert.match(during.resolve({id: faceless}, 'en').url, /4Vy02\?locale=en$/);
   for (const product of JSON.parse(read('data/products.json')))
     if (product.status === 'published' && product.price > 0) assert.equal(new URL(during.resolve(product, 'fr').url).hostname, 'buy.stripe.com', product.id);
 });

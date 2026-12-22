@@ -32,6 +32,15 @@ export async function getStripeProducts() {
   return JSON.parse(await readFile(stripeProductsPath, 'utf8'));
 }
 
+// Listings whose content differs from the product their old address now points to.
+const NOT_EQUIVALENT = new Set(['etsy-4521317929']);
+
+// IDs of retired listings are kept as aliases of the product that replaced them.
+export function resolveCatalogId(id, products) {
+  if (NOT_EQUIVALENT.has(id)) return id;
+  return products.find((item) => item?.id !== id && Array.isArray(item?.aliasIds) && item.aliasIds.includes(id))?.id || id;
+}
+
 export function getSiteUrl() {
   const value = process.env.SITE_URL || process.env.URL || 'https://cdlnetwork.netlify.app';
   const url = new URL(value);

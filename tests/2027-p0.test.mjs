@@ -51,5 +51,12 @@ test('Build produces reachable, unique bilingual routes and SEO metadata', async
   const story = await readFile('_site/en/our-story/index.html','utf8');
   assert(story.includes('data-en-mobile=') && story.includes('data-en-desktop='));
   for (const name of ['mobile','web']) assert((await stat('_site/assets/videos/cdb-notre-histoire-en-'+name+'.mp4')).size > 1000000);
-  assert(!(await readFile('_site/_redirects','utf8')).includes('/en/our-story/'));
+  // Only an old address with an explicit language is redirected, and only to an existing page.
+  const rules = (await readFile('_site/_redirects','utf8')).split('\n').filter(line=>/ lang=(fr|en) /.test(line));
+  assert(rules.length > 200);
+  for (const rule of rules) {
+    const [from,,to,status] = rule.split(' ');
+    assert.equal(status,'301!'); assert.notEqual(from,to);
+    assert((await stat('_site'+to+'index.html')).isFile(), rule);
+  }
 });

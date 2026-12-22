@@ -98,6 +98,8 @@
   const stripeLink = (id, locale) => {
     const url = new URL(stripe[id][locale] || stripe[id].en || stripe[id]);
     if (isChristmasSale(id)) url.searchParams.set('prefilled_promo_code', christmas.codes[locale] || christmas.codes.en);
+    // Checkout page and delivery email follow the language of the site.
+    if (locale === 'fr' || locale === 'en') url.searchParams.set('locale', locale);
     return {type:'link',url:url.href};
   };
   // Saved favorites keep a copy of the price and link: bring both up to date.

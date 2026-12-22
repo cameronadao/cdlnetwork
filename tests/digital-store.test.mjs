@@ -9,7 +9,7 @@ const window = {};
 vm.runInNewContext(readFileSync(new URL('../js/store-links.js',import.meta.url),'utf8'),{window,URL});
 const resolve = window.CDB_STORE_LINKS.resolve;
 test('checkout links preserve platform and localized editions',()=>{
-  assert.equal(resolve({id:'the-chefs-method'},'fr').url,'https://buy.stripe.com/8x214n8HO2DAcHK1B14Vy0e');
+  assert.equal(resolve({id:'the-chefs-method'},'fr').url,'https://buy.stripe.com/8x214n8HO2DAcHK1B14Vy0e?locale=fr');
   const product={id:'example',purchaseUrl:{fr:'https://books.apple.com/fr/book/id123',en:'https://books.apple.com/us/book/id456'}};
   assert.match(resolve(product,'fr').url,/id123$/);
   assert.match(resolve(product,'en').url,/id456$/);

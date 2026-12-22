@@ -6542,3 +6542,13 @@ body.free-download-open { overflow: hidden; }
 .skip-link:focus {
     top: 12px;
 }
+
+/* Home: a full sentence needs a calmer size than the former three-word heading. */
+.hero .hero-value {
+    max-width: 14em;
+    font-size: clamp(36px, 4.4vw, 64px);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    overflow-wrap: normal;
+    text-wrap: balance;
+}
