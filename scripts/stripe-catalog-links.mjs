@@ -470,6 +470,20 @@ const catalogue = [
     599,
     "eur",
     "txcd_10302000"
+  ],
+  [
+    "etsy-4556004965",
+    "Rituals Book | Intentional Living Guide | Daily Routine System | Productivity Self-Help | Behavioral Science",
+    599,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4617045137",
+    "Guide marketing IA 2026 | Procédures checklists templates | Marketing digital | Conformité AI Act",
+    720,
+    "eur",
+    "txcd_10302000"
   ]
 ];
 
