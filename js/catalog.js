@@ -82,11 +82,11 @@
   "digitals-planners-journals-canva-templates": {
     "en": {
       "title": "Digital Planners & Journals (Canva Templates)",
-      "shortDescription": "30+ digital planners and journals for faith, prayer, gratitude and more."
+      "shortDescription": "30+ planners and journals on prayer, gratitude and intentions."
     },
     "fr": {
       "title": "Planners et journaux numériques (modèles Canva)",
-      "shortDescription": "Plus de 30 planners et journaux numériques sur la foi, la prière et la gratitude."
+      "shortDescription": "Plus de 30 planners et journaux sur la prière, la gratitude et les intentions."
     }
   },
   "faceless-marketing-faceless-instagram-ebook-template": {
@@ -112,21 +112,21 @@
   "the-art-of-the-first-date-masterclass-guide": {
     "en": {
       "title": "The Art of the First Date: A Masterclass Guide",
-      "shortDescription": "A thoughtful guide to feeling more confident before, during and after a first date."
+      "shortDescription": "A short guide for men: five first-date mistakes and what to do instead."
     },
     "fr": {
       "title": "L’art du premier rendez-vous : guide masterclass",
-      "shortDescription": "Un guide pour aborder un premier rendez-vous avec plus d’assurance."
+      "shortDescription": "Un guide court pour les hommes : cinq erreurs du premier rendez-vous et comment les éviter."
     }
   },
   "the-resonance-blueprint": {
     "en": {
       "title": "The Resonance Blueprint",
-      "shortDescription": "A practical framework for creating clearer, more resonant communication."
+      "shortDescription": "A guide to physical intimacy for men in a relationship. For adults only."
     },
     "fr": {
       "title": "Le Blueprint de la résonance",
-      "shortDescription": "Une méthode pratique pour créer une communication plus claire et plus marquante."
+      "shortDescription": "Un guide de l’intimité physique pour les hommes en couple. Réservé aux adultes."
     }
   },
   "cdl-master-library-400000-digital-products": {
@@ -152,11 +152,11 @@
   "the-power-of-affirmative-prayer-complete-guide-co-creating-reality": {
     "en": {
       "title": "The Power of Affirmative Prayer: A Complete Guide",
-      "shortDescription": "A guide to affirmative prayer and the practice of co-creating reality."
+      "shortDescription": "Ten chapters and a five-step practice to discover affirmative prayer."
     },
     "fr": {
       "title": "La puissance de la prière affirmative : guide complet",
-      "shortDescription": "Un guide de la prière affirmative et de la pratique de la cocréation."
+      "shortDescription": "Dix chapitres et une pratique en cinq étapes pour découvrir la prière affirmative."
     }
   },
   "the-ai-marketing-edge-resources-report": {
