@@ -253,6 +253,21 @@ async function supabaseRequest(path, options = {}) {
   return body ? JSON.parse(body) : null;
 }
 
+// The sending subdomain has no mailbox: customer replies must go to the real one.
+const REPLY_TO = 'contact@cdbprojects.com';
+
+// Text version of the email: mail filters distrust messages sent as HTML only.
+export function plainText(html) {
+  return html.replace(/<!--[\s\S]*?-->|<head>[\s\S]*?<\/head>/gi, '')
+    .replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, url, label) => {
+      const name = label.replace(/<[^>]*>/g, '').trim();
+      return !name ? '' : /^https:\/\/[^/]+\/?$|^tel:/.test(url) ? name : `${name} : ${url}`;
+    })
+    .replace(/<br\s*\/?>|<\/(?:p|h1|li|tr|div)>/gi, '\n').replace(/<[^>]*>/g, '')
+    .replace(/&(amp|lt|gt|quot|#39);/g, (_, code) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[code])
+    .split('\n').map((line) => line.trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 function deliveryFirstName(session) {
   const firstName = session.custom_fields?.find((field) => field.key === 'first_name' && field.type === 'text')?.text?.value;
   return firstName?.trim() || session.customer_details?.individual_name?.trim().split(/\s+/)[0];
@@ -282,8 +297,6 @@ function brandedDeliveryEmail(product, links, session) {
   const downloads = links.map((link) => `
     <tr><td style="padding:0 0 12px;">
       <a href="${escapeHtml(link.url)}" style="display:inline-block;background:#080808;border:1px solid #080808;padding:12px 18px;color:#ffffff;font-weight:700;text-decoration:none;">${multipleFiles ? `Télécharger ${escapeHtml(link.name)}` : 'Télécharger mon produit'}</a>
-      <p style="margin:12px 0 4px;">Si le bouton ne s’ouvre pas, copiez cette adresse dans votre navigateur.</p>
-      <div style="color:#505050;font-size:13px;word-break:break-all;overflow-wrap:anywhere;">${escapeHtml(link.url)}</div>
     </td></tr>`).join('');
   return {
     subject: `Votre téléchargement : ${product.translations?.fr?.title || product.title}`,
@@ -388,7 +401,7 @@ export default async function stripeWebhook(request) {
       },
       body: JSON.stringify({
         from: sender,
-        to: [email], subject: message.subject, html: message.html
+        to: [email], reply_to: REPLY_TO, subject: message.subject, html: message.html, text: plainText(message.html)
       })
     });
     if (!response.ok) {
