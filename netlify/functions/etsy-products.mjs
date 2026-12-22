@@ -94,6 +94,41 @@ const FILE_LANGUAGES = {
   '4623098079': 'en',
   '4617045137': 'en'
 };
+// English text for listings Etsy only describes in French. Any other language keeps the listing's own text.
+const ENGLISH_DESCRIPTIONS = {
+  '4623098079': `Your price list should look like your studio, not like a Word document.
+
+This bundle contains 100 beauty price menus, sorted into 10 collections by trade. Each menu is already sized for its final format: A4, US Letter, Instagram portrait, Story or square. Choose your trade, choose your format, then replace the fictional studio name and the prices. In one session, your price list is ready to print and publish.
+
+**What you receive**
+
+- 100 price menus as an editable PowerPoint (PPTX) file
+- 10 collections: Signature, Lash & Brow, Nail Art, Hair & Extensions, Makeup & Bridal, Skin & Facial, Spa & Wellness, Permanent Makeup, Packages & Memberships, Statement Menus
+- 5 native formats: A4 (25 menus), US Letter (15), Instagram portrait 1080×1350 (30), Story 1080×1920 (20), square 1080×1080 (10)
+- 6 named palettes with hex codes: Modern Nude, Editorial Contrast, Rosé Studio, Botanical Luxury, Bold Beauty, Midnight Atelier
+- Canva import guide (in the first pages of the file) with limits, replacement fonts and cropping instructions
+
+**What you can do in your first session**
+
+- Choose a menu from the collection for your trade
+- Replace the studio name and the .example address with your own details
+- Adjust the services and prices, then export to PDF for print or PNG for Instagram
+- Test your booking link on a phone before you publish
+
+**Formats and language**
+
+- PPTX file, editable in PowerPoint. The product is in English, with sample prices in dollars.
+- Importing into Canva is documented, but check the result yourself: if a font or table does not convert well, the PowerPoint file remains the reference.
+- Digital download. Nothing is shipped.
+
+**Before you buy**
+
+- The photos are editorial images generated for fictional brands. Replace them with your own high-resolution photos for print.
+- The studios, prices and policies shown are examples. Adapt them to your practice and your tax rules.
+- Canva Free can edit the files, but some premium features are not included.
+
+Ready to replace your price list with a menu that looks like your studio? Download the bundle, open the Lash & Brow collection and fill in your first menu tonight.`
+};
 // Listing texts that announced something else than the files.
 const TEXT_CORRECTIONS = {
   '4556937409': [
@@ -308,6 +343,7 @@ function normalizeListing(listing) {
   const originalDescription = correctText(listingId, String(listing.description || '').trim()).slice(0, 3000);
   const description = Object.hasOwn(STRIPE_PRICES, listingId) ? forStripe(originalDescription) : originalDescription;
   const shortDescription = (description.split(/\n\s*\n|[.!?]\s/)[0] || titleText).slice(0, 220);
+  const english = ENGLISH_DESCRIPTIONS[listingId];
   const listingUrl = `https://www.etsy.com/${language}/listing/${listingId}`;
   const publishedTimestamp = Number(listing.original_creation_timestamp || listing.creation_timestamp || 0);
   const aliasIds = Object.keys(REPLACED_LISTING_IDS).filter((id) => REPLACED_LISTING_IDS[id] === listingId).map((id) => `etsy-${id}`);
@@ -318,6 +354,7 @@ function normalizeListing(listing) {
     title: titleText,
     shortDescription,
     description: description || shortDescription,
+    ...(english ? { translations: { en: { shortDescription: english.split(/\n\s*\n/)[0], description: english } } } : {}),
     ...classifyListing(listing),
     language: productLanguage(listingId, description, language),
     price: price.amount,

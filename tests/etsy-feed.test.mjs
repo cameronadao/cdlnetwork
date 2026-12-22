@@ -154,3 +154,14 @@ test('the product page shows the language of the product, not the language of th
   assert.match(products[4617045137].description, /Fichier Word/);
   assert.deepEqual(products[4626092201].language, ['en', 'fr']);
 });
+
+test('a listing described in French offers its English text on the English page only', async () => {
+  const id = '4623098079', french = 'Votre carte de tarifs devrait ressembler à votre studio, pas à un document Word.';
+  etsy({ids: [id, '1000'], batch: ids => reply({results: ids.map(item => ({...listing(item), description: item === id ? french : 'Text'}))})});
+  const products = Object.fromEntries((await run(memory())).products.map(product => [product.etsyListingId, product]));
+  assert.equal(products[id].description, french);
+  assert.deepEqual(Object.keys(products[id].translations), ['en']);
+  assert.match(products[id].translations.en.description, /^Your price list should look like your studio/);
+  assert.equal(products[id].translations.en.shortDescription, 'Your price list should look like your studio, not like a Word document.');
+  assert.equal('translations' in products[1000], false);
+});
