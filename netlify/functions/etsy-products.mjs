@@ -25,7 +25,7 @@ const GALLERY_OVERRIDES = {
   }
 };
 const FASHION_BEAUTY_LISTING_IDS = new Set(['4624836019', '4624733718', '4623813287', '4623387359', '4623375699']);
-const HIDDEN_LISTING_IDS = new Set(['4475628519', '4475159726', '4516622469', '4555880902']);
+const HIDDEN_LISTING_IDS = new Set(['4475628519', '4475159726', '4516622469', '4555880902', '4556025451']);
 // Sold through Stripe: the page must show the amount Stripe charges, whatever the Etsy price becomes.
 export const STRIPE_PRICES = {
   '4633981573': 9.60,
