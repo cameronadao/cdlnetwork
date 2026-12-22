@@ -530,16 +530,7 @@
     return searchMatch && audienceMatch && subcategoryMatch && typeMatch && languageMatch && groupMatch && freeMatch && productIdMatch;
   }
 
-  const christmasSaleProductIds = new Set([
-    'etsy-4633981573',
-    'etsy-4633927809',
-    'etsy-4633863816',
-    'ultimate-guide-stress-free-christmas'
-  ]);
-  const discountedPrice = (amount) => {
-    const value = Number(amount);
-    return Number.isFinite(value) && value > 0 ? Math.round(value * 50) / 100 : value;
-  };
+  const discountedPrice = window.CDB_STORE_LINKS.halfPrice;
 
   function card(product) {
     const locale = window.CDL_I18N?.language || 'en';
@@ -555,7 +546,7 @@
     const displayAudience = Array.isArray(product.audience) ? product.audience[0] : product.audience;
     const category = t(translation.subcategory || product.subcategory || displayAudience || product.productGroup || '');
     const paidPrice = product.isFree !== true && product.price !== undefined && Number(product.price) > 0;
-    const promoActive = (christmasSaleProductIds.has(product.id) || (window.CDB_SPIRITUALITY_SALE?.isActive() && window.CDB_SPIRITUALITY_SALE.appliesTo(product))) && paidPrice;
+    const promoActive = (window.CDB_STORE_LINKS.isChristmasSale(product.id) || (window.CDB_SPIRITUALITY_SALE?.isActive() && window.CDB_SPIRITUALITY_SALE.appliesTo(product))) && paidPrice;
     const regularPrice = product.price !== undefined ? formatPrice(product.price, product.currency) : '';
     const price = product.isFree === true
       ? `<span class=\"catalog-card-price\">${escapeHtml(t('Free'))}</span>`
@@ -563,7 +554,7 @@
         ? `<span class=\"catalog-card-price is-on-sale\"><del class=\"price-original\">${regularPrice}</del><strong class=\"price-sale\">${formatPrice(discountedPrice(product.price), product.currency)}</strong><span class=\"price-discount-badge\">-50%</span></span>`
         : regularPrice ? `<span class=\"catalog-card-price\">${regularPrice}</span>` : '';
     const favorite = paidPrice && product.availability !== 'out_of_stock'
-      ? `<button type="button" class="store-heart catalog-heart" data-store-favorite="${escapeHtml(JSON.stringify({id:product.id,title:t(rawTitle),price:promoActive ? discountedPrice(product.price) : Number(product.price),currency:product.currency,cover:coverPath || '',checkout:window.CDB_STORE_LINKS?.resolve(product,locale),checkouts:{fr:window.CDB_STORE_LINKS?.resolve(product,'fr'),en:window.CDB_STORE_LINKS?.resolve(product,'en')}}))}" aria-label="${locale === 'fr' ? 'Ajouter aux favoris' : 'Save to favorites'}">♡</button>` : '';
+      ? `<button type="button" class="store-heart catalog-heart" data-store-favorite="${escapeHtml(JSON.stringify({id:product.id,title:t(rawTitle),price:promoActive ? discountedPrice(product.price) : Number(product.price),regularPrice:Number(product.price),currency:product.currency,cover:coverPath || '',checkout:window.CDB_STORE_LINKS?.resolve(product,locale),checkouts:{fr:window.CDB_STORE_LINKS?.resolve(product,'fr'),en:window.CDB_STORE_LINKS?.resolve(product,'en')}}))}" aria-label="${locale === 'fr' ? 'Ajouter aux favoris' : 'Save to favorites'}">♡</button>` : '';
     return `<article class="catalog-card">${cover}${favorite}<div class="catalog-card-body">${category ? `<p class="catalog-card-category">${escapeHtml(category)}</p>` : ''}<h2>${title}</h2>${description}<div class="catalog-card-footer">${price || '<span></span>'}<a href="/product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(t('View product'))} <span aria-hidden="true">↗</span></a></div></div></article>`;
   }
 

@@ -2,8 +2,6 @@
   const target = document.getElementById('product-detail-content');
   if (!target) return;
 
-  const stripePurchaseUrls = window.CDB_STORE_LINKS?.stripe || {};
-
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
@@ -40,16 +38,7 @@
     flushList();
     return blocks.join('');
   };
-  const christmasSaleProductIds = new Set([
-    'etsy-4633981573',
-    'etsy-4633927809',
-    'etsy-4633863816',
-    'ultimate-guide-stress-free-christmas'
-  ]);
-  const discountedPrice = (amount) => {
-    const value = Number(amount);
-    return Number.isFinite(value) && value > 0 ? Math.round(value * 50) / 100 : value;
-  };
+  const discountedPrice = window.CDB_STORE_LINKS.halfPrice;
 
   const formatPrice = (amount, currency) => {
     const numericAmount = Number(amount);
@@ -219,11 +208,10 @@
     }
     product = await syncEtsyPrice(product);
     window.CDLMeasurement?.event('cdb_view_item', {item_id:product.id});
-    if (Object.hasOwn(stripePurchaseUrls, product.id)) {
-      product = { ...product, purchaseUrl: stripePurchaseUrls[product.id] };
-    }
-
     const locale = window.CDL_I18N?.language || 'en';
+    if (Object.hasOwn(window.CDB_STORE_LINKS.stripe, product.id)) {
+      product = { ...product, purchaseUrl: window.CDB_STORE_LINKS.resolve(product, locale).url };
+    }
     const translation = product.translations?.[locale] || {};
     const rawTitle = translation.title || product.title || 'Untitled product';
     const title = escapeHtml(t(rawTitle));
@@ -253,7 +241,7 @@
       : Object.values(product.purchaseUrl || {});
     const usesAppleBooks = purchaseUrls.some((url) => /^https:\/\/books\.apple\.com\//i.test(url));
     const usesStripePaymentLink = purchaseUrls.some((url) => /^https:\/\/buy\.stripe\.com\//i.test(url));
-    const promoActive = (christmasSaleProductIds.has(product.id) || (window.CDB_SPIRITUALITY_SALE?.isActive() && window.CDB_SPIRITUALITY_SALE.appliesTo(product))) && product.isFree !== true && Number(product.price) > 0;
+    const promoActive = (window.CDB_STORE_LINKS.isChristmasSale(product.id) || (window.CDB_SPIRITUALITY_SALE?.isActive() && window.CDB_SPIRITUALITY_SALE.appliesTo(product))) && product.isFree !== true && Number(product.price) > 0;
     const displayedPrice = promoActive
       ? `<span class="product-price-promo"><del class="price-original">${formatPrice(product.price, product.currency)}</del><strong class="price-sale">${formatPrice(discountedPrice(product.price), product.currency)}</strong><span class="price-discount-badge">-50%</span></span>`
       : formatPrice(product.price, product.currency);
@@ -310,7 +298,7 @@
     const paid = product.isFree !== true && Number(product.price) > 0;
     const unavailable = product.availability === 'out_of_stock';
     const item = {
-      id: product.id, title: t(rawTitle), price: promoActive ? discountedPrice(product.price) : Number(product.price),
+      id: product.id, title: t(rawTitle), price: promoActive ? discountedPrice(product.price) : Number(product.price), regularPrice: Number(product.price),
       currency: product.currency, cover: coverPath || galleryImages[0] || '',
       checkout: checkoutButton ? { type: 'stripe' } : checkoutLink ? { type: 'link', url: checkoutLink.href } : null,
       checkouts: {fr:window.CDB_STORE_LINKS?.resolve(product,'fr'),en:window.CDB_STORE_LINKS?.resolve(product,'en')}

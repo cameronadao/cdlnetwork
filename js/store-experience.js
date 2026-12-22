@@ -25,7 +25,9 @@
     const checkout = cleanCheckout(item.checkout);
     const checkouts = {fr:cleanCheckout(item.checkouts?.fr),en:cleanCheckout(item.checkouts?.en)};
     const cover = typeof item.cover === 'string' && /^(\/(?!\/)|https:\/\/)/i.test(item.cover) ? item.cover : '';
-    return {id:item.id,title:item.title.slice(0,250),price:item.price,currency:item.currency,cover,checkout,checkouts};
+    const regularPrice = Number.isFinite(item.regularPrice) && item.regularPrice > 0 ? item.regularPrice : undefined;
+    const clean = {id:item.id,title:item.title.slice(0,250),price:item.price,regularPrice,currency:item.currency,cover,checkout,checkouts};
+    return window.CDB_STORE_LINKS?.refreshItem(clean) || clean;
   };
   const key = 'cdb-digital-store-v1';
   const read = () => {
