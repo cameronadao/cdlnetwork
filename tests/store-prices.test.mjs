@@ -66,3 +66,12 @@ test('products moved from Apple Books, Payhip and Etsy open Stripe in the right 
   for (const product of JSON.parse(read('data/products.json')))
     if (product.status === 'published' && product.price > 0) assert.equal(new URL(during.resolve(product, 'fr').url).hostname, 'buy.stripe.com', product.id);
 });
+
+test('the shop lists every published product, including those with one link per language', () => {
+  const source = read('js/catalog.js');
+  const start = source.indexOf('const payhipKeyFromUrl'), end = source.indexOf('const appleBookIdFromUrl');
+  const importLines = /const knownPayhipKeys[\s\S]*?(?=const uniqueProducts)/;
+  const uniqueProducts = vm.runInNewContext(`(() => { ${source.slice(start, end).replace(importLines, '')} return uniqueProducts; })()`);
+  const products = JSON.parse(read('data/products.json'));
+  assert.deepEqual([...uniqueProducts(products)].map(p => p.id), products.map(p => p.id));
+});
