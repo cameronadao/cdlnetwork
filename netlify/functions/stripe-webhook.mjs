@@ -72,6 +72,15 @@ const stripeDeliveryProducts = {
   "apple-books-6838908579": {
     "title": "Noël, simplifié"
   },
+  "apple-books-6843052713": {
+    "title": "From Library to Catalog"
+  },
+  "apple-books-6843050582": {
+    "title": "De la bibliothèque au catalogue"
+  },
+  "apple-books-6843301285": {
+    "title": "Follow Through"
+  },
   "faceless-marketing-faceless-instagram-ebook-template": {
     "title": "Faceless Marketing"
   },
