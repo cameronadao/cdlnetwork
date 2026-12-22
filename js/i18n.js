@@ -41,7 +41,11 @@
   const serverLocales = (document.documentElement.dataset.cdbProductSeoLanguages || '').split(',').filter(l => l === 'fr' || l === 'en');
   let seoLanguages = serverProductId ? serverLocales : ['en', 'fr'];
 
+  const routed = Boolean(routeLanguage);
+  const mainRoute = (nextLanguage) => routeRoot[nextLanguage === 'fr' ? 'cdbMainFr' : 'cdbMainEn'];
+
   function canonicalLocaleUrl(nextLanguage = language) {
+    if (mainRoute(nextLanguage)) return new URL(mainRoute(nextLanguage), 'https://cdbprojects.com');
     const route = routeRoot[nextLanguage === 'fr' ? 'cdbRouteFr' : 'cdbRouteEn'];
     if (route) return new URL(route, 'https://cdbprojects.com');
     const current = new URL(window.location.href);
@@ -86,9 +90,12 @@
     const localeMeta = document.head.querySelector('meta[property="og:locale"]');
     if (localeMeta) localeMeta.content = language === 'fr' ? 'fr_FR' : 'en_US';
 
+    // A secondary address lists no alternates; a route lists only languages that exist.
+    const hasLocale = (locale) => !mainRoute(language) && seoLanguages.includes(locale)
+      && (!routed || Boolean(routeRoot[locale === 'fr' ? 'cdbRouteFr' : 'cdbRouteEn']));
     for (const locale of ['en', 'fr']) {
       let link = document.head.querySelector(`link[rel="alternate"][hreflang="${locale}"]`);
-      if (seoLanguages.includes(locale)) {
+      if (hasLocale(locale)) {
         if (!link) {
           link = document.createElement('link');
           link.rel = 'alternate';
@@ -101,7 +108,8 @@
       }
     }
     let defaultLink = document.head.querySelector('link[rel="alternate"][hreflang="x-default"]');
-    const defaultLocale = seoLanguages.includes('en') ? 'en' : serverProductId ? seoLanguages[0] : null;
+    const defaultLocale = hasLocale('en') ? 'en' : (serverProductId || routed) && hasLocale(seoLanguages[0]) ? seoLanguages[0]
+      : routed && hasLocale('fr') ? 'fr' : null;
     if (defaultLocale) {
       if (!defaultLink) {
         defaultLink = document.createElement('link');

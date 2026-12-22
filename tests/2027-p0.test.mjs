@@ -38,9 +38,11 @@ test('Build produces reachable, unique bilingual routes and SEO metadata', async
     assert(!seen.has(route), route); seen.add(route);
     assert(!/[?]|\.html/.test(route));
     const html = await readFile('_site'+route+'index.html','utf8');
-    assert(html.includes('rel="canonical" href="https://cdbprojects.com'+route+'"'), route);
-    assert(sitemap.includes('<loc>https://cdbprojects.com'+route+'</loc>'), route);
-    for (const [other,path] of Object.entries(entry.routes))
+    assert(html.includes('rel="canonical" href="https://cdbprojects.com'+(entry.main?.[lang] || route)+'"'), route);
+    assert.equal(sitemap.includes('<loc>https://cdbprojects.com'+route+'</loc>'), !entry.main, route);
+    if (entry.main) assert(!sitemap.includes(entry.files.fr), entry.files.fr);
+    if (entry.main) assert(!html.includes('hreflang="fr" href="https://cdbprojects.com'), route);
+    else for (const [other,path] of Object.entries(entry.routes))
       assert(html.includes('hreflang="'+other+'" href="https://cdbprojects.com'+path+'"'), route);
     if (entry.kind==='product') assert(html.includes('data-cdb-product-seo-id="'+entry.id+'"'));
   }

@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile, access } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
 import { makeMatrix, origin } from './locale-routes.mjs';
-import { applySeo, seoFor } from './seo.mjs';
+import { applySeo, seoFor, WRITTEN_IN } from './seo.mjs';
 import { renderProductSeo } from '../netlify/_shared/product-seo.mjs';
 
 const root = process.cwd();
@@ -50,7 +50,19 @@ export function translateHtml(html, lang, dictionaries) {
   });
 }
 
+const markMain = (html,main) => html.replace(/<html\b/i,'<html '+Object.entries(main)
+  .map(([l,p])=>'data-cdb-main-'+l+'="'+escape(p)+'"').join(' '));
+
 for (const entry of entries) {
+  // The original .html address of the same article follows the same rule.
+  if (entry.main) {
+    const file = entry.files.fr, canonical = origin+entry.main[WRITTEN_IN[file] || 'fr'];
+    const html = markMain(await readFile(file,'utf8'),entry.main)
+      .replace(/<link\b[^>]*hreflang="[^"]+"[^>]*>\s*/gi,'')
+      .replace(/(<link\b[^>]*rel="canonical"[^>]*href=")[^"]*"/i,(_,start)=>start+canonical+'"')
+      .replace(/(<meta\s+property="og:url"\s+content=")[^"]*"/i,(_,start)=>start+canonical+'"');
+    await writeFile(join(output,file),html);
+  }
   for (const [lang,route] of Object.entries(entry.routes)) {
     let html = await readFile(entry.files[lang],'utf8');
     if (entry.kind==='product') {
@@ -66,11 +78,14 @@ for (const entry of entries) {
     });
     html = html.replace(/<link\b[^>]*(?:rel="canonical"|hreflang="[^"]+")[^>]*>/gi,'');
     html = applySeo(html,lang,seoFor(entry,lang,{seo,articles}));
-    const canonical = origin+route;
+    if (entry.main) html = markMain(html,entry.main);
+    const canonical = origin+(entry.main?.[lang] || route);
     const head = [
       '<link rel="canonical" href="'+canonical+'">',
-      ...Object.entries(entry.routes).map(([l,p])=>'<link rel="alternate" hreflang="'+l+'" href="'+origin+p+'">'),
-      '<link rel="alternate" hreflang="x-default" href="'+origin+(entry.routes.fr||entry.routes.en)+'">',
+      ...(entry.main ? [] : [
+        ...Object.entries(entry.routes).map(([l,p])=>'<link rel="alternate" hreflang="'+l+'" href="'+origin+p+'">'),
+        '<link rel="alternate" hreflang="x-default" href="'+origin+(entry.routes.fr||entry.routes.en)+'">'
+      ]),
       '<script src="/js/locale-routes.js"></script>'
     ].join('\n');
     html = html.replace('</head>',head+'\n</head>');
@@ -87,7 +102,8 @@ for (const entry of entries) {
 await writeFile(join(output,'js/locale-routes.js'),'window.CDB_LOCALE_ROUTES = '+JSON.stringify(client).replace(/</g,'\\u003c')+';\n');
 await writeFile(join(output,'data/locale-routes.json'),JSON.stringify(client));
 const xmlEscape = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const urls = entries.flatMap(e=>Object.entries(e.routes).map(([lang,path])=>
+// Secondary addresses are left out: only the main address of an article is listed.
+const urls = entries.filter(e=>!e.main).flatMap(e=>Object.entries(e.routes).map(([lang,path])=>
   '  <url><loc>'+xmlEscape(origin+path)+'</loc>'+Object.entries(e.routes).map(([l,p])=>
     '<xhtml:link rel="alternate" hreflang="'+l+'" href="'+xmlEscape(origin+p)+'"/>').join('')+
     '<xhtml:link rel="alternate" hreflang="x-default" href="'+xmlEscape(origin+(e.routes.fr||e.routes.en))+'"/></url>'));
@@ -99,6 +115,7 @@ for (const block of historical.match(/<url>[\s\S]*?<\/url>/g) || []) {
   const raw = block.match(/<loc>(.*?)<\/loc>/)?.[1]?.replace(/&amp;/g,'&');
   if (!raw) continue;
   const url = new URL(raw,origin);
+  if (entries.some(e=>e.main && '/'+e.files.fr===url.pathname)) continue;
   const lang = url.searchParams.get('lang');
   const pair = url.pathname === '/product.html' ? client.products[url.searchParams.get('id')] : client.aliases[url.pathname];
   if (pair?.[lang] || mapped.has(xmlEscape(raw))) continue;
