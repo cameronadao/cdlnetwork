@@ -708,11 +708,13 @@
         const seenIdentities = new Set();
         const seenLocalizedTitles = new Set();
         return items.filter((product) => {
+          // Some products have one link per language.
+          const link = typeof product?.purchaseUrl === 'object' ? Object.values(product.purchaseUrl || {})[0] : product?.purchaseUrl;
           const listingId = String(product?.etsyListingId || product?.id?.match(/^etsy-(\d+)$/)?.[1] || '');
-          const payhipKey = String(product?.payhipProductKey || payhipKeyFromUrl(product?.purchaseUrl) || '');
+          const payhipKey = String(product?.payhipProductKey || payhipKeyFromUrl(link) || '');
           const externalIdentity = listingId ? `etsy:${listingId}`
             : payhipKey ? `payhip:${payhipKey}`
-              : product?.purchaseUrl ? `url:${String(product.purchaseUrl).trim().replace(/\?.*$/, '').replace(/#.*$/, '').replace(/\/$/, '').toLowerCase()}`
+              : link ? `url:${String(link).trim().replace(/\?.*$/, '').replace(/#.*$/, '').replace(/\/$/, '').toLowerCase()}`
                 : '';
           const title = String(product?.title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
             .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
