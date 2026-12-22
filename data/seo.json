@@ -1,0 +1,619 @@
+{
+  "pages": {
+    "prestations.html": {
+      "fr": {
+        "title": "Prestations web, IA et produits numériques",
+        "description": "Création de sites, contenus assistés par IA et ressources numériques : retrouvez toutes les prestations de CDB Projects et choisissez celle qui vous convient."
+      },
+      "en": {
+        "title": "Web, AI and Digital Product Services",
+        "description": "Website design, AI-assisted content and digital resources: see every CDB Projects service in one place and choose the one that fits your project."
+      }
+    },
+    "web-design.html": {
+      "fr": {
+        "title": "Conception de sites web et boutiques en ligne",
+        "description": "Site vitrine, landing page, boutique en ligne, refonte ou maintenance : trouvez le service web adapté à votre activité, à votre public et à vos objectifs."
+      },
+      "en": {
+        "title": "Web Design Services for Small Businesses",
+        "description": "Business websites, landing pages, online stores, redesigns and maintenance: find the web service that fits your business, audience and goals."
+      }
+    },
+    "ai-content.html": {
+      "fr": {
+        "title": "Studio de création de contenu IA",
+        "description": "Visuels, vidéos courtes et campagnes créatives réalisés avec l’IA, pensés pour votre marque, vos produits et vos objectifs marketing."
+      },
+      "en": {
+        "title": "AI Content Studio: Visuals and Short Videos",
+        "description": "AI-assisted visuals, short videos and creative campaigns shaped around your brand, products and marketing goals."
+      }
+    },
+    "digital-products.html": {
+      "fr": {
+        "title": "Création de produits numériques sur mesure",
+        "description": "Modèles personnalisés, mise en page de guides et création de boutique : transformez votre expertise en produits numériques prêts à être téléchargés."
+      },
+      "en": {
+        "title": "Custom Digital Product Design Services",
+        "description": "Custom digital templates, guide layout and digital shop setup to help turn your expertise into useful downloadable products."
+      }
+    },
+    "ai-tools-resources.html": {
+      "fr": {
+        "title": "Outils et ressources d’IA",
+        "description": "Prompts, guides et ressources numériques pour découvrir l’intelligence artificielle, simplifier vos tâches et soutenir votre travail créatif."
+      },
+      "en": {
+        "title": "AI Tools and Resources",
+        "description": "Explore prompts, guides and digital resources about artificial intelligence, creativity and practical ways to use AI in your work."
+      }
+    },
+    "business-development.html": {
+      "fr": {
+        "title": "Prospection et développement commercial",
+        "description": "Prospection LinkedIn et e-mail, qualification et closing en français ou en anglais. Packs dès 149 € HT et accompagnement dès 199 € HT par mois, plus commission."
+      },
+      "en": {
+        "title": "Business Development and Outreach",
+        "description": "French and English outreach, lead qualification and closing. Packages from €149 and ongoing support from €199 per month, plus commission, excluding VAT."
+      }
+    },
+    "business-resources.html": {
+      "fr": {
+        "title": "Ressources pour les entreprises",
+        "description": "Outils et ressources numériques pour organiser votre entreprise, préparer votre communication et suivre votre activité au quotidien."
+      },
+      "en": {
+        "title": "Digital Business Resources",
+        "description": "Digital tools and resources to help entrepreneurs plan, promote and organize their business from day to day."
+      }
+    },
+    "bundles-collections.html": {
+      "fr": {
+        "title": "Lots et collections de produits numériques",
+        "description": "Des collections qui réunissent guides, modèles et ressources numériques complémentaires dans des lots pratiques, à télécharger chez CDB Projects."
+      },
+      "en": {
+        "title": "Digital Bundles and Collections",
+        "description": "Browse collections that bring together complementary digital guides, templates and resources from CDB Projects."
+      }
+    },
+    "courses-learning.html": {
+      "fr": {
+        "title": "Formations et ressources pour apprendre",
+        "description": "Apprenez à votre rythme grâce à des guides numériques et des ressources pédagogiques pour développer vos compétences personnelles et professionnelles."
+      },
+      "en": {
+        "title": "Courses and Learning Resources",
+        "description": "Learn at your own pace with practical digital guides and learning resources for personal and professional skills."
+      }
+    },
+    "digital-systems.html": {
+      "fr": {
+        "title": "Systèmes numériques et organisation",
+        "description": "Des méthodes et ressources numériques pour structurer vos projets, organiser vos outils et améliorer les processus de votre entreprise."
+      },
+      "en": {
+        "title": "Digital Systems and Business Operations",
+        "description": "Practical digital resources and methods for structuring projects and organizing your tools, processes and business operations."
+      }
+    },
+    "landing-page.html": {
+      "fr": {
+        "title": "Landing page sur mesure pour votre offre",
+        "description": "Une page dédiée à votre offre ou à votre campagne, adaptée à tous les écrans, avec un message clair et une étape simple vers le contact ou l’achat."
+      },
+      "en": {
+        "title": "Custom Landing Pages for Your Offer",
+        "description": "A focused page for your offer or campaign, built for every screen, with clear messaging and a practical path to contact or purchase."
+      }
+    },
+    "maintenance.html": {
+      "fr": {
+        "title": "Maintenance et mises à jour de site web",
+        "description": "Mises à jour de contenu, améliorations de design et suivi régulier pour garder un site web actuel et utile à vos visiteurs."
+      },
+      "en": {
+        "title": "Website Updates and Ongoing Support",
+        "description": "Keep your website current with practical content updates, design refinements and ongoing support."
+      }
+    },
+    "planners-journals.html": {
+      "fr": {
+        "title": "Planners et journaux numériques",
+        "description": "Planners, journaux et outils d’organisation à télécharger pour suivre vos objectifs, créer de bonnes habitudes et structurer votre quotidien."
+      },
+      "en": {
+        "title": "Digital Planners and Journals",
+        "description": "Explore digital planners and journals for organizing projects, habits, goals and everyday life."
+      }
+    },
+    "templates.html": {
+      "fr": {
+        "title": "Modèles numériques personnalisables",
+        "description": "Des modèles faciles à personnaliser pour créer vos contenus, préparer vos documents professionnels et organiser vos projets."
+      },
+      "en": {
+        "title": "Customizable Digital Templates",
+        "description": "Find customizable digital templates for documents, content and business workflows, ready to adapt to your projects."
+      }
+    },
+    "workbooks-guides.html": {
+      "fr": {
+        "title": "Guides et cahiers d’exercices numériques",
+        "description": "Guides pratiques et cahiers d’exercices à télécharger pour apprendre pas à pas, planifier vos projets et passer à l’action."
+      },
+      "en": {
+        "title": "Digital Workbooks and Guides",
+        "description": "Practical downloadable workbooks and guides to help you learn step by step, plan your projects and take action."
+      }
+    },
+    "ontourwithcam.html": {
+      "fr": {
+        "title": "OnTourWithCam : vidéos, musique et concerts",
+        "description": "Retrouvez OnTourWithCam sur YouTube et TikTok : vidéos, musique, extraits de concerts et moments du parcours."
+      },
+      "en": {
+        "title": "OnTourWithCam: Videos, Music and Concerts",
+        "description": "Follow OnTourWithCam on YouTube and TikTok for videos, music, concert clips and moments from the journey."
+      }
+    },
+    "pricing/tarifs.html": {
+      "fr": {
+        "title": "Tarifs des services web, IA et numériques",
+        "description": "Découvrez les tarifs de CDB Projects pour la création de sites, le contenu IA, la maintenance, le développement commercial et les forfaits."
+      },
+      "en": {
+        "title": "Pricing for Web, AI and Digital Services",
+        "description": "Explore CDB Projects rates for website design, AI content, digital products, maintenance and business development."
+      }
+    },
+    "free-products.html": {
+      "fr": {
+        "title": "Produits numériques gratuits",
+        "description": "Téléchargez les produits numériques gratuits de CDB Projects : outils pratiques et ressources à utiliser dans vos prochains projets."
+      },
+      "en": {
+        "title": "Free Digital Products to Download",
+        "description": "Explore free digital downloads from CDB Projects, including practical tools and resources for your next project."
+      }
+    },
+    "creation-site-vitrine.html": {
+      "fr": {
+        "title": "Création de site vitrine",
+        "description": "Présentez vos prestations sur un site clair, adapté au mobile et conçu pour faciliter les demandes de contact."
+      },
+      "en": {
+        "title": "Business Website Design",
+        "description": "Present your services on a clear, mobile-friendly website designed to make inquiries easy for your future clients."
+      }
+    },
+    "creation-site-ecommerce.html": {
+      "fr": {
+        "title": "Création de site e-commerce",
+        "description": "Vendez vos produits en ligne avec un parcours simple, de la découverte du catalogue jusqu’à la commande."
+      },
+      "en": {
+        "title": "E-commerce Website Design",
+        "description": "Sell your products online with a straightforward path that takes customers from product discovery to checkout."
+      }
+    },
+    "site-internet-independant.html": {
+      "fr": {
+        "title": "Site internet pour indépendants",
+        "description": "Donnez à votre activité indépendante une présence professionnelle qui présente votre expertise et vos disponibilités."
+      },
+      "en": {
+        "title": "Websites for Freelancers",
+        "description": "Give your freelance business a professional home that presents your expertise and makes it easy to send an inquiry."
+      }
+    },
+    "refonte-site-internet.html": {
+      "fr": {
+        "title": "Refonte de site internet",
+        "description": "Modernisez votre site existant en tenant compte de vos contenus, de vos visiteurs et de vos objectifs."
+      },
+      "en": {
+        "title": "Website Redesign",
+        "description": "Update your existing website with a redesign built around your content, your visitors and your business goals."
+      }
+    },
+    "maintenance-site-internet.html": {
+      "fr": {
+        "title": "Maintenance de site internet",
+        "description": "Gardez votre site à jour après sa mise en ligne grâce à un accompagnement régulier adapté à votre installation."
+      },
+      "en": {
+        "title": "Website Maintenance",
+        "description": "Keep your website current after launch with ongoing maintenance and support tailored to your setup."
+      }
+    },
+    "creation-landing-page.html": {
+      "fr": {
+        "title": "Création de landing page",
+        "description": "Concentrez une campagne ou une offre sur une page qui conduit le visiteur vers une action précise."
+      },
+      "en": {
+        "title": "Landing Page Design",
+        "description": "Focus a campaign or offer on a single landing page that guides visitors toward one clear action."
+      }
+    },
+    "creation-site-internet-essonne.html": {
+      "fr": {
+        "title": "Création de site internet en Essonne",
+        "description": "Un accompagnement à distance pour les indépendants et entreprises de l’Essonne qui souhaitent créer leur site."
+      },
+      "en": {
+        "title": "Website Design in Essonne, France",
+        "description": "Remote website design for freelancers and businesses based in Essonne, France, who want to create their website."
+      }
+    },
+    "video-publicitaire-ia.html": {
+      "fr": {
+        "title": "Vidéo publicitaire IA",
+        "description": "Créez une vidéo courte avec l’IA pour présenter une offre ou soutenir une campagne publicitaire."
+      },
+      "en": {
+        "title": "AI Advertising Video",
+        "description": "Create a short AI-assisted video to introduce an offer or support your next advertising campaign."
+      }
+    },
+    "photographie-produit-ia.html": {
+      "fr": {
+        "title": "Photographie produit IA",
+        "description": "Mettez en scène vos produits avec des visuels générés à partir d’une direction artistique définie."
+      },
+      "en": {
+        "title": "AI Product Photography",
+        "description": "Present your products in AI-generated scenes guided by an art direction defined for your brand."
+      }
+    },
+    "mannequin-virtuel-ia.html": {
+      "fr": {
+        "title": "Mannequin virtuel IA",
+        "description": "Visuels de produit et présentations avec avatar adaptés à votre marque. Les essayages de mode sont étudiés sur devis."
+      },
+      "en": {
+        "title": "AI Virtual Model",
+        "description": "Explore product visuals and avatar presentations for your brand. Fashion try-on projects require a separate assessment."
+      }
+    },
+    "visuels-publicitaires-ia.html": {
+      "fr": {
+        "title": "Visuels publicitaires IA",
+        "description": "Préparez avec l’IA des visuels cohérents pour vos annonces, vos pages de vente et vos campagnes."
+      },
+      "en": {
+        "title": "AI Advertising Visuals",
+        "description": "Prepare consistent AI-assisted visuals for your ads, sales pages and marketing campaigns."
+      }
+    },
+    "contenu-ia-reseaux-sociaux.html": {
+      "fr": {
+        "title": "Contenu IA pour réseaux sociaux",
+        "description": "Préparez des images et des vidéos courtes créées avec l’IA, adaptées aux réseaux sociaux de votre marque."
+      },
+      "en": {
+        "title": "AI Social Media Content",
+        "description": "Prepare AI-assisted images and short videos suited to your brand’s social media channels."
+      }
+    },
+    "ugc-ia.html": {
+      "fr": {
+        "title": "Vidéos publicitaires IA et format UGC",
+        "description": "Préparez une publicité au style démonstration ou face caméra. Le format UGC et ses conditions doivent être confirmés au devis."
+      },
+      "en": {
+        "title": "AI Video Ads and UGC-Style Content",
+        "description": "Plan a demonstration or direct-to-camera advertisement. UGC-style scope and terms are confirmed in the quote."
+      }
+    },
+    "templates-canva.html": {
+      "fr": {
+        "title": "Templates Canva professionnels",
+        "description": "Des modèles Canva personnalisables pour préparer vos supports de communication et organiser votre contenu."
+      },
+      "en": {
+        "title": "Professional Canva Templates",
+        "description": "Find customizable Canva templates for your marketing materials and your content planning."
+      }
+    },
+    "ebooks.html": {
+      "fr": {
+        "title": "Ebooks numériques",
+        "description": "Explorez des guides numériques à télécharger pour apprendre à votre rythme sur un sujet précis."
+      },
+      "en": {
+        "title": "Digital Ebooks",
+        "description": "Explore downloadable digital guides and learn about one specific topic at your own pace."
+      }
+    },
+    "kits-marketing.html": {
+      "fr": {
+        "title": "Kits marketing",
+        "description": "Choisissez des ressources prêtes à adapter pour préparer vos campagnes et structurer vos contenus."
+      },
+      "en": {
+        "title": "Marketing Kits",
+        "description": "Choose ready-to-adapt marketing resources to plan your campaigns and structure your content."
+      }
+    },
+    "planners-digitaux.html": {
+      "fr": {
+        "title": "Planners digitaux",
+        "description": "Organisez vos projets et vos habitudes avec des planners digitaux adaptés à votre usage au quotidien."
+      },
+      "en": {
+        "title": "Digital Planners for Projects and Habits",
+        "description": "Organize your projects and daily habits with digital planners suited to the way you work."
+      }
+    },
+    "templates-powerpoint.html": {
+      "fr": {
+        "title": "Templates PowerPoint",
+        "description": "Découvrez des modèles de présentation pour les professionnels de la beauté et de la formation."
+      },
+      "en": {
+        "title": "PowerPoint Templates for Beauty and Training",
+        "description": "Explore editable presentation templates made for beauty businesses and training professionals."
+      }
+    },
+    "ressources-entrepreneurs.html": {
+      "fr": {
+        "title": "Ressources pour entrepreneurs",
+        "description": "Sélectionnez des guides et des modèles pour préparer votre offre et votre communication d’entrepreneur."
+      },
+      "en": {
+        "title": "Resources for Entrepreneurs",
+        "description": "Explore guides and templates that help entrepreneurs prepare their offer and their communications."
+      }
+    },
+    "ressources-gratuites.html": {
+      "fr": {
+        "title": "Ressources numériques gratuites",
+        "description": "Découvrez des ressources gratuites pour tester une méthode et préparer vos contenus avant d’aller plus loin."
+      },
+      "en": {
+        "title": "Free Digital Resources",
+        "description": "Discover free digital resources to try out a method and prepare your content before going further."
+      }
+    },
+    "shop.html": {
+      "fr": {
+        "title": "Tous les produits numériques",
+        "description": "Guides, modèles, planners et ressources pratiques à télécharger pour les entrepreneurs, les créateurs et les projets du quotidien."
+      },
+      "en": {
+        "title": "All Digital Products",
+        "description": "Browse digital guides, templates, planners and practical resources for entrepreneurs, creators and everyday projects."
+      }
+    },
+    "articles.html": {
+      "fr": {
+        "title": "Articles et conseils pratiques",
+        "description": "Conseils sur les produits numériques, la conception web, le marketing et la création de contenu : tous les articles de CDB Projects."
+      },
+      "en": {
+        "title": "Articles and Practical Advice",
+        "description": "Practical articles on digital products, marketing, content creation, web design and organizing your projects."
+      }
+    },
+    "notre-histoire.html": {
+      "fr": {
+        "title": "Notre histoire",
+        "description": "Découvrez le parcours de Cameron Adao, la naissance de CDB Projects et sa mission de transmission et d’accompagnement numérique."
+      },
+      "en": {
+        "title": "Our Story",
+        "description": "Meet Cameron Adao and discover how CDB Projects began, along with its mission to share knowledge and offer digital support."
+      }
+    },
+    "legal-notice.html": {
+      "fr": {
+        "title": "Mentions légales",
+        "description": "Mentions légales de CDB Projects : informations sur l’éditeur et les conditions d’utilisation du site."
+      },
+      "en": {
+        "title": "Legal Notice",
+        "description": "Legal notice for CDB Projects: information about the site’s publisher and the conditions for using the website."
+      }
+    },
+    "privacy-policy.html": {
+      "fr": {
+        "title": "Politique de confidentialité",
+        "description": "Politique de confidentialité de CDB Projects : informations sur les données collectées et vos droits."
+      },
+      "en": {
+        "title": "Privacy Policy",
+        "description": "CDB Projects privacy policy: information about the data collected on the website and your rights."
+      }
+    },
+    "refund-policy.html": {
+      "fr": {
+        "title": "Politique de remboursement et de retour",
+        "description": "Consultez la politique de remboursement et de retour de CDB Projects pour les produits numériques achetés directement sur le site."
+      },
+      "en": {
+        "title": "Refund and Return Policy",
+        "description": "Read the CDB Projects refund and return policy for digital products purchased directly on the website."
+      }
+    },
+    "mobile-terms-of-service.html": {
+      "fr": {
+        "title": "Conditions du service de messagerie mobile",
+        "description": "Conditions générales applicables au service de messages mobiles de CDB Projects et à ses abonnés."
+      },
+      "en": {
+        "title": "Mobile Message Service Terms",
+        "description": "Terms and conditions that apply to the CDB Projects mobile message service and its subscribers."
+      }
+    }
+  },
+  "products": {
+    "apple-books-6838911853": {
+      "fr": {
+        "title": "Noël, simplifié : un plan de 30 jours",
+        "description": "Un guide de 30 jours pour gérer le budget, les repas et les traditions de Noël, un peu à la fois."
+      },
+      "en": {
+        "title": "Christmas, Simplified: A 30-Day Plan",
+        "description": "A 30-day guide to planning Christmas spending, gifts, meals and traditions, a little at a time."
+      }
+    },
+    "ultimate-guide-stress-free-christmas": {
+      "fr": {
+        "title": "Le Guide ultime pour un Noël sans stress",
+        "description": "Cadeaux, budget, repas, voyages : 25 chapitres courts pour préparer et vivre un Noël plus serein, même si vous commencez tard."
+      },
+      "en": {
+        "title": "The Ultimate Guide to a Stress-free Christmas",
+        "description": "Gifts, budget, hosting and travel: 25 short chapters to help you plan and enjoy a calmer Christmas, even if you start late."
+      }
+    },
+    "walking-with-jesus-through-lent-46-day-devotional-ash-wednesday-resurrection-sunday": {
+      "fr": {
+        "title": "Marcher avec Jésus : dévotionnel de Carême",
+        "description": "Un parcours doux de 46 jours pendant le Carême, du mercredi des Cendres au matin de Pâques."
+      },
+      "en": {
+        "title": "Walking with Jesus Through Lent: Devotional",
+        "description": "A gentle 46-day devotional journey through Lent, from Ash Wednesday to Easter morning."
+      }
+    },
+    "beauty-business-studio-complete-template-collection": {
+      "fr": {
+        "title": "Beauty Business Studio : collection complète",
+        "description": "Une collection complète de 10 produits numériques bilingues, fournis dans 20 fichiers PowerPoint modifiables."
+      },
+      "en": {
+        "title": "Beauty Business Studio: Complete Collection",
+        "description": "A complete toolkit with 10 digital products in French and English, delivered as 20 editable PowerPoint files."
+      }
+    },
+    "beauty-instagram-kit-160-templates-fr-en": {
+      "fr": {
+        "title": "Beauty Instagram Kit : 160 templates",
+        "description": "80 publications, 80 stories et six identités de marque, en français et en anglais, pour les professionnels de la beauté."
+      },
+      "en": {
+        "title": "Beauty Instagram Kit: 160 Editable Templates",
+        "description": "80 feed posts, 80 stories, six brand identities, and French and English versions for beauty professionals."
+      }
+    },
+    "the-power-of-affirmative-prayer-complete-guide-co-creating-reality": {
+      "fr": {
+        "title": "La Puissance de la prière affirmative",
+        "description": "Dix chapitres et une pratique en cinq étapes pour découvrir la prière affirmative."
+      },
+      "en": {
+        "title": "The Power of Affirmative Prayer",
+        "description": "Ten chapters and a five-step practice to discover affirmative prayer at your own pace."
+      }
+    },
+    "the-ai-marketing-edge-resources-report": {
+      "fr": {
+        "title": "Marketing par l’IA : rapport de ressources"
+      },
+      "en": {
+        "title": "The AI Marketing Edge: Resources Report"
+      }
+    },
+    "the-bible-explained-a-complete-guide-to-the-66-books": {
+      "en": {
+        "title": "The Bible Explained: Guide to the 66 Books"
+      }
+    },
+    "the-art-of-the-first-date-masterclass-guide": {
+      "fr": {
+        "title": "L’Art du premier rendez-vous : le guide"
+      }
+    },
+    "beauty-academy-workbook-template-bundle": {
+      "fr": {
+        "title": "Templates de formation pour académie de beauté"
+      }
+    },
+    "vacation-planner-pro-digital-excel": {
+      "en": {
+        "title": "Vacation Planner Pro: Excel Travel Planner"
+      }
+    },
+    "faceless-marketing-faceless-instagram-ebook-template": {
+      "en": {
+        "title": "Faceless Marketing: Instagram eBook and Template",
+        "description": "A guide to building a brand without showing your face: niche selection, content ideas, visual sourcing and monetization."
+      }
+    },
+    "beauty-feed-method-30-day-workbook": {
+      "en": {
+        "description": "A free workbook to help beauty studios plan a month of Instagram posts."
+      }
+    },
+    "cdl-master-library-400000-digital-products": {
+      "en": {
+        "description": "A resource library of more than 400,000 digital products covering 25+ popular niches."
+      },
+      "fr": {
+        "title": "Bibliothèque CDL : 400 000 produits numériques"
+      }
+    },
+    "digitals-planners-journals-canva-templates": {
+      "en": {
+        "description": "More than 30 planners and journals on faith, prayer, gratitude and personal growth."
+      }
+    },
+    "the-ultimate-junior-explorer-collection": {
+      "fr": {
+        "description": "48 livres numériques sur les sciences, l’histoire, la géographie et la santé, pour les enfants curieux de 6 à 12 ans."
+      }
+    },
+    "the-ai-marketing-edge": {
+      "fr": {
+        "title": "L’avantage du marketing par l’IA"
+      },
+      "en": {
+        "title": "The AI Marketing Edge",
+        "description": "A complete guide to artificial intelligence in digital marketing: search, content, email, data and chatbots."
+      }
+    },
+    "the-ai-marketing-edge-cheat-sheet": {
+      "fr": {
+        "title": "The AI Marketing Edge : fiche mémo"
+      },
+      "en": {
+        "title": "The AI Marketing Edge: Cheat Sheet"
+      }
+    },
+    "the-ai-marketing-edge-bundle": {
+      "en": {
+        "description": "A 10-PDF bundle on marketing in the age of AI, from search intent to semantic SEO."
+      }
+    },
+    "the-chefs-method": {
+      "fr": {
+        "description": "Une méthode pour cuisiner sans dépendre des recettes : comprendre la chaleur, le sel et les saveurs, et savoir corriger un plat."
+      },
+      "en": {
+        "description": "Not a cookbook but a method: understand heat, salt and flavor, fix a dish that goes wrong, and rely less on recipes."
+      }
+    },
+    "the-thanksgiving-method": {
+      "fr": {
+        "description": "Une méthode en cinq phases pour organiser Thanksgiving sans courir : préparation, cuisine, ambiance et accueil des invités."
+      },
+      "en": {
+        "description": "A five-phase method for planning and hosting Thanksgiving without the last-minute scramble."
+      }
+    },
+    "michael-jackson-songs-context-truth": {
+      "fr": {
+        "title": "Michael Jackson : ses chansons en contexte"
+      },
+      "en": {
+        "title": "Michael Jackson: Songs, Context, Truth"
+      }
+    }
+  }
+}
