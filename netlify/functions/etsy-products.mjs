@@ -64,7 +64,18 @@ export const STRIPE_PRICES = {
   '4561064631': 9.59,
   '4556203420': 5.99,
   '4556004965': 5.99,
-  '4617045137': 7.20
+  '4617045137': 7.20,
+  '4573812695': 14.39,
+  '4573859880': 15.83,
+  '4512199632': 1.98,
+  '4554772054': 6.00,
+  '4555850648': 5.99,
+  '4555854693': 5.99,
+  '4623098079': 22.80,
+  '4623813287': 17.40,
+  '4623375699': 14.40,
+  '4624733718': 14.40,
+  '4623387359': 18.00
 };
 // Language of the files when the description is written in another one, or when both editions are included.
 const FILE_LANGUAGES = {
@@ -92,6 +103,26 @@ const TEXT_CORRECTIONS = {
     ['Un PDF de 56 pages, structuré', 'Un document Word modifiable de 54 pages en anglais, structuré'],
     ['Lisez le “Quick Start” (2 pages)', 'Lisez la Partie I (“Desk Quick Reference”)'],
     ['Fichier PDF, téléchargement', 'Fichier Word (.docx), téléchargement']
+  ],
+  '4624733718': [
+    ['rassemble 19 pages prêtes', 'rassemble 30 pages prêtes'],
+    ['PowerPoint (19 pages', 'PowerPoint (30 pages']
+  ],
+  '4623098079': [
+    ['Guide d‘import Canva (PDF) avec', 'Guide d‘import Canva (dans les premières pages du fichier) avec']
+  ],
+  '4623375699': [
+    ['Ce pack contient 10 cartes', 'Ce pack contient 12 cartes'],
+    ['10 cartes après-soin au format', '12 cartes après-soin recto verso au format'],
+    ['gainage BIAB, soin du visage', 'gainage BIAB, soin du visage, peeling chimique, dermaplaning'],
+    ['10 Modèles PPTX', '12 Modèles PPTX'],
+    ['imprimez la planche A4 ce soir', 'imprimez vos cartes ce soir'],
+    ['Planche d&#39;impression A4 (8 cartes par page) avec traits de coupe', 'Format des cartes : 5 × 7 pouces (12,7 × 17,8 cm), une par page']
+  ],
+  '4623387359': [
+    ['Ce PDF de 19 pages', 'Ce PDF de 24 pages'],
+    ['Un guide de 19 pages', 'Un guide de 24 pages'],
+    ['PDF, 19 pages, ratio A4', 'PDF, 24 pages, format paysage 16:9']
   ]
 };
 // Old listing ID -> the listing that replaces it.

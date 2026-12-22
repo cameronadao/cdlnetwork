@@ -176,6 +176,39 @@ const stripeDeliveryProducts = {
   },
   "etsy-4617045137": {
     "title": "AI Marketing Desk Guide 2026"
+  },
+  "etsy-4573812695": {
+    "title": "Speaking French Without Freezing"
+  },
+  "etsy-4573859880": {
+    "title": "Speaking Yoruba"
+  },
+  "etsy-4512199632": {
+    "title": "Funeral & Memorial Planning Guide"
+  },
+  "etsy-4554772054": {
+    "title": "The Scripture Compass Workbook"
+  },
+  "etsy-4555850648": {
+    "title": "The Sacred Canon Workbook"
+  },
+  "etsy-4555854693": {
+    "title": "The Bible Compendium Cheat Sheet"
+  },
+  "etsy-4623098079": {
+    "title": "Beauty Price List Template Bundle"
+  },
+  "etsy-4623813287": {
+    "title": "Kit Identité Visuelle Beauté"
+  },
+  "etsy-4623375699": {
+    "title": "Cartes Après-Soin Institut de Beauté"
+  },
+  "etsy-4624733718": {
+    "title": "Beauty Consultation Forms"
+  },
+  "etsy-4623387359": {
+    "title": "Beauty Studio Welcome Guide"
   }
 };
 
