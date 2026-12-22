@@ -79,7 +79,8 @@ export const STRIPE_PRICES = {
   '4624733718': 14.40,
   '4623387359': 18.00,
   '4556937409': 15.59,
-  '4535762176': 2.04
+  '4535762176': 2.04,
+  '4556199127': 11.99
 };
 // Language of the files when the description is written in another one, or when both editions are included.
 const FILE_LANGUAGES = {
