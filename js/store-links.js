@@ -54,6 +54,17 @@
     "etsy-4556203420": "https://buy.stripe.com/dRm14n4rydie5fi6Vl4Vy13",
     "etsy-4556004965": "https://buy.stripe.com/7sYaEX1fmdie6jmdjJ4Vy15",
     "etsy-4617045137": "https://buy.stripe.com/aFafZhcY4guqePSbbB4Vy16",
+    "etsy-4573812695": "https://buy.stripe.com/cNidR9gagcea6jmgvV4Vy0B",
+    "etsy-4573859880": "https://buy.stripe.com/bJe9AT3nu91Y7nq4Nd4Vy17",
+    "etsy-4512199632": "https://buy.stripe.com/9B600j2jq4LIgY0gvV4Vy0A",
+    "etsy-4554772054": "https://buy.stripe.com/00wcN58HO7XUgY0gvV4Vy19",
+    "etsy-4555850648": "https://buy.stripe.com/28EdR95vC4LI0Z22F54Vy1a",
+    "etsy-4555854693": "https://buy.stripe.com/28EcN5bU04LI0Z2cfF4Vy1b",
+    "etsy-4623098079": "https://buy.stripe.com/3cI7sL8HO2DA6jm4Nd4Vy1d",
+    "etsy-4623813287": "https://buy.stripe.com/dRm00j3nuba6dLOgvV4Vy1e",
+    "etsy-4623375699": "https://buy.stripe.com/aFafZh8HO3HEazCfrR4Vy1f",
+    "etsy-4624733718": "https://buy.stripe.com/3cI9ATf6c3HEfTW7Zp4Vy1g",
+    "etsy-4623387359": "https://buy.stripe.com/6oU9AT4ry3HEazC6Vl4Vy1h",
     // Two Stripe products, so the checkout shows the title in the visitor's language.
     "apple-books-6838911853": {fr:"https://buy.stripe.com/aFa3cv3nuemi0Z23J94Vy0D",en:"https://buy.stripe.com/7sY00jaPWemifTWa7x4Vy0E"},
     "faceless-marketing-faceless-instagram-ebook-template": {fr:"https://buy.stripe.com/aFa8wP1fmcea6jmcfF4Vy03",en:"https://buy.stripe.com/28E9ATgagguqgY0a7x4Vy02"}

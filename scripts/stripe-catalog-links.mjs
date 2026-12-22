@@ -484,6 +484,69 @@ const catalogue = [
     720,
     "eur",
     "txcd_10302000"
+  ],
+  [
+    "etsy-4573859880",
+    "Yoruba Language Learning Guide | Digital Book for Self-Study | Tone Mastery & Conversation Practice | Printable Educational Resource",
+    1583,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4554772054",
+    "The Scripture Compass: 66-Book Bible Workbook & Guided Journey for Spiritual Seekers",
+    600,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4555850648",
+    "Bible Study Workbook, 66 Books Guide, Christian Printable Planner, Scripture Study Tools",
+    599,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4555854693",
+    "Bible Study Cheat Sheet, 66 Books Guide, Printable Scripture Reference, Christian Study Tool",
+    599,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "etsy-4623098079",
+    "Beauty Price List Template Bundle, 100 Editable Salon Menus, Canva PowerPoint, Lash Nail Brow Spa, 5 Formats",
+    2280,
+    "eur",
+    "txcd_10503000"
+  ],
+  [
+    "etsy-4623813287",
+    "Kit Identité Visuelle Beauté | 160 Modèles Canva Esthéticienne | Branding Kit Institut de Beauté | Templates Instagram Stories & Supports",
+    1740,
+    "eur",
+    "txcd_10503000"
+  ],
+  [
+    "etsy-4623375699",
+    "Cartes Après-Soin Institut de Beauté, 10 Modèles PPTX, Cils Sourcils Ongles Visage, Imprimable",
+    1440,
+    "eur",
+    "txcd_10503000"
+  ],
+  [
+    "etsy-4624733718",
+    "Formulaires de consultation en beauté | Modèles d'admission de clients | Profil du client de l'esthéticienne et PDF imprimable",
+    1440,
+    "eur",
+    "txcd_10503000"
+  ],
+  [
+    "etsy-4623387359",
+    "Beauty Studio Welcome Guide | Paris Beauty Salon PDF | Brow Lash Facial Menu & First Visit Guide | Digital Download",
+    1800,
+    "eur",
+    "txcd_10302000"
   ]
 ];
 
