@@ -8,6 +8,10 @@ const MAX_LISTINGS = 1000;
 const SNAPSHOT_KEY = 'catalogue';
 const SNAPSHOT_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 const COVER_OVERRIDES = {
+  '4626092201': {
+    fr: '/assets/images/business-startup-kit-cover-fr.jpg',
+    en: '/assets/images/business-startup-kit-cover-en.jpg'
+  },
   '4633863816': {
     fr: '/assets/images/christmas-business-marketing-kit-cover-fr.jpg',
     en: '/assets/images/christmas-business-marketing-kit-cover-en.jpg'
@@ -97,6 +101,16 @@ const FILE_LANGUAGES = {
 };
 // Listing texts that announced something else than the files.
 const TEXT_CORRECTIONS = {
+  '4626092201': [
+    ['avec des exemples concrets pour vous montrer le chemin', 'avec des exemples illustratifs pour vous montrer le chemin'],
+    ['1 fichier PowerPoint (19 pages, format A4 paysage) — à imprimer ou à personnaliser', '2 fichiers PowerPoint modifiables : un en français, un en anglais\n\n150 modèles dans chaque langue, au format A4 portrait, à imprimer ou à personnaliser'],
+    ['Collection 01 — Fondations : déclaration de vision, motivation, bilan des compétences, évaluation de la préparation, ressources et contraintes, mission et valeurs, plan de vision (3 ans → 12 mois → 90 jours), définition de la réussite, synthèse', 'Construire le projet : vision et bases, validation de l&#39;idée, étude de marché, analyse des concurrents, modèle économique, offre, prix, budget de départ'],
+    ['Collection 02 — Génération et sélection d&#39;idées : atelier de génération, matrice compétences/débouchés, découverte du problème client, opportunité de marché, matrice de comparaison pondérée, évaluation intérêt/compétences/demande, grille de faisabilité, évaluation des risques, fiche concept', 'Lancer et piloter : image de marque, marketing, ventes et expérience client, organisation, préparation juridique et administrative, lancement, suivi des résultats'],
+    ['Des exemples fictifs intégrés (projet FORMA) pour illustrer chaque fiche\nUn design éditorial sobre et professionnel (vert forêt, beige)', '15 sections au total, avec des exemples illustratifs sur certaines fiches'],
+    ['Commencez par la fiche « Déclaration de vision ». Remplissez-la en 10 minutes. Passez à la suivante le lendemain. En deux semaines, vous aurez une vision claire, des idées testables et un premier concept formulé en une phrase.', 'Commencez par la fiche « Vision de l&#39;entreprise ». Prenez environ dix minutes pour la remplir, puis passez à la suivante le lendemain. Vous n&#39;avez pas besoin des 150 modèles : choisissez ceux qui correspondent à la décision que vous devez prendre.'],
+    ['un guide complet de création d&#39;entreprise. C&#39;est un ensemble de fiches de travail pour les deux premières étapes (fondations et idées). Les collections suivantes (validation, offre, marketing, finance) sont disponibles séparément [si vous les proposez].', 'un conseil juridique, fiscal ou financier. C&#39;est un ensemble de fiches de travail. Vérifiez les règles qui s&#39;appliquent à votre activité et à votre pays.'],
+    ['fichier disponible immédiatement après l&#39;achat', 'le lien est envoyé par e-mail après le paiement']
+  ],
   '4556937409': [
     ['• 166 pages', '• 167 pages'],
     ['Kituba au format PDF', 'Kituba aux formats PDF et EPUB'],
@@ -186,6 +200,9 @@ const forStripe = (text) => text
   .replace('from your Etsy purchases', 'from the link in your email');
 
 const correctText = (id, text) => (TEXT_CORRECTIONS[id] || []).reduce((result, [from, to]) => result.replace(from, to), text);
+
+// Etsy encodes these characters and the pages escape the text again, so visitors saw "l&#39;idée".
+const plainText = (text) => text.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 
 // Etsy only gives the shop's language, so the description tells which one the product is in.
 function productLanguage(id, description, shopLanguage) {
@@ -305,8 +322,8 @@ function normalizeListing(listing) {
   if (!/^\d+$/.test(listingId) || !price || !listing.title || !cover || listing.listing_type !== 'download') return null;
   const languageCode = String(listing.language || 'en').toLowerCase().slice(0, 2);
   const language = ['en', 'fr'].includes(languageCode) ? languageCode : 'en';
-  const titleText = correctText(listingId, String(listing.title).trim());
-  const originalDescription = correctText(listingId, String(listing.description || '').trim()).slice(0, 3000);
+  const titleText = plainText(correctText(listingId, String(listing.title).trim()));
+  const originalDescription = plainText(correctText(listingId, String(listing.description || '').trim())).slice(0, 3000);
   const description = Object.hasOwn(STRIPE_PRICES, listingId) ? forStripe(originalDescription) : originalDescription;
   const shortDescription = (description.split(/\n\s*\n|[.!?]\s/)[0] || titleText).slice(0, 220);
   const english = ENGLISH_LISTINGS[listingId];
