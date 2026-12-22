@@ -61,7 +61,8 @@ export const STRIPE_PRICES = {
   '4561114970': 11.99,
   '4561108822': 9.59,
   '4561070649': 5.99,
-  '4561064631': 9.59
+  '4561064631': 9.59,
+  '4556203420': 5.99
 };
 // Old listing ID -> the listing that replaces it.
 const REPLACED_LISTING_IDS = { '4555880902': '4556210697' };

@@ -167,6 +167,9 @@ const stripeDeliveryProducts = {
   },
   "etsy-4561064631": {
     "title": "AI Marketing Strategy Framework ROI Calculator"
+  },
+  "etsy-4556203420": {
+    "title": "The Alabaster Year Planner"
   }
 };
 
