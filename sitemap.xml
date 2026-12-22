@@ -877,4 +877,16 @@
   <url><loc>https://cdbprojects.com/business-development</loc></url>
   <url><loc>https://cdbprojects.com/article-marketing-ia-strategie-2027.html?lang=fr</loc><xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/article-marketing-ia-strategie-2027.html?lang=fr"/><xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/article-ai-marketing-strategy-2027.html?lang=en"/><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://cdbprojects.com/article-ai-marketing-strategy-2027.html?lang=en</loc><xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/article-marketing-ia-strategie-2027.html?lang=fr"/><xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/article-ai-marketing-strategy-2027.html?lang=en"/><lastmod>2026-12-20</lastmod></url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=the-shop-in-their-pocket&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=the-shop-in-their-pocket&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=the-shop-in-their-pocket&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=the-shop-in-their-pocket&amp;lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=the-shop-in-their-pocket&amp;lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=the-shop-in-their-pocket&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=the-shop-in-their-pocket&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=the-shop-in-their-pocket&amp;lang=en" />
+  </url>
 </urlset>

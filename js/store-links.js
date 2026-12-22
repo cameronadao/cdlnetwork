@@ -72,6 +72,7 @@
     // Two Stripe products, so the checkout shows the title in the visitor's language.
     "apple-books-6838911853": {fr:"https://buy.stripe.com/aFa3cv3nuemi0Z23J94Vy0D",en:"https://buy.stripe.com/7sY00jaPWemifTWa7x4Vy0E"},
     "apple-books-6843052713": {fr:"https://buy.stripe.com/6oU4gzgagdie6jm93t4Vy1j",en:"https://buy.stripe.com/7sY28r3nucea4beenN4Vy1k"},
+    "the-shop-in-their-pocket": {fr:"https://buy.stripe.com/7sY28r6zGba6bDG3J94Vy1n",en:"https://buy.stripe.com/aFafZh5vC2DAdLO93t4Vy1m"},
     "faceless-marketing-faceless-instagram-ebook-template": {fr:"https://buy.stripe.com/aFa8wP1fmcea6jmcfF4Vy03",en:"https://buy.stripe.com/28E9ATgagguqgY0a7x4Vy02"}
   };
 

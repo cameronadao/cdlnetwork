@@ -1,5 +1,72 @@
 [
   {
+    "id": "the-shop-in-their-pocket",
+    "title": "The Shop in Their Pocket",
+    "shortDescription": "Build, test, and improve an online store that works on a phone.",
+    "description": "**Your shop looks lovely on your laptop. Your customers are holding a phone.**\n\nBuying on a phone is a short journey. People arrive, find, understand, trust, pay, and receive. One broken step is enough to lose the sale. This book shows you how to find which one, with a phone and about 30 minutes, and then how to repair it.\n\n**What you get**\n\n- 1 EPUB file in English, US edition\n- 18 chapters and 12 tools with instructions\n- 5 fictional case studies\n- A twelve-week plan, a self-test, a glossary, and 24 references checked in December 2026\n\n**Who it is for**\n\n- People who sell alone or nearly alone, on their own site or a marketplace\n- Beginners are welcome; no coding needed\n\n**How to read it**\n\nYou need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. This is not a PDF. Copy the tools onto paper or into a spreadsheet to fill them in.\n\n**Good to know**\n\nThis book does not promise sales and does not replace legal or tax advice. The French edition, *La boutique dans leur poche*, is sold separately on the French version of this page.",
+    "category": "Learning & Guides",
+    "subcategory": "TECHNOLOGY & LEARNING",
+    "productGroup": "Learning & Guides",
+    "productFamily": "learning-guides",
+    "productType": "guidebook",
+    "audience": "Specialists",
+    "language": [
+      "en",
+      "fr"
+    ],
+    "price": 8.99,
+    "currency": "EUR",
+    "formats": [
+      "EPUB"
+    ],
+    "publishedAt": "2026-12-22T21:00:00+01:00",
+    "cover": "/assets/images/shop-in-their-pocket-en-0.jpg",
+    "covers": {
+      "en": "/assets/images/shop-in-their-pocket-en-0.jpg",
+      "fr": "/assets/images/shop-in-their-pocket-fr-0.jpg"
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/shop-in-their-pocket-en-0.jpg",
+        "/assets/images/shop-in-their-pocket-en-1.jpg",
+        "/assets/images/shop-in-their-pocket-en-2.jpg",
+        "/assets/images/shop-in-their-pocket-en-3.jpg",
+        "/assets/images/shop-in-their-pocket-en-4.jpg",
+        "/assets/images/shop-in-their-pocket-en-5.jpg"
+      ],
+      "fr": [
+        "/assets/images/shop-in-their-pocket-fr-0.jpg",
+        "/assets/images/shop-in-their-pocket-fr-1.jpg",
+        "/assets/images/shop-in-their-pocket-fr-2.jpg",
+        "/assets/images/shop-in-their-pocket-fr-3.jpg",
+        "/assets/images/shop-in-their-pocket-fr-4.jpg",
+        "/assets/images/shop-in-their-pocket-fr-5.jpg"
+      ]
+    },
+    "status": "published",
+    "aliasIds": [
+      "la-boutique-dans-leur-poche"
+    ],
+    "purchaseUrl": {
+      "en": "https://buy.stripe.com/aFafZh5vC2DAdLO93t4Vy1m",
+      "fr": "https://buy.stripe.com/7sY28r6zGba6bDG3J94Vy1n"
+    },
+    "translations": {
+      "en": {
+        "title": "The Shop in Their Pocket",
+        "shortDescription": "Build, test, and improve an online store that works on a phone.",
+        "description": "**Your shop looks lovely on your laptop. Your customers are holding a phone.**\n\nBuying on a phone is a short journey. People arrive, find, understand, trust, pay, and receive. One broken step is enough to lose the sale. This book shows you how to find which one, with a phone and about 30 minutes, and then how to repair it.\n\n**What you get**\n\n- 1 EPUB file in English, US edition\n- 18 chapters and 12 tools with instructions\n- 5 fictional case studies\n- A twelve-week plan, a self-test, a glossary, and 24 references checked in December 2026\n\n**Who it is for**\n\n- People who sell alone or nearly alone, on their own site or a marketplace\n- Beginners are welcome; no coding needed\n\n**How to read it**\n\nYou need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. This is not a PDF. Copy the tools onto paper or into a spreadsheet to fill them in.\n\n**Good to know**\n\nThis book does not promise sales and does not replace legal or tax advice. The French edition, *La boutique dans leur poche*, is sold separately on the French version of this page.",
+        "subcategory": "TECHNOLOGY & LEARNING"
+      },
+      "fr": {
+        "title": "La boutique dans leur poche",
+        "shortDescription": "Créer, tester et améliorer une boutique en ligne qui fonctionne sur téléphone.",
+        "description": "**Votre boutique est ravissante sur votre ordinateur. Vos clients ont un téléphone en main.**\n\nUn achat sur téléphone est un petit trajet. On arrive, on trouve, on comprend, on fait confiance, on paie, on reçoit. Une seule étape qui casse suffit à perdre la vente. Ce livre vous apprend à trouver laquelle, avec un téléphone et environ 30 minutes, puis à la réparer.\n\n**Ce que vous recevez**\n\n- 1 fichier EPUB en français, avec les règles françaises et européennes\n- 18 chapitres et 12 outils avec mode d’emploi\n- 5 études de cas fictives\n- Un plan de douze semaines, un autotest, un glossaire et 27 références vérifiées en décembre 2026\n\n**Pour qui**\n\n- Les personnes qui vendent seules ou presque, sur leur site ou une place de marché\n- Les débutants sont les bienvenus, sans aucun code à écrire\n\n**Pour le lire**\n\nIl faut une application ou une liseuse qui ouvre les fichiers EPUB, comme Livres d’Apple ou Google Play Livres. Ce n’est pas un PDF. Recopiez les outils sur papier ou dans un tableur pour les remplir.\n\n**Bon à savoir**\n\nCe livre ne promet aucun résultat de vente et ne remplace pas un conseil juridique ou fiscal. L’édition anglaise, *The Shop in Their Pocket*, est vendue séparément sur la version anglaise de cette page.",
+        "subcategory": "TECHNOLOGY & LEARNING"
+      }
+    }
+  },
+  {
     "id": "ultimate-guide-stress-free-christmas",
     "title": "The Ultimate Guide to a Stress-free Christmas",
     "shortDescription": "A digital guide to help you plan and enjoy a calmer Christmas.",

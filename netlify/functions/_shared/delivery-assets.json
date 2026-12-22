@@ -944,5 +944,17 @@
       "name": "Follow_Through_EN.epub",
       "path": "Follow_Through_EN.epub"
     }
+  ],
+  "the-shop-in-their-pocket": [
+    {
+      "name": "The_Shop_in_Their_Pocket_EN.epub",
+      "path": "The_Shop_in_Their_Pocket_EN.epub"
+    }
+  ],
+  "la-boutique-dans-leur-poche": [
+    {
+      "name": "La_Boutique_Dans_Leur_Poche_FR.epub",
+      "path": "La_Boutique_Dans_Leur_Poche_FR.epub"
+    }
   ]
 }
