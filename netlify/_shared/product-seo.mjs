@@ -1,6 +1,5 @@
 import catalog from '../../data/products.json' with { type: 'json' };
 
-const GUIDE_ID = 'ultimate-guide-stress-free-christmas';
 const ORIGIN = 'https://cdbprojects.com';
 const LOCALES = ['en', 'fr'];
 const list = value => Array.isArray(value) ? value : value ? [value] : [];
@@ -30,8 +29,8 @@ const state = /<div class="product-detail-state"><p class="eyebrow">CDB Projects
 const headTitle = /<title>Product \| CDB Projects<\/title>/;
 const headDescription = /<meta name="description" content="Explore a CDB Projects digital product\.">/;
 const copy = {
-  fr: { eyebrow:'CDB Projects · Boutique numérique', cover:'Couverture', format:'Format', buy:'Voir sur Apple Books', switch:'Lire en français', back:'Retour aux produits numériques', locale:'fr_FR', generic:'Un produit numérique de CDB Projects.' },
-  en: { eyebrow:'CDB Projects · Digital store', cover:'Cover', format:'Format', buy:'View on Apple Books', switch:'Read in English', back:'Back to digital products', locale:'en_US', generic:'A digital product from CDB Projects.' },
+  fr: { eyebrow:'CDB Projects · Boutique numérique', cover:'Couverture', format:'Format', switch:'Lire en français', back:'Retour aux produits numériques', locale:'fr_FR', generic:'Un produit numérique de CDB Projects.' },
+  en: { eyebrow:'CDB Projects · Digital store', cover:'Cover', format:'Format', switch:'Read in English', back:'Back to digital products', locale:'en_US', generic:'A digital product from CDB Projects.' },
 };
 export function supportedLocales(product) {
   const values = [...list(product.language), ...Object.entries(product.translations || {})
@@ -73,21 +72,11 @@ export function renderProductSeo(html, product, requestedLang) {
     const url = new URL(canonicalUrl(product.id,l));
     return `<a href="${esc(url.pathname+url.search)}" hreflang="${l}" lang="${l}">${copy[l].switch}</a>`;
   }).join(' ');
-  // Preserve the pilot's existing no-script Apple links. No new checkout or download links.
-  let checkout = '';
-  if (product.id === GUIDE_ID) {
-    try {
-      const url = new URL(product.purchaseUrl?.[displayLang]);
-      if (url.protocol==='https:' && url.hostname==='books.apple.com')
-        checkout=`<a class="product-detail-buy" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${label.buy}</a>`;
-    } catch {}
-  }
   const format = list(product.formats || product.format).join(', ');
   const src = image?.origin === ORIGIN ? image.pathname+image.search : image?.href;
   const article = `<article class="product-detail-layout"><div class="product-detail-media">
     ${src ? `<img class="product-detail-cover" src="${esc(src)}" alt="${esc(label.cover+' : '+name)}">` : ''}
     ${format ? `<dl class="product-detail-meta"><div><dt>${label.format}</dt><dd>${esc(format)}</dd></div></dl>` : ''}
-    ${checkout}
   </div><div class="product-detail-copy"><p class="eyebrow">${label.eyebrow}</p>
     <h1>${esc(name)}</h1>
     <div class="product-detail-description"><p>${esc(description.slice(0,5000) || summary)}</p></div>

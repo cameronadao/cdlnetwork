@@ -62,6 +62,30 @@ const stripeDeliveryProducts = {
   },
   "etsy-4479266755": {
     "title": "Weekly Wellness Tracker"
+  },
+  "ultimate-guide-stress-free-christmas": {
+    "title": "The Ultimate Guide to a Stress-free Christmas"
+  },
+  "apple-books-6838911853": {
+    "title": "Christmas, Simplified"
+  },
+  "apple-books-6838908579": {
+    "title": "Noël, simplifié"
+  },
+  "faceless-marketing-faceless-instagram-ebook-template": {
+    "title": "Faceless Marketing"
+  },
+  "marketing-sans-visage-faceless-instagram-ebook-template-fr": {
+    "title": "Marketing sans visage"
+  },
+  "the-ai-marketing-edge": {
+    "title": "The AI Marketing Edge"
+  },
+  "the-ai-marketing-edge-bundle": {
+    "title": "The AI Marketing Edge Bundle"
+  },
+  "cdl-master-library-400000-digital-products": {
+    "title": "CDL Master Library"
   }
 };
 

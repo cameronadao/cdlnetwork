@@ -28,18 +28,18 @@ test('48 explicit catalog variants have crawlable, escaped content and a stable 
       assert.ok(text.includes('src="/js/product-detail.js" defer'));
       assert.ok(text.includes('src="/js/checkout.js" defer'));
       assert.doesNotMatch(text,/Loading product…/);
-      if(product.id!==id) assert.doesNotMatch(text,/<a class="product-detail-buy"/);
+      assert.doesNotMatch(text,/<a class="product-detail-buy"/);
       checked++;
     }
   }
   assert.ok(checked>=48);
 });
-for (const lang of ['fr','en']) test(lang + ' pilot preserves its original Apple Books fallback',async()=>{
+for (const lang of ['fr','en']) test(lang + ' guide page names the product and no longer sends buyers to Apple Books',async()=>{
   const item=catalog.find(p=>p.id===id);
   const response=await handle(new Request(path(id,lang)),{next:html});
   const text=await response.text();
   assert.ok(text.includes('<h1>'+item.translations[lang].title+'</h1>'));
-  assert.ok(text.includes('href="'+item.purchaseUrl[lang]+'"'));
+  assert.doesNotMatch(text,/books\.apple\.com/);
   assert.equal(response.headers.get('etag'),null);
   assert.equal(response.headers.get('content-length'),null);
   assert.equal(response.headers.get('content-encoding'),null);
