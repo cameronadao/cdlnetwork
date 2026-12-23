@@ -28,7 +28,7 @@ test('Resonance and First Date use their own links, the only ones the webhook de
   const webhook = read('netlify/functions/stripe-webhook.mjs');
   const files = JSON.parse(read('netlify/functions/_shared/delivery-assets.json'));
   // French editions sold under their own Stripe product.
-  const french = ['apple-books-6838908579', 'apple-books-6843050582', 'la-boutique-dans-leur-poche', 'marketing-sans-visage-faceless-instagram-ebook-template-fr'];
+  const french = ['apple-books-6838908579', 'apple-books-6843050582', 'avant-dy-mettre-votre-nom', 'la-boutique-dans-leur-poche', 'marketing-sans-visage-faceless-instagram-ebook-template-fr'];
   for (const id of [...Object.keys(during.stripe), ...french]) assert(webhook.includes(`"${id}": {`) && files[id]?.length, id);
 });
 
