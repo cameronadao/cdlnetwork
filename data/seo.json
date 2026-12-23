@@ -621,6 +621,16 @@
         "description": "A 10-PDF bundle on marketing in the age of AI, from search intent to semantic SEO."
       }
     },
+    "small-useful-finished": {
+      "en": {
+        "title": "First Digital Product Guide",
+        "description": "Turn one thing you know into a small product people finish. 18 chapters, 12 tools, a 30-day plan. EPUB ebook, no income promises."
+      },
+      "fr": {
+        "title": "Créer un premier produit numérique",
+        "description": "Transformez une chose que vous savez en petit produit utile. 18 chapitres, 12 outils, un plan de 30 jours. Ebook EPUB."
+      }
+    },
     "worth-recommending": {
       "en": {
         "title": "Honest Affiliate Marketing Guide",

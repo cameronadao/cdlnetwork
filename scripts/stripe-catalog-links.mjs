@@ -591,6 +591,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "small-useful-finished",
+    "Small, Useful, Finished (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "petit-utile-fini",
+    "Petit, utile, fini (ebook EPUB, français)",
+    699,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "worth-recommending",
     "Worth Recommending (EPUB ebook, English)",
     699,
