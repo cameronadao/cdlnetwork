@@ -141,7 +141,7 @@ test('CRM-03: a known contact is flagged, not merged', () => {
 
 test('GEO-02: every article has its text in the HTML, in the language of the page', () => {
   let filled = 0;
-  for (const article of articles.filter(a => a.sections?.length)) for (const lang of ['fr', 'en']) {
+  for (const article of articles.filter(a => a.sections?.length || a.sections?.fr?.length)) for (const lang of ['fr', 'en']) {
     const url = typeof article.url === 'string' ? article.url : article.url[lang];
     const html = readFileSync(new URL('..' + new URL(url, 'https://cdbprojects.com').pathname, import.meta.url), 'utf8');
     if (!html.includes('data-article-id="' + article.id + '"')) continue;

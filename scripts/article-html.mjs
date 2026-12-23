@@ -35,12 +35,14 @@ function sectionHtml(section, lang) {
 }
 
 export function renderArticle(html, article, lang) {
-  if (!article?.sections?.length || !html.includes('data-article-id="'+article.id+'"')) return html;
+  // One shared list of sections, or one list per language when the examples differ.
+  const sections = Array.isArray(article?.sections) ? article.sections : article?.sections?.[lang];
+  if (!sections?.length || !html.includes('data-article-id="'+article.id+'"')) return html;
   const empty = /(<div\b[^>]*\bdata-article-content\b[^>]*>)\s*(<\/div>)/;
   if (!empty.test(html)) return html;
   const setText = (source, attribute, value) => value ? source.replace(
     new RegExp('(<(p|h1)\\b[^>]*\\b'+attribute+'\\b[^>]*>)[\\s\\S]*?(</\\2>)'),(_,open,tag,close)=>open+escape(value)+close) : source;
-  html = html.replace(empty,(_,open,close)=>open+article.sections.map(s=>sectionHtml(s,lang)).join('\n')+close);
+  html = html.replace(empty,(_,open,close)=>open+sections.map(s=>sectionHtml(s,lang)).join('\n')+close);
   html = setText(html,'data-article-title',pick(article.title,lang));
   html = setText(html,'data-article-summary',pick(article.summary,lang));
   return setText(html,'data-article-category',pick(article.category,lang));
@@ -52,7 +54,7 @@ export function articleSchema(html, article, lang, url) {
   return '<script type="application/ld+json" id="article-structured-data">'+json({
     '@context':'https://schema.org','@type':'BlogPosting',headline:pick(article.title,lang),
     description:pick(article.metaDescription,lang) || pick(article.summary,lang),
-    ...(article.image ? {image:[new URL(article.image,'https://cdbprojects.com').href]} : {}),
+    ...(article.image ? {image:[new URL(pick(article.image,lang),'https://cdbprojects.com').href]} : {}),
     datePublished:article.publishedAt,inLanguage:lang,mainEntityOfPage:url,
     author:{'@type':'Organization',name:'CDB Projects',url:'https://cdbprojects.com/'},
     publisher:{'@type':'Organization',name:'CDB Projects',url:'https://cdbprojects.com/'}
