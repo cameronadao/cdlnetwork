@@ -1,5 +1,616 @@
 [
   {
+    "id": "tester-boutique-en-ligne-telephone",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Des visites, mais peu de commandes : tester votre boutique sur téléphone en dix tâches",
+      "en": "Visits but few orders: test your online store on a phone in ten tasks"
+    },
+    "seoTitle": {
+      "fr": "Tester sa boutique en ligne sur téléphone | CDB Projects",
+      "en": "How to test your online store on a phone | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Dix tâches à faire sur un téléphone pour trouver où votre boutique perd ses visiteurs, choisir la première réparation et vérifier qu’elle a servi.",
+      "en": "Ten tasks to run on a phone to find where your online store loses visitors, choose the first repair and check that it worked."
+    },
+    "summary": {
+      "fr": "Prenez un téléphone, coupez le Wi-Fi et essayez d’acheter chez vous. Voici les dix tâches à suivre, la façon de lire le résultat et un exemple complet.",
+      "en": "Pick up a phone, turn off the Wi-Fi and try to buy from your own store. Here are the ten tasks, how to read the result and one full example."
+    },
+    "category": {
+      "fr": "E-commerce",
+      "en": "E-commerce"
+    },
+    "publishedAt": "2026-12-23",
+    "image": "/assets/images/editorial/tester-boutique-en-ligne-telephone-photo.webp",
+    "imageAlt": {
+      "fr": "Une main glisse un téléphone dans la poche d’un pantalon gris",
+      "en": "A hand slipping a phone into the pocket of gray trousers"
+    },
+    "url": {
+      "fr": "/article-tester-boutique-en-ligne-telephone.html?lang=fr",
+      "en": "/article-tester-boutique-en-ligne-telephone.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=the-shop-in-their-pocket&lang=fr",
+      "en": "/product.html?id=the-shop-in-their-pocket&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « La boutique dans leur poche »",
+      "en": "See “The Shop in Their Pocket”"
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "Une personne ouvre le lien de votre produit dans une file d’attente. Elle cherche la taille, puis les frais de livraison, ne les trouve pas et range son téléphone. Dans vos statistiques, c’est une visite sans commande. Avant de baisser un prix ou de refaire le logo, essayez d’acheter chez vous, sur un téléphone. La première étape où vous bloquez est la première à réparer.",
+          "en": "Someone opens the link to your product while waiting in line. They look for the size, then the shipping cost, find neither and put the phone away. In your statistics, that is one visit without an order. Before you cut a price or redo the logo, try to buy from your own store on a phone. The first step where you get stuck is the first one to repair."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Comptez environ 30 minutes seul, puis 20 minutes avec chaque personne qui vous aide. Vous n’avez besoin ni de code ni de logiciel : un téléphone et une feuille suffisent.",
+          "en": "Allow about 30 minutes on your own, then 20 minutes with each person who helps you. You need no code and no software: a phone and a sheet of paper will do."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les six étapes d’un achat sur téléphone",
+          "en": "The six steps of buying on a phone"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Un achat se casse rarement partout. Pour savoir où regarder, découpez-le en six étapes. À chacune, votre visiteur se pose une question.",
+          "en": "A purchase rarely breaks everywhere. To know where to look, split it into six steps. At each one, your visitor is asking a question."
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Arriver : « Suis-je au bon endroit ? »",
+            "Trouver : « Avez-vous ce qu’il me faut ? »",
+            "Comprendre : « Est-ce le bon produit pour moi ? »",
+            "Avoir confiance : « Et si quelque chose se passe mal ? »",
+            "Payer : « Puis-je en finir maintenant ? »",
+            "Recevoir : « Ai-je bien fait d’acheter ici ? »"
+          ],
+          "en": [
+            "Arrive: “Am I in the right place?”",
+            "Find: “Do you have what I need?”",
+            "Understand: “Is this the right one for me?”",
+            "Trust: “What if something goes wrong?”",
+            "Pay: “Can I finish this now?”",
+            "Receive: “Was I right to buy here?”"
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Réparez la première étape qui casse, puis testez de nouveau. De belles photos ne servent à rien si la page ne s’affiche pas, et un paiement rapide n’aide personne si le produit reste introuvable.",
+          "en": "Repair the first step that breaks, then test again. Good photos are no use if the page does not load, and a fast checkout helps nobody if the product cannot be found."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Deux problèmes passent avant tous les autres : un paiement encaissé sans commande enregistrée ou sans fichier envoyé, et une information obligatoire absente. En France, par exemple, le client doit voir le récapitulatif de sa commande et son prix total avant de la confirmer.",
+          "en": "Two problems come before all others: a payment taken with no order recorded or no file sent, and missing information that the law requires. In France, for example, customers must see a summary of their order and its total price before they confirm it."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Exemple fictif : la boutique d’Inès",
+          "en": "Fictional example: Ines’s store"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Inès vend de la vaisselle en grès. En un mois, sa boutique reçoit 420 visites sur téléphone. 34 personnes ajoutent un article au panier, 15 commencent la commande et 5 la terminent. Elle pense que ses tasses sont trop chères et prépare des soldes.",
+          "en": "Ines sells stoneware. In one month, her store gets 420 visits from phones. 34 people add an item to the cart, 15 start checkout and 5 finish. She thinks her mugs are too expensive and is planning a sale."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Avant de toucher à ses prix, elle emprunte le téléphone d’un cousin et essaie d’acheter sa propre tasse. Nous la retrouverons à chaque étape. Son prénom et ses chiffres sont inventés.",
+          "en": "Before touching her prices, she borrows a cousin’s phone and tries to buy her own mug. We will come back to her at each stage. Her name and her numbers are made up."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Préparer un test honnête",
+          "en": "Set up an honest test"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Vous connaissez trop bien votre boutique pour la juger dans de bonnes conditions. Compliquez-vous un peu la tâche.",
+          "en": "You know your store too well to judge it in ideal conditions. Make things a little harder for yourself."
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Prenez un vrai téléphone. L’aperçu étroit d’un ordinateur ne montre ni le clavier qui cache un champ, ni le pouce qui rate un bouton.",
+            "Coupez le Wi-Fi et utilisez les données mobiles.",
+            "Ouvrez une fenêtre de navigation privée, pour que la boutique ne se souvienne pas de vous.",
+            "Partez d’où partent vos clients : le lien de votre profil, une publication ou une recherche.",
+            "Empruntez un téléphone plus ancien si vous le pouvez."
+          ],
+          "en": [
+            "Use a real phone. The narrow preview on a computer shows neither the keyboard covering a field nor the thumb missing a button.",
+            "Turn off the Wi-Fi and use mobile data.",
+            "Open a private browsing window, so the store does not remember you.",
+            "Start where your customers start: the link in your profile, a post or a search.",
+            "Borrow an older phone if you can."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ce test sert aussi votre référencement. Google se fonde sur la version mobile d’un site pour l’indexer et le classer, et conseille d’y proposer le même contenu que sur ordinateur.",
+          "en": "This test also helps your search visibility. Google uses the mobile version of a site for indexing and ranking, and advises giving it the same content as the desktop version."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les dix tâches à faire dans l’ordre",
+          "en": "The ten tasks, in order"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Choisissez un produit et numérotez une feuille de 1 à 10. Notez chaque tâche : 2 si elle est réussie facilement, 1 si vous avez hésité ou fait un détour, 0 si vous avez échoué ou réussi seulement parce que vous connaissez la boutique. Écrivez ce que vous avez vu, pas la cause que vous imaginez.",
+          "en": "Pick one product and number a sheet of paper from 1 to 10. Score each task: 2 if it was easy, 1 if you hesitated or took a detour, 0 if you failed or only succeeded because you know the store. Write down what you saw, not the cause you imagine."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Les dix tâches du test sur téléphone",
+          "en": "The ten tasks of the phone test"
+        },
+        "headers": {
+          "fr": [
+            "Tâche",
+            "Étape",
+            "C’est réussi quand"
+          ],
+          "en": [
+            "Task",
+            "Step",
+            "It works when"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "1. Ouvrir la boutique depuis un lien",
+              "Arriver",
+              "Vous dites en cinq secondes ce qu’elle vend"
+            ],
+            [
+              "2. Fermer tout ce qui recouvre la page",
+              "Arriver",
+              "Chaque panneau se ferme du premier coup"
+            ],
+            [
+              "3. Trouver le produit avec le menu",
+              "Trouver",
+              "Les mots du menu suffisent, sans deviner"
+            ],
+            [
+              "4. Le retrouver avec la recherche",
+              "Trouver",
+              "Il apparaît malgré une faute d’orthographe"
+            ],
+            [
+              "5. Lire la taille ou le contenu, et le prix",
+              "Comprendre",
+              "Tout se lit sans agrandir l’écran"
+            ],
+            [
+              "6. Choisir une option et l’ajouter au panier",
+              "Comprendre",
+              "Un signe visible confirme l’ajout"
+            ],
+            [
+              "7. Donner les frais et le délai de livraison",
+              "Avoir confiance",
+              "Vous les connaissez avant toute saisie"
+            ],
+            [
+              "8. Trouver les retours et le contact",
+              "Avoir confiance",
+              "Vous savez comment renvoyer et à qui écrire"
+            ],
+            [
+              "9. Terminer une commande test, avec une erreur volontaire dans l’adresse",
+              "Payer",
+              "Le message dit quoi corriger et garde le reste"
+            ],
+            [
+              "10. Ouvrir l’e-mail de confirmation",
+              "Recevoir",
+              "Il dit ce qui va se passer, et quand"
+            ]
+          ],
+          "en": [
+            [
+              "1. Open the store from a link",
+              "Arrive",
+              "You can say within five seconds what it sells"
+            ],
+            [
+              "2. Close everything that covers the page",
+              "Arrive",
+              "Each panel closes on the first tap"
+            ],
+            [
+              "3. Find the product using the menu",
+              "Find",
+              "The menu wording is enough, with no guessing"
+            ],
+            [
+              "4. Find it again using search",
+              "Find",
+              "It shows up despite a spelling mistake"
+            ],
+            [
+              "5. Read the size or contents, and the price",
+              "Understand",
+              "You can read everything without zooming in"
+            ],
+            [
+              "6. Choose an option and add it to the cart",
+              "Understand",
+              "Something visible confirms it was added"
+            ],
+            [
+              "7. State the shipping cost and delivery time",
+              "Trust",
+              "You know both before typing anything"
+            ],
+            [
+              "8. Find the returns policy and a contact",
+              "Trust",
+              "You know how to send it back and whom to write to"
+            ],
+            [
+              "9. Finish a test order, with one deliberate mistake in the address",
+              "Pay",
+              "The message says what to fix and keeps the rest"
+            ],
+            [
+              "10. Open the confirmation email",
+              "Receive",
+              "It says what happens next, and when"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour la tâche 9, utilisez le mode test de votre plateforme. À défaut, passez une vraie commande d’un article bon marché, puis remboursez-la. Si vous n’avez pas de recherche ou d’options, écrivez « sans objet » et passez à la suite.",
+          "en": "For task 9, use your platform’s test mode. If there is none, place a real order for a low-priced item, then refund it. If you have no search or no options, write “not applicable” and move on."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Lire le résultat : cherchez le premier zéro",
+          "en": "Read the result: look for the first zero"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Oubliez le total. Descendez votre feuille et arrêtez-vous au premier 0 : c’est là que vous commencez. S’il n’y en a pas, prenez le premier 1. Tant qu’il reste un 0, réparez avant de payer de la publicité, car elle enverrait d’autres personnes vers le même blocage.",
+          "en": "Ignore the total. Go down your sheet and stop at the first 0: that is where you start. If there is none, take the first 1. While a 0 remains, repair it before you pay for advertising, which would only send more people to the same obstacle."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Chez Inès, le premier 0 arrive à la tâche 2. Un panneau d’inscription recouvre la tasse, et la croix pour le fermer est minuscule. La contenance (tâche 5) et les frais de livraison (tâche 7) obtiennent aussi 0. Aucun de ces trois points ne concerne ses prix.",
+          "en": "For Ines, the first 0 comes at task 2. A sign-up panel covers the mug, and the cross to close it is tiny. The capacity (task 5) and the shipping cost (task 7) also score 0. None of these three points is about her prices."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Regarder deux ou trois personnes, sans les aider",
+          "en": "Watch two or three people, without helping"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Refaites le test avec des personnes qui ne connaissent pas votre boutique. Donnez-leur seulement le lien et le nom d’un produit, puis dites : « Je teste la boutique, pas toi. Dis à voix haute ce que tu cherches. Je vais me taire, même si tu es bloqué. »",
+          "en": "Run the test again with people who do not know your store. Give them only the link and the name of a product, then say: “I’m testing the store, not you. Say out loud what you’re looking for. I’ll stay quiet, even if you get stuck.”"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Tenez parole. Au moment où vous soufflez la réponse, vous perdez l’information. Notez les pauses, les allers-retours dans la page, les touches à côté et les doigts qui agrandissent un texte. À la fin, posez deux questions : « Qu’est-ce qui a failli t’arrêter ? » et « Qu’est-ce que tu t’attendais à voir ? »",
+          "en": "Keep your word. The moment you give the answer away, you lose the information. Note the pauses, the scrolling up and down, the missed taps and the fingers zooming in on text. At the end, ask two questions: “What nearly stopped you?” and “What did you expect to see?”"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "N’enregistrez personne sans son accord, et ne demandez jamais à quelqu’un d’utiliser sa propre carte bancaire pour un essai.",
+          "en": "Do not record anyone without their agreement, and never ask someone to use their own bank card for a test."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Garder trois réparations, pas quinze",
+          "en": "Keep three repairs, not fifteen"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Écrivez chaque problème comme une observation. « Deux personnes sur trois n’ont pas vu les frais de livraison » se répare. « Améliorer la livraison » ne se termine jamais. Un blocage vu par une seule personne peut être un hasard ; vu par deux, il mérite votre soirée.",
+          "en": "Write each problem as an observation. “Two out of three people did not see the shipping cost” can be repaired. “Improve shipping” is never finished. An obstacle met by one person may be chance; met by two, it deserves your evening."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Classez ensuite vos observations de la première étape à la dernière et gardez-en trois. Voici la feuille d’Inès, à recopier pour votre boutique.",
+          "en": "Then order your observations from the first step to the last and keep three. Here is Ines’s sheet, which you can copy for your own store."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Exemple fictif : les trois réparations d’Inès",
+          "en": "Fictional example: Ines’s three repairs"
+        },
+        "headers": {
+          "fr": [
+            "Observation",
+            "Vue par",
+            "Réparation",
+            "C’est fini quand"
+          ],
+          "en": [
+            "Observation",
+            "Seen by",
+            "Repair",
+            "It is done when"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Un panneau d’inscription couvre la tasse",
+              "3 sur 3",
+              "Panneau retiré, inscription en bas de page",
+              "Un nouveau visiteur voit le produit en entier"
+            ],
+            [
+              "Personne ne trouve la contenance",
+              "3 sur 3",
+              "Contenance et hauteur à côté du prix",
+              "Deux nouvelles personnes la donnent sans aide"
+            ],
+            [
+              "Les frais n’apparaissent qu’après l’adresse",
+              "2 sur 3",
+              "Deux forfaits affichés sur la page produit",
+              "Les frais sont connus avant toute saisie"
+            ]
+          ],
+          "en": [
+            [
+              "A sign-up panel covers the mug",
+              "3 of 3",
+              "Panel removed, sign-up moved to the footer",
+              "A new visitor sees the whole product"
+            ],
+            [
+              "Nobody can find the capacity",
+              "3 of 3",
+              "Capacity and height next to the price",
+              "Two new people state it without help"
+            ],
+            [
+              "Shipping appears only after the address",
+              "2 of 3",
+              "Two flat rates shown on the product page",
+              "The cost is known before typing anything"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La dernière colonne vous dit quand vous arrêter. Le troisième problème d’Inès est courant. Dans une enquête du Baymard Institute auprès d’acheteurs en ligne américains, 40 % citent des coûts supplémentaires trop élevés (livraison, taxes, frais) comme raison d’abandon, une fois écartés ceux qui ne faisaient que regarder. Ce chiffre signale un suspect ; votre test dit s’il est coupable chez vous.",
+          "en": "The last column tells you when to stop. Ines’s third problem is a common one. In a Baymard Institute survey of US online shoppers, 40% named extra costs that were too high (shipping, tax, fees) as a reason for abandoning, once those who were just browsing were set aside. That figure points to a suspect; your test tells you whether it is guilty in your store."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Vérifier que la réparation a servi",
+          "en": "Check that the repair worked"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Refaites la tâche réparée avec deux nouvelles personnes. Vous aurez une réponse le jour même. Pour les commandes, il faut plus de patience. Si vous passez de 2 à 4 ventes pour 100 visites, le hasard peut suffire à l’expliquer. Notez toujours le nombre à côté du pourcentage, et méfiez-vous d’une conclusion tirée de moins de 30 commandes par période. Ce seuil est un repère pratique, pas une norme.",
+          "en": "Repeat the repaired task with two new people. You will have an answer the same day. Orders take more patience. If you go from 2 to 4 sales per 100 visits, chance alone may explain it. Always write the number next to the percentage, and be wary of any conclusion drawn from fewer than 30 orders per period. That threshold is a rule of thumb, not a standard."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Regardez aussi à quel endroit les gens s’arrêtent. Chez Inès, 5 personnes sur 15 terminent leur commande sur téléphone, contre 7 sur 9 sur ordinateur. Elle refait donc la tâche 9 et découvre que le champ du code postal refuse les espaces. C’est sa prochaine réparation.",
+          "en": "Look at where people stop, too. In Ines’s store, 5 out of 15 people finish their order on a phone, compared with 7 out of 9 on a computer. So she runs task 9 again and finds that the postal code field rejects spaces. That is her next repair."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Quand le téléphone n’est pas le problème",
+          "en": "When the phone is not the problem"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Si vous avez reçu moins d’une centaine de visites, trop peu de monde vous a peut-être vu pour en conclure quoi que ce soit. Si vous vendez des articles chers, comme un meuble, vos clients peuvent se décider sur téléphone et acheter plus tard sur un ordinateur ou après un message. Dans ce cas, aidez-les à décider : dimensions, livraison, contact.",
+          "en": "If you have had fewer than a hundred visits or so, too few people may have seen you to conclude anything. If you sell expensive items such as furniture, customers may decide on a phone and buy later on a computer or after a message. In that case, help them decide: dimensions, delivery, contact."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Enfin, si les dix tâches obtiennent 2 avec plusieurs personnes, regardez le produit, son prix et les visiteurs que vous attirez. Une boutique facile à utiliser ne remplace pas une offre que l’on désire.",
+          "en": "Finally, if all ten tasks score 2 with several people, look at the product, its price and the visitors you attract. A store that is easy to use does not replace an offer people want."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Si vous voulez réparer la suite avec un guide",
+          "en": "If you want a guide for the repairs that follow"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Cet article suffit pour trouver votre premier blocage. « La boutique dans leur poche », notre ebook, prend le relais quand il faut réparer. Vous recevez un fichier EPUB en français, avec 18 chapitres et 12 outils accompagnés de leur mode d’emploi. L’un sert à préparer une page produit, un autre à contrôler les champs de la commande, un autre à calculer ce que vous laisse une vente.",
+          "en": "This article is enough to find your first obstacle. Our ebook, “The Shop in Their Pocket”, takes over when it is time to repair. You receive one EPUB file in English, US edition, with 18 chapters and 12 tools with instructions. One helps you prepare a product page, another checks your checkout fields, another works out what a sale leaves you."
+        }
+      },
+      {
+        "type": "image",
+        "src": {
+          "fr": "/assets/images/shop-in-their-pocket-fr-3.jpg",
+          "en": "/assets/images/shop-in-their-pocket-en-3.jpg"
+        },
+        "alt": {
+          "fr": "Six outils de l’ebook, dont la calculette d’une commande, le plan de la page produit et le bilan mensuel",
+          "en": "Six tools from the ebook, including the order calculator, the product page plan and the monthly review"
+        },
+        "caption": {
+          "fr": "Six des douze outils de l’ebook. Regardez le plan de la page produit : une colonne montre un exemple rempli, l’autre attend votre produit.",
+          "en": "Six of the ebook’s twelve tools. Look at the product page plan: one column shows a completed example, the other is ready for your product."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Vous n’en avez pas besoin si votre test révèle un seul réglage à changer. Changez-le et testez de nouveau. L’ebook ne promet aucun résultat de vente.",
+          "en": "You do not need it if your test reveals a single setting to change. Change it and test again. The ebook does not promise any sales results."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "À faire aujourd’hui",
+          "en": "What to do today"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Coupez le Wi-Fi, ouvrez votre meilleur produit sur votre téléphone et faites seulement les tâches 1, 5 et 7. Notez le premier moment où vous hésitez. Écrivez ensuite à une personne qui ne connaît pas votre boutique pour fixer les vingt minutes du vrai test.",
+          "en": "Turn off the Wi-Fi, open your best product on your phone and do only tasks 1, 5 and 7. Write down the first moment you hesitate. Then message someone who does not know your store to set a time for the full twenty-minute test."
+        }
+      },
+      {
+        "type": "cta",
+        "text": {
+          "fr": "Votre premier blocage est noté. Pour réparer les étapes suivantes dans l’ordre, l’ebook réunit 12 outils et un plan de douze semaines.",
+          "en": "Your first obstacle is on paper. To repair the next steps in order, the ebook brings together 12 tools and a twelve-week plan."
+        },
+        "button": {
+          "fr": "Voir « La boutique dans leur poche »",
+          "en": "See “The Shop in Their Pocket”"
+        }
+      },
+      {
+        "type": "relatedProducts",
+        "title": {
+          "fr": "Pour continuer",
+          "en": "Keep going"
+        },
+        "items": [
+          {
+            "title": {
+              "fr": "Site vitrine, landing page ou boutique en ligne : lequel choisir ?",
+              "en": "Business website, landing page or online store: which one do you need?"
+            },
+            "url": "/article-site-vitrine-landing-page-ou-boutique.html"
+          },
+          {
+            "title": {
+              "fr": "Faire créer sa boutique : création de site e-commerce",
+              "en": "Have your store built: e-commerce website design"
+            },
+            "url": "/creation-site-ecommerce"
+          }
+        ]
+      },
+      {
+        "type": "sources",
+        "title": {
+          "fr": "Sources et références",
+          "en": "Sources and references"
+        },
+        "items": [
+          {
+            "label": {
+              "fr": "Baymard Institute, statistiques sur l’abandon de panier, mise à jour du 28 octobre 2026 (en anglais)",
+              "en": "Baymard Institute, Cart Abandonment Rate Statistics, updated October 28, 2026"
+            },
+            "url": "https://baymard.com/lists/cart-abandonment-rate"
+          },
+          {
+            "label": {
+              "fr": "Google Search Central, indexation fondée sur la version mobile, mise à jour du 10 décembre 2025 (en anglais)",
+              "en": "Google Search Central, Mobile-first indexing best practices, updated December 10, 2025"
+            },
+            "url": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing"
+          },
+          {
+            "label": {
+              "fr": "Service Public Entreprendre, Faire du commerce en ligne : règles à respecter, vérifié le 19 juin 2026",
+              "en": "Service Public Entreprendre, rules for selling online in France, checked June 19, 2026 (in French)"
+            },
+            "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23455"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "site-vitrine-landing-page-ou-boutique",
     "audience": "business-builder",
     "title": {
