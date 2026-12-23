@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { r2Settings, signR2Download } from './r2.mjs';
 
 const productsPath = resolve(process.cwd(), 'data/products.json');
 const assetsPath = resolve(process.cwd(), 'netlify/functions/_shared/delivery-assets.json');
@@ -57,8 +58,10 @@ export function getSiteUrl() {
 export function requiredEnvironment() {
   const keys = [
     'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'SUPABASE_URL',
-    'SUPABASE_BUCKET', 'RESEND_API_KEY', 'RESEND_FROM_EMAIL'
+    'RESEND_API_KEY', 'RESEND_FROM_EMAIL'
   ];
+  // Supabase always holds the orders; its bucket is only needed while it may serve the files.
+  if (!r2Settings()) keys.push('SUPABASE_BUCKET');
   const missing = keys.filter((key) => !process.env[key]);
   if (!process.env.SUPABASE_SECRET_KEY && !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     missing.push('SUPABASE_SECRET_KEY');
@@ -87,12 +90,21 @@ export async function createSignedDownloads(productId) {
   const entries = getProductAssets(productId, manifest);
   if (!entries.length) throw new Error(`No private delivery files are configured for ${productId}.`);
 
-  const base = process.env.SUPABASE_URL.replace(/\/$/, '');
-  const bucket = encodeURIComponent(process.env.SUPABASE_BUCKET);
+  const r2 = r2Settings();
   const signEntry = async (entry) => {
     const candidates = entry.name.endsWith('.epub') && !entry.path.endsWith('.epub')
       ? [entry.path, `${entry.path}.epub`]
       : [entry.path];
+    if (r2) {
+      try {
+        return { name: entry.name, url: await signR2Download(candidates, r2) };
+      } catch (error) {
+        if (!process.env.SUPABASE_BUCKET) throw new Error(`Private file signing failed for ${entry.name} (${error.message}).`);
+        console.error(`R2 could not serve ${entry.name}, using Supabase instead:`, error.message);
+      }
+    }
+    const base = process.env.SUPABASE_URL.replace(/\/$/, '');
+    const bucket = encodeURIComponent(process.env.SUPABASE_BUCKET);
     let response;
     for (const candidate of candidates) {
       const objectPath = candidate.split('/').map((segment) => encodeURIComponent(segment).replace(/%3A/gi, ':')).join('/');
