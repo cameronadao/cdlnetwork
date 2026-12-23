@@ -80,8 +80,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const renderSaleBanner = () => {
             const language = window.CDL_I18N?.language || document.documentElement.lang || "en";
             saleBanner.innerHTML = language === "fr"
-                ? '<span class="christmas-sale-copy">-50 % sur tous les produits de Noël</span><span class="christmas-sale-code">Code : <strong>NOEL</strong></span><span>Jusqu’au 26 décembre 2026 inclus</span><span class="christmas-sale-timer" aria-hidden="true"></span>'
-                : '<span class="christmas-sale-copy">50% off all Christmas products</span><span class="christmas-sale-code">Code: <strong>CHRISTMAS</strong></span><span>Through December 26, 2026</span><span class="christmas-sale-timer" aria-hidden="true"></span>';
+                ? '<span class="christmas-sale-copy">-50 % sur tous les produits de Noël</span><span class="christmas-sale-code">Réduction appliquée automatiquement</span><span>Jusqu’au 26 décembre 2026 inclus</span><span class="christmas-sale-timer" aria-hidden="true"></span>'
+                : '<span class="christmas-sale-copy">50% off all Christmas products</span><span class="christmas-sale-code">Discount applied automatically</span><span>Through December 26, 2026</span><span class="christmas-sale-timer" aria-hidden="true"></span>';
             updateTimer();
         };
         renderSaleBanner();

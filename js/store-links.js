@@ -77,12 +77,18 @@
     "faceless-marketing-faceless-instagram-ebook-template": {fr:"https://buy.stripe.com/aFa8wP1fmcea6jmcfF4Vy03",en:"https://buy.stripe.com/28E9ATgagguqgY0a7x4Vy02"}
   };
 
-  // Christmas sale: the discount is a Stripe promotion code, so the checkout link
-  // must carry it for the amount charged to match the price displayed.
+  // Christmas sale: each product has its own Stripe link at half price, so the amount
+  // charged always matches the price displayed. Deactivate these links once the sale is over.
   // Amounts are the regular prices, used for favorites saved before the price was stored.
   const christmas = {
     endsAt: Date.parse('2026-12-27T00:00:00+01:00'),
-    codes: {fr:'NOEL',en:'CHRISTMAS'},
+    links: {
+      'etsy-4633981573': 'https://buy.stripe.com/fZu9ATcY45PMgY00wX4Vy1q',
+      'etsy-4633927809': 'https://buy.stripe.com/bJe00j3nu3HE9vy93t4Vy1r',
+      'etsy-4633863816': 'https://buy.stripe.com/28E4gz1fmceabDG2F54Vy1s',
+      'ultimate-guide-stress-free-christmas': 'https://buy.stripe.com/14AcN5aPWfqmePSgvV4Vy1t',
+      'apple-books-6838911853': {fr:'https://buy.stripe.com/28EdR92jqba68rufrR4Vy1u',en:'https://buy.stripe.com/9B65kDbU091Y7nqa7x4Vy1v'}
+    },
     products: {
       'etsy-4633981573': 9.60,
       'etsy-4633927809': 10.79,
@@ -98,8 +104,8 @@
     return Number.isFinite(cents) && cents > 0 ? (cents - Math.round(cents / 2)) / 100 : amount;
   };
   const stripeLink = (id, locale) => {
-    const url = new URL(stripe[id][locale] || stripe[id].en || stripe[id]);
-    if (isChristmasSale(id)) url.searchParams.set('prefilled_promo_code', christmas.codes[locale] || christmas.codes.en);
+    const link = isChristmasSale(id) ? christmas.links[id] : stripe[id];
+    const url = new URL(link[locale] || link.en || link);
     // Checkout page and delivery email follow the language of the site.
     if (locale === 'fr' || locale === 'en') url.searchParams.set('locale', locale);
     return {type:'link',url:url.href};
