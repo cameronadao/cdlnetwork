@@ -925,4 +925,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=worth-recommending&amp;lang=fr" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=worth-recommending&amp;lang=en" />
   </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=small-useful-finished&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=small-useful-finished&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=small-useful-finished&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=small-useful-finished&amp;lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=small-useful-finished&amp;lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=small-useful-finished&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=small-useful-finished&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=small-useful-finished&amp;lang=en" />
+  </url>
 </urlset>

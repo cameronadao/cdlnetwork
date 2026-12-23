@@ -72,6 +72,7 @@
     // Two Stripe products, so the checkout shows the title in the visitor's language.
     "apple-books-6838911853": {fr:"https://buy.stripe.com/aFa3cv3nuemi0Z23J94Vy0D",en:"https://buy.stripe.com/7sY00jaPWemifTWa7x4Vy0E"},
     "apple-books-6843052713": {fr:"https://buy.stripe.com/6oU4gzgagdie6jm93t4Vy1j",en:"https://buy.stripe.com/7sY28r3nucea4beenN4Vy1k"},
+    "small-useful-finished": {fr:"https://buy.stripe.com/fZu5kD5vCguqbDGenN4Vy1B",en:"https://buy.stripe.com/eVqdR9f6c91Y6jm6Vl4Vy1A"},
     "worth-recommending": {fr:"https://buy.stripe.com/6oU8wPgag4LI236gvV4Vy1z",en:"https://buy.stripe.com/4gMfZh2jq5PMgY02F54Vy1y"},
     "write-to-the-people-who-said-yes": {fr:"https://buy.stripe.com/eVqeVd2jq2DAePS1B14Vy1x",en:"https://buy.stripe.com/fZu28r8HO1zw0Z2cfF4Vy1w"},
     "before-you-put-your-name-on-it": {fr:"https://buy.stripe.com/4gMaEX2jq4LI0Z2djJ4Vy1p",en:"https://buy.stripe.com/8x23cv9LScea37acfF4Vy1o"},

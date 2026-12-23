@@ -79,6 +79,12 @@ const stripeDeliveryProducts = {
   "apple-books-6843050582": {
     "title": "De la bibliothèque au catalogue"
   },
+  "small-useful-finished": {
+    "title": "Small, Useful, Finished"
+  },
+  "petit-utile-fini": {
+    "title": "Petit, utile, fini"
+  },
   "worth-recommending": {
     "title": "Worth Recommending"
   },
