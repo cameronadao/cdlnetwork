@@ -1,5 +1,481 @@
 [
   {
+    "id": "newsletter-a-qui-ecrire",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Première newsletter : à qui avez-vous vraiment le droit d’écrire ?",
+      "en": "Your first newsletter: who can you actually write to?"
+    },
+    "seoTitle": {
+      "fr": "Newsletter : à qui avez-vous le droit d’écrire ? | CDB Projects",
+      "en": "Newsletter: who can you actually email? | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Triez vos adresses e-mail selon la façon dont elles sont arrivées, vérifiez qui a vraiment dit oui et envoyez une première lettre à la bonne liste.",
+      "en": "Sort your email addresses by how they reached you, check who really said yes and send a first letter to the right list."
+    },
+    "summary": {
+      "fr": "Une adresse e-mail n’est pas toujours un oui. Voici comment trier les vôtres en une heure, avec un exemple rempli et une première lettre à copier.",
+      "en": "An email address is not always a yes. Here is how to sort yours in an hour, with a completed example and a first letter to copy."
+    },
+    "category": {
+      "fr": "E-mail & relation client",
+      "en": "Email & Customer Relationships"
+    },
+    "publishedAt": "2026-12-23",
+    "image": "/assets/images/editorial/newsletter-a-qui-ecrire-photo.webp",
+    "imageAlt": {
+      "fr": "Un rayon de soleil éclaire des boîtes aux lettres en métal dans une cage d’escalier verte",
+      "en": "A ray of sunlight falls on metal mailboxes in a green stairwell"
+    },
+    "url": {
+      "fr": "/article-newsletter-a-qui-ecrire.html?lang=fr",
+      "en": "/article-newsletter-a-qui-ecrire.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=write-to-the-people-who-said-yes&lang=fr",
+      "en": "/product.html?id=write-to-the-people-who-said-yes&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Écrire à ceux qui ont dit oui »",
+      "en": "See “Write to the People Who Said Yes”"
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "Vous voulez envoyer votre première newsletter. Vous avez des adresses dans le logiciel de réservation, dans un carnet, dans les commandes de l’an dernier. Combien de ces personnes attendent une lettre de vous ? Voici comment les trier en une heure, savoir qui a vraiment dit oui et écrire aux bonnes personnes.",
+          "en": "You want to send your first newsletter. You have addresses in your booking software, in a notebook, in last year’s orders. How many of those people expect a letter from you? Here is how to sort them in an hour, find out who really said yes and write to the right people."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "N’importez pas tout dans votre outil d’envoi",
+          "en": "Do not import everything into your email tool"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Tout importer donne l’impression de prendre de l’avance. Pourtant, une personne qui ne vous reconnaît pas peut vous signaler comme spam. Google demande aux expéditeurs de garder un taux de signalement inférieur à 0,3 % et prévient que ces signalements nuisent à la réputation de votre domaine. Un envoi à des inconnus peut donc gêner vos lettres suivantes, même auprès de ceux qui les attendent.",
+          "en": "Importing everything feels like a head start. But someone who does not recognize you may report you as spam. Google asks senders to keep their reported spam rate below 0.3% and warns that these reports can hurt your domain’s reputation. One mailing to strangers can therefore get in the way of your next letters, even to the people waiting for them."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Sur une petite liste, ce seuil arrive vite : avec 200 personnes, un seul signalement représente 0,5 %.",
+          "en": "On a small list, that threshold comes quickly: with 200 people, a single report is 0.5%."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Triez vos adresses selon la façon dont elles sont arrivées",
+          "en": "Sort your addresses by how they reached you"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Prenez une feuille ou un tableur. Écrivez une ligne par source, pas par personne. Pour chaque ligne, posez-vous une question : que pensait cette personne le jour où elle m’a donné son adresse ?",
+          "en": "Take a sheet of paper or a spreadsheet. Write one line per source, not per person. For each line, ask one question: what did this person think would happen when they gave me their address?"
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Que faire de chaque groupe d’adresses",
+          "en": "What to do with each group of addresses"
+        },
+        "headers": {
+          "fr": [
+            "Ce que la personne pensait",
+            "Ce que vous faites"
+          ],
+          "en": [
+            "What the person expected",
+            "What you do"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "« Je vais recevoir la lettre »",
+              "Elle va sur la liste"
+            ],
+            [
+              "« Je vais recevoir ma commande » ou « mon rendez-vous »",
+              "Vous lui proposez la lettre de vive voix, ou avec une case vide à la prochaine commande"
+            ],
+            [
+              "« Je vais gagner le lot »",
+              "Elle reste en dehors"
+            ],
+            [
+              "Vous ne savez pas",
+              "Vous supprimez l’adresse"
+            ]
+          ],
+          "en": [
+            [
+              "“I’ll get the letter”",
+              "They go on the list"
+            ],
+            [
+              "“I’ll get my order” or “my appointment”",
+              "You offer them the letter in person, or with an empty box on their next order"
+            ],
+            [
+              "“I’ll win the prize”",
+              "They stay out"
+            ],
+            [
+              "You do not know",
+              "You delete the address"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ne supprimez pas pour autant vos factures ni vos dossiers clients. Il s’agit seulement de décider qui recevra vos lettres.",
+          "en": "This does not mean deleting invoices or customer files. You are only deciding who will receive your letters."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Un vrai oui : cinq phrases à vérifier",
+          "en": "A real yes: five statements to check"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Prenez votre plus gros groupe et vérifiez ces cinq phrases. Il faut qu’elles soient toutes vraies.",
+          "en": "Take your largest group and check these five statements. All of them need to be true."
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "La personne a fait un geste : elle a coché une case vide, écrit son nom ou tapé son adresse.",
+            "Elle savait ce qu’elle recevrait, et à peu près quand.",
+            "Elle aurait eu sa commande ou son rendez-vous sans accepter la lettre.",
+            "Vous pouvez le montrer : la date, le lieu et les mots qu’elle a lus.",
+            "Elle peut changer d’avis aussi facilement qu’elle a accepté."
+          ],
+          "en": [
+            "The person did something: they ticked an empty box, wrote their name or typed their address.",
+            "They knew what they would receive, and roughly when.",
+            "They would have had their order or appointment without accepting the letter.",
+            "You can show it: the date, the place and the words they read.",
+            "They can change their mind as easily as they agreed."
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Ce que dit la loi",
+          "en": "What the law says"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "En France, la CNIL demande l’accord d’un particulier avant de lui envoyer de la publicité par e-mail. Une case déjà cochée ne vaut pas accord, et accepter des conditions générales ne suffit pas. Si votre lettre parle de vos services ou de vos dates, traitez-la comme de la publicité.",
+          "en": "In the United States, the CAN-SPAM Act does not require permission before the first commercial email. It does set conditions for each one: an honest sender name and subject line, a valid physical postal address, and a clear way to opt out, honored within 10 business days. An email sent without prior consent must also be clearly identified as advertising."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Il existe une exception pour vos clients, si vous leur parlez de produits ou de services similaires aux vôtres qu’ils ont déjà achetés. Elle suppose qu’ils aient été informés au moment de donner leur adresse, et qu’ils aient pu refuser simplement. Un compte créé sans achat ne suffit pas.",
+          "en": "If some of your readers live in the European Union, stricter rules can apply. In France, for example, a private individual must agree before receiving marketing email, and a pre-ticked box does not count. There is an exception for existing customers and similar products, but only if they were told when they gave their address and could easily refuse."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour un professionnel, l’accord préalable n’est pas exigé quand le message concerne son métier. Il doit avoir été informé et pouvoir s’y opposer. Dans tous les cas, chaque lettre dit qui l’envoie et comment ne plus la recevoir. Si vous écrivez dans d’autres pays ou utilisez des données de santé, demandez conseil à un professionnel.",
+          "en": "The mailbox providers also ask for more than US law does. Google says not to send to people who did not sign up, and Yahoo advises against buying mailing lists. This is general information, not legal advice. If you write to several countries or use health information, ask a professional."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Exemple fictif : l’atelier d’Hélène",
+          "en": "Fictional example: Helen’s workshop"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Hélène répare des vélos. Elle a réuni 180 adresses et veut envoyer une lettre par mois. Son prénom et ses chiffres sont inventés.",
+          "en": "Helen repairs bikes. She has gathered 180 addresses and wants to send one letter a month. Her name and her numbers are made up."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Exemple fictif : les 180 adresses d’Hélène",
+          "en": "Fictional example: Helen’s 180 addresses"
+        },
+        "headers": {
+          "fr": [
+            "Source",
+            "Adresses",
+            "Ce qu’on leur avait dit",
+            "Décision"
+          ],
+          "en": [
+            "Source",
+            "Addresses",
+            "What they were told",
+            "Decision"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Logiciel de réparation",
+              "92",
+              "« Pour vous prévenir quand le vélo est prêt »",
+              "Proposer la lettre au comptoir"
+            ],
+            [
+              "Feuille de l’atelier du printemps",
+              "34",
+              "« Oui, je veux la lettre du mois »",
+              "Sur la liste"
+            ],
+            [
+              "Jeu-concours",
+              "40",
+              "« Laissez votre adresse pour gagner un casque »",
+              "En dehors"
+            ],
+            [
+              "Vieux carnet",
+              "14",
+              "Rien de noté",
+              "Supprimer"
+            ]
+          ],
+          "en": [
+            [
+              "Repair software",
+              "92",
+              "“To tell you when your bike is ready”",
+              "Offer the letter at the counter"
+            ],
+            [
+              "Sign-up sheet from the spring workshop",
+              "34",
+              "“Yes, I want the monthly letter”",
+              "On the list"
+            ],
+            [
+              "Prize draw",
+              "40",
+              "“Leave your address to win a helmet”",
+              "Out"
+            ],
+            [
+              "Old notebook",
+              "14",
+              "Nothing written down",
+              "Delete"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Sa vraie liste compte 34 personnes, pas 180. C’est décevant sur le papier. Mais ces 34 personnes ont demandé la lettre, et Hélène peut dire où et quand. Elle garde la photo de la feuille signée comme preuve.",
+          "en": "Her real list has 34 people, not 180. That is disappointing on paper. But those 34 people asked for the letter, and Helen can say where and when. She keeps a photo of the signed sheet as proof."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour les 92 clients, elle prépare une carte à poser sur le comptoir, avec une case vide : « Oui, je veux recevoir la lettre de l’atelier : une fois par mois, un conseil d’entretien et les dates des ateliers. Je peux arrêter à tout moment. »",
+          "en": "For the 92 customers, she prepares a card for the counter, with an empty box: “Yes, send me the workshop letter: once a month, one maintenance tip and the workshop dates. I can stop at any time.”"
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "La première lettre à copier",
+          "en": "The first letter to copy"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Si les inscriptions datent de plusieurs mois, commencez par vous rappeler à leur souvenir. Ne vendez rien dans ce premier message.",
+          "en": "If people signed up several months ago, start by reminding them who you are. Do not sell anything in this first message."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "« Objet : Vous vous étiez inscrit à l’atelier du printemps. Bonjour, le [date], vous avez laissé votre adresse pour recevoir une lettre par mois. Je ne l’avais pas encore écrite, et je m’en excuse. Elle commence aujourd’hui. Voici le premier conseil : [un conseil utile cette semaine]. La prochaine arrivera le [date]. Si vous avez changé d’avis, ce lien vous retire tout de suite : [lien]. [Votre nom, votre activité, votre adresse] »",
+          "en": "“Subject: You signed up at the spring workshop. Hello, on [date] you left your address to receive one letter a month. I had not written it yet, and I am sorry. It starts today. Here is the first tip: [one tip they can use this week]. The next letter will arrive on [date]. If you have changed your mind, this link removes you right away: [link]. [Your name, your business, your postal address]”"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Envoyez-la d’abord à vous-même. Ouvrez-la sur votre téléphone, essayez le lien de désinscription, puis envoyez-la à un moment où vous pourrez répondre.",
+          "en": "Send it to yourself first. Open it on your phone, try the unsubscribe link, then send it at a time when you will be able to reply."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Quand une newsletter n’est pas la bonne réponse",
+          "en": "When a newsletter is not the right answer"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une newsletter garde le lien avec des gens qui vous connaissent. Elle ne vous amène pas d’inconnus. Si personne n’a encore demandé à vous lire, commencez par la carte au comptoir, le formulaire du site ou la conversation. Et si vous ne pouvez pas tenir un rythme, même d’une lettre par mois, attendez avant de le promettre.",
+          "en": "A newsletter keeps you in touch with people who know you. It does not bring you strangers. If nobody has asked to hear from you yet, start with the card on the counter, the form on your website or a conversation. And if you cannot keep up a rhythm, even one letter a month, wait before you promise it."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Si vous voulez un guide pour les lettres suivantes",
+          "en": "If you want a guide for the letters that follow"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Avec ce tri, vous savez à qui écrire. « Écrire à ceux qui ont dit oui », notre ebook, vous aide pour la suite : accueillir un nouvel inscrit, trouver quoi raconter, écrire une lettre en une heure et présenter une offre avec son prix. Vous recevez un fichier EPUB en français, avec 18 chapitres courts, 12 outils et des lettres à adapter.",
+          "en": "With this sorting done, you know who to write to. Our ebook, “Write to the People Who Said Yes”, helps with what comes next: welcoming a new subscriber, finding something to say, writing a letter in an hour and presenting an offer with its price. You receive one EPUB file in English, US edition, with 18 short chapters, 12 tools and letters to adapt."
+        }
+      },
+      {
+        "type": "image",
+        "src": {
+          "fr": "/assets/images/write-to-people-said-yes-fr-3.jpg",
+          "en": "/assets/images/write-to-people-said-yes-en-3.jpg"
+        },
+        "alt": {
+          "fr": "Six outils de l’ebook, dont l’inventaire de la liste, le plan d’accueil et le plan de lettre",
+          "en": "Six tools from the ebook, including the list inventory, the welcome plan and the letter plan"
+        },
+        "caption": {
+          "fr": "Six des douze outils de l’ebook. Regardez le plan d’accueil : il prévoit les trois premiers e-mails, avec le rôle de chacun.",
+          "en": "Six of the ebook’s twelve tools. Look at the welcome plan: it sets out the first three emails and the job of each one."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Aucun logiciel d’envoi n’est compris, et l’ebook ne promet pas de ventes. Il a été rédigé avec un outil d’IA, à partir de sources vérifiées. Si vous avez déjà une liste claire et un rythme qui vous convient, vous n’en avez sans doute pas besoin.",
+          "en": "No email software is included, and the ebook does not promise sales. It was drafted with an AI tool, from checked sources. If you already have a clear list and a rhythm that suits you, you probably do not need it."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "À faire aujourd’hui",
+          "en": "What to do today"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Notez vos sources d’adresses, une par ligne, avec les mots que les gens avaient lus. Additionnez seulement les lignes où une lettre était annoncée. C’est votre liste. N’importez rien avant d’avoir ce chiffre.",
+          "en": "Write down where your addresses come from, one source per line, with the words people read at the time. Add up only the lines where a letter was mentioned. That is your list. Do not import anything until you have that number."
+        }
+      },
+      {
+        "type": "cta",
+        "text": {
+          "fr": "Vous savez maintenant à qui écrire. L’ebook vous aide à préparer l’accueil, puis une bonne lettre par mois.",
+          "en": "You now know who to write to. The ebook helps you prepare the welcome, then one good letter a month."
+        },
+        "button": {
+          "fr": "Voir « Écrire à ceux qui ont dit oui »",
+          "en": "See “Write to the People Who Said Yes”"
+        }
+      },
+      {
+        "type": "relatedProducts",
+        "title": {
+          "fr": "Pour continuer",
+          "en": "Keep going"
+        },
+        "items": [
+          {
+            "title": {
+              "fr": "Des visites, mais peu de commandes : tester votre boutique sur téléphone en dix tâches",
+              "en": "Visits but few orders: test your online store on a phone in ten tasks"
+            },
+            "url": "/article-tester-boutique-en-ligne-telephone.html"
+          }
+        ]
+      },
+      {
+        "type": "sources",
+        "title": {
+          "fr": "Sources et références",
+          "en": "Sources and references"
+        },
+        "items": [
+          {
+            "label": {
+              "fr": "CNIL, La prospection commerciale par courrier électronique, consultée le 23 décembre 2026",
+              "en": "CNIL, the French data protection authority, on marketing by email, read December 23, 2026 (in French)"
+            },
+            "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique"
+          },
+          {
+            "label": {
+              "fr": "CNIL, Les bases légales : le consentement, consultée le 23 décembre 2026",
+              "en": "CNIL, on consent as a legal basis, read December 23, 2026 (in French)"
+            },
+            "url": "https://www.cnil.fr/fr/les-bases-legales/consentement"
+          },
+          {
+            "label": {
+              "fr": "Google, consignes relatives aux expéditeurs d’e-mails, consultées le 23 décembre 2026 (en anglais)",
+              "en": "Google, Email sender guidelines, read December 23, 2026"
+            },
+            "url": "https://support.google.com/a/answer/81126?hl=en"
+          },
+          {
+            "label": {
+              "fr": "Yahoo, bonnes pratiques pour les expéditeurs, consultées le 23 décembre 2026 (en anglais)",
+              "en": "Yahoo, Sender best practices, read December 23, 2026"
+            },
+            "url": "https://senders.yahooinc.com/best-practices/"
+          },
+          {
+            "label": {
+              "fr": "États-Unis, 15 U.S.C. § 7704, loi CAN-SPAM (en anglais)",
+              "en": "15 U.S.C. § 7704, CAN-SPAM Act requirements for commercial email"
+            },
+            "url": "https://www.law.cornell.edu/uscode/text/15/7704"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "licence-plr-dix-questions",
     "audience": "business-builder",
     "title": {

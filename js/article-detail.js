@@ -281,7 +281,7 @@
     const isBeautyBrandIdentityArticle = currentArticle.id === 'beauty-brand-identity-consistent-touchpoints';
     const isChristmasCandleArticle = currentArticle.id === 'etiquette-bougie-noel-impression';
     const isChristmasGuideArticle = currentArticle.id === 'noel-sans-stress-methode-organisation';
-    const isEbookGuideArticle = ['tester-boutique-en-ligne-telephone', 'licence-plr-dix-questions'].includes(currentArticle.id);
+    const isEbookGuideArticle = ['tester-boutique-en-ligne-telephone', 'licence-plr-dix-questions', 'newsletter-a-qui-ecrire'].includes(currentArticle.id);
     if (productLink) {
       productLink.href = t(currentArticle.productUrl);
       productLink.textContent = currentArticle.productLabel
