@@ -554,7 +554,7 @@
         ? `<span class=\"catalog-card-price is-on-sale\"><del class=\"price-original\">${regularPrice}</del><strong class=\"price-sale\">${formatPrice(discountedPrice(product.price), product.currency)}</strong><span class=\"price-discount-badge\">-50%</span></span>`
         : regularPrice ? `<span class=\"catalog-card-price\">${regularPrice}</span>` : '';
     const favorite = paidPrice && product.availability !== 'out_of_stock'
-      ? `<button type="button" class="store-heart catalog-heart" data-store-favorite="${escapeHtml(JSON.stringify({id:product.id,title:t(rawTitle),price:promoActive ? discountedPrice(product.price) : Number(product.price),regularPrice:Number(product.price),currency:product.currency,cover:coverPath || '',checkout:window.CDB_STORE_LINKS?.resolve(product,locale),checkouts:{fr:window.CDB_STORE_LINKS?.resolve(product,'fr'),en:window.CDB_STORE_LINKS?.resolve(product,'en')}}))}" aria-label="${locale === 'fr' ? 'Ajouter aux favoris' : 'Save to favorites'}">♡</button>` : '';
+      ? `<button type="button" class="store-heart catalog-heart" data-store-favorite="${escapeHtml(JSON.stringify({id:product.id,title:t(rawTitle),price:promoActive ? discountedPrice(product.price) : Number(product.price),regularPrice:Number(product.price),prices:product.prices,currency:product.currency,cover:coverPath || '',checkout:window.CDB_STORE_LINKS?.resolve(product,locale),checkouts:{fr:window.CDB_STORE_LINKS?.resolve(product,'fr'),en:window.CDB_STORE_LINKS?.resolve(product,'en')}}))}" aria-label="${locale === 'fr' ? 'Ajouter aux favoris' : 'Save to favorites'}">♡</button>` : '';
     return `<article class="catalog-card">${cover}${favorite}<div class="catalog-card-body">${category ? `<p class="catalog-card-category">${escapeHtml(category)}</p>` : ''}<h2>${title}</h2>${description}<div class="catalog-card-footer">${price || '<span></span>'}<a href="/product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(t('View product'))} <span aria-hidden="true">↗</span></a></div></div></article>`;
   }
 
@@ -584,7 +584,9 @@
   });
 
   function render(products) {
-    const matchesNow = products.filter((product) => product && product.status === 'published' && matches(product));
+    const matchesNow = products.filter((product) => product && product.status === 'published' && matches(product))
+      // Some products have one price per language.
+      .map((product) => ({ ...product, price: product.prices?.[window.CDL_I18N?.language || 'en'] ?? product.price }));
     const priceOf = (product) => {
       const price = Number(product.price);
       return Number.isFinite(price) ? price : Number.POSITIVE_INFINITY;

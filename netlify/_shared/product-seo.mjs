@@ -68,7 +68,7 @@ export function renderProductSeo(html, product, requestedLang) {
     ...(image ? {image:[image.href]} : {}), sku:product.id, url:canonical,
     brand:{'@type':'Brand',name:'CDB Projects'},
     ...(local.get(product.id) === product && Number.isFinite(product.price) && /^[A-Z]{3}$/.test(product.currency || '') &&
-      !(ON_SALE.has(product.id) && Date.now() < SALE_ENDS) ? {offers:{'@type':'Offer',price:product.price,priceCurrency:product.currency,
+      !(ON_SALE.has(product.id) && Date.now() < SALE_ENDS) ? {offers:{'@type':'Offer',price:product.prices?.[displayLang] ?? product.price,priceCurrency:product.currency,
         availability:'https://schema.org/'+(product.availability === 'out_of_stock' ? 'OutOfStock' : 'InStock'),url:canonical}} : {})
   }).replace(/</g,'\\u003c');
 

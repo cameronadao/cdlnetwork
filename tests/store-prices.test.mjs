@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
+import {renderProductSeo, resolveProduct} from '../netlify/_shared/product-seo.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const store = at => {
@@ -22,6 +23,14 @@ test('catalogue prices match the amounts charged by Stripe', () => {
     if (product.id in stripeCents) assert.equal(Math.round(product.price * 100), stripeCents[product.id], product.id);
 });
 
+test('a product with one price per language shows the amount each edition charges', async () => {
+  const book = await resolveProduct('worth-recommending');
+  assert.equal(Math.round(book.prices.en * 100), stripeCents['worth-recommending']);
+  assert.equal(Math.round(book.prices.fr * 100), stripeCents['ce-qui-merite-detre-recommande']);
+  const page = read('product.html');
+  for (const lang of ['en', 'fr']) assert.match(renderProductSeo(page, book, lang), new RegExp(`"price":${book.prices[lang]},`));
+});
+
 test('Resonance and First Date use their own links, the only ones the webhook delivers', () => {
   // The previous links belong to Etsy listings 4467516257 and 4467528404: other price, no delivery.
   assert.equal(during.stripe['the-resonance-blueprint'], 'https://buy.stripe.com/00w7sL1fmdieazCbbB4Vy07');
@@ -31,7 +40,7 @@ test('Resonance and First Date use their own links, the only ones the webhook de
   const webhook = read('netlify/functions/stripe-webhook.mjs');
   const files = JSON.parse(read('netlify/functions/_shared/delivery-assets.json'));
   // French editions sold under their own Stripe product.
-  const french = ['apple-books-6838908579', 'apple-books-6843050582', 'avant-dy-mettre-votre-nom', 'ecrire-a-ceux-qui-ont-dit-oui', 'la-boutique-dans-leur-poche', 'marketing-sans-visage-faceless-instagram-ebook-template-fr'];
+  const french = ['apple-books-6838908579', 'apple-books-6843050582', 'avant-dy-mettre-votre-nom', 'ce-qui-merite-detre-recommande', 'ecrire-a-ceux-qui-ont-dit-oui', 'la-boutique-dans-leur-poche', 'marketing-sans-visage-faceless-instagram-ebook-template-fr'];
   for (const id of [...Object.keys(during.stripe), ...french]) assert(webhook.includes(`"${id}": {`) && files[id]?.length, id);
 });
 

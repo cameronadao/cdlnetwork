@@ -79,6 +79,12 @@ const stripeDeliveryProducts = {
   "apple-books-6843050582": {
     "title": "De la bibliothèque au catalogue"
   },
+  "worth-recommending": {
+    "title": "Worth Recommending"
+  },
+  "ce-qui-merite-detre-recommande": {
+    "title": "Ce qui mérite d'être recommandé"
+  },
   "write-to-the-people-who-said-yes": {
     "title": "Write to the People Who Said Yes"
   },

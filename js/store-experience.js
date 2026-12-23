@@ -26,7 +26,11 @@
     const checkouts = {fr:cleanCheckout(item.checkouts?.fr),en:cleanCheckout(item.checkouts?.en)};
     const cover = typeof item.cover === 'string' && /^(\/(?!\/)|https:\/\/)/i.test(item.cover) ? item.cover : '';
     const regularPrice = Number.isFinite(item.regularPrice) && item.regularPrice > 0 ? item.regularPrice : undefined;
-    const clean = {id:item.id,title:item.title.slice(0,250),price:item.price,regularPrice,currency:item.currency,cover,checkout,checkouts};
+    const amount = x => Number.isFinite(x) && x > 0 ? x : undefined;
+    // Some products have one price per language: follow the language being read, like the payment link.
+    const prices = item.prices ? {fr:amount(item.prices.fr),en:amount(item.prices.en)} : undefined;
+    const price = prices?.[fr() ? 'fr' : 'en'] || item.price;
+    const clean = {id:item.id,title:item.title.slice(0,250),price,regularPrice,prices,currency:item.currency,cover,checkout,checkouts};
     return window.CDB_STORE_LINKS?.refreshItem(clean) || clean;
   };
   const key = 'cdb-digital-store-v1';
@@ -88,7 +92,8 @@
   function render() {
     ensureDialog();
     dialog.setAttribute('aria-label',tr('Mes favoris','My favorites'));
-    const rows = state.favorites.map(item => {
+    const rows = state.favorites.map(saved => {
+      const item = validItem(saved) || saved;
       const detail = '/product.html?id=' + encodeURIComponent(item.id);
       const url = validLink((item.checkouts?.[fr()?'fr':'en'] || item.checkout)?.url);
       const action = url

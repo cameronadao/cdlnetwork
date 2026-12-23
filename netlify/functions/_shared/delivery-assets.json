@@ -945,6 +945,18 @@
       "path": "Follow_Through_EN.epub"
     }
   ],
+  "worth-recommending": [
+    {
+      "name": "Worth_Recommending_EN.epub",
+      "path": "Worth_Recommending_EN.epub"
+    }
+  ],
+  "ce-qui-merite-detre-recommande": [
+    {
+      "name": "Ce_qui_merite_d_etre_recommande_FR.epub",
+      "path": "Ce_qui_merite_d_etre_recommande_FR.epub"
+    }
+  ],
   "write-to-the-people-who-said-yes": [
     {
       "name": "Write_to_the_People_Who_Said_Yes_EN.epub",

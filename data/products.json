@@ -1,5 +1,76 @@
 [
   {
+    "id": "worth-recommending",
+    "title": "Worth Recommending",
+    "shortDescription": "Test products, say that you're paid, and earn affiliate commissions without losing anyone's trust.",
+    "description": "**Someone asks what you'd buy. A seller would pay you to answer. Now what?**\n\nMost affiliate advice starts with the link. This book starts with the product. It helps you choose what deserves a test, really try it, say plainly that you're paid, and write a page that helps, even when the answer is no.\n\n**What you get**\n\n- 1 EPUB file in English, US edition\n- 18 short chapters, each ending with one action\n- 12 tools and wording you can borrow\n- 5 fictional case studies\n- A thirty-day plan, a self-test, a glossary, and 16 references checked in December 2026\n\n**Who it is for**\n\n- Teachers, makers, bloggers, and independent workers who are often asked for advice\n- Beginners are welcome, even without a website yet\n\n**How to read it**\n\nYou need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. This is not a PDF. Copy the tools onto paper or into a spreadsheet to fill them in.\n\n**Good to know**\n\nThis book does not promise income, does not enroll you in any affiliate program, and does not replace legal or tax advice. It was drafted with an AI tool, from checked sources. The French edition, *Ce qui mérite d'être recommandé*, is sold separately on the French version of this page.",
+    "category": "Learning & Guides",
+    "subcategory": "TECHNOLOGY & LEARNING",
+    "productGroup": "Learning & Guides",
+    "productFamily": "learning-guides",
+    "productType": "guidebook",
+    "audience": "Specialists",
+    "language": [
+      "en",
+      "fr"
+    ],
+    "price": 6.99,
+    "prices": {
+      "en": 6.99,
+      "fr": 5.99
+    },
+    "currency": "EUR",
+    "formats": [
+      "EPUB"
+    ],
+    "publishedAt": "2026-12-23T16:00:00+01:00",
+    "cover": "/assets/images/worth-recommending-en-0.jpg",
+    "covers": {
+      "en": "/assets/images/worth-recommending-en-0.jpg",
+      "fr": "/assets/images/worth-recommending-fr-0.jpg"
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/worth-recommending-en-0.jpg",
+        "/assets/images/worth-recommending-en-1.jpg",
+        "/assets/images/worth-recommending-en-2.jpg",
+        "/assets/images/worth-recommending-en-3.jpg",
+        "/assets/images/worth-recommending-en-4.jpg",
+        "/assets/images/worth-recommending-en-5.jpg"
+      ],
+      "fr": [
+        "/assets/images/worth-recommending-fr-0.jpg",
+        "/assets/images/worth-recommending-fr-1.jpg",
+        "/assets/images/worth-recommending-fr-2.jpg",
+        "/assets/images/worth-recommending-fr-3.jpg",
+        "/assets/images/worth-recommending-fr-4.jpg",
+        "/assets/images/worth-recommending-fr-5.jpg"
+      ]
+    },
+    "status": "published",
+    "aliasIds": [
+      "ce-qui-merite-detre-recommande"
+    ],
+    "purchaseUrl": {
+      "en": "https://buy.stripe.com/4gMfZh2jq5PMgY02F54Vy1y",
+      "fr": "https://buy.stripe.com/6oU8wPgag4LI236gvV4Vy1z"
+    },
+    "translations": {
+      "en": {
+        "title": "Worth Recommending",
+        "shortDescription": "Test products, say that you're paid, and earn affiliate commissions without losing anyone's trust.",
+        "description": "**Someone asks what you'd buy. A seller would pay you to answer. Now what?**\n\nMost affiliate advice starts with the link. This book starts with the product. It helps you choose what deserves a test, really try it, say plainly that you're paid, and write a page that helps, even when the answer is no.\n\n**What you get**\n\n- 1 EPUB file in English, US edition\n- 18 short chapters, each ending with one action\n- 12 tools and wording you can borrow\n- 5 fictional case studies\n- A thirty-day plan, a self-test, a glossary, and 16 references checked in December 2026\n\n**Who it is for**\n\n- Teachers, makers, bloggers, and independent workers who are often asked for advice\n- Beginners are welcome, even without a website yet\n\n**How to read it**\n\nYou need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. This is not a PDF. Copy the tools onto paper or into a spreadsheet to fill them in.\n\n**Good to know**\n\nThis book does not promise income, does not enroll you in any affiliate program, and does not replace legal or tax advice. It was drafted with an AI tool, from checked sources. The French edition, *Ce qui mérite d'être recommandé*, is sold separately on the French version of this page.",
+        "subcategory": "TECHNOLOGY & LEARNING"
+      },
+      "fr": {
+        "title": "Ce qui mérite d'être recommandé",
+        "shortDescription": "Tester des produits, dire que l’on est payé et gagner des commissions sans trahir la confiance.",
+        "description": "**On vous demande conseil. Un vendeur vous paierait pour répondre. Que faire ?**\n\nLes conseils habituels sur l’affiliation commencent par le lien. Ce livre commence par le produit. Il vous aide à choisir ce qui mérite un essai, à le tester vraiment, à dire simplement que vous êtes payé et à écrire une page utile, même quand la réponse est non.\n\n**Ce que vous recevez**\n\n- 1 fichier EPUB en français, avec les règles françaises et européennes\n- 18 chapitres courts, chacun suivi d’une action\n- 12 outils et des phrases à emprunter\n- 5 études de cas fictives\n- Un plan de trente jours, un autotest, un lexique et 17 références vérifiées en décembre 2026\n\n**Pour qui**\n\n- Les enseignants, artisans, blogueurs et indépendants à qui l’on demande souvent conseil\n- Les débutants sont les bienvenus, même sans site\n\n**Pour le lire**\n\nIl faut une application ou une liseuse qui ouvre les fichiers EPUB, comme Livres d’Apple ou Google Play Livres. Ce n’est pas un PDF. Recopiez les outils sur papier ou dans un tableur pour les remplir.\n\n**Bon à savoir**\n\nCe livre ne promet aucun revenu, n’inscrit à aucun programme d’affiliation et ne remplace pas un conseil juridique ou fiscal. Il a été rédigé avec un outil d’IA, à partir de sources vérifiées. L’édition anglaise, *Worth Recommending*, est vendue séparément sur la version anglaise de cette page.",
+        "subcategory": "TECHNOLOGY & LEARNING"
+      }
+    }
+  },
+  {
     "id": "write-to-the-people-who-said-yes",
     "title": "Write to the People Who Said Yes",
     "shortDescription": "Build a small, honest email list, send letters worth reading, and sell without pushing.",
