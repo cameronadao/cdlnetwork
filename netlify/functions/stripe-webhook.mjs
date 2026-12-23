@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { measurePurchase } from './_shared/purchase-measurement.mjs';
-import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders, isNonProduction, resolveCatalogId } from './_shared/commerce.mjs';
+import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders, isNonProduction, isSettled, resolveCatalogId } from './_shared/commerce.mjs';
 import { ownDownloadUrl } from './_shared/download-links.mjs';
 
 const stripeDeliveryProducts = {
@@ -424,7 +424,7 @@ export default async function stripeWebhook(request) {
       return jsonResponse({ received: true });
     }
     const session = event.data?.object;
-    if (!session || session.payment_status !== 'paid' || session.mode !== 'payment') return jsonResponse({ received: true });
+    if (!isSettled(session)) return jsonResponse({ received: true });
     const soldId = session.metadata?.cdb_catalog_id;
     const classicLink = Boolean(session.payment_link && soldId);
     // Older payment links carry the ID of a retired listing: deliver the product that replaced it.

@@ -20,6 +20,12 @@ export function isNonProduction(request, environment = process.env) {
     /--[^.]+\.netlify\.app$/i.test(host) || host === 'localhost' || host === '127.0.0.1');
 }
 
+// Stripe reports an order whose promotion code covers the whole price as "no_payment_required", never "paid".
+export function isSettled(session) {
+  return session?.mode === 'payment' && (session.payment_status === 'paid' ||
+    (session.payment_status === 'no_payment_required' && session.status === 'complete' && session.amount_total === 0));
+}
+
 export async function getProducts() {
   return JSON.parse(await readFile(productsPath, 'utf8'));
 }
