@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { measurePurchase } from './_shared/purchase-measurement.mjs';
 import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders, isNonProduction, resolveCatalogId } from './_shared/commerce.mjs';
+import { ownDownloadUrl } from './_shared/download-links.mjs';
 
 const stripeDeliveryProducts = {
   "etsy-4633981573": {
@@ -463,7 +464,7 @@ export default async function stripeWebhook(request) {
     const product = products.find((item) => item.id === productId) || stripeDeliveryProduct;
     if (!product) throw new Error(`Product ${productId} was not found.`);
     const message = classicLink
-      ? brandedDeliveryEmail(product, links, session, deliveryLocale(session))
+      ? brandedDeliveryEmail(product, links.map((link, index) => ({ ...link, url: ownDownloadUrl(productId, index, { secret }) })), session, deliveryLocale(session))
       : emailMarkup(product, links, deliveryLocale(session), !classicLink, session);
     const sender = classicLink && !preview
       ? 'CDB Projects <downloads@transactional.cdbprojects.com>'

@@ -2,8 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import stripeWebhook, { plainText } from '../netlify/functions/stripe-webhook.mjs';
+import fileDownload from '../netlify/functions/file-download.mjs';
+import { ownDownloadUrl, readDownloadToken } from '../netlify/functions/_shared/download-links.mjs';
 
-test('the delivery email can be answered, has a text version and shows no raw storage address', async (t) => {
+test('the delivery email can be answered, has a text version and links only to our own domain', async (t) => {
   const saved = { ...process.env }, realFetch = globalThis.fetch;
   t.after(() => { process.env = saved; globalThis.fetch = realFetch; });
   Object.assign(process.env, { CONTEXT: 'production', STRIPE_WEBHOOK_SECRET: 'whsec_test', SUPABASE_URL: 'https://db.example.test',
@@ -27,9 +29,18 @@ test('the delivery email can be answered, has a text version and shows no raw st
   assert.equal(response.status, 200, await response.clone().text());
   assert.equal(sent.reply_to, 'contact@cdbprojects.com');
   assert.deepEqual(sent.to, ['buyer@example.test']);
-  assert.match(sent.html, /href="https:\/\/db\.example\.test[^"]+token=abc&amp;x=1"/);
-  assert.doesNotMatch(sent.html.replace(/<[^>]*>/g, ''), /db\.example\.test/);
-  assert.match(sent.text, /Télécharger[^\n]* : https:\/\/db\.example\.test\S+token=abc&x=1/);
+  for (const [, url] of sent.html.matchAll(/(?:href|src)="(https?:[^"]+)"/g)) assert.equal(new URL(url).hostname, 'cdbprojects.com', url);
+  assert.doesNotMatch(sent.html + sent.text, /db\.example\.test/);
+  const [, link] = sent.text.match(/Télécharger[^\n]* : (https:\/\/cdbprojects\.com\/api\/file\?t=\S+)/);
+  const file = await fileDownload(new Request(link));
+  assert.equal(file.status, 302);
+  assert.equal(file.headers.get('location'), 'https://db.example.test/storage/v1/object/sign/files/a.pdf?token=abc&x=1');
+  const token = new URL(link).searchParams.get('t');
+  for (const bad of ['', 'x', token.slice(0, -2), 'A' + token, token + '.x'])
+    assert.equal((await fileDownload(new Request('https://cdbprojects.com/api/file?t=' + bad))).status, 400, bad);
+  const old = ownDownloadUrl('etsy-4479121975', 0, { now: Date.now() - 86401e3 });
+  assert.equal((await fileDownload(new Request(old))).status, 410);
+  assert.equal(readDownloadToken(token, { secret: 'other' }), null);
   assert.doesNotMatch(sent.text, /<|&amp;|mso/);
 });
 
