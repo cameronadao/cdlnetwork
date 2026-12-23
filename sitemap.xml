@@ -889,4 +889,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=the-shop-in-their-pocket&amp;lang=fr" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=the-shop-in-their-pocket&amp;lang=en" />
   </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=before-you-put-your-name-on-it&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=before-you-put-your-name-on-it&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=before-you-put-your-name-on-it&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=before-you-put-your-name-on-it&amp;lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=before-you-put-your-name-on-it&amp;lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=before-you-put-your-name-on-it&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=before-you-put-your-name-on-it&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=before-you-put-your-name-on-it&amp;lang=en" />
+  </url>
 </urlset>

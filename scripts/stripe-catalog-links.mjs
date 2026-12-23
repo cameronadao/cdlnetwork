@@ -591,6 +591,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "before-you-put-your-name-on-it",
+    "Before You Put Your Name on It (EPUB ebook, English)",
+    699,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "avant-dy-mettre-votre-nom",
+    "Avant d'y mettre votre nom (ebook EPUB, français)",
+    699,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "the-shop-in-their-pocket",
     "The Shop in Their Pocket (EPUB ebook, English)",
     899,
