@@ -13,6 +13,7 @@ Add these values in Netlify Project configuration → Environment variables. Kee
 - `SUPABASE_URL` — Supabase project URL (for this project: `https://jmxivoovpzhxcodnvgnp.supabase.co`).
 - `SUPABASE_SECRET_KEY` — server-only Supabase secret key (`sb_secret_...`). The code also accepts the legacy `SUPABASE_SERVICE_ROLE_KEY` temporarily. Secret keys bypass RLS and must stay only in Netlify, never in browser code or Git.
 - `SUPABASE_BUCKET` — name of a **private** Storage bucket for digital products.
+- `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` — private Cloudflare R2 bucket for the paid files. The endpoint has the form `https://<account>.eu.r2.cloudflarestorage.com` for an EU bucket; the key only needs **Object Read** on that bucket. When all four exist, files come from R2, and Supabase Storage takes over for any file R2 cannot serve while `SUPABASE_BUCKET` is set. Remove one of them to go back to Supabase. Supabase still stores the orders, so its URL and secret key stay required.
 - `RESEND_API_KEY` — Resend API key for delivery email.
 - `RESEND_FROM_EMAIL` — verified sender address, for example `CDB Projects <downloads@your-domain>`.
 - `SITE_URL` — canonical site origin, for example `https://cdbprojects.com`.
