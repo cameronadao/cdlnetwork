@@ -218,6 +218,7 @@
     if (Object.hasOwn(window.CDB_STORE_LINKS.stripe, product.id)) {
       product = { ...product, purchaseUrl: window.CDB_STORE_LINKS.resolve(product, locale).url };
     }
+    product = { ...product, price: product.prices?.[locale] ?? product.price };
     const translation = product.translations?.[locale] || {};
     const rawTitle = translation.title || product.title || 'Untitled product';
     const title = escapeHtml(t(rawTitle));
@@ -304,7 +305,7 @@
     const paid = product.isFree !== true && Number(product.price) > 0;
     const unavailable = product.availability === 'out_of_stock';
     const item = {
-      id: product.id, title: t(rawTitle), price: promoActive ? discountedPrice(product.price) : Number(product.price), regularPrice: Number(product.price),
+      id: product.id, title: t(rawTitle), price: promoActive ? discountedPrice(product.price) : Number(product.price), regularPrice: Number(product.price), prices: product.prices,
       currency: product.currency, cover: coverPath || galleryImages[0] || '',
       checkout: checkoutButton ? { type: 'stripe' } : checkoutLink ? { type: 'link', url: checkoutLink.href } : null,
       checkouts: {fr:window.CDB_STORE_LINKS?.resolve(product,'fr'),en:window.CDB_STORE_LINKS?.resolve(product,'en')}

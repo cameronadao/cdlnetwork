@@ -591,6 +591,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "worth-recommending",
+    "Worth Recommending (EPUB ebook, English)",
+    699,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "ce-qui-merite-detre-recommande",
+    "Ce qui mérite d'être recommandé (ebook EPUB, français)",
+    599,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "write-to-the-people-who-said-yes",
     "Write to the People Who Said Yes (EPUB ebook, English)",
     799,
