@@ -1,5 +1,649 @@
 [
   {
+    "id": "signaler-lien-affilie",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Faut-il signaler un lien affilié, et avec quels mots ?",
+      "en": "Do You Have to Disclose an Affiliate Link? What to Write and Where"
+    },
+    "seoTitle": {
+      "fr": "Lien affilié : comment le signaler clairement | CDB Projects",
+      "en": "How to Disclose an Affiliate Link Clearly | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Un lien vous rapporte une commission ? Écrivez une mention claire en quatre morceaux, placez-la au bon endroit et vérifiez-la avant de publier.",
+      "en": "Earn a commission from a link? Write one clear disclosure, put it where people will see it, and test it on your phone with this short checklist."
+    },
+    "summary": {
+      "fr": "« Lien affilié » ne dit pas grand-chose à vos lecteurs. Voici une phrase à remplir, des exemples réécrits et une liste de vérification.",
+      "en": "“Affiliate link” leaves many readers guessing. Here’s a fill-in sentence, four real-life placements, and a phone check."
+    },
+    "category": {
+      "fr": "Marketing · Affiliation",
+      "en": "Marketing · Affiliate Links"
+    },
+    "publishedAt": "2026-12-23",
+    "image": {
+      "fr": "/assets/images/editorial/signaler-lien-affilie-photo.webp",
+      "en": "/assets/images/editorial/how-to-disclose-an-affiliate-link-photo.webp"
+    },
+    "imageAlt": {
+      "fr": "Un professeur montre une position de doigts à une élève qui joue de la guitare près d’une fenêtre",
+      "en": "A person brushes a golden retriever lying on its back on a gray couch"
+    },
+    "url": {
+      "fr": "/article-signaler-lien-affilie.html?lang=fr",
+      "en": "/article-how-to-disclose-an-affiliate-link.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=worth-recommending&lang=fr",
+      "en": "/product.html?id=worth-recommending&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Ce qui mérite d’être recommandé »",
+      "en": "See “Worth Recommending”"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Vous avez glissé un lien vers un produit que vous aimez. Si quelqu’un l’achète, vous touchez quelques euros. Faut-il le dire ?"
+        },
+        {
+          "type": "p",
+          "text": "Oui. Dites-le avant le lien, avec le mot « Publicité » ou « Collaboration commerciale », puis expliquez en une phrase qui vous paie et à quel moment. Le reste de cet article vous aide à écrire cette phrase, à la placer et à la vérifier."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple que nous allons suivre"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif. Thomas donne des cours de guitare. Ses élèves lui demandent souvent quel accordeur acheter. Il publie donc une page sur celui qu’il utilise, un petit modèle à pince à 20 €. La boutique lui verse 6 % du prix, soit 1,20 € par vente."
+        },
+        {
+          "type": "p",
+          "text": "Sous le bouton, il a écrit : « Lien affilié. »"
+        },
+        {
+          "type": "p",
+          "text": "Thomas pense avoir tout dit. Un parent d’élève, lui, comprend que le lien fonctionne bien."
+        },
+        {
+          "type": "h2",
+          "text": "Pourquoi « lien affilié » ne suffit pas"
+        },
+        {
+          "type": "p",
+          "text": "Le mot est clair pour celui qui place le lien. Il l’est beaucoup moins pour celui qui clique."
+        },
+        {
+          "type": "p",
+          "text": "En 2018, trois chercheurs ont étudié plus de 500 000 vidéos YouTube et 2,1 millions d’épingles Pinterest. Environ un contenu affilié sur dix était signalé. Ils ont aussi mené un test avec 1 791 personnes : quand la mention était brève et n’expliquait rien, le message passait mal (Mathur, Narayanan et Chetty, 2018). L’étude est ancienne et s’appuie sur les règles américaines. Elle donne quand même une bonne raison d’ajouter quelques mots."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que disent les règles en France"
+        },
+        {
+          "type": "p",
+          "text": "Depuis la loi du 9 juin 2023, une promotion publiée par un influenceur doit être annoncée comme telle. Le texte prévoit la mention « Publicité » ou « Collaboration commerciale ». Depuis l’ordonnance du 6 novembre 2024, une mention équivalente, adaptée à l’activité et au support, est aussi possible. Taire l’intention commerciale peut constituer une pratique trompeuse, sauf si elle ressort déjà du contexte (Lettre des réseaux)."
+        },
+        {
+          "type": "p",
+          "text": "La Commission européenne classe l’affiliation parmi les publicités à signaler (Influencer Legal Hub)."
+        },
+        {
+          "type": "p",
+          "text": "Et si vous tenez seulement un petit blog ? Les pages que nous avons lues parlent surtout d’influenceurs. Elles ne tranchent pas chaque situation. Signaler le lien reste le choix prudent, et il ne coûte qu’une ligne. Pour un cas précis, demandez l’avis d’un professionnel du droit : cet article ne le remplace pas."
+        },
+        {
+          "type": "h2",
+          "text": "Écrire la phrase en quatre morceaux"
+        },
+        {
+          "type": "p",
+          "text": "Prenez une feuille et répondez à quatre questions."
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Quel mot annonce la couleur ? « Publicité » ou « Collaboration commerciale ».",
+              "Qui vous paie ? La boutique, la marque, la plateforme.",
+              "À quel moment ? Quand la personne achète, quand elle s’inscrit, ou avant même la publication.",
+              "D’où connaissez-vous le produit ? Acheté, prêté, offert, ou jamais essayé."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Assemblez ensuite :"
+        },
+        {
+          "type": "p",
+          "text": "« [Mot]. [Qui] me paie [quand]. Ce produit, je l’ai [acheté / reçu gratuitement / emprunté], ou : je ne l’ai pas essayé. »"
+        },
+        {
+          "type": "p",
+          "text": "Thomas remplit les cases :"
+        },
+        {
+          "type": "p",
+          "text": "« Publicité. La boutique me verse 1,20 € quand un accordeur est acheté depuis cette page. Le mien, je l’ai payé, et il est accroché à ma guitare depuis janvier. »"
+        },
+        {
+          "type": "p",
+          "text": "Le parent d’élève sait maintenant trois choses : il y a de l’argent en jeu, combien, et d’où vient l’avis."
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez laisser le montant de côté. Il change parfois, et une page oubliée devient vite fausse. « Une commission » convient, à condition de dire ce qui la déclenche."
+        },
+        {
+          "type": "h2",
+          "text": "Réécrire une mention trop vague"
+        },
+        {
+          "type": "table",
+          "label": "Quatre mentions trop vagues, réécrites",
+          "headers": {
+            "fr": [
+              "Ce que l’on lit souvent",
+              "Ce qui manque",
+              "Une version plus claire"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "« Lien affilié »",
+                "Qui gagne quoi",
+                "« Publicité. Je gagne une commission si vous commandez par ce lien. »"
+              ],
+              [
+                "« Cette page peut contenir des liens partenaires »",
+                "Une réponse nette : oui ou non",
+                "« Publicité. Les deux boutons verts me rapportent une commission. Les autres liens, non. »"
+              ],
+              [
+                "« Merci de soutenir mon travail ! »",
+                "Le mot « commission »",
+                "« Collaboration commerciale. Passer par ce lien me rapporte une part du prix. »"
+              ],
+              [
+                "« En partenariat avec la boutique »",
+                "Ce que la boutique a donné",
+                "« Collaboration commerciale. La boutique m’a prêté l’accordeur et me paie sur chaque vente. »"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Exemples fictifs, à adapter à votre situation réelle."
+        },
+        {
+          "type": "h2",
+          "text": "Placer la phrase avant la décision"
+        },
+        {
+          "type": "p",
+          "text": "Thomas remonte sa phrase juste au-dessus du bouton, dans la même taille que son texte. Puis il ouvre la page sur son téléphone. La phrase et le bouton apparaissent ensemble : c’est ce qu’il cherchait."
+        },
+        {
+          "type": "p",
+          "text": "Si votre lien part aussi dans un e-mail, remettez la phrase dans cet e-mail. Le lecteur n’a peut-être jamais vu votre page. Et avant d’écrire à une liste, vérifiez à qui vous avez vraiment le droit d’écrire."
+        },
+        {
+          "type": "h2",
+          "text": "Quatre cas qui changent la phrase"
+        },
+        {
+          "type": "p",
+          "text": "Vous n’avez pas essayé le produit. Dites-le : « Je ne l’ai pas utilisé. Je le cite parce que deux élèves me l’ont montré. » N’écrivez cela que si c’est vrai."
+        },
+        {
+          "type": "p",
+          "text": "Vous l’avez reçu gratuitement. Un cadeau peut peser sur un avis, même sans commission. Mentionnez-le."
+        },
+        {
+          "type": "p",
+          "text": "Vous vendez votre propre produit. Ce n’est pas de l’affiliation. Dites simplement que c’est le vôtre."
+        },
+        {
+          "type": "p",
+          "text": "Le programme impose sa formule. Amazon demande à ses partenaires français d’afficher une phrase précise, donnée dans son contrat. Recopiez-la exactement. Lisez aussi ce que le contrat autorise à dire en plus sur le programme."
+        },
+        {
+          "type": "p",
+          "text": "Évitez enfin d’ajouter « sans frais supplémentaires pour vous » par habitude. Comparez d’abord le prix avec et sans votre lien. Si vous n’avez pas vérifié, ne l’écrivez pas."
+        },
+        {
+          "type": "h2",
+          "text": "Un réglage pour les moteurs de recherche"
+        },
+        {
+          "type": "p",
+          "text": "Google demande de marquer les liens payés avec l’attribut rel=\"sponsored\" (documentation Google). Cherchez une case « sponsorisé » dans les réglages du lien, ou demandez à la personne qui gère votre site."
+        },
+        {
+          "type": "p",
+          "text": "Vos visiteurs ne voient pas ce réglage. Il s’ajoute à la phrase, il ne la remplace pas."
+        },
+        {
+          "type": "h2",
+          "text": "La vérification avant de publier"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "« Publicité » ou « Collaboration commerciale » figure près du lien.",
+              "La phrase dit qui me paie.",
+              "Elle dit ce qui déclenche le paiement.",
+              "Elle dit d’où je connais le produit, sans l’embellir.",
+              "Sur mon téléphone, je la lis avant d’atteindre le bouton.",
+              "La formule imposée par le programme est recopiée exactement.",
+              "Le lien porte rel=\"sponsored\".",
+              "Une personne extérieure a lu la page et m’a expliqué, avec ses mots, comment je suis payé."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La dernière ligne est la plus utile. Si la réponse est floue, changez la phrase, pas le lecteur."
+        },
+        {
+          "type": "h2",
+          "text": "Et si l’avis lui-même est fragile ?"
+        },
+        {
+          "type": "p",
+          "text": "Une mention claire ne rend pas une recommandation solide. Thomas utilise son accordeur chaque semaine : il peut dire que la pince se desserre et que l’écran se lit mal en plein soleil. C’est cela qui aide un élève à choisir."
+        },
+        {
+          "type": "p",
+          "text": "Si vous n’avez encore rien à montrer, commencez par là. Notre article sur la preuve avant le revenu prend l’exemple d’un compte Instagram sans visage."
+        },
+        {
+          "type": "image",
+          "src": "/assets/images/worth-recommending-fr-1.jpg",
+          "alt": "Page d’ebook : un carnet de test rempli pour une paire de ciseaux, avec prix, mesures et défauts",
+          "caption": "Le carnet de test de l’ebook garde aussi les défauts. L’exemple est fictif."
+        },
+        {
+          "type": "h2",
+          "text": "Aujourd’hui, une seule page"
+        },
+        {
+          "type": "p",
+          "text": "Ouvrez la page où se trouve votre lien le plus consulté. Écrivez votre phrase en quatre morceaux, placez-la au-dessus du bouton et relisez-la sur votre téléphone. Vous ferez les autres pages ensuite."
+        },
+        {
+          "type": "h2",
+          "text": "Pour aller plus loin"
+        },
+        {
+          "type": "p",
+          "text": "Si vous aviez seulement une mention à corriger, cet article suffit. Notre ebook « Ce qui mérite d’être recommandé » s’occupe de ce qui vient avant et après : choisir un produit, le tester, noter ses défauts, lire les conditions du programme et construire la page. Il contient douze outils à remplir. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle, ses exemples sont fictifs et il ne promet aucun revenu. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "image",
+          "src": "/assets/images/worth-recommending-fr-3.jpg",
+          "alt": "Aperçu de six outils à remplir : carnet de questions, présélection, fiche des conditions, phrase simple, plan de page et comparaison loyale",
+          "caption": "Six des douze outils de l’ebook."
+        },
+        {
+          "type": "cta",
+          "text": "Votre mention est prête. L’ebook vous aide à choisir le produit, à le tester et à construire la page.",
+          "button": "Voir « Ce qui mérite d’être recommandé »"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Pour continuer",
+          "items": [
+            {
+              "title": "Première newsletter : à qui avez-vous vraiment le droit d’écrire ?",
+              "url": "/fr/articles/newsletter-a-qui-ecrire/"
+            },
+            {
+              "title": "Instagram sans visage : la preuve de valeur avant le revenu passif",
+              "url": "/fr/articles/faceless-instagram-proof-before-passive-income/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "Commission européenne. Influencer Legal Hub (en anglais), consulté le 23 décembre 2026",
+              "url": "https://commission.europa.eu/topics/consumers/consumer-rights-and-complaints/influencer-legal-hub_en"
+            },
+            {
+              "label": "Grandmaire et Sicard. Influence commerciale : assouplissement des obligations d’information reposant sur l’influenceur. Lettre des réseaux, consulté le 23 décembre 2026",
+              "url": "https://www.lettredesreseaux.com/influence-commerciale-assouplissement-des-obligations-dinformation-reposant-sur-linfluenceur.html"
+            },
+            {
+              "label": "Mathur, A., Narayanan, A. et Chetty, M. (2018). Endorsements on Social Media: An Empirical Study of Affiliate Marketing Disclosures on YouTube and Pinterest (en anglais), consulté le 23 décembre 2026",
+              "url": "https://arxiv.org/abs/1809.00620"
+            },
+            {
+              "label": "Amazon. Contrat du Programme Partenaires, consulté le 23 décembre 2026",
+              "url": "https://partenaires.amazon.fr/help/operating/agreement"
+            },
+            {
+              "label": "Google. Qualify your outbound links to Google (en anglais), consulté le 23 décembre 2026",
+              "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "A customer asks which brush you use. You text them a link, they buy it, and you earn a dollar or two. Do you have to mention the money?"
+        },
+        {
+          "type": "p",
+          "text": "In the United States, plan on yes. Tell people you get paid if they buy, in words anyone would understand, right where you make the recommendation. You don’t need a legal paragraph. You need a sentence people will actually see."
+        },
+        {
+          "type": "h2",
+          "text": "Meet the example"
+        },
+        {
+          "type": "p",
+          "text": "This example is fictional. Dana runs a one-person dog grooming business. She has a short web page about shedding, and it recommends the $32 brush she uses on golden retrievers. The store pays her 5%, or $1.60, when someone buys through her link."
+        },
+        {
+          "type": "p",
+          "text": "Her disclosure is one line in the footer: “This site participates in affiliate programs.”"
+        },
+        {
+          "type": "p",
+          "text": "It’s true. Almost nobody will read it, and the people who do may not know what it has to do with the brush."
+        },
+        {
+          "type": "h2",
+          "text": "What the federal guides say"
+        },
+        {
+          "type": "p",
+          "text": "The Federal Trade Commission’s Endorsement Guides cover this kind of recommendation. Three points matter for Dana (16 CFR Part 255):"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "A connection people wouldn’t expect needs to be disclosed when it could affect how much they trust the recommendation.",
+              "The disclosure has to be hard to miss and easy to understand.",
+              "You can skip the fine details. People do need to understand what kind of connection it is."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "One example in the Guides is close to home. Someone reviews coffee makers on a blog, writes independently, and earns a share of sales through affiliate links. The Guides say the reviews should clearly disclose that compensation. Honest opinions don’t remove the need to mention the money."
+        },
+        {
+          "type": "p",
+          "text": "The Guides explain how the FTC reads the law. They aren’t the law itself, and state rules or a contract may add more. This article is general information, so ask a lawyer about anything specific to you."
+        },
+        {
+          "type": "h2",
+          "text": "Why “affiliate link” leaves people guessing"
+        },
+        {
+          "type": "p",
+          "text": "In 2018, three researchers looked at more than 500,000 YouTube videos and 2.1 million Pinterest pins. About one in ten pieces of affiliate content carried a disclosure. In a separate study of 1,791 people, short labels with no explanation were poorly understood (Mathur, Narayanan, and Chetty)."
+        },
+        {
+          "type": "p",
+          "text": "That research is several years old. It still suggests an easy fix: say what happens when somebody clicks and buys."
+        },
+        {
+          "type": "h2",
+          "text": "Build your sentence from three answers"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Who pays you? The store, the brand, or an affiliate network.",
+              "What triggers it? A purchase, a sign-up, or the post itself.",
+              "How do you know the product? You bought it, borrowed it, got it free, or haven’t tried it."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Then fill in the blanks:"
+        },
+        {
+          "type": "p",
+          "text": "“[Who] pays me when [what happens]. I [bought it / got it free / borrowed it / haven’t tried it].”"
+        },
+        {
+          "type": "p",
+          "text": "Dana’s version:"
+        },
+        {
+          "type": "p",
+          "text": "“The store pays me when you buy this brush from my link. I bought mine two years ago, and it’s the one I reach for on goldens.”"
+        },
+        {
+          "type": "p",
+          "text": "That takes a few seconds to read. A pet owner who has never heard of affiliate programs can follow it."
+        },
+        {
+          "type": "h2",
+          "text": "Try it in four real-life spots"
+        },
+        {
+          "type": "table",
+          "label": "What Dana says in four places",
+          "headers": {
+            "en": [
+              "Where Dana recommends the brush",
+              "What she says there"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Web page about shedding",
+                "Her full sentence, directly above the button"
+              ],
+              [
+                "Text message to a customer",
+                "“Here’s the brush. Heads up, I make a little if you buy it from this link.”"
+              ],
+              [
+                "Card with a QR code at the front desk",
+                "“I earn a commission on purchases from this code,” printed beside the code"
+              ],
+              [
+                "Short video of a grooming session",
+                "She says it out loud and puts it on the screen while the brush is in view"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Fictional examples. Change them until they match your own arrangement."
+        },
+        {
+          "type": "p",
+          "text": "The pattern is the same each time. People find out about the money in the place where they hear about the brush."
+        },
+        {
+          "type": "p",
+          "text": "Sending that link to an email list? Repeat the sentence in the message, and first check who you can actually write to."
+        },
+        {
+          "type": "h2",
+          "text": "Mistakes worth fixing first"
+        },
+        {
+          "type": "p",
+          "text": "The first three appear in the Endorsement Guides as examples of disclosures people could miss. The last two are our advice."
+        },
+        {
+          "type": "p",
+          "text": "Leaving it on your profile or a separate page. Someone who lands on a single post may never go there. Move it next to the recommendation."
+        },
+        {
+          "type": "p",
+          "text": "Hiding it behind “more.” If a phone cuts off your caption before the disclosure, rewrite the opening."
+        },
+        {
+          "type": "p",
+          "text": "Counting on the platform’s label. A built-in “paid partnership” tag may not be clear enough by itself. Use it when the platform requires it, and write your sentence too."
+        },
+        {
+          "type": "p",
+          "text": "Saying “may.” “I may earn a commission” sounds as if you aren’t sure. If the link pays you, say that it does."
+        },
+        {
+          "type": "p",
+          "text": "Promising “at no extra cost to you.” Compare the price with and without your link before you write that. If you haven’t checked, leave it out."
+        },
+        {
+          "type": "h2",
+          "text": "If a program gives you exact wording"
+        },
+        {
+          "type": "p",
+          "text": "Amazon tells its associates to display this line: “As an Amazon Associate I earn from qualifying purchases.” Copy it exactly from the current agreement, then see what the agreement lets you add. Other programs have their own terms, so check each one."
+        },
+        {
+          "type": "h2",
+          "text": "Tag the link for Google"
+        },
+        {
+          "type": "p",
+          "text": "Google asks site owners to mark paid links with rel=\"sponsored\" (Google Search Central). Look for a “sponsored” option in your link settings. If you can’t find one, ask whoever looks after your site."
+        },
+        {
+          "type": "p",
+          "text": "Visitors never see that tag, so it can’t stand in for your sentence."
+        },
+        {
+          "type": "h2",
+          "text": "The two-minute phone check"
+        },
+        {
+          "type": "p",
+          "text": "Pull up your page on a phone and answer honestly:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Can I see that I’m paid before I get to the button?",
+              "Does it say what triggers the payment?",
+              "Is the text as easy to read as everything around it?",
+              "Does it say how I know the product, with nothing dressed up?",
+              "If this post gets shared by itself, does the disclosure travel with it?",
+              "Have I used any wording my program requires?",
+              "Is the link tagged rel=\"sponsored\"?",
+              "Can a friend outside my business tell me how I make money here?"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Dana tried the last one on her brother. He said, “So you get paid if I buy the brush?” She left the sentence alone."
+        },
+        {
+          "type": "h2",
+          "text": "A clear label can’t rescue a weak recommendation"
+        },
+        {
+          "type": "p",
+          "text": "The disclosure tells people about the money. They still need a reason to trust your pick. Dana can say the brush clogs on wet fur and that she wouldn’t use it on a short-haired dog, because she’s seen both."
+        },
+        {
+          "type": "p",
+          "text": "If you don’t have that kind of detail yet, build it first. Our article on proving value before you promise income walks through the idea with a faceless Instagram account."
+        },
+        {
+          "type": "image",
+          "src": "/assets/images/worth-recommending-en-1.jpg",
+          "alt": "Ebook page showing a test log filled in for a pair of scissors, with price, measurements, and drawbacks",
+          "caption": "The ebook’s test log keeps the flaws, too. The example is fictional."
+        },
+        {
+          "type": "h2",
+          "text": "Fix one page today"
+        },
+        {
+          "type": "p",
+          "text": "Pick the page or post where your link gets the most attention. Write your sentence, put it above the link, and run the phone check. Then move on to the next one."
+        },
+        {
+          "type": "h2",
+          "text": "Want help with the rest?"
+        },
+        {
+          "type": "p",
+          "text": "If all you needed was a disclosure, you’re done. Our ebook “Worth Recommending” covers the work around it: choosing a product, testing it, writing down what annoyed you, reading the program’s terms, and building the page. It includes 12 fill-in tools. It was drafted with help from an AI tool, its examples are fictional, and it doesn’t promise income. It’s our own product, so we get paid if you buy it."
+        },
+        {
+          "type": "image",
+          "src": "/assets/images/worth-recommending-en-3.jpg",
+          "alt": "Preview of six fill-in tools: question log, shortlist, terms sheet, plain sentence, page plan, and fair comparison",
+          "caption": "Six of the ebook’s 12 tools."
+        },
+        {
+          "type": "cta",
+          "text": "Your disclosure is ready. The ebook helps you choose the product, test it, and build the page.",
+          "button": "See “Worth Recommending”"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Keep going",
+          "items": [
+            {
+              "title": "Your first newsletter: who can you actually write to?",
+              "url": "/en/articles/your-first-newsletter-who-can-you-actually-write-to/"
+            },
+            {
+              "title": "Faceless Instagram: Prove Value Before Promising Passive Income",
+              "url": "/en/articles/faceless-instagram-prove-value-before-promising-passive-income/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources and references",
+          "items": [
+            {
+              "label": "Federal Trade Commission. Guides Concerning Use of Endorsements and Testimonials in Advertising, 16 CFR Part 255, read December 23, 2026",
+              "url": "https://www.ecfr.gov/current/title-16/part-255"
+            },
+            {
+              "label": "Mathur, A., Narayanan, A., and Chetty, M. (2018). Endorsements on Social Media: An Empirical Study of Affiliate Marketing Disclosures on YouTube and Pinterest, read December 23, 2026",
+              "url": "https://arxiv.org/abs/1809.00620"
+            },
+            {
+              "label": "Amazon. Associates Program Operating Agreement, read December 23, 2026",
+              "url": "https://affiliate-program.amazon.com/help/operating/agreement"
+            },
+            {
+              "label": "Google Search Central. Qualify your outbound links to Google, read December 23, 2026",
+              "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": "newsletter-a-qui-ecrire",
     "audience": "business-builder",
     "title": {

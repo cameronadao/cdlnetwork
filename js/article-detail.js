@@ -60,7 +60,7 @@
     const headline = text(currentArticle.title, language);
     const seoTitle = builtSeo?.title || text(currentArticle.seoTitle, language) || `${headline} | CDB Projects`;
     const description = builtSeo?.description || text(currentArticle.metaDescription, language) || text(currentArticle.summary, language);
-    const image = new URL(currentArticle.image || '/assets/images/logo-black.png', window.location.origin).href;
+    const image = new URL(text(currentArticle.image, language) || '/assets/images/logo-black.png', window.location.origin).href;
     const canonical = document.head.querySelector('link[rel="canonical"]') || document.head.appendChild(document.createElement('link'));
     canonical.rel = 'canonical';
     canonical.href = canonicalUrl;
@@ -173,7 +173,9 @@
     }
     content.replaceChildren();
     toc.replaceChildren(Object.assign(document.createElement('p'), { textContent: t({ fr: 'Dans cet article', en: 'In this article' }) }));
-    currentArticle.sections.forEach((section, index) => {
+    // Sections can be one shared list, or one list per language when the examples differ.
+    const sections = Array.isArray(currentArticle.sections) ? currentArticle.sections : (currentArticle.sections?.[language] || []);
+    sections.forEach((section, index) => {
       if (section.type === 'image' || section.type === 'imageGroup') {
         const images = section.type === 'image' ? [section] : (section.images?.[language] || section.images?.en || section.images?.fr || []);
         const group = document.createElement('div');
@@ -281,7 +283,7 @@
     const isBeautyBrandIdentityArticle = currentArticle.id === 'beauty-brand-identity-consistent-touchpoints';
     const isChristmasCandleArticle = currentArticle.id === 'etiquette-bougie-noel-impression';
     const isChristmasGuideArticle = currentArticle.id === 'noel-sans-stress-methode-organisation';
-    const isEbookGuideArticle = ['tester-boutique-en-ligne-telephone', 'licence-plr-dix-questions', 'newsletter-a-qui-ecrire'].includes(currentArticle.id);
+    const isEbookGuideArticle = ['tester-boutique-en-ligne-telephone', 'licence-plr-dix-questions', 'newsletter-a-qui-ecrire', 'signaler-lien-affilie'].includes(currentArticle.id);
     if (productLink) {
       productLink.href = t(currentArticle.productUrl);
       productLink.textContent = currentArticle.productLabel

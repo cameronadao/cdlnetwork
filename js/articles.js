@@ -111,11 +111,12 @@
           content.rel = 'noopener noreferrer';
         }
       }
-      if (article.image) {
+      const cover = localized(article.image, language);
+      if (cover) {
         const imageWrap = document.createElement('div');
         imageWrap.className = 'article-card-image';
         const image = document.createElement('img');
-        image.src = article.image;
+        image.src = cover;
         image.alt = title;
         image.loading = 'lazy';
         imageWrap.append(image);

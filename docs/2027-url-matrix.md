@@ -60,6 +60,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | `/fr/articles/signaler-lien-affilie/` | `/en/articles/do-you-have-to-disclose-an-affiliate-link-what-to-write-and-where/` | `article-signaler-lien-affilie.html, article-how-to-disclose-an-affiliate-link.html` |
 | article | `/fr/articles/newsletter-a-qui-ecrire/` | `/en/articles/your-first-newsletter-who-can-you-actually-write-to/` | `article-newsletter-a-qui-ecrire.html` |
 | article | `/fr/articles/licence-plr-dix-questions/` | `/en/articles/plr-license-ten-questions-to-ask-before-you-sell-content-you-bought/` | `article-licence-plr-dix-questions.html` |
 | article | `/fr/articles/tester-boutique-en-ligne-telephone/` | `/en/articles/visits-but-few-orders-test-your-online-store-on-a-phone-in-ten-tasks/` | `article-tester-boutique-en-ligne-telephone.html` |
