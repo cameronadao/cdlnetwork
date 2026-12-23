@@ -1,5 +1,725 @@
 [
   {
+    "id": "tester-guide-avant-vente",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Votre guide est-il vraiment clair ? Faites-le essayer avant de le vendre",
+      "en": "What to Say to Someone Testing Your Guide (and What to Keep to Yourself)"
+    },
+    "seoTitle": {
+      "fr": "Tester un guide avant de le vendre : la méthode | CDB Projects",
+      "en": "What to Say to Someone Testing Your Guide | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Trois personnes, une vraie tâche, et vous vous taisez. Le message à envoyer, la feuille à remplir et la règle pour décider quoi corriger.",
+      "en": "A script for testing a guide before you sell it: what to say at the start, five sentences for the middle, and three questions for the end."
+    },
+    "summary": {
+      "fr": "« C’est très bien » ne vous apprend rien. Voici comment faire essayer votre guide à trois personnes, noter ce qui les arrête et choisir quoi corriger.",
+      "en": "Your answer to “What do you want me to do?” decides what you’ll learn. Here’s a script to read aloud, with the sentences to avoid."
+    },
+    "category": {
+      "fr": "Produits digitaux · Méthode",
+      "en": "Digital Products · How-to"
+    },
+    "publishedAt": "2026-12-23",
+    "image": {
+      "fr": "/assets/images/editorial/tester-guide-avant-vente-photo.webp",
+      "en": "/assets/images/editorial/testing-your-guide-photo.webp"
+    },
+    "imageAlt": {
+      "fr": "Une femme assise par terre monte une étagère en bois, une feuille posée près d’elle",
+      "en": "Two hands adjusting a bicycle wheel held in a repair stand"
+    },
+    "url": {
+      "fr": "/article-tester-guide-avant-vente.html?lang=fr",
+      "en": "/article-testing-your-guide.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=small-useful-finished&lang=fr",
+      "en": "/product.html?id=small-useful-finished&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Petit, utile, fini »",
+      "en": "See “Small, Useful, Finished”"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Vous avez écrit un guide, une fiche ou un modèle. Trois proches l’ont lu et vous ont répondu « c’est très bien ». Vous hésitez encore à le mettre en vente, et vous avez raison d’hésiter."
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : ne demandez pas un avis. Donnez votre guide à trois personnes qui en ont vraiment besoin, demandez-leur de faire la tâche devant vous, puis taisez-vous. Corrigez ensuite tout ce qui a arrêté quelqu’un. Une heure par personne suffit souvent."
+        },
+        {
+          "type": "p",
+          "text": "Voici le message à envoyer, la phrase à dire, la feuille à remplir et la règle pour décider quoi corriger."
+        },
+        {
+          "type": "h2",
+          "text": "Pourquoi « c’est très bien » ne vous apprend rien"
+        },
+        {
+          "type": "p",
+          "text": "Un proche lit votre texte assis, au calme, et il a envie de vous faire plaisir. Votre acheteur, lui, aura une vis dans la main et une planche qui bascule."
+        },
+        {
+          "type": "p",
+          "text": "On ne teste donc pas un texte, on teste un geste. Chez les spécialistes de l’essai de logiciels, la recette tient en trois points : trouver des personnes qui ressemblent aux vraies, leur donner une vraie tâche, puis se taire et les laisser parler (Nielsen, 2012). Elle marche aussi pour un guide de douze pages."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : le guide de Nadia"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif. Nadia est menuisière à Angers. Ses clients lui demandent comment monter une étagère qui ne penche pas. Elle a écrit un guide de dix pages, avec des photos. Elle le relit : tout est là."
+        },
+        {
+          "type": "p",
+          "text": "Elle veut le vendre samedi. Avant cela, elle le fait essayer."
+        },
+        {
+          "type": "h2",
+          "text": "Étape 1. Choisir trois personnes, pas trois amis"
+        },
+        {
+          "type": "p",
+          "text": "Cherchez des personnes qui ont le problème maintenant. Pour Nadia, ce sont trois anciens clients qui ont une étagère à monter ce mois-ci."
+        },
+        {
+          "type": "p",
+          "text": "Écartez deux profils :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "la personne qui sait déjà faire, parce qu’elle comble les trous sans s’en rendre compte ;",
+              "la personne qui vous aime trop, parce qu’elle n’osera pas s’arrêter."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Pourquoi trois ? Jakob Nielsen, qui a longtemps étudié les essais de logiciels, conseille plusieurs petits essais plutôt qu’un gros. Dans ses projets, une seule personne révélait en moyenne près d’un tiers des problèmes, et il juge que trois suffisent pour voir ce qui varie d’une personne à l’autre (Nielsen, 2000). Ces chiffres viennent de logiciels, pas de guides : prenez-les comme un repère."
+        },
+        {
+          "type": "h3",
+          "text": "Le message à copier"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour [prénom], j’ai écrit un petit guide pour [tâche]. J’aimerais voir où il n’est pas clair, avant de le vendre. Auriez-vous une heure cette semaine pour faire [tâche] avec le guide, pendant que je regarde ? Vous n’avez rien à préparer. Pour vous remercier, je vous offre [remerciement]. »"
+        },
+        {
+          "type": "p",
+          "text": "Résultat attendu : trois rendez-vous dans l’agenda."
+        },
+        {
+          "type": "h2",
+          "text": "Étape 2. Donner une tâche, sans donner la réponse"
+        },
+        {
+          "type": "p",
+          "text": "La façon de demander change tout. Une consigne qui reprend les mots de votre guide souffle déjà la solution. Une chercheuse du même cabinet donne cette règle : la tâche doit être réaliste, elle doit faire agir la personne, et elle ne doit pas décrire les étapes (McCloskey, 2014)."
+        },
+        {
+          "type": "table",
+          "label": "Étape 2. Donner une tâche, sans donner la réponse",
+          "headers": {
+            "fr": [
+              "Consigne qui souffle",
+              "Consigne utile"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Suivez la page 4 pour repérer les montants.",
+                "Montez cette étagère au mur de votre entrée."
+              ],
+              [
+                "Dites-moi si l’étape 3 est claire.",
+                "Faites comme si je n’étais pas là."
+              ],
+              [
+                "Que pensez-vous des photos ?",
+                "(ne rien demander, regarder où vont les yeux)"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Résultat attendu : une seule phrase, avec un vrai but, que vous dites de la même manière aux trois personnes."
+        },
+        {
+          "type": "h2",
+          "text": "Étape 3. Dire une phrase, puis se taire"
+        },
+        {
+          "type": "p",
+          "text": "Beaucoup de gens croient passer un examen. Le guide des services publics britanniques recommande de leur dire que l’on teste le service, pas eux, puis de rester surtout silencieux et de regarder (GOV.UK, en anglais)."
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez dire ceci :"
+        },
+        {
+          "type": "p",
+          "text": "« Aujourd’hui, c’est mon guide qui passe l’examen. S’il vous perd, c’est à moi de le corriger. Pensez à voix haute, même si cela vous paraît bête. »"
+        },
+        {
+          "type": "p",
+          "text": "Ensuite, trois règles pour vous :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Une question ? Répondez : « Qu’est-ce que vous feriez si j’étais parti ? »",
+              "Un silence ? Comptez jusqu’à vingt avant de parler.",
+              "Un danger ? Arrêtez tout de suite. Un essai ne vaut pas une blessure."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Ne filmez pas sans avoir demandé. Des notes suffisent."
+        },
+        {
+          "type": "h2",
+          "text": "Étape 4. Noter les arrêts, pas les opinions"
+        },
+        {
+          "type": "p",
+          "text": "Voici la feuille de Nadia après son premier essai."
+        },
+        {
+          "type": "table",
+          "label": "Étape 4. Noter les arrêts, pas les opinions",
+          "headers": {
+            "fr": [
+              "Minute",
+              "Page",
+              "Ce qui s’est passé",
+              "Ce que la personne a dit"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "2",
+                "1",
+                "Cherche la liste des outils, ne la trouve pas",
+                "« Il me faut quoi, en fait ? »"
+              ],
+              [
+                "11",
+                "3",
+                "Tape sur le mur, hésite",
+                "« Ça sonne creux, c’est bon ou pas ? »"
+              ],
+              [
+                "19",
+                "4",
+                "Perce avant d’avoir vérifié le niveau",
+                "rien"
+              ],
+              [
+                "34",
+                "7",
+                "Saute la page",
+                "« Ça, je verrai après. »"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif."
+        },
+        {
+          "type": "p",
+          "text": "La ligne la plus utile est celle de la minute 19 : la personne s’est trompée sans rien dire. Aucune relecture ne vous l’aurait montré."
+        },
+        {
+          "type": "h2",
+          "text": "Étape 5. Décider quoi corriger"
+        },
+        {
+          "type": "p",
+          "text": "Après les trois essais, reprenez chaque arrêt et posez deux questions : combien de personnes ? et est-ce que cela empêche de finir ?"
+        },
+        {
+          "type": "table",
+          "label": "Étape 5. Décider quoi corriger",
+          "headers": {
+            "fr": [
+              "Combien de personnes",
+              "Cela empêche de finir",
+              "Cela ralentit seulement"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Deux ou trois personnes",
+                "À corriger avant la vente",
+                "À corriger avant la vente"
+              ],
+              [
+                "Une personne",
+                "À corriger avant la vente",
+                "À noter pour plus tard"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Chez Nadia, les trois ont cherché la liste des outils : elle passe en page 1. Deux ont percé trop tôt : la phrase « Vérifiez le niveau » passe avant la photo du perçage. Une seule a sauté la page 7 sans être gênée : Nadia le note."
+        },
+        {
+          "type": "p",
+          "text": "Une idée d’ajout (« et une vidéo ? ») n’est pas un arrêt. Mettez-la de côté."
+        },
+        {
+          "type": "p",
+          "text": "Si vous avez beaucoup changé, refaites l’essai avec une ou deux nouvelles personnes : une correction peut créer un nouveau problème."
+        },
+        {
+          "type": "h2",
+          "text": "Trois cas où il faut faire autrement"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Votre guide se lit sur plusieurs semaines. Faites essayer le premier jour, puis appelez au bout d’une semaine avec une seule question : « Où en êtes-vous ? »",
+              "La personne est loin. Faites l’essai en visio, caméra tournée vers ses mains.",
+              "Le sujet touche à la santé, à l’électricité ou à la sécurité. L’essai montre si le guide est clair, pas s’il est juste. Faites-le aussi relire par un professionnel."
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "La feuille à recopier"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "J’ai trois personnes qui ont le problème maintenant.",
+              "Ma consigne tient en une phrase et ne contient pas la réponse.",
+              "J’ai dit que c’est le guide qui est testé.",
+              "J’ai noté la minute, la page, le geste et les mots.",
+              "Je n’ai pas aidé, sauf en cas de danger.",
+              "J’ai corrigé tout ce qui a empêché une personne de finir.",
+              "J’ai corrigé tout ce qui a arrêté deux personnes.",
+              "J’ai demandé avant de citer quelqu’un sur ma page de vente."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Comment savoir que c’est bien fait ? Une personne nouvelle va jusqu’au bout sans vous poser de question."
+        },
+        {
+          "type": "h2",
+          "text": "Et après ?"
+        },
+        {
+          "type": "p",
+          "text": "Cet article suffit si votre guide est écrit et que vous voulez seulement savoir s’il est clair."
+        },
+        {
+          "type": "p",
+          "text": "Si vous n’avez pas encore choisi votre sujet, voyez d’abord comment créer et vendre un premier produit digital. Si votre guide est prêt et que vous avez déjà une page, testez votre boutique sur téléphone : c’est le même essai, côté achat. Et pour l’envoi du fichier, voyez comment automatiser la livraison d’un ebook."
+        },
+        {
+          "type": "p",
+          "text": "À faire aujourd’hui : écrivez le nom de trois personnes et envoyez le premier message."
+        },
+        {
+          "type": "h2",
+          "text": "Pour aller plus loin"
+        },
+        {
+          "type": "p",
+          "text": "L’essai n’est qu’une étape. « Petit, utile, fini » suit un guide du choix du sujet jusqu’à la deuxième version : 18 chapitres, 12 outils et un plan de trente jours, dans un fichier EPUB en français. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle, ses exemples sont fictifs et il ne promet aucun revenu. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Votre guide est clair. L’ebook vous aide à choisir le sujet, à fixer le prix et à le mettre en vente.",
+          "button": "Voir Petit, utile, fini"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Pour continuer",
+          "items": [
+            {
+              "title": "Créer et vendre son premier produit digital",
+              "url": "/fr/articles/creer-vendre-premier-produit-digital/"
+            },
+            {
+              "title": "Des visites, mais peu de commandes : tester votre boutique sur téléphone en dix tâches",
+              "url": "/fr/articles/tester-boutique-en-ligne-telephone/"
+            },
+            {
+              "title": "Automatiser la vente et la livraison de ses ebooks",
+              "url": "/fr/articles/automatiser-vente-livraison-ebooks/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "GOV.UK, Using moderated usability testing, Service Manual, publié le 21 février 2017, mis à jour le 3 octobre 2017. En anglais, consulté le 23 décembre 2026",
+              "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing"
+            },
+            {
+              "label": "McCloskey, M., Turn User Goals into Task Scenarios for Usability Testing, Nielsen Norman Group, 12 janvier 2014. En anglais. Source commerciale, consulté le 23 décembre 2026",
+              "url": "https://www.nngroup.com/articles/task-scenarios-usability-testing/"
+            },
+            {
+              "label": "Nielsen, J., Why You Only Need to Test with 5 Users, Nielsen Norman Group, 18 mars 2000. En anglais. Source commerciale, consulté le 23 décembre 2026",
+              "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/"
+            },
+            {
+              "label": "Nielsen, J., Thinking Aloud: The #1 Usability Tool, Nielsen Norman Group, 15 janvier 2012. En anglais. Source commerciale, consulté le 23 décembre 2026",
+              "url": "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/"
+            }
+          ]
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "You’ve found somebody to try the guide you want to sell. They’re sitting across from you, holding page one. They look up and ask, “So, what do you want me to do?”"
+        },
+        {
+          "type": "p",
+          "text": "Your answer decides what you’ll learn. Give them a goal, not directions. Tell them the guide is on trial and they aren’t. Then stay quiet until they finish or give up, and ask your questions at the end."
+        },
+        {
+          "type": "p",
+          "text": "Below is a full script you can read aloud, line by line, with the sentences to avoid."
+        },
+        {
+          "type": "h2",
+          "text": "Our example: Marcus and the flat tire"
+        },
+        {
+          "type": "p",
+          "text": "This example is fictional. Marcus fixes bikes in Tucson. Three or four times a week, somebody asks him how to change a tube on the side of the road. He’s written an eight-page guide and plans to sell it. On Thursday, a customer named Joy agrees to try it on her own bike, in his shop."
+        },
+        {
+          "type": "p",
+          "text": "Marcus knows every step by heart. That’s the problem. He’ll want to help."
+        },
+        {
+          "type": "h2",
+          "text": "Before: write one sentence with a goal in it"
+        },
+        {
+          "type": "p",
+          "text": "Marcus’s first idea was, “Use the tire levers on page 3 to get the tire off.” It sounds harmless. But it tells Joy which tool to use, which page to open, and what comes first. If page 3 is confusing, he’ll never know."
+        },
+        {
+          "type": "p",
+          "text": "Marieke McCloskey of Nielsen Norman Group, a firm that sells user research and training, suggests three tests for a task: it’s realistic, it makes the person act instead of describing what they’d do, and it doesn’t give away the steps (McCloskey, 2014)."
+        },
+        {
+          "type": "table",
+          "label": "Before: write one sentence with a goal in it",
+          "headers": {
+            "en": [
+              "Don’t say",
+              "Say"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "“Use the levers on page 3 to take off the tire.”",
+                "“You’re four miles from home and your back tire is flat. Get rolling again.”"
+              ],
+              [
+                "“How would you put the tube back?”",
+                "“Go ahead and do it.”"
+              ],
+              [
+                "“Tell me if step 5 makes sense.”",
+                "Nothing. Watch what they do at step 5."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Write your sentence on an index card. Every tester gets the same one."
+        },
+        {
+          "type": "h2",
+          "text": "At the start: 30 seconds, read aloud"
+        },
+        {
+          "type": "p",
+          "text": "“Thanks for doing this. I wrote this guide, and I’m trying to find out where it falls short. If you get stuck, that’s the guide’s fault, and it’s exactly what I need to see. Say whatever goes through your mind, even if it’s ‘huh?’ I’m going to be quiet, and it might feel a little rude. I’ll answer everything at the end. Ready? You’re four miles from home and your back tire is flat.”"
+        },
+        {
+          "type": "p",
+          "text": "Talking while working feels odd, and most people go silent after a minute. That’s normal. Jakob Nielsen, who has recommended thinking aloud in software tests since 1993, notes that testers usually have to be prompted to keep talking (Nielsen, 2012)."
+        },
+        {
+          "type": "h2",
+          "text": "In the middle: five sentences are enough"
+        },
+        {
+          "type": "p",
+          "text": "This is where most people ruin the test, out of kindness. Keep these five sentences on the back of the card and use nothing else."
+        },
+        {
+          "type": "table",
+          "label": "In the middle: five sentences are enough",
+          "headers": {
+            "en": [
+              "What happens",
+              "What you say"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "They go quiet",
+                "“What are you thinking?”"
+              ],
+              [
+                "They ask, “Is this right?”",
+                "“What would you do if I weren’t here?”"
+              ],
+              [
+                "They say, “This is great!”",
+                "“Keep going.”"
+              ],
+              [
+                "They apologize",
+                "“That one’s on the guide.”"
+              ],
+              [
+                "They’re about to get hurt or break something",
+                "“Stop there for a second.”"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Joy flips the bike over, opens the guide, and stops at the word bead. She looks at Marcus. He badly wants to say, “It’s the edge of the tire.” He asks what she’d do if he weren’t there. “Google it, I guess,” she says."
+        },
+        {
+          "type": "p",
+          "text": "That’s a finding. Eight pages on the roadside, and the reader needs a search engine by page 2."
+        },
+        {
+          "type": "h2",
+          "text": "At the end: three questions, in this order"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "“Where were you least sure of yourself?” It catches the doubt you couldn’t see.",
+              "“How would you describe this to a friend?” Write down the exact words. They may be better than your title.",
+              "“What would you have done without it?” If the answer is “watched a video,” you know what you’re up against."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Skip “Did you like it?” and “Would you buy it?” People are polite, and you’d be asking for a guess."
+        },
+        {
+          "type": "h2",
+          "text": "Joy’s test, on one page"
+        },
+        {
+          "type": "p",
+          "text": "Fictional."
+        },
+        {
+          "type": "table",
+          "label": "Joy’s test, on one page",
+          "headers": {
+            "en": [
+              "When",
+              "What happened",
+              "What Marcus changes"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Page 2",
+                "Didn’t know the word “bead”",
+                "Says “the stiff edge of the tire” and labels the photo"
+              ],
+              [
+                "Page 4",
+                "Put the tube in without checking the tire for glass",
+                "Moves that check up, on its own line"
+              ],
+              [
+                "Page 6",
+                "Pumped it up, then found the wheel in backward",
+                "Adds a photo of the wheel the right way around"
+              ],
+              [
+                "End",
+                "“It’s like having a bike friend in my bag”",
+                "Asks if he can use that line"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Marcus fixes those pages, then repeats the test with two more people. Nielsen argues for several small tests with a round of fixes in between, because a fix can cause a new problem (Nielsen, 2000). His numbers come from software projects, so treat them as a rough guide for a booklet like this one."
+        },
+        {
+          "type": "h2",
+          "text": "If you thank them, and they praise you later"
+        },
+        {
+          "type": "p",
+          "text": "A free copy or a coffee is a fair thank-you. But suppose Joy recommends the guide online. Under the FTC’s endorsement guides, a connection that readers wouldn’t expect, and that could affect how much weight they give the praise, should be disclosed clearly (16 CFR 255.5). A free product can be one of those connections. Something as plain as “Marcus gave me a free copy” does the job. This is general information, not legal advice."
+        },
+        {
+          "type": "h2",
+          "text": "The card to copy"
+        },
+        {
+          "type": "h3",
+          "text": "Front"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "My one-sentence goal: ______",
+              "“The guide is on trial. You aren’t.”",
+              "“I’ll be quiet. I’ll answer everything at the end.”"
+            ]
+          }
+        },
+        {
+          "type": "h3",
+          "text": "Back"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "“What are you thinking?”",
+              "“What would you do if I weren’t here?”",
+              "“Keep going.”",
+              "“That one’s on the guide.”",
+              "“Stop there for a second.” (safety only)"
+            ]
+          }
+        },
+        {
+          "type": "h3",
+          "text": "After"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Least sure? How would you describe it? What without it?"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "How do you know it worked? Your page of notes is full of things they did, and has almost nothing you said."
+        },
+        {
+          "type": "h2",
+          "text": "Where to go next"
+        },
+        {
+          "type": "p",
+          "text": "If your guide is written and you only need to run the test, this article is enough."
+        },
+        {
+          "type": "p",
+          "text": "If you don’t know yet whether anybody wants it, start with how to validate a business idea. If the guide is already on sale and people leave without buying, run the same kind of test on your store, with a phone."
+        },
+        {
+          "type": "p",
+          "text": "Do this today: write your one-sentence goal on a card and read it to somebody. If they ask, “How?”, you’ve left the answer out. Good."
+        },
+        {
+          "type": "h2",
+          "text": "Want help with the rest?"
+        },
+        {
+          "type": "p",
+          "text": "Testing is one step out of many. “Small, Useful, Finished” follows one guide from the first question to the second version, with 18 chapters, 12 tools, and a thirty-day plan, in one EPUB file. It was drafted with help from an AI tool, its examples are fictional, and it doesn’t promise income. It’s our own product, so we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "Your test is ready to run. The ebook helps you pick the topic, set the price, and put the guide on sale.",
+          "button": "See Small, Useful, Finished"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Keep going",
+          "items": [
+            {
+              "title": "How to Validate a Business Idea and Build Strong Foundations",
+              "url": "/en/articles/how-to-validate-a-business-idea-and-build-strong-foundations/"
+            },
+            {
+              "title": "Visits but few orders: test your online store on a phone in ten tasks",
+              "url": "/en/articles/visits-but-few-orders-test-your-online-store-on-a-phone-in-ten-tasks/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources and references",
+          "items": [
+            {
+              "label": "Guides Concerning the Use of Endorsements and Testimonials in Advertising, 16 CFR part 255, read December 23, 2026",
+              "url": "https://www.ecfr.gov/current/title-16/part-255"
+            },
+            {
+              "label": "McCloskey, M. (2014, January 12). Turn User Goals into Task Scenarios for Usability Testing. Nielsen Norman Group. Commercial source, read December 23, 2026",
+              "url": "https://www.nngroup.com/articles/task-scenarios-usability-testing/"
+            },
+            {
+              "label": "Nielsen, J. (2000, March 18). Why You Only Need to Test with 5 Users. Nielsen Norman Group. Commercial source, read December 23, 2026",
+              "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/"
+            },
+            {
+              "label": "Nielsen, J. (2012, January 15). Thinking Aloud: The #1 Usability Tool. Nielsen Norman Group. Commercial source, read December 23, 2026",
+              "url": "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": "signaler-lien-affilie",
     "audience": "business-builder",
     "title": {
