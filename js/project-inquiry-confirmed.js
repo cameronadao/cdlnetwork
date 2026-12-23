@@ -45,7 +45,8 @@
         const final = new URL(response.url);
         if (response.ok && final.origin === location.origin && final.pathname === path && !final.search) {
           const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-          accepted = doc.body.getAttribute('data-cdb-netlify-ack') === 'project-inquiry';
+          // Netlify answers an accepted form with its own "Thank you!" page, not always with ours.
+          accepted = doc.body.getAttribute('data-cdb-netlify-ack') === 'project-inquiry' || doc.title.trim() === 'Thank you!';
         }
       } catch { /* Do not retry an uncertain submission automatically. */ }
       finally { clearTimeout(timeout); }
