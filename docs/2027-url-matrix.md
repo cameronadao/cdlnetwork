@@ -60,6 +60,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | `/fr/articles/tester-boutique-en-ligne-telephone/` | `/en/articles/visits-but-few-orders-test-your-online-store-on-a-phone-in-ten-tasks/` | `article-tester-boutique-en-ligne-telephone.html` |
 | article | `/fr/articles/site-vitrine-landing-page-ou-boutique/` | `/en/articles/business-website-landing-page-or-online-store-which-one-do-you-need/` | `article-site-vitrine-landing-page-ou-boutique.html` |
 | article | `/fr/articles/organiser-prospection-b2b-relance-devis/` | `/en/articles/b2b-outreach-and-quote-follow-up-a-simple-routine-you-can-keep/` | `article-organiser-prospection-b2b-relance-devis.html` |
 | article | `/fr/articles/the-ai-marketing-edge-strategie-2027/` | `/en/articles/the-ai-marketing-edge-how-to-transform-your-strategy-in-2027/` | `article-marketing-ia-strategie-2027.html, article-ai-marketing-strategy-2027.html` |
