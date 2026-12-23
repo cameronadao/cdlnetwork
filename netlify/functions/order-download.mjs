@@ -1,6 +1,6 @@
 import {
   createSignedDownloads, getDeliveryAssets, getProductAssets, getProducts, jsonResponse, requiredEnvironment,
-  resolveCatalogId, stripeRequest, isNonProduction
+  resolveCatalogId, stripeRequest, isNonProduction, isSettled
 } from './_shared/commerce.mjs';
 
 // Shown on a page that can be opened from an email: enough to recognize the address, not to collect it.
@@ -16,7 +16,7 @@ export default async function orderDownload(request) {
 
   try {
     const session = await stripeRequest(`checkout/sessions/${encodeURIComponent(sessionId)}?expand[]=payment_intent.latest_charge`);
-    if (session.payment_status !== 'paid' || session.mode !== 'payment') {
+    if (!isSettled(session)) {
       return jsonResponse({ error: 'Payment has not been confirmed.' }, 403);
     }
     if (session.payment_intent?.latest_charge?.refunded === true) {

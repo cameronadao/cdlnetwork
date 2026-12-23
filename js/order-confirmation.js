@@ -42,7 +42,12 @@
         anchor.setAttribute('rel', 'nofollow');
         downloads.append(anchor);
       });
-      if (email && result.email) email.textContent = `${t('A download link was also sent to')} ${result.email}.`;
+      if (email && result.email) {
+        // Kept apart from the address, so it is translated even when the dictionary loads last.
+        const label = document.createElement('span');
+        label.textContent = t('A download link was also sent to');
+        email.replaceChildren(label, ` ${result.email}.`);
+      }
     })
     .catch((error) => {
       console.error('Order confirmation could not load downloads:', error);
