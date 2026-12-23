@@ -591,6 +591,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "write-to-the-people-who-said-yes",
+    "Write to the People Who Said Yes (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "ecrire-a-ceux-qui-ont-dit-oui",
+    "Écrire à ceux qui ont dit oui (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "before-you-put-your-name-on-it",
     "Before You Put Your Name on It (EPUB ebook, English)",
     699,

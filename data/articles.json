@@ -1,5 +1,1172 @@
 [
   {
+    "id": "licence-plr-dix-questions",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Licence PLR : dix questions à poser avant de vendre un contenu acheté",
+      "en": "PLR license: ten questions to ask before you sell content you bought"
+    },
+    "seoTitle": {
+      "fr": "Licence PLR : dix questions avant de vendre | CDB Projects",
+      "en": "PLR license: ten questions before you sell | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Dix questions pour lire une licence PLR, repérer ce qu’elle ne dit pas et écrire au vendeur avant de publier. Avec une grille remplie et un modèle d’e-mail.",
+      "en": "Ten questions to help you read a PLR license, spot what it leaves out and write to the seller before you publish. With a completed grid and an email template."
+    },
+    "summary": {
+      "fr": "Un contenu acheté n’est pas toujours un contenu que vous pouvez vendre. Voici comment lire sa licence, avec une grille remplie et l’e-mail à envoyer au vendeur.",
+      "en": "Content you bought is not always content you can sell. Here is how to read its license, with a completed grid and the email to send the seller."
+    },
+    "category": {
+      "fr": "Produits numériques · PLR & MRR",
+      "en": "Digital Products · PLR & MRR"
+    },
+    "publishedAt": "2026-12-23",
+    "image": "/assets/images/editorial/licence-plr-dix-questions-photo.webp",
+    "imageAlt": {
+      "fr": "Une main tient un stylo-plume au-dessus d’un tissu vert, le capuchon posé à côté",
+      "en": "A hand holding a fountain pen over green fabric, its cap lying to one side"
+    },
+    "url": {
+      "fr": "/article-licence-plr-dix-questions.html?lang=fr",
+      "en": "/article-licence-plr-dix-questions.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=before-you-put-your-name-on-it&lang=fr",
+      "en": "/product.html?id=before-you-put-your-name-on-it&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Avant d’y mettre votre nom »",
+      "en": "See “Before You Put Your Name on It”"
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "Vous avez acheté un ebook prêt à l’emploi. La page de vente disait : « Mettez votre nom dessus et gardez l’argent. » Avant de refaire la couverture, ouvrez la licence. Elle tient souvent sur une page, et c’est elle qui dit ce que vous pouvez vendre. Voici dix questions à lui poser, une grille remplie et l’e-mail à envoyer quand elle ne répond pas.",
+          "en": "You bought a ready-made ebook. The sales page said: “Put your name on it and keep the money.” Before you redo the cover, open the license. It often fits on one page, and it is what tells you what you can sell. Here are ten questions to ask it, a completed grid and the email to send when it has no answer."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "PLR, MRR, RR : trois sigles, aucune garantie",
+          "en": "PLR, MRR, RR: three labels, no guarantee"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Voici ce que les vendeurs veulent dire le plus souvent.",
+          "en": "Here is what sellers usually mean."
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "RR, droits de revente : vous vendez le produit tel quel.",
+            "MRR, droits de revente étendus : vous le vendez tel quel, avec le droit de le revendre à son tour.",
+            "PLR, droits de label privé : vous pouvez modifier le produit et le vendre sous votre nom."
+          ],
+          "en": [
+            "RR, resell rights: you sell the product as it is.",
+            "MRR, master resell rights: you sell it as it is, along with the right to resell it.",
+            "PLR, private label rights: you may edit the product and sell it under your own name."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ce sont des mots de marchands. Deux vendeurs peuvent annoncer un « PLR complet » et autoriser des choses différentes. L’un accepte le livre imprimé, l’autre seulement l’ebook. Le sigle fait la publicité ; la licence fixe l’accord.",
+          "en": "These are trade words. Two sellers can both advertise “full PLR” and allow different things. One accepts printed books, the other only ebooks. The label is advertising; the license is the agreement."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Vous avez reçu une permission, pas le texte",
+          "en": "You received permission, not the text itself"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "En France, acheter un support ne donne aucun des droits de l’auteur, et adapter ou traduire un texte sans son accord est illicite. Un contrat qui transmet des droits d’auteur doit être écrit, nommer chaque droit cédé et préciser son étendue, sa destination, le lieu et la durée. « Tous droits inclus ! » ne fait rien de tout cela.",
+          "en": "In the United States, the copyright owner holds the rights to copy a work, to make new works based on it and to distribute it. Transferring ownership takes a signed document, and the law does not count a nonexclusive license as a transfer. “All rights included!” on a sales page is not that document."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Si votre lot vient des États-Unis, la loi y distingue deux choses : céder la propriété, ce qui demande un écrit signé, et accorder une licence non exclusive, qui n’est pas une cession. Un lot vendu à de nombreux acheteurs relève en général de la seconde. Les autres gardent donc la même permission que vous.",
+          "en": "A pack sold to many buyers is usually a nonexclusive license. The other buyers therefore hold the same permission as you do. If you sell from France, the rules are stricter on paper: a contract that transfers copyright must be written, name each right and state its scope, purpose, place and duration."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les dix questions à poser à votre licence",
+          "en": "The ten questions to ask your license"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Comptez une vingtaine de minutes. Recopiez les mots exacts de la licence, dans leur langue. Si elle ne répond pas, écrivez « silence ». Ne reformulez pas : c’est là que l’on se met à lire ce qu’on espérait.",
+          "en": "Allow about twenty minutes. Copy the exact words of the license. If it does not answer, write “silent”. Do not paraphrase: that is when you start reading what you hoped to find."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Les dix questions et la réponse à chercher",
+          "en": "The ten questions and the answer to look for"
+        },
+        "headers": {
+          "fr": [
+            "Question",
+            "Ce que vous cherchez"
+          ],
+          "en": [
+            "Question",
+            "What you are looking for"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "1. Qui accorde la permission ?",
+              "Un nom ou une entreprise, et un moyen de les joindre"
+            ],
+            [
+              "2. Quel produit est couvert ?",
+              "Le titre exact, pas « ce produit »"
+            ],
+            [
+              "3. Puis-je modifier ?",
+              "Le texte seul, ou aussi les images"
+            ],
+            [
+              "4. Puis-je y mettre mon nom ?",
+              "Comme éditeur, comme auteur, ou pas du tout"
+            ],
+            [
+              "5. Sous quelles formes puis-je vendre ?",
+              "Ebook, imprimé, formation, audio : chacune doit être citée"
+            ],
+            [
+              "6. Puis-je l’offrir ?",
+              "En entier, en extrait, ou jamais"
+            ],
+            [
+              "7. Y a-t-il un prix ou un lieu imposé ?",
+              "Prix minimum, boutiques ou lots interdits"
+            ],
+            [
+              "8. Que puis-je transmettre à mes clients ?",
+              "Souvent un usage personnel, rien de plus"
+            ],
+            [
+              "9. Les images et les polices sont-elles comprises ?",
+              "Une phrase qui les nomme, ou leur source"
+            ],
+            [
+              "10. Cela peut-il finir ou changer ?",
+              "Une durée, un nombre de copies, une clause de modification"
+            ]
+          ],
+          "en": [
+            [
+              "1. Who grants the permission?",
+              "A name or a business, and a way to reach them"
+            ],
+            [
+              "2. Which product is covered?",
+              "The exact title, not “this product”"
+            ],
+            [
+              "3. May I edit it?",
+              "The text only, or the images too"
+            ],
+            [
+              "4. May I put my name on it?",
+              "As publisher, as author, or not at all"
+            ],
+            [
+              "5. In what forms may I sell it?",
+              "Ebook, print, course, audio: each one should be named"
+            ],
+            [
+              "6. May I give it away?",
+              "In full, as an excerpt, or never"
+            ],
+            [
+              "7. Is there a set price or place?",
+              "A minimum price, banned stores or banned bundles"
+            ],
+            [
+              "8. What may I pass on to my customers?",
+              "Often personal use, nothing more"
+            ],
+            [
+              "9. Are images and fonts included?",
+              "A sentence that names them, or their source"
+            ],
+            [
+              "10. Can it end or change?",
+              "A time limit, a number of copies, a change clause"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Un « non » à l’une des quatre premières questions arrête le projet sous sa forme prévue. Un silence n’est pas un oui : tant que personne n’a répondu, considérez que la permission manque.",
+          "en": "A “no” to any of the first four questions stops the project as planned. Silence is not a yes: until someone answers, treat the permission as missing."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Exemple fictif : le guide de Claire",
+          "en": "Fictional example: Claire’s guide"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Claire vend des agendas. Elle a acheté un guide PLR de 40 pages, « Le budget familial facile », et veut en faire un livret imprimé à glisser dans ses colis. Claire, le guide et sa licence sont inventés. Voici les cinq lignes qui ont changé son projet.",
+          "en": "Claire sells planners. She bought a 40-page PLR guide, “Easy Family Budget”, and wants to turn it into a printed booklet to slip into her parcels. Claire, the guide and its license are made up. Here are the five lines that changed her project."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Exemple fictif : cinq lignes de la grille de Claire",
+          "en": "Fictional example: five lines from Claire’s grid"
+        },
+        "headers": {
+          "fr": [
+            "Question",
+            "Mots de la licence",
+            "Conclusion"
+          ],
+          "en": [
+            "Question",
+            "Words in the license",
+            "Conclusion"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "3. Modifier ?",
+              "« Vous pouvez modifier tout le texte »",
+              "Oui"
+            ],
+            [
+              "4. Mon nom ?",
+              "« Vous pouvez publier sous votre marque »",
+              "Oui, comme éditrice"
+            ],
+            [
+              "5. Formes ?",
+              "« en ebook ou en articles de blog »",
+              "Demander pour l’imprimé"
+            ],
+            [
+              "6. Offrir ?",
+              "« ne peut être offert en entier »",
+              "Non"
+            ],
+            [
+              "9. Images ?",
+              "Silence",
+              "Demander, ou remplacer"
+            ]
+          ],
+          "en": [
+            [
+              "3. Edit?",
+              "“You may edit all of the text”",
+              "Yes"
+            ],
+            [
+              "4. My name?",
+              "“You may publish under your brand”",
+              "Yes, as publisher"
+            ],
+            [
+              "5. Forms?",
+              "“as an ebook or blog posts”",
+              "Ask about print"
+            ],
+            [
+              "6. Give away?",
+              "“may not be given away in full”",
+              "No"
+            ],
+            [
+              "9. Images?",
+              "Silent",
+              "Ask, or replace"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Son idée de livret offert s’arrête à la ligne 6, avant la moindre heure de mise en page. Elle résume ensuite sa licence en une phrase : « Je peux modifier ce texte et le vendre en ebook sous ma marque, mais je ne peux ni l’offrir en entier, ni l’imprimer sans réponse, ni utiliser ses images. »",
+          "en": "Her idea of a free booklet stops at line 6, before a single hour of layout. She then sums up her license in one sentence: “I may edit this text and sell it as an ebook under my brand, but I may not give it away in full, print it without a reply, or use its images.”"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Écrivez la même phrase pour votre fichier. Si elle contient « sans doute », il reste une question à poser.",
+          "en": "Write the same sentence for your file. If it contains the word “probably”, there is still a question to ask."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "L’e-mail à envoyer quand la licence se tait",
+          "en": "The email to send when the license is silent"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Demandez peu de choses, faciles à confirmer. Vous pouvez recopier ce texte :",
+          "en": "Ask for a few things that are easy to confirm. You can copy this text:"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "« Bonjour, le [date], je vous ai acheté [nom exact du produit], commande [numéro]. Avant de publier, je voudrais respecter vos conditions. Pouvez-vous me confirmer que vous détenez les droits sur le texte et les images, et que je peux [vendre une version imprimée] sous le nom [votre marque] ? Pouvez-vous aussi m’envoyer la licence en vigueur le jour de mon achat ? Merci. »",
+          "en": "“Hello, on [date] I bought [exact product name] from you, order [number]. Before I publish, I would like to follow your terms. Could you confirm that you hold the rights to the text and the images, and that I may [sell a printed version] under the name [your brand]? Could you also send me the license that applied on the day I bought it? Thank you.”"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Rangez la réponse avec la licence et le reçu. Sans réponse après deux semaines, relancez une fois. Ensuite, renoncez à ce que la licence n’autorise pas clairement. Le sujet, lui, reste libre : vous pouvez écrire votre propre guide, avec votre plan, vos exemples et vos mots, le fichier fermé.",
+          "en": "Keep the reply with the license and the receipt. If you hear nothing after two weeks, follow up once. After that, give up whatever the license does not clearly allow. The subject itself stays open: you can write your own guide, with your own outline, examples and words, with the file closed."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Une licence valable ne suffit pas toujours à vendre",
+          "en": "A valid license is not always enough to sell"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La boutique a ses propres règles, et elle peut refuser ce que votre licence permet. Voici ce que nous avons lu le 23 décembre 2026.",
+          "en": "The store has its own rules, and it can refuse what your license allows. Here is what we read on December 23, 2026."
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Gumroad classe la revente de produits à droits de label privé parmi les activités interdites.",
+            "Amazon KDP refuse les contenus protégés que l’on trouve librement sur le web, sauf s’ils viennent du titulaire des droits. La page ne nomme pas le PLR.",
+            "Google cite parmi les abus la reprise de contenus d’autres sites à peine modifiés, par exemple avec des synonymes. Cela compte si vous publiez des articles achetés sur votre blog."
+          ],
+          "en": [
+            "Gumroad lists reselling private label rights products among its prohibited activities.",
+            "Amazon KDP does not accept copyrighted content that is freely available on the web unless the copyright owner provides it. The page does not mention PLR by name.",
+            "Google’s examples of abuse include republishing content from other sites after only slight changes, such as swapping in synonyms. That matters if you post purchased articles on your blog."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour toute autre boutique, cherchez dans son règlement les mots « revente », « label privé » et « original ». Enregistrez une copie datée de la page.",
+          "en": "For any other store, search its rules for “resell”, “private label” and “original”. Save a dated copy of the page."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Le droit de vendre ne dit pas si le contenu est bon",
+          "en": "The right to sell does not make the content good"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La licence répond à une seule question : ai-je le droit ? Il reste à vérifier que le texte est exact, qu’il aide quelqu’un et que vous y avez ajouté quelque chose. Changer le titre et la couverture ne suffit pas. Si un acheteur posait l’original à côté de votre version, il ne devrait pas se sentir trompé.",
+          "en": "The license answers one question: am I allowed? You still need to check that the text is accurate, that it helps someone and that you have added something to it. Changing the title and cover is not enough. If a buyer put the original next to your version, they should not feel misled."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour un projet important ou un désaccord avec un vendeur, faites relire la licence par un juriste. Cet article donne une méthode de lecture, pas un conseil juridique.",
+          "en": "For a major project or a dispute with a seller, have a lawyer read the license. This article offers a way to read it, not legal advice."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Si vous voulez aller plus loin que la licence",
+          "en": "If you want to go beyond the license"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Avec les dix questions, vous pouvez trier vos fichiers dès maintenant. « Avant d’y mettre votre nom », notre ebook, sert pour la suite : vérifier les faits, mesurer combien d’autres vendent le même texte, décider, puis réécrire. Vous recevez un fichier EPUB en français, avec 18 chapitres et 12 outils, chacun accompagné d’un exemple rempli.",
+          "en": "With the ten questions, you can sort your files right now. Our ebook, “Before You Put Your Name on It”, helps with what comes next: checking the facts, measuring how many others sell the same text, deciding, then rewriting. You receive one EPUB file in English, US edition, with 18 chapters and 12 tools, each with a completed example."
+        }
+      },
+      {
+        "type": "image",
+        "src": {
+          "fr": "/assets/images/before-you-put-your-name-fr-4.jpg",
+          "en": "/assets/images/before-you-put-your-name-en-4.jpg"
+        },
+        "alt": {
+          "fr": "Six outils de l’ebook, dont l’inventaire d’une heure, le registre des droits et le test de diffusion",
+          "en": "Six tools from the ebook, including the one-hour inventory, the rights log and the circulation test"
+        },
+        "caption": {
+          "fr": "Six des douze outils de l’ebook. Regardez le registre des droits : une ligne par élément, avec la décision prise pour chacun.",
+          "en": "Six of the ebook’s twelve tools. Look at the rights log: one line per item, with the decision made for each."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Il ne contient ni contenu PLR à revendre, ni liste de fournisseurs, et ne promet pas de ventes. Il a été rédigé avec un outil d’IA, à partir de sources vérifiées. Si votre licence dit déjà non, vous n’en avez pas besoin pour abandonner ce fichier.",
+          "en": "It contains no PLR content to resell and no list of suppliers, and it does not promise sales. It was drafted with an AI tool, from checked sources. If your license already says no, you do not need the ebook to let that file go."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "À faire aujourd’hui",
+          "en": "What to do today"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Choisissez un seul fichier, celui dont vous connaissez le mieux le sujet. Retrouvez sa licence et son reçu, puis répondez aux questions 1 à 4. Si l’une des réponses est non, passez au fichier suivant.",
+          "en": "Pick one file, the one whose subject you know best. Find its license and its receipt, then answer questions 1 to 4. If any answer is no, move on to the next file."
+        }
+      },
+      {
+        "type": "cta",
+        "text": {
+          "fr": "Votre licence dit oui ? L’ebook vous guide pour vérifier le contenu, décider et le refaire avant de le signer.",
+          "en": "Does your license say yes? The ebook walks you through checking the content, deciding and reworking it before you sign it."
+        },
+        "button": {
+          "fr": "Voir « Avant d’y mettre votre nom »",
+          "en": "See “Before You Put Your Name on It”"
+        }
+      },
+      {
+        "type": "relatedProducts",
+        "title": {
+          "fr": "Pour continuer",
+          "en": "Keep going"
+        },
+        "items": [
+          {
+            "title": {
+              "fr": "Vendre des produits PLR : transformer un catalogue massif en offre crédible",
+              "en": "Selling PLR Products: Turn a Massive Catalog into a Credible Offer"
+            },
+            "url": "/article-vendre-produits-plr.html"
+          }
+        ]
+      },
+      {
+        "type": "sources",
+        "title": {
+          "fr": "Sources et références",
+          "en": "Sources and references"
+        },
+        "items": [
+          {
+            "label": {
+              "fr": "Code de la propriété intellectuelle, articles L111-3, L122-4, L131-2 et L131-3, version du 25 mars 2019 lue sur WIPO Lex ; version en vigueur à vérifier sur Légifrance",
+              "en": "French Intellectual Property Code, articles L111-3, L122-4, L131-2 and L131-3, March 25, 2019 version read on WIPO Lex; check Légifrance for the current text (in French)"
+            },
+            "url": "https://www.wipo.int/wipolex/fr/legislation/details/18788"
+          },
+          {
+            "label": {
+              "fr": "États-Unis, 17 U.S.C. § 101, définition d’une cession de droit d’auteur (en anglais)",
+              "en": "17 U.S.C. § 101, definition of a transfer of copyright ownership"
+            },
+            "url": "https://www.law.cornell.edu/uscode/text/17/101"
+          },
+          {
+            "label": {
+              "fr": "États-Unis, 17 U.S.C. § 106, droits exclusifs du titulaire (en anglais)",
+              "en": "17 U.S.C. § 106, exclusive rights of the copyright owner"
+            },
+            "url": "https://www.law.cornell.edu/uscode/text/17/106"
+          },
+          {
+            "label": {
+              "fr": "États-Unis, 17 U.S.C. § 204, écrit signé pour une cession (en anglais)",
+              "en": "17 U.S.C. § 204, signed writing required for a transfer"
+            },
+            "url": "https://www.law.cornell.edu/uscode/text/17/204"
+          },
+          {
+            "label": {
+              "fr": "Gumroad, produits et activités interdits, révision du 16 septembre 2026 (en anglais)",
+              "en": "Gumroad, Prohibited Products and Activities, revised September 16, 2026"
+            },
+            "url": "https://gumroad.com/prohibited"
+          },
+          {
+            "label": {
+              "fr": "Amazon KDP, règles de contenu, consultées le 23 décembre 2026 (en anglais)",
+              "en": "Amazon KDP, Content Guidelines, read December 23, 2026"
+            },
+            "url": "https://kdp.amazon.com/en_US/help/topic/G200672390"
+          },
+          {
+            "label": {
+              "fr": "Google Search Central, règles contre le spam, mise à jour du 23 novembre 2026 (en anglais)",
+              "en": "Google Search Central, spam policies, updated November 23, 2026"
+            },
+            "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tester-boutique-en-ligne-telephone",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Des visites, mais peu de commandes : tester votre boutique sur téléphone en dix tâches",
+      "en": "Visits but few orders: test your online store on a phone in ten tasks"
+    },
+    "seoTitle": {
+      "fr": "Tester sa boutique en ligne sur téléphone | CDB Projects",
+      "en": "How to test your online store on a phone | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Dix tâches à faire sur un téléphone pour trouver où votre boutique perd ses visiteurs, choisir la première réparation et vérifier qu’elle a servi.",
+      "en": "Ten tasks to run on a phone to find where your online store loses visitors, choose the first repair and check that it worked."
+    },
+    "summary": {
+      "fr": "Prenez un téléphone, coupez le Wi-Fi et essayez d’acheter chez vous. Voici les dix tâches à suivre, la façon de lire le résultat et un exemple complet.",
+      "en": "Pick up a phone, turn off the Wi-Fi and try to buy from your own store. Here are the ten tasks, how to read the result and one full example."
+    },
+    "category": {
+      "fr": "E-commerce",
+      "en": "E-commerce"
+    },
+    "publishedAt": "2026-12-23",
+    "image": "/assets/images/editorial/tester-boutique-en-ligne-telephone-photo.webp",
+    "imageAlt": {
+      "fr": "Une main glisse un téléphone dans la poche d’un pantalon gris",
+      "en": "A hand slipping a phone into the pocket of gray trousers"
+    },
+    "url": {
+      "fr": "/article-tester-boutique-en-ligne-telephone.html?lang=fr",
+      "en": "/article-tester-boutique-en-ligne-telephone.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=the-shop-in-their-pocket&lang=fr",
+      "en": "/product.html?id=the-shop-in-their-pocket&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « La boutique dans leur poche »",
+      "en": "See “The Shop in Their Pocket”"
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "Une personne ouvre le lien de votre produit dans une file d’attente. Elle cherche la taille, puis les frais de livraison, ne les trouve pas et range son téléphone. Dans vos statistiques, c’est une visite sans commande. Avant de baisser un prix ou de refaire le logo, essayez d’acheter chez vous, sur un téléphone. La première étape où vous bloquez est la première à réparer.",
+          "en": "Someone opens the link to your product while waiting in line. They look for the size, then the shipping cost, find neither and put the phone away. In your statistics, that is one visit without an order. Before you cut a price or redo the logo, try to buy from your own store on a phone. The first step where you get stuck is the first one to repair."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Comptez environ 30 minutes seul, puis 20 minutes avec chaque personne qui vous aide. Vous n’avez besoin ni de code ni de logiciel : un téléphone et une feuille suffisent.",
+          "en": "Allow about 30 minutes on your own, then 20 minutes with each person who helps you. You need no code and no software: a phone and a sheet of paper will do."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les six étapes d’un achat sur téléphone",
+          "en": "The six steps of buying on a phone"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Un achat se casse rarement partout. Pour savoir où regarder, découpez-le en six étapes. À chacune, votre visiteur se pose une question.",
+          "en": "A purchase rarely breaks everywhere. To know where to look, split it into six steps. At each one, your visitor is asking a question."
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Arriver : « Suis-je au bon endroit ? »",
+            "Trouver : « Avez-vous ce qu’il me faut ? »",
+            "Comprendre : « Est-ce le bon produit pour moi ? »",
+            "Avoir confiance : « Et si quelque chose se passe mal ? »",
+            "Payer : « Puis-je en finir maintenant ? »",
+            "Recevoir : « Ai-je bien fait d’acheter ici ? »"
+          ],
+          "en": [
+            "Arrive: “Am I in the right place?”",
+            "Find: “Do you have what I need?”",
+            "Understand: “Is this the right one for me?”",
+            "Trust: “What if something goes wrong?”",
+            "Pay: “Can I finish this now?”",
+            "Receive: “Was I right to buy here?”"
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Réparez la première étape qui casse, puis testez de nouveau. De belles photos ne servent à rien si la page ne s’affiche pas, et un paiement rapide n’aide personne si le produit reste introuvable.",
+          "en": "Repair the first step that breaks, then test again. Good photos are no use if the page does not load, and a fast checkout helps nobody if the product cannot be found."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Deux problèmes passent avant tous les autres : un paiement encaissé sans commande enregistrée ou sans fichier envoyé, et une information obligatoire absente. En France, par exemple, le client doit voir le récapitulatif de sa commande et son prix total avant de la confirmer.",
+          "en": "Two problems come before all others: a payment taken with no order recorded or no file sent, and missing information that the law requires. In France, for example, customers must see a summary of their order and its total price before they confirm it."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Exemple fictif : la boutique d’Inès",
+          "en": "Fictional example: Ines’s store"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Inès vend de la vaisselle en grès. En un mois, sa boutique reçoit 420 visites sur téléphone. 34 personnes ajoutent un article au panier, 15 commencent la commande et 5 la terminent. Elle pense que ses tasses sont trop chères et prépare des soldes.",
+          "en": "Ines sells stoneware. In one month, her store gets 420 visits from phones. 34 people add an item to the cart, 15 start checkout and 5 finish. She thinks her mugs are too expensive and is planning a sale."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Avant de toucher à ses prix, elle emprunte le téléphone d’un cousin et essaie d’acheter sa propre tasse. Nous la retrouverons à chaque étape. Son prénom et ses chiffres sont inventés.",
+          "en": "Before touching her prices, she borrows a cousin’s phone and tries to buy her own mug. We will come back to her at each stage. Her name and her numbers are made up."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Préparer un test honnête",
+          "en": "Set up an honest test"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Vous connaissez trop bien votre boutique pour la juger dans de bonnes conditions. Compliquez-vous un peu la tâche.",
+          "en": "You know your store too well to judge it in ideal conditions. Make things a little harder for yourself."
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Prenez un vrai téléphone. L’aperçu étroit d’un ordinateur ne montre ni le clavier qui cache un champ, ni le pouce qui rate un bouton.",
+            "Coupez le Wi-Fi et utilisez les données mobiles.",
+            "Ouvrez une fenêtre de navigation privée, pour que la boutique ne se souvienne pas de vous.",
+            "Partez d’où partent vos clients : le lien de votre profil, une publication ou une recherche.",
+            "Empruntez un téléphone plus ancien si vous le pouvez."
+          ],
+          "en": [
+            "Use a real phone. The narrow preview on a computer shows neither the keyboard covering a field nor the thumb missing a button.",
+            "Turn off the Wi-Fi and use mobile data.",
+            "Open a private browsing window, so the store does not remember you.",
+            "Start where your customers start: the link in your profile, a post or a search.",
+            "Borrow an older phone if you can."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ce test sert aussi votre référencement. Google se fonde sur la version mobile d’un site pour l’indexer et le classer, et conseille d’y proposer le même contenu que sur ordinateur.",
+          "en": "This test also helps your search visibility. Google uses the mobile version of a site for indexing and ranking, and advises giving it the same content as the desktop version."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les dix tâches à faire dans l’ordre",
+          "en": "The ten tasks, in order"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Choisissez un produit et numérotez une feuille de 1 à 10. Notez chaque tâche : 2 si elle est réussie facilement, 1 si vous avez hésité ou fait un détour, 0 si vous avez échoué ou réussi seulement parce que vous connaissez la boutique. Écrivez ce que vous avez vu, pas la cause que vous imaginez.",
+          "en": "Pick one product and number a sheet of paper from 1 to 10. Score each task: 2 if it was easy, 1 if you hesitated or took a detour, 0 if you failed or only succeeded because you know the store. Write down what you saw, not the cause you imagine."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Les dix tâches du test sur téléphone",
+          "en": "The ten tasks of the phone test"
+        },
+        "headers": {
+          "fr": [
+            "Tâche",
+            "Étape",
+            "C’est réussi quand"
+          ],
+          "en": [
+            "Task",
+            "Step",
+            "It works when"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "1. Ouvrir la boutique depuis un lien",
+              "Arriver",
+              "Vous dites en cinq secondes ce qu’elle vend"
+            ],
+            [
+              "2. Fermer tout ce qui recouvre la page",
+              "Arriver",
+              "Chaque panneau se ferme du premier coup"
+            ],
+            [
+              "3. Trouver le produit avec le menu",
+              "Trouver",
+              "Les mots du menu suffisent, sans deviner"
+            ],
+            [
+              "4. Le retrouver avec la recherche",
+              "Trouver",
+              "Il apparaît malgré une faute d’orthographe"
+            ],
+            [
+              "5. Lire la taille ou le contenu, et le prix",
+              "Comprendre",
+              "Tout se lit sans agrandir l’écran"
+            ],
+            [
+              "6. Choisir une option et l’ajouter au panier",
+              "Comprendre",
+              "Un signe visible confirme l’ajout"
+            ],
+            [
+              "7. Donner les frais et le délai de livraison",
+              "Avoir confiance",
+              "Vous les connaissez avant toute saisie"
+            ],
+            [
+              "8. Trouver les retours et le contact",
+              "Avoir confiance",
+              "Vous savez comment renvoyer et à qui écrire"
+            ],
+            [
+              "9. Terminer une commande test, avec une erreur volontaire dans l’adresse",
+              "Payer",
+              "Le message dit quoi corriger et garde le reste"
+            ],
+            [
+              "10. Ouvrir l’e-mail de confirmation",
+              "Recevoir",
+              "Il dit ce qui va se passer, et quand"
+            ]
+          ],
+          "en": [
+            [
+              "1. Open the store from a link",
+              "Arrive",
+              "You can say within five seconds what it sells"
+            ],
+            [
+              "2. Close everything that covers the page",
+              "Arrive",
+              "Each panel closes on the first tap"
+            ],
+            [
+              "3. Find the product using the menu",
+              "Find",
+              "The menu wording is enough, with no guessing"
+            ],
+            [
+              "4. Find it again using search",
+              "Find",
+              "It shows up despite a spelling mistake"
+            ],
+            [
+              "5. Read the size or contents, and the price",
+              "Understand",
+              "You can read everything without zooming in"
+            ],
+            [
+              "6. Choose an option and add it to the cart",
+              "Understand",
+              "Something visible confirms it was added"
+            ],
+            [
+              "7. State the shipping cost and delivery time",
+              "Trust",
+              "You know both before typing anything"
+            ],
+            [
+              "8. Find the returns policy and a contact",
+              "Trust",
+              "You know how to send it back and whom to write to"
+            ],
+            [
+              "9. Finish a test order, with one deliberate mistake in the address",
+              "Pay",
+              "The message says what to fix and keeps the rest"
+            ],
+            [
+              "10. Open the confirmation email",
+              "Receive",
+              "It says what happens next, and when"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour la tâche 9, utilisez le mode test de votre plateforme. À défaut, passez une vraie commande d’un article bon marché, puis remboursez-la. Si vous n’avez pas de recherche ou d’options, écrivez « sans objet » et passez à la suite.",
+          "en": "For task 9, use your platform’s test mode. If there is none, place a real order for a low-priced item, then refund it. If you have no search or no options, write “not applicable” and move on."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Lire le résultat : cherchez le premier zéro",
+          "en": "Read the result: look for the first zero"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Oubliez le total. Descendez votre feuille et arrêtez-vous au premier 0 : c’est là que vous commencez. S’il n’y en a pas, prenez le premier 1. Tant qu’il reste un 0, réparez avant de payer de la publicité, car elle enverrait d’autres personnes vers le même blocage.",
+          "en": "Ignore the total. Go down your sheet and stop at the first 0: that is where you start. If there is none, take the first 1. While a 0 remains, repair it before you pay for advertising, which would only send more people to the same obstacle."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Chez Inès, le premier 0 arrive à la tâche 2. Un panneau d’inscription recouvre la tasse, et la croix pour le fermer est minuscule. La contenance (tâche 5) et les frais de livraison (tâche 7) obtiennent aussi 0. Aucun de ces trois points ne concerne ses prix.",
+          "en": "For Ines, the first 0 comes at task 2. A sign-up panel covers the mug, and the cross to close it is tiny. The capacity (task 5) and the shipping cost (task 7) also score 0. None of these three points is about her prices."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Regarder deux ou trois personnes, sans les aider",
+          "en": "Watch two or three people, without helping"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Refaites le test avec des personnes qui ne connaissent pas votre boutique. Donnez-leur seulement le lien et le nom d’un produit, puis dites : « Je teste la boutique, pas toi. Dis à voix haute ce que tu cherches. Je vais me taire, même si tu es bloqué. »",
+          "en": "Run the test again with people who do not know your store. Give them only the link and the name of a product, then say: “I’m testing the store, not you. Say out loud what you’re looking for. I’ll stay quiet, even if you get stuck.”"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Tenez parole. Au moment où vous soufflez la réponse, vous perdez l’information. Notez les pauses, les allers-retours dans la page, les touches à côté et les doigts qui agrandissent un texte. À la fin, posez deux questions : « Qu’est-ce qui a failli t’arrêter ? » et « Qu’est-ce que tu t’attendais à voir ? »",
+          "en": "Keep your word. The moment you give the answer away, you lose the information. Note the pauses, the scrolling up and down, the missed taps and the fingers zooming in on text. At the end, ask two questions: “What nearly stopped you?” and “What did you expect to see?”"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "N’enregistrez personne sans son accord, et ne demandez jamais à quelqu’un d’utiliser sa propre carte bancaire pour un essai.",
+          "en": "Do not record anyone without their agreement, and never ask someone to use their own bank card for a test."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Garder trois réparations, pas quinze",
+          "en": "Keep three repairs, not fifteen"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Écrivez chaque problème comme une observation. « Deux personnes sur trois n’ont pas vu les frais de livraison » se répare. « Améliorer la livraison » ne se termine jamais. Un blocage vu par une seule personne peut être un hasard ; vu par deux, il mérite votre soirée.",
+          "en": "Write each problem as an observation. “Two out of three people did not see the shipping cost” can be repaired. “Improve shipping” is never finished. An obstacle met by one person may be chance; met by two, it deserves your evening."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Classez ensuite vos observations de la première étape à la dernière et gardez-en trois. Voici la feuille d’Inès, à recopier pour votre boutique.",
+          "en": "Then order your observations from the first step to the last and keep three. Here is Ines’s sheet, which you can copy for your own store."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Exemple fictif : les trois réparations d’Inès",
+          "en": "Fictional example: Ines’s three repairs"
+        },
+        "headers": {
+          "fr": [
+            "Observation",
+            "Vue par",
+            "Réparation",
+            "C’est fini quand"
+          ],
+          "en": [
+            "Observation",
+            "Seen by",
+            "Repair",
+            "It is done when"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Un panneau d’inscription couvre la tasse",
+              "3 sur 3",
+              "Panneau retiré, inscription en bas de page",
+              "Un nouveau visiteur voit le produit en entier"
+            ],
+            [
+              "Personne ne trouve la contenance",
+              "3 sur 3",
+              "Contenance et hauteur à côté du prix",
+              "Deux nouvelles personnes la donnent sans aide"
+            ],
+            [
+              "Les frais n’apparaissent qu’après l’adresse",
+              "2 sur 3",
+              "Deux forfaits affichés sur la page produit",
+              "Les frais sont connus avant toute saisie"
+            ]
+          ],
+          "en": [
+            [
+              "A sign-up panel covers the mug",
+              "3 of 3",
+              "Panel removed, sign-up moved to the footer",
+              "A new visitor sees the whole product"
+            ],
+            [
+              "Nobody can find the capacity",
+              "3 of 3",
+              "Capacity and height next to the price",
+              "Two new people state it without help"
+            ],
+            [
+              "Shipping appears only after the address",
+              "2 of 3",
+              "Two flat rates shown on the product page",
+              "The cost is known before typing anything"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La dernière colonne vous dit quand vous arrêter. Le troisième problème d’Inès est courant. Dans une enquête du Baymard Institute auprès d’acheteurs en ligne américains, 40 % citent des coûts supplémentaires trop élevés (livraison, taxes, frais) comme raison d’abandon, une fois écartés ceux qui ne faisaient que regarder. Ce chiffre signale un suspect ; votre test dit s’il est coupable chez vous.",
+          "en": "The last column tells you when to stop. Ines’s third problem is a common one. In a Baymard Institute survey of US online shoppers, 40% named extra costs that were too high (shipping, tax, fees) as a reason for abandoning, once those who were just browsing were set aside. That figure points to a suspect; your test tells you whether it is guilty in your store."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Vérifier que la réparation a servi",
+          "en": "Check that the repair worked"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Refaites la tâche réparée avec deux nouvelles personnes. Vous aurez une réponse le jour même. Pour les commandes, il faut plus de patience. Si vous passez de 2 à 4 ventes pour 100 visites, le hasard peut suffire à l’expliquer. Notez toujours le nombre à côté du pourcentage, et méfiez-vous d’une conclusion tirée de moins de 30 commandes par période. Ce seuil est un repère pratique, pas une norme.",
+          "en": "Repeat the repaired task with two new people. You will have an answer the same day. Orders take more patience. If you go from 2 to 4 sales per 100 visits, chance alone may explain it. Always write the number next to the percentage, and be wary of any conclusion drawn from fewer than 30 orders per period. That threshold is a rule of thumb, not a standard."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Regardez aussi à quel endroit les gens s’arrêtent. Chez Inès, 5 personnes sur 15 terminent leur commande sur téléphone, contre 7 sur 9 sur ordinateur. Elle refait donc la tâche 9 et découvre que le champ du code postal refuse les espaces. C’est sa prochaine réparation.",
+          "en": "Look at where people stop, too. In Ines’s store, 5 out of 15 people finish their order on a phone, compared with 7 out of 9 on a computer. So she runs task 9 again and finds that the postal code field rejects spaces. That is her next repair."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Quand le téléphone n’est pas le problème",
+          "en": "When the phone is not the problem"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Si vous avez reçu moins d’une centaine de visites, trop peu de monde vous a peut-être vu pour en conclure quoi que ce soit. Si vous vendez des articles chers, comme un meuble, vos clients peuvent se décider sur téléphone et acheter plus tard sur un ordinateur ou après un message. Dans ce cas, aidez-les à décider : dimensions, livraison, contact.",
+          "en": "If you have had fewer than a hundred visits or so, too few people may have seen you to conclude anything. If you sell expensive items such as furniture, customers may decide on a phone and buy later on a computer or after a message. In that case, help them decide: dimensions, delivery, contact."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Enfin, si les dix tâches obtiennent 2 avec plusieurs personnes, regardez le produit, son prix et les visiteurs que vous attirez. Une boutique facile à utiliser ne remplace pas une offre que l’on désire.",
+          "en": "Finally, if all ten tasks score 2 with several people, look at the product, its price and the visitors you attract. A store that is easy to use does not replace an offer people want."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Si vous voulez réparer la suite avec un guide",
+          "en": "If you want a guide for the repairs that follow"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Cet article suffit pour trouver votre premier blocage. « La boutique dans leur poche », notre ebook, prend le relais quand il faut réparer. Vous recevez un fichier EPUB en français, avec 18 chapitres et 12 outils accompagnés de leur mode d’emploi. L’un sert à préparer une page produit, un autre à contrôler les champs de la commande, un autre à calculer ce que vous laisse une vente.",
+          "en": "This article is enough to find your first obstacle. Our ebook, “The Shop in Their Pocket”, takes over when it is time to repair. You receive one EPUB file in English, US edition, with 18 chapters and 12 tools with instructions. One helps you prepare a product page, another checks your checkout fields, another works out what a sale leaves you."
+        }
+      },
+      {
+        "type": "image",
+        "src": {
+          "fr": "/assets/images/shop-in-their-pocket-fr-3.jpg",
+          "en": "/assets/images/shop-in-their-pocket-en-3.jpg"
+        },
+        "alt": {
+          "fr": "Six outils de l’ebook, dont la calculette d’une commande, le plan de la page produit et le bilan mensuel",
+          "en": "Six tools from the ebook, including the order calculator, the product page plan and the monthly review"
+        },
+        "caption": {
+          "fr": "Six des douze outils de l’ebook. Regardez le plan de la page produit : une colonne montre un exemple rempli, l’autre attend votre produit.",
+          "en": "Six of the ebook’s twelve tools. Look at the product page plan: one column shows a completed example, the other is ready for your product."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Vous n’en avez pas besoin si votre test révèle un seul réglage à changer. Changez-le et testez de nouveau. L’ebook ne promet aucun résultat de vente.",
+          "en": "You do not need it if your test reveals a single setting to change. Change it and test again. The ebook does not promise any sales results."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "À faire aujourd’hui",
+          "en": "What to do today"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Coupez le Wi-Fi, ouvrez votre meilleur produit sur votre téléphone et faites seulement les tâches 1, 5 et 7. Notez le premier moment où vous hésitez. Écrivez ensuite à une personne qui ne connaît pas votre boutique pour fixer les vingt minutes du vrai test.",
+          "en": "Turn off the Wi-Fi, open your best product on your phone and do only tasks 1, 5 and 7. Write down the first moment you hesitate. Then message someone who does not know your store to set a time for the full twenty-minute test."
+        }
+      },
+      {
+        "type": "cta",
+        "text": {
+          "fr": "Votre premier blocage est noté. Pour réparer les étapes suivantes dans l’ordre, l’ebook réunit 12 outils et un plan de douze semaines.",
+          "en": "Your first obstacle is on paper. To repair the next steps in order, the ebook brings together 12 tools and a twelve-week plan."
+        },
+        "button": {
+          "fr": "Voir « La boutique dans leur poche »",
+          "en": "See “The Shop in Their Pocket”"
+        }
+      },
+      {
+        "type": "relatedProducts",
+        "title": {
+          "fr": "Pour continuer",
+          "en": "Keep going"
+        },
+        "items": [
+          {
+            "title": {
+              "fr": "Site vitrine, landing page ou boutique en ligne : lequel choisir ?",
+              "en": "Business website, landing page or online store: which one do you need?"
+            },
+            "url": "/article-site-vitrine-landing-page-ou-boutique.html"
+          },
+          {
+            "title": {
+              "fr": "Faire créer sa boutique : création de site e-commerce",
+              "en": "Have your store built: e-commerce website design"
+            },
+            "url": "/creation-site-ecommerce"
+          }
+        ]
+      },
+      {
+        "type": "sources",
+        "title": {
+          "fr": "Sources et références",
+          "en": "Sources and references"
+        },
+        "items": [
+          {
+            "label": {
+              "fr": "Baymard Institute, statistiques sur l’abandon de panier, mise à jour du 28 octobre 2026 (en anglais)",
+              "en": "Baymard Institute, Cart Abandonment Rate Statistics, updated October 28, 2026"
+            },
+            "url": "https://baymard.com/lists/cart-abandonment-rate"
+          },
+          {
+            "label": {
+              "fr": "Google Search Central, indexation fondée sur la version mobile, mise à jour du 10 décembre 2025 (en anglais)",
+              "en": "Google Search Central, Mobile-first indexing best practices, updated December 10, 2025"
+            },
+            "url": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing"
+          },
+          {
+            "label": {
+              "fr": "Service Public Entreprendre, Faire du commerce en ligne : règles à respecter, vérifié le 19 juin 2026",
+              "en": "Service Public Entreprendre, rules for selling online in France, checked June 19, 2026 (in French)"
+            },
+            "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23455"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "site-vitrine-landing-page-ou-boutique",
     "audience": "business-builder",
     "title": {

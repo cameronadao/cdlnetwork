@@ -281,6 +281,7 @@
     const isBeautyBrandIdentityArticle = currentArticle.id === 'beauty-brand-identity-consistent-touchpoints';
     const isChristmasCandleArticle = currentArticle.id === 'etiquette-bougie-noel-impression';
     const isChristmasGuideArticle = currentArticle.id === 'noel-sans-stress-methode-organisation';
+    const isEbookGuideArticle = ['tester-boutique-en-ligne-telephone', 'licence-plr-dix-questions'].includes(currentArticle.id);
     if (productLink) {
       productLink.href = t(currentArticle.productUrl);
       productLink.textContent = currentArticle.productLabel
@@ -317,14 +318,14 @@
     }
     const categoryLink = article.querySelector('.article-detail-end a:last-child');
     if (categoryLink) {
-      categoryLink.href = (isChristmasCampaignArticle || isChristmasCandleArticle) ? '/shop.html?group=templates-documents' : isChristmasGuideArticle ? '/shop.html?audience=family-niches-market' : (isBeautyInstagramArticle || isBeautyPriceListArticle || isBeautyWelcomePackArticle || isBeautyBrandIdentityArticle) ? '/shop.html?audience=specialists' : isPlrCatalogArticle ? '/shop.html?audience=business-builder' : isTravelBudgetArticle ? '/shop.html?audience=lifestyle-hobbyist' : isFacelessMarketingArticle ? '/shop.html?audience=business-builder' : isAiArticle ? '/shop.html?group=learning-guides' : (isDiscographyArticle || isFamilyHostingArticle || isChefMethodArticle) ? '/shop.html?group=strategy-frameworks' : '/shop.html?group=planning-tracking';
+      categoryLink.href = (isChristmasCampaignArticle || isChristmasCandleArticle) ? '/shop.html?group=templates-documents' : isChristmasGuideArticle ? '/shop.html?audience=family-niches-market' : (isBeautyInstagramArticle || isBeautyPriceListArticle || isBeautyWelcomePackArticle || isBeautyBrandIdentityArticle) ? '/shop.html?audience=specialists' : isPlrCatalogArticle ? '/shop.html?audience=business-builder' : isTravelBudgetArticle ? '/shop.html?audience=lifestyle-hobbyist' : isFacelessMarketingArticle ? '/shop.html?audience=business-builder' : (isAiArticle || isEbookGuideArticle) ? '/shop.html?group=learning-guides' : (isDiscographyArticle || isFamilyHostingArticle || isChefMethodArticle) ? '/shop.html?group=strategy-frameworks' : '/shop.html?group=planning-tracking';
       categoryLink.textContent = isChristmasCandleArticle
         ? t({ fr: 'Explorer les templates et documents ↗', en: 'Explore Templates & Documents ↗' })
         : isChristmasCampaignArticle
         ? t({ fr: 'Explorer les templates et documents ↗', en: 'Explore Templates & Documents ↗' })
         : isChristmasGuideArticle
         ? t({ fr: 'Explorer les ressources pour la famille ↗', en: 'Explore family resources ↗' })
-        : isAiArticle
+        : (isAiArticle || isEbookGuideArticle)
         ? t({ fr: 'Explorer Learning & Guides ↗', en: 'Explore Learning & Guides ↗' })
         : (isDiscographyArticle || isFamilyHostingArticle || isChefMethodArticle)
           ? t({ fr: 'Explorer Strategy & Frameworks ↗', en: 'Explore Strategy & Frameworks ↗' })
