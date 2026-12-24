@@ -91,6 +91,12 @@ const stripeDeliveryProducts = {
   "le-t-shirt-quon-remet": {
     "title": "Le t-shirt qu'on remet"
   },
+  "here-let-me-show-you": {
+    "title": "Here, Let Me Show You"
+  },
+  "attendez-je-vous-montre": {
+    "title": "Attendez, je vous montre"
+  },
   "a-friend-sent-me": {
     "title": "A Friend Sent Me"
   },
