@@ -619,6 +619,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "a-friend-sent-me",
+    "A Friend Sent Me (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "de-la-part-dune-amie",
+    "De la part d'une amie (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "who-gets-this-one",
     "Who Gets This One? (EPUB ebook, English)",
     799,

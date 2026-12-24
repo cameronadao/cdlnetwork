@@ -91,6 +91,12 @@ const stripeDeliveryProducts = {
   "le-t-shirt-quon-remet": {
     "title": "Le t-shirt qu'on remet"
   },
+  "a-friend-sent-me": {
+    "title": "A Friend Sent Me"
+  },
+  "de-la-part-dune-amie": {
+    "title": "De la part d'une amie"
+  },
   "who-gets-this-one": {
     "title": "Who Gets This One?"
   },
