@@ -111,6 +111,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/beauty-brand-identity-consistent-touchpoints/` | `/en/articles/beauty-salon-brand-identity-keep-every-touchpoint-consistent/` | `identite-visuelle-institut-beaute-coherence-supports.html` |
 | article | `/fr/articles/campagne-noel-librairie-precommandes-retrait/` | `/en/articles/how-to-plan-a-christmas-bookshop-campaign-from-preorders-to-collection/` | `article-campagne-noel-librairie.html` |
 | article | `/fr/articles/promotion-noel-coffret-ou-remise/` | `/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/` | `article-promotion-noel-coffret-ou-remise.html` |
+| product | `/fr/produits/three-customers-first/` | `/en/products/three-customers-first/` | `/product.html?id=three-customers-first` |
 | product | `/fr/produits/here-let-me-show-you/` | `/en/products/here-let-me-show-you/` | `/product.html?id=here-let-me-show-you` |
 | product | `/fr/produits/a-friend-sent-me/` | `/en/products/a-friend-sent-me/` | `/product.html?id=a-friend-sent-me` |
 | product | `/fr/produits/who-gets-this-one/` | `/en/products/who-gets-this-one/` | `/product.html?id=who-gets-this-one` |

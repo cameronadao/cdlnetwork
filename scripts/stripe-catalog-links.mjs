@@ -633,6 +633,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "three-customers-first",
+    "Three Customers First (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "trois-clients-dabord",
+    "Trois clients d'abord (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "a-friend-sent-me",
     "A Friend Sent Me (EPUB ebook, English)",
     799,

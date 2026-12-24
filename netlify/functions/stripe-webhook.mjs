@@ -97,6 +97,12 @@ const stripeDeliveryProducts = {
   "attendez-je-vous-montre": {
     "title": "Attendez, je vous montre"
   },
+  "three-customers-first": {
+    "title": "Three Customers First"
+  },
+  "trois-clients-dabord": {
+    "title": "Trois clients d'abord"
+  },
   "a-friend-sent-me": {
     "title": "A Friend Sent Me"
   },

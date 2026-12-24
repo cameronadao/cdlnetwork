@@ -667,6 +667,16 @@
         "description": "Notez dix questions de clients, filmez la réponse avec votre téléphone, donnez-lui le bon titre. 18 chapitres, 12 outils. Ebook EPUB."
       }
     },
+    "three-customers-first": {
+      "en": {
+        "title": "Test a Business Idea Before You Spend",
+        "description": "Keep one idea, make a clear offer, and serve three paying customers before you spend your savings. 18 chapters, 12 tools. EPUB."
+      },
+      "fr": {
+        "title": "Tester une idée d'activité en ligne",
+        "description": "Gardez une idée, faites une offre claire et servez trois clients avant d'y mettre vos économies. 18 chapitres, 12 outils. EPUB."
+      }
+    },
     "a-friend-sent-me": {
       "en": {
         "title": "Get Recommended by Your Clients",
