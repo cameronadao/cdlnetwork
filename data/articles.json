@@ -1,5 +1,653 @@
 [
   {
+    "id": "combien-de-t-shirts-commander-association",
+    "audience": "business-builder",
+    "title": {
+      "fr": "T-shirts pour une association : combien en commander sans qu’il en reste ?",
+      "en": "How to Make a T-Shirt Size Chart People Can Actually Use"
+    },
+    "seoTitle": {
+      "fr": "Combien de t-shirts commander pour une association | CDB Projects",
+      "en": "How to Make a T-Shirt Size Chart | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Vingt-cinq ou quarante ? Un calcul complet, un message à copier et une fiche pour commander les t-shirts d’une association sans qu’il en reste.",
+      "en": "Measure one washed shirt, estimate the other sizes honestly, and copy the wording that helps buyers choose. With a worked example."
+    },
+    "summary": {
+      "fr": "Plus vous commandez, moins le t-shirt coûte cher. Et pourtant, le club peut y perdre. Un calcul, un message à copier et une fiche.",
+      "en": "Two measurements, one washed shirt, and three sentences that help people pick their size without writing to you."
+    },
+    "category": {
+      "fr": "Vente en ligne · Méthode",
+      "en": "Online Selling · How-to"
+    },
+    "publishedAt": "2026-12-24",
+    "image": {
+      "fr": "/assets/images/editorial/combien-de-t-shirts-commander-association-photo.webp",
+      "en": "/assets/images/editorial/t-shirt-size-chart-photo.webp"
+    },
+    "imageAlt": {
+      "fr": "Des mains tirent une raclette sur un cadre de sérigraphie",
+      "en": "A white measuring tape on a pale background"
+    },
+    "url": {
+      "fr": "/article-combien-de-t-shirts-commander-association.html?lang=fr",
+      "en": "/article-t-shirt-size-chart.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=the-shirt-they-wear-again&lang=fr",
+      "en": "/product.html?id=the-shirt-they-wear-again&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Le t-shirt qu’on remet »",
+      "en": "See “The Shirt They Wear Again”"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Le devis de l’atelier est clair : plus vous commandez, moins chaque t-shirt coûte cher. Vous avez une trentaine de personnes intéressées. Vous en prenez quarante, « au cas où » ?"
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : commandez le nombre de t-shirts déjà payés, plus un ou deux si l’argent encaissé les couvre. Pas un de plus. Le prix à l’unité baisse avec la quantité, mais le t-shirt qui reste dans un placard, lui, vous le payez en entier."
+        },
+        {
+          "type": "p",
+          "text": "Voici comment trouver ce nombre, avec un calcul complet et un message à copier."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : le club de Martine"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif, chiffres compris. Martine s’occupe d’un club de randonnée près d’Aurillac, 52 membres. À la réunion, elle demande : « Qui voudrait un t-shirt ? » Trente-huit mains se lèvent."
+        },
+        {
+          "type": "p",
+          "text": "Elle a deux prix de l’atelier : 12,50 € pièce à partir de 25, et 11 € pièce à partir de 40. Elle compte vendre chaque t-shirt 15 € aux membres."
+        },
+        {
+          "type": "h2",
+          "text": "Étape 1. Ne comptez pas les mains, comptez les paiements"
+        },
+        {
+          "type": "p",
+          "text": "Une main levée ne coûte rien. Elle veut dire « c’est une bonne idée », pas « j’en achète un en taille M »."
+        },
+        {
+          "type": "p",
+          "text": "Pour savoir, demandez trois choses en même temps : la taille, l’argent et une date."
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour à tous. Le t-shirt du club est prêt : bleu nuit, petit dessin sur le cœur, 15 €. Un exemplaire en M et un en XL seront à essayer jeudi, au départ de la marche. Si vous en voulez un, donnez-moi votre taille et votre règlement avant le vendredi 12. Je commande le samedi. Si nous sommes moins de 25, je n’en commande aucun et je vous rends l’argent. »"
+        },
+        {
+          "type": "p",
+          "text": "La dernière phrase compte. Elle vous protège, et elle rassure celles et ceux qui paient en premier."
+        },
+        {
+          "type": "p",
+          "text": "Martine reçoit 28 règlements. Dix mains levées ont disparu. C’est justement ce qu’elle voulait savoir avant de commander."
+        },
+        {
+          "type": "p",
+          "text": "Résultat attendu : une liste de noms, de tailles et de paiements."
+        },
+        {
+          "type": "h2",
+          "text": "Étape 2. Faites le calcul des deux commandes"
+        },
+        {
+          "type": "p",
+          "text": "Le prix à l’unité pousse à prendre quarante t-shirts. Regardez plutôt les deux dernières lignes."
+        },
+        {
+          "type": "table",
+          "label": "Étape 2. Faites le calcul des deux commandes",
+          "headers": {
+            "fr": [
+              "Le calcul",
+              "28 t-shirts, déjà payés",
+              "40 t-shirts, « au cas où »"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Prix de l’atelier",
+                "28 × 12,50 €, soit 350 €",
+                "40 × 11 €, soit 440 €"
+              ],
+              [
+                "Encaissé avec 28 ventes",
+                "28 × 15 €, soit 420 €",
+                "28 × 15 €, soit 420 €"
+              ],
+              [
+                "Résultat pour le club",
+                "+ 70 €",
+                "- 20 €"
+              ],
+              [
+                "T-shirts dans le placard",
+                "0",
+                "12"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Prix toutes taxes comprises, retrait à l’atelier."
+        },
+        {
+          "type": "p",
+          "text": "Chaque t-shirt coûte 1,50 € de moins dans la deuxième colonne, et le club perd pourtant de l’argent. Rien que pour retrouver ces 70 €, Martine devrait vendre 6 t-shirts de plus : 34 en tout, soit 510 € encaissés pour 440 € dépensés."
+        },
+        {
+          "type": "p",
+          "text": "La question utile est donc : « Est-ce que je connais, par leur prénom, plus de six autres personnes qui en achèteront un ? » Si la réponse est non, l’affaire est réglée."
+        },
+        {
+          "type": "h2",
+          "text": "Étape 3. Ajoutez un ou deux t-shirts, pas dix"
+        },
+        {
+          "type": "p",
+          "text": "Il y aura une erreur de taille, ou un nouveau membre le mois suivant. Prévoyez-le, mais avec une limite : les t-shirts en plus doivent être couverts par ce qui reste."
+        },
+        {
+          "type": "p",
+          "text": "Pour Martine, deux de plus coûtent 25 €. Le club garde encore 45 €, même s’ils ne se vendent jamais."
+        },
+        {
+          "type": "p",
+          "text": "Quelles tailles choisir ? Celles qui reviennent le plus dans votre liste. Un S et un 3XL « pour avoir de tout » finiront dans le placard."
+        },
+        {
+          "type": "h2",
+          "text": "Étape 4. Pour les retardataires, ne rouvrez pas la commande"
+        },
+        {
+          "type": "p",
+          "text": "Il y en aura. Une semaine après la distribution, trois personnes voient le t-shirt et le veulent."
+        },
+        {
+          "type": "p",
+          "text": "Vous avez deux solutions honnêtes :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "ouvrir une liste et recommander quand vous avez de nouveau atteint le minimum de l’atelier ;",
+              "proposer une page d’impression à la demande, où chacun commande le sien. Il sera plus cher, et il faut l’annoncer. Personne n’avance d’argent et rien ne reste."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Avant de choisir la deuxième, commandez-en un pour vous. Le tissu et le rendu ne seront pas ceux de l’atelier."
+        },
+        {
+          "type": "h2",
+          "text": "Quel nombre pour votre cas ?"
+        },
+        {
+          "type": "table",
+          "label": "Quel nombre pour votre cas ?",
+          "headers": {
+            "fr": [
+              "Votre situation",
+              "Ce que vous commandez"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Assez de paiements pour le minimum de l’atelier",
+                "Le nombre payé, plus un ou deux"
+              ],
+              [
+                "Quelques paiements de moins que le minimum",
+                "Demandez le prix pour votre nombre exact avant de renoncer"
+              ],
+              [
+                "Très peu de paiements",
+                "L’impression à la demande, ou rien cette année"
+              ],
+              [
+                "Les t-shirts sont offerts (bénévoles, équipe)",
+                "Une taille demandée à chaque personne, et le droit de dire non"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La dernière ligne surprend souvent. Un t-shirt offert à quelqu’un qui n’en voulait pas prend la même place dans un tiroir."
+        },
+        {
+          "type": "p",
+          "text": "Et les tiroirs sont pleins. Selon une étude de l’Ademe et de l’ObSoCo menée auprès de 4 000 personnes, plus de la moitié des vêtements des placards français sont inutilisés (FashionUnited, 26 juin 2025)."
+        },
+        {
+          "type": "h2",
+          "text": "Trois erreurs à éviter"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Commander sans avoir touché le tissu. Demandez un exemplaire, faites-le essayer. Les gens choisissent mieux leur taille avec un t-shirt dans les mains.",
+              "Mettre la date sur le dessin. « 2026 » rend invendables les deux t-shirts de réserve en janvier.",
+              "Avancer l’argent soi-même. Si vous payez puis courez après les règlements, vous portez le risque de tout le groupe."
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "La fiche à recopier"
+        },
+        {
+          "type": "table",
+          "label": "La fiche à recopier",
+          "headers": {
+            "fr": [
+              "À noter",
+              "Votre réponse"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Prix par pièce, premier palier et minimum",
+                ""
+              ],
+              [
+                "Prix par pièce, palier suivant et minimum",
+                ""
+              ],
+              [
+                "Prix de vente au groupe",
+                ""
+              ],
+              [
+                "Date limite de paiement",
+                ""
+              ],
+              [
+                "Nombre de paiements reçus",
+                ""
+              ],
+              [
+                "Ce qui reste en ne commandant que ceux-là",
+                ""
+              ],
+              [
+                "T-shirts en plus, couverts par ce reste",
+                ""
+              ],
+              [
+                "Tailles de ces t-shirts en plus",
+                ""
+              ],
+              [
+                "Que répondre aux retardataires",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Demandez deux prix à un atelier : l’un pour le nombre dont vous êtes sûr, l’autre pour le palier suivant. Puis envoyez le message, avec une vraie date. Vous aurez votre nombre à la fin de la semaine prochaine."
+        },
+        {
+          "type": "h2",
+          "text": "Pour aller plus loin"
+        },
+        {
+          "type": "p",
+          "text": "Cette fiche suffit pour une commande de groupe."
+        },
+        {
+          "type": "p",
+          "text": "Si vous voulez vendre un t-shirt au-delà du groupe, « Le t-shirt qu’on remet » suit une nageuse imaginaire, depuis une phrase entendue sur la plage jusqu’au bilan de ses ventes : choisir une idée, vérifier ses droits, laver un essai et compter ce qu’il reste. L’ebook réunit 18 chapitres et 12 outils, dans un fichier EPUB en français. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle, ses exemples sont fictifs et il ne promet aucun revenu. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Votre commande de groupe est prête. L’ebook vous aide à faire un t-shirt que l’on remet, sans stock.",
+          "button": "Voir Le t-shirt qu’on remet"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Pour continuer",
+          "items": [
+            {
+              "title": "Accessoire inclus ou vendu à part ? Trois questions pour décider",
+              "url": "/fr/articles/accessoire-inclus-ou-vendu-a-part/"
+            },
+            {
+              "title": "Des visites, mais peu de commandes : tester votre boutique sur téléphone en dix tâches",
+              "url": "/fr/articles/tester-boutique-en-ligne-telephone/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "FashionUnited, La moitié des vêtements de nos placards sont inutilisés, selon l’Ademe, 26 juin 2025. Article de presse ; nous n’avons pas lu l’étude elle-même",
+              "url": "https://fashionunited.fr/actualite/mode/la-moitie-des-vetements-de-nos-placards-sont-inutilises-selon-lademe/2025062638539"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale. Les règles de vente et de comptabilité d’une association dépendent de sa situation."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "You sell a shirt online, and the messages all sound the same. “Does it run small?” “I’m usually a large, but it depends.” “I’m between two sizes. Help?”"
+        },
+        {
+          "type": "p",
+          "text": "Here’s the short answer: skip the body measurements and give two numbers for the shirt itself, chest width and length, taken flat after a few washes. Then tell people to compare them with a T-shirt they already like. A buyer can do that at home in two minutes, without guessing what your “medium” means."
+        },
+        {
+          "type": "p",
+          "text": "You need a tape measure, a table, and one washed shirt."
+        },
+        {
+          "type": "h2",
+          "text": "The example: Renee’s choir shirts"
+        },
+        {
+          "type": "p",
+          "text": "Renee is fictional, and so are her numbers. She sells a gray T-shirt to people who sing in choirs around Tulsa. Her page says, “Unisex fit, true to size.” Every week, somebody asks what that means. She owns one sample, a medium, and she’s already washed it three times."
+        },
+        {
+          "type": "h2",
+          "text": "Step 1. Measure your sample flat"
+        },
+        {
+          "type": "p",
+          "text": "Lay the shirt on a table. Smooth it with your hand, but don’t stretch it."
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Chest width: go straight across, about an inch below the armholes, from one side to the other.",
+              "Length: start at the highest point of the shoulder, next to the collar, and go straight down to the hem."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Those are the same two points Printful uses in its guide for sellers, so your numbers will be easy to compare with a supplier’s."
+        },
+        {
+          "type": "p",
+          "text": "Measure twice. If you get two different results, the shirt moved. Smooth it out and start over."
+        },
+        {
+          "type": "p",
+          "text": "Renee finds 19½ inches across and 27¼ inches long."
+        },
+        {
+          "type": "h2",
+          "text": "Step 2. Compare with the supplier’s chart"
+        },
+        {
+          "type": "p",
+          "text": "The supplier’s chart describes a new shirt. For her medium, it says 20 inches across and 28 inches long. After three washes, Renee’s shirt is half an inch narrower and three-quarters of an inch shorter."
+        },
+        {
+          "type": "p",
+          "text": "Neither one is wrong. But your customer will spend a lot more time with the washed shirt than with the new one."
+        },
+        {
+          "type": "h2",
+          "text": "Step 3. Fill in the other sizes, and say how you did it"
+        },
+        {
+          "type": "p",
+          "text": "Renee doesn’t own a small or an extra-large. She has two honest choices: order them, or estimate."
+        },
+        {
+          "type": "p",
+          "text": "To estimate, she divides the washed number by the new one. For the chest, 19½ ÷ 20 = 0.975. For the length, 27¼ ÷ 28 is about 0.973. Then she multiplies every number on the supplier’s chart and rounds to the nearest quarter inch."
+        },
+        {
+          "type": "table",
+          "label": "Step 3. Fill in the other sizes, and say how you did it",
+          "headers": {
+            "en": [
+              "Size",
+              "New: chest × length",
+              "After three washes: chest × length"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "S",
+                "18 × 27 in.",
+                "about 17½ × 26¼ in."
+              ],
+              [
+                "M",
+                "20 × 28 in.",
+                "19½ × 27¼ in. (measured)"
+              ],
+              [
+                "L",
+                "22 × 29 in.",
+                "about 21½ × 28¼ in."
+              ],
+              [
+                "XL",
+                "24 × 30 in.",
+                "about 23½ × 29¼ in."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The word “about” matters. Only the medium was measured. If you sell a lot of one size, buy that one and replace the estimate with a real number."
+        },
+        {
+          "type": "p",
+          "text": "Suppliers also allow for small differences between shirts of the same size. Look for the word “tolerance” on their size guide, and mention it if it’s more than half an inch."
+        },
+        {
+          "type": "h2",
+          "text": "Step 4. Tell people what to do with it"
+        },
+        {
+          "type": "p",
+          "text": "A chart by itself gets skipped. Put three sentences above it:"
+        },
+        {
+          "type": "p",
+          "text": "“Take a T-shirt you like wearing. Lay it flat and measure it from armpit to armpit, then from the shoulder down to the hem. Pick the closest numbers below. They were taken after three washes, with the shirt lying flat.”"
+        },
+        {
+          "type": "p",
+          "text": "And add one line underneath, because this mix-up is common:"
+        },
+        {
+          "type": "p",
+          "text": "“These are flat widths, not chest sizes. A 19½-inch shirt is about 39 inches around.”"
+        },
+        {
+          "type": "h2",
+          "text": "Step 5. Answer the “in between” question before it’s asked"
+        },
+        {
+          "type": "p",
+          "text": "People between two sizes want permission more than they want math. Give them a simple rule:"
+        },
+        {
+          "type": "p",
+          "text": "“Between two sizes? Take the larger one if you tumble dry or like some room. Take the smaller one if you like it close.”"
+        },
+        {
+          "type": "p",
+          "text": "You can also say what a real person wears: “Joan is five foot six, usually buys a medium, and is wearing a medium here.” Ask Joan first."
+        },
+        {
+          "type": "h2",
+          "text": "When somebody still says it’s too small"
+        },
+        {
+          "type": "p",
+          "text": "It’ll happen. Don’t open with “Did you check the chart?” Ask for one number:"
+        },
+        {
+          "type": "p",
+          "text": "“Hi, I’m sorry it doesn’t fit. Could you lay it flat and measure it from armpit to armpit? If it’s off from the chart, I’ll replace it at my cost. If it matches the chart, here’s how an exchange works: [your policy].”"
+        },
+        {
+          "type": "p",
+          "text": "The answer tells you something either way. If the shirt doesn’t match, your printer has a problem. If it does match, your chart may be hard to find or hard to read. Once is bad luck. Three times in a month, look at the page again."
+        },
+        {
+          "type": "p",
+          "text": "Only promise what your return policy really offers. The rules depend on where you and your customer live."
+        },
+        {
+          "type": "h2",
+          "text": "Three mistakes to avoid"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Copying the supplier’s chart without saying it’s for a new shirt. Your buyer finds out on laundry day.",
+              "Mixing flat widths and full chest sizes. Someone looking for a 40 sees “20” and closes the page.",
+              "Posting the chart only as a picture. It’s hard to read on a phone, and a screen reader can’t use it. Type it as a table."
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Copy this"
+        },
+        {
+          "type": "table",
+          "label": "Copy this",
+          "headers": {
+            "en": [
+              "What to note",
+              "Your answer"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Size I measured",
+                ""
+              ],
+              [
+                "Chest and length, new (supplier’s chart)",
+                ""
+              ],
+              [
+                "Chest and length, washed (my sample)",
+                ""
+              ],
+              [
+                "Number of washes",
+                ""
+              ],
+              [
+                "Sizes I estimated",
+                ""
+              ],
+              [
+                "Supplier’s tolerance",
+                ""
+              ],
+              [
+                "My rule for people in between",
+                ""
+              ],
+              [
+                "Who is wearing it in the photo, and in what size",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to start"
+        },
+        {
+          "type": "p",
+          "text": "Take your own sample out of the drawer tonight and measure it flat. If you’ve never washed it, that’s your first job."
+        },
+        {
+          "type": "h2",
+          "text": "Going further"
+        },
+        {
+          "type": "p",
+          "text": "That’s all you need to fix a size chart."
+        },
+        {
+          "type": "p",
+          "text": "If you’re still working on the shirt itself, “The Shirt They Wear Again” follows an imaginary cold-water swimmer from a line overheard on the beach to a sixty-day review: picking one idea, checking the rights, choosing the fabric, and working out what each sale leaves. The ebook has 18 chapters and 12 tools, in one EPUB file in English. It was written with help from an AI tool, its examples are fictional, and it promises no income. It’s our product: we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "Your size chart is ready. The ebook helps you make a shirt people put on again, with no inventory.",
+          "button": "See The Shirt They Wear Again"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Keep going",
+          "items": [
+            {
+              "title": "One Item Is Running Late: Ship What You Have, or Hold the Order?",
+              "url": "/en/articles/one-item-is-running-late-ship-what-you-have-or-hold-the-order/"
+            },
+            {
+              "title": "Visits but Few Orders? Test Your Online Store on a Phone in Ten Tasks",
+              "url": "/en/articles/visits-but-few-orders-test-your-online-store-on-a-phone-in-ten-tasks/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Source",
+          "items": [
+            {
+              "label": "Bratuskina, Z., How to Measure a T-Shirt: A Complete Guide for Online Sellers, Printful, May 6, 2026. Printful prints shirts for online sellers",
+              "url": "https://www.printful.com/blog/how-to-measure-a-t-shirt"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": "accessoire-inclus-ou-vendu-a-part",
     "audience": "business-builder",
     "title": {
