@@ -61,6 +61,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
 | article | `/fr/articles/repondre-demande-recommandation-groupe/` | — | `article-repondre-demande-recommandation-groupe.html` |
+| article | `/fr/articles/combien-de-t-shirts-commander-association/` | `/en/articles/how-to-make-a-t-shirt-size-chart-people-can-actually-use/` | `article-combien-de-t-shirts-commander-association.html, article-t-shirt-size-chart.html` |
 | article | `/fr/articles/accessoire-inclus-ou-vendu-a-part/` | `/en/articles/one-item-is-running-late-ship-what-you-have-or-hold-the-order/` | `article-accessoire-inclus-ou-vendu-a-part.html, article-ship-partial-order-or-wait.html` |
 | article | `/fr/articles/tester-guide-avant-vente/` | `/en/articles/what-to-say-to-someone-testing-your-guide-and-what-to-keep-to-yourself/` | `article-tester-guide-avant-vente.html, article-testing-your-guide.html` |
 | article | `/fr/articles/signaler-lien-affilie/` | `/en/articles/do-you-have-to-disclose-an-affiliate-link-what-to-write-and-where/` | `article-signaler-lien-affilie.html, article-how-to-disclose-an-affiliate-link.html` |
