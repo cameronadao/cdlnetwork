@@ -621,6 +621,16 @@
         "description": "A 10-PDF bundle on marketing in the age of AI, from search intent to semantic SEO."
       }
     },
+    "one-answer-at-a-time": {
+      "en": {
+        "title": "Find Clients in Online Communities",
+        "description": "Choose two places, listen, give a real answer, say what you sell. 18 chapters, 12 tools, a 30-day plan. EPUB ebook."
+      },
+      "fr": {
+        "title": "Trouver des clients dans les groupes",
+        "description": "Choisissez deux lieux, écoutez, répondez vraiment, dites ce que vous vendez. 18 chapitres, 12 outils, plan de 30 jours. Ebook EPUB."
+      }
+    },
     "anything-else": {
       "en": {
         "title": "Honest Upsell Guide for Makers",
