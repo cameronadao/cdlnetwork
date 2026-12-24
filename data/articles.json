@@ -3,406 +3,812 @@
     "id": "accessoire-inclus-ou-vendu-a-part",
     "audience": "business-builder",
     "title": {
-      "fr": "Accessoire inclus ou vendu à part ? Trois questions pour décider"
+      "fr": "Accessoire inclus ou vendu à part ? Trois questions pour décider",
+      "en": "One Item Is Running Late: Ship What You Have, or Hold the Order?"
     },
     "seoTitle": {
-      "fr": "Accessoire inclus ou vendu à part : comment décider | CDB Projects"
+      "fr": "Accessoire inclus ou vendu à part : comment décider | CDB Projects",
+      "en": "Ship a Partial Order or Wait? How to Decide | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Ampoule, pile, attache : faut-il l’inclure dans le prix ? Trois questions, un calcul pour dix ventes et la phrase à écrire près du prix."
+      "fr": "Ampoule, pile, attache : faut-il l’inclure dans le prix ? Trois questions, un calcul pour dix ventes et la phrase à écrire près du prix.",
+      "en": "One item is ready, the other is late. Four questions, the cost of a second box, what US rules ask, and two emails you can copy."
     },
     "summary": {
-      "fr": "Une ampoule, une pile, une attache : dans la boîte ou en option ? Trois questions, un calcul pour dix ventes et la phrase à écrire près du prix."
+      "fr": "Une ampoule, une pile, une attache : dans la boîte ou en option ? Trois questions, un calcul pour dix ventes et la phrase à écrire près du prix.",
+      "en": "One item is ready, the other is running late. Four questions, the cost of a second box, and two emails you can copy."
     },
     "category": {
       "fr": "Vente en ligne · Méthode",
       "en": "Online Selling · How-to"
     },
     "publishedAt": "2026-12-24",
-    "image": "/assets/images/editorial/accessoire-inclus-ou-vendu-a-part-photo.webp",
+    "image": {
+      "fr": "/assets/images/editorial/accessoire-inclus-ou-vendu-a-part-photo.webp",
+      "en": "/assets/images/editorial/ship-partial-order-or-wait-photo.webp"
+    },
     "imageAlt": {
       "fr": "Une lampe allumée, au pied en bois tourné, devant un mur clair",
-      "en": "A lit lamp with a turned wooden base in front of a pale wall"
+      "en": "A handmade ceramic mug standing alone on a wooden table"
     },
     "url": {
       "fr": "/article-accessoire-inclus-ou-vendu-a-part.html?lang=fr",
-      "en": "/article-accessoire-inclus-ou-vendu-a-part.html?lang=fr"
+      "en": "/article-ship-partial-order-or-wait.html?lang=en"
     },
     "productUrl": {
-      "fr": "/product.html?id=anything-else&lang=fr"
+      "fr": "/product.html?id=anything-else&lang=fr",
+      "en": "/product.html?id=anything-else&lang=en"
     },
     "status": "published",
     "productLabel": {
-      "fr": "Voir « Et avec ceci ? »"
+      "fr": "Voir « Et avec ceci ? »",
+      "en": "See “Anything Else?”"
     },
-    "sections": [
-      {
-        "type": "lead",
-        "text": "Vous vendez une lampe. Il faut une ampoule. Vous la glissez dans la boîte, ou vous la proposez à côté, à quelques euros ?"
-      },
-      {
-        "type": "p",
-        "text": "La réponse courte : si le produit ne peut pas servir sans l’accessoire, et que la plupart de vos acheteurs ne l’ont pas chez eux, mettez-le dans la boîte et dans le prix. S’il rend seulement l’usage plus agréable, vendez-le à part. Et si vous ne l’incluez pas alors qu’il est indispensable, écrivez-le clairement près du prix."
-      },
-      {
-        "type": "p",
-        "text": "Voici les trois questions qui départagent les cas, un calcul complet et une fiche à remplir."
-      },
-      {
-        "type": "h2",
-        "text": "L’exemple suivi : la lampe d’Étienne"
-      },
-      {
-        "type": "p",
-        "text": "Exemple fictif, chiffres compris. Étienne tourne des lampes en bois à Limoges. Il les vend 68 €, sans ampoule. Le culot est petit, ce n’est pas celui des plafonniers."
-      },
-      {
-        "type": "p",
-        "text": "Il reçoit souvent le même message, le soir : « J’ai branché la lampe, elle ne marche pas. » Elle marche très bien. Il manque l’ampoule."
-      },
-      {
-        "type": "p",
-        "text": "Il pense ajouter une ampoule à 7 € sur sa page. Est-ce la bonne idée ?"
-      },
-      {
-        "type": "h2",
-        "text": "Question 1. Le produit fonctionne-t-il sans ?"
-      },
-      {
-        "type": "p",
-        "text": "Imaginez votre acheteur chez lui, la boîte ouverte, le soir, les magasins fermés. Peut-il faire ce pour quoi il a payé ?"
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Non, rien ne se passe. La lampe sans ampoule, le jouet sans pile, le cadre sans attache. L’accessoire est indispensable.",
-            "Oui, mais moins bien. Le chiffon pour cirer le bois, l’étui, la rallonge. L’accessoire est un confort."
-          ]
-        }
-      },
-      {
-        "type": "p",
-        "text": "En France, cette différence a une conséquence. Si le prix affiché ne comprend pas un élément indispensable à l’usage du produit, vous devez le dire explicitement. Service Public donne l’exemple d’une batterie et d’un chargeur non inclus (Service Public, fiche vérifiée le 2 juillet 2024)."
-      },
-      {
-        "type": "p",
-        "text": "Vous avez donc le droit de vendre la lampe sans ampoule. Vous n’avez pas le droit de laisser l’acheteur le découvrir."
-      },
-      {
-        "type": "p",
-        "text": "Résultat attendu : un mot, « indispensable » ou « confort »."
-      },
-      {
-        "type": "h2",
-        "text": "Question 2. Vos acheteurs l’ont-ils déjà ?"
-      },
-      {
-        "type": "p",
-        "text": "Inclure un câble que tout le monde possède, c’est remplir des tiroirs. Ne supposez pas : demandez à vos dix derniers acheteurs."
-      },
-      {
-        "type": "p",
-        "text": "« Bonjour [prénom], une question rapide sur votre [produit]. Quand vous l’avez reçu, aviez-vous déjà [accessoire] chez vous, ou avez-vous dû l’acheter ? Votre réponse m’aidera à décider si je le mets dans la boîte. »"
-      },
-      {
-        "type": "p",
-        "text": "Sur les dix acheteurs d’Étienne, trois avaient la bonne ampoule. Sept sont allés en acheter une, et deux d’entre eux se sont trompés de culot."
-      },
-      {
-        "type": "p",
-        "text": "Résultat attendu : un nombre sur dix."
-      },
-      {
-        "type": "h2",
-        "text": "Question 3. Pouvez-vous choisir à leur place ?"
-      },
-      {
-        "type": "p",
-        "text": "Certains accessoires dépendent de la personne : une taille, une couleur, une prise étrangère. Si vous en choisissez un, vous vous tromperez souvent. Vendez-les à part, avec un choix clair."
-      },
-      {
-        "type": "p",
-        "text": "D’autres sont les mêmes pour tout le monde. Une ampoule de lumière douce, au bon culot, convient à presque tous les acheteurs d’Étienne."
-      },
-      {
-        "type": "p",
-        "text": "Résultat attendu : « le même pour tous » ou « cela dépend »."
-      },
-      {
-        "type": "h2",
-        "text": "Lire vos trois réponses"
-      },
-      {
-        "type": "table",
-        "label": "Lire vos trois réponses",
-        "headers": {
-          "fr": [
-            "Le produit marche sans ?",
-            "Combien l’ont déjà ?",
-            "Le même pour tous ?",
-            "Décision"
-          ]
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Vous vendez une lampe. Il faut une ampoule. Vous la glissez dans la boîte, ou vous la proposez à côté, à quelques euros ?"
         },
-        "rows": {
-          "fr": [
-            [
-              "Non",
-              "Moins de la moitié",
-              "Oui",
-              "Inclure, et ajuster le prix"
-            ],
-            [
-              "Non",
-              "Moins de la moitié",
-              "Non",
-              "Faire choisir sur la page, avant le paiement"
-            ],
-            [
-              "Non",
-              "Plus de la moitié",
-              "Peu importe",
-              "Vendre à part et écrire « non inclus » près du prix"
-            ],
-            [
-              "Oui, moins bien",
-              "Peu importe",
-              "Peu importe",
-              "Vendre à part, sans insister"
+        {
+          "type": "p",
+          "text": "La réponse courte : si le produit ne peut pas servir sans l’accessoire, et que la plupart de vos acheteurs ne l’ont pas chez eux, mettez-le dans la boîte et dans le prix. S’il rend seulement l’usage plus agréable, vendez-le à part. Et si vous ne l’incluez pas alors qu’il est indispensable, écrivez-le clairement près du prix."
+        },
+        {
+          "type": "p",
+          "text": "Voici les trois questions qui départagent les cas, un calcul complet et une fiche à remplir."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : la lampe d’Étienne"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif, chiffres compris. Étienne tourne des lampes en bois à Limoges. Il les vend 68 €, sans ampoule. Le culot est petit, ce n’est pas celui des plafonniers."
+        },
+        {
+          "type": "p",
+          "text": "Il reçoit souvent le même message, le soir : « J’ai branché la lampe, elle ne marche pas. » Elle marche très bien. Il manque l’ampoule."
+        },
+        {
+          "type": "p",
+          "text": "Il pense ajouter une ampoule à 7 € sur sa page. Est-ce la bonne idée ?"
+        },
+        {
+          "type": "h2",
+          "text": "Question 1. Le produit fonctionne-t-il sans ?"
+        },
+        {
+          "type": "p",
+          "text": "Imaginez votre acheteur chez lui, la boîte ouverte, le soir, les magasins fermés. Peut-il faire ce pour quoi il a payé ?"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Non, rien ne se passe. La lampe sans ampoule, le jouet sans pile, le cadre sans attache. L’accessoire est indispensable.",
+              "Oui, mais moins bien. Le chiffon pour cirer le bois, l’étui, la rallonge. L’accessoire est un confort."
             ]
-          ]
-        }
-      },
-      {
-        "type": "p",
-        "text": "La limite de « la moitié » est un repère pratique, pas une règle officielle. Si vous êtes à cinq sur dix, regardez combien de messages vous recevez."
-      },
-      {
-        "type": "h2",
-        "text": "Faites le calcul pour dix ventes"
-      },
-      {
-        "type": "p",
-        "text": "La vente à part semble souvent plus rentable. Comptez aussi ce qu’elle provoque."
-      },
-      {
-        "type": "p",
-        "text": "Pour Étienne, une ampoule et sa protection coûtent 4,50 €."
-      },
-      {
-        "type": "table",
-        "label": "Faites le calcul pour dix ventes",
-        "headers": {
-          "fr": [
-            "Pour dix lampes",
-            "Ampoule vendue à part, 7 €",
-            "Ampoule incluse, lampe à 73 €"
-          ]
+          }
         },
-        "rows": {
-          "fr": [
-            [
-              "Encaissé en plus",
-              "7 ampoules, soit 49 €",
-              "10 × 5 €, soit 50 €"
-            ],
-            [
-              "Coût des ampoules",
-              "7 × 4,50 €, soit 31,50 €",
-              "10 × 4,50 €, soit 45 €"
-            ],
-            [
-              "Un retour « elle ne marche pas »",
-              "9 € de port",
-              "0 €"
-            ],
-            [
-              "Ce qui reste",
-              "8,50 €",
-              "5 €"
-            ],
-            [
-              "Messages à traiter",
-              "3, soit 30 minutes",
-              "0"
-            ]
-          ]
-        }
-      },
-      {
-        "type": "p",
-        "text": "Hors taxes, cotisations et frais de paiement."
-      },
-      {
-        "type": "p",
-        "text": "L’ampoule à part laisse 3,50 € de plus, et coûte une demi-heure de messages le soir. Étienne l’inclut. Un autre choisirait l’inverse avec d’autres chiffres, et ce serait défendable. L’important est de voir les deux colonnes."
-      },
-      {
-        "type": "p",
-        "text": "Ce calcul suppose que la lampe se vend aussi bien à 73 € qu’à 68 €. Il ne le sait pas encore. Il le regardera sur les trente prochaines ventes. Pour comparer deux offres de la même façon en décembre, voyez coffret ou remise pour votre promotion de Noël."
-      },
-      {
-        "type": "h2",
-        "text": "Les phrases à écrire sur la page"
-      },
-      {
-        "type": "p",
-        "text": "Si vous incluez :"
-      },
-      {
-        "type": "p",
-        "text": "« Prête à brancher : l’ampoule est dans la boîte. »"
-      },
-      {
-        "type": "p",
-        "text": "Si vous n’incluez pas un élément indispensable :"
-      },
-      {
-        "type": "p",
-        "text": "« 68 €, ampoule non incluse. Il vous faut une ampoule à petit culot (E14). »"
-      },
-      {
-        "type": "p",
-        "text": "Mettez cette phrase près du prix, pas en bas de la description. La photo doit dire la même chose : si l’on voit une ampoule allumée, l’acheteur croit qu’elle est comprise. Vérifiez aussi que la phrase se voit sur un petit écran : testez votre boutique sur téléphone."
-      },
-      {
-        "type": "p",
-        "text": "Si vous vendez un confort :"
-      },
-      {
-        "type": "p",
-        "text": "« En option : un chiffon et de la cire pour l’entretien, 6 €. La lampe s’en passe très bien la première année. »"
-      },
-      {
-        "type": "p",
-        "text": "Et laissez la case vide. Un supplément payant demande l’accord exprès de l’acheteur : il ne se coche pas d’avance (Institut national de la consommation)."
-      },
-      {
-        "type": "h2",
-        "text": "Trois erreurs qui coûtent cher"
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Dire « offert » après avoir monté le prix. Écrivez « inclus ». C’est exact, et cela suffit.",
-            "Inclure sans le dire. L’acheteur achète une deuxième ampoule en route, puis se sent bête.",
-            "Tout inclure. Chaque objet ajouté pèse dans le colis et dans le prix. S’arrêter à l’indispensable, c’est aussi respecter ceux qui ont déjà le reste."
-          ]
-        }
-      },
-      {
-        "type": "h2",
-        "text": "La fiche à recopier"
-      },
-      {
-        "type": "table",
-        "label": "La fiche à recopier",
-        "headers": {
-          "fr": [
-            "À noter",
-            "Votre réponse"
-          ]
+        {
+          "type": "p",
+          "text": "En France, cette différence a une conséquence. Si le prix affiché ne comprend pas un élément indispensable à l’usage du produit, vous devez le dire explicitement. Service Public donne l’exemple d’une batterie et d’un chargeur non inclus (Service Public, fiche vérifiée le 2 juillet 2024)."
         },
-        "rows": {
-          "fr": [
-            [
-              "Produit et accessoire",
-              ""
-            ],
-            [
-              "Sans lui, le produit marche ? (non / moins bien)",
-              ""
-            ],
-            [
-              "Sur dix acheteurs, combien l’avaient ?",
-              ""
-            ],
-            [
+        {
+          "type": "p",
+          "text": "Vous avez donc le droit de vendre la lampe sans ampoule. Vous n’avez pas le droit de laisser l’acheteur le découvrir."
+        },
+        {
+          "type": "p",
+          "text": "Résultat attendu : un mot, « indispensable » ou « confort »."
+        },
+        {
+          "type": "h2",
+          "text": "Question 2. Vos acheteurs l’ont-ils déjà ?"
+        },
+        {
+          "type": "p",
+          "text": "Inclure un câble que tout le monde possède, c’est remplir des tiroirs. Ne supposez pas : demandez à vos dix derniers acheteurs."
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour [prénom], une question rapide sur votre [produit]. Quand vous l’avez reçu, aviez-vous déjà [accessoire] chez vous, ou avez-vous dû l’acheter ? Votre réponse m’aidera à décider si je le mets dans la boîte. »"
+        },
+        {
+          "type": "p",
+          "text": "Sur les dix acheteurs d’Étienne, trois avaient la bonne ampoule. Sept sont allés en acheter une, et deux d’entre eux se sont trompés de culot."
+        },
+        {
+          "type": "p",
+          "text": "Résultat attendu : un nombre sur dix."
+        },
+        {
+          "type": "h2",
+          "text": "Question 3. Pouvez-vous choisir à leur place ?"
+        },
+        {
+          "type": "p",
+          "text": "Certains accessoires dépendent de la personne : une taille, une couleur, une prise étrangère. Si vous en choisissez un, vous vous tromperez souvent. Vendez-les à part, avec un choix clair."
+        },
+        {
+          "type": "p",
+          "text": "D’autres sont les mêmes pour tout le monde. Une ampoule de lumière douce, au bon culot, convient à presque tous les acheteurs d’Étienne."
+        },
+        {
+          "type": "p",
+          "text": "Résultat attendu : « le même pour tous » ou « cela dépend »."
+        },
+        {
+          "type": "h2",
+          "text": "Lire vos trois réponses"
+        },
+        {
+          "type": "table",
+          "label": "Lire vos trois réponses",
+          "headers": {
+            "fr": [
+              "Le produit marche sans ?",
+              "Combien l’ont déjà ?",
               "Le même pour tous ?",
-              ""
-            ],
-            [
-              "Coût de l’accessoire, emballage compris",
-              ""
-            ],
-            [
-              "Messages reçus à ce sujet, pour dix ventes",
-              ""
-            ],
-            [
-              "Ma décision",
-              ""
-            ],
-            [
-              "La phrase écrite près du prix",
-              ""
-            ],
-            [
-              "Date où je vérifie",
-              ""
+              "Décision"
             ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Non",
+                "Moins de la moitié",
+                "Oui",
+                "Inclure, et ajuster le prix"
+              ],
+              [
+                "Non",
+                "Moins de la moitié",
+                "Non",
+                "Faire choisir sur la page, avant le paiement"
+              ],
+              [
+                "Non",
+                "Plus de la moitié",
+                "Peu importe",
+                "Vendre à part et écrire « non inclus » près du prix"
+              ],
+              [
+                "Oui, moins bien",
+                "Peu importe",
+                "Peu importe",
+                "Vendre à part, sans insister"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La limite de « la moitié » est un repère pratique, pas une règle officielle. Si vous êtes à cinq sur dix, regardez combien de messages vous recevez."
+        },
+        {
+          "type": "h2",
+          "text": "Faites le calcul pour dix ventes"
+        },
+        {
+          "type": "p",
+          "text": "La vente à part semble souvent plus rentable. Comptez aussi ce qu’elle provoque."
+        },
+        {
+          "type": "p",
+          "text": "Pour Étienne, une ampoule et sa protection coûtent 4,50 €."
+        },
+        {
+          "type": "table",
+          "label": "Faites le calcul pour dix ventes",
+          "headers": {
+            "fr": [
+              "Pour dix lampes",
+              "Ampoule vendue à part, 7 €",
+              "Ampoule incluse, lampe à 73 €"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Encaissé en plus",
+                "7 ampoules, soit 49 €",
+                "10 × 5 €, soit 50 €"
+              ],
+              [
+                "Coût des ampoules",
+                "7 × 4,50 €, soit 31,50 €",
+                "10 × 4,50 €, soit 45 €"
+              ],
+              [
+                "Un retour « elle ne marche pas »",
+                "9 € de port",
+                "0 €"
+              ],
+              [
+                "Ce qui reste",
+                "8,50 €",
+                "5 €"
+              ],
+              [
+                "Messages à traiter",
+                "3, soit 30 minutes",
+                "0"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Hors taxes, cotisations et frais de paiement."
+        },
+        {
+          "type": "p",
+          "text": "L’ampoule à part laisse 3,50 € de plus, et coûte une demi-heure de messages le soir. Étienne l’inclut. Un autre choisirait l’inverse avec d’autres chiffres, et ce serait défendable. L’important est de voir les deux colonnes."
+        },
+        {
+          "type": "p",
+          "text": "Ce calcul suppose que la lampe se vend aussi bien à 73 € qu’à 68 €. Il ne le sait pas encore. Il le regardera sur les trente prochaines ventes. Pour comparer deux offres de la même façon en décembre, voyez coffret ou remise pour votre promotion de Noël."
+        },
+        {
+          "type": "h2",
+          "text": "Les phrases à écrire sur la page"
+        },
+        {
+          "type": "p",
+          "text": "Si vous incluez :"
+        },
+        {
+          "type": "p",
+          "text": "« Prête à brancher : l’ampoule est dans la boîte. »"
+        },
+        {
+          "type": "p",
+          "text": "Si vous n’incluez pas un élément indispensable :"
+        },
+        {
+          "type": "p",
+          "text": "« 68 €, ampoule non incluse. Il vous faut une ampoule à petit culot (E14). »"
+        },
+        {
+          "type": "p",
+          "text": "Mettez cette phrase près du prix, pas en bas de la description. La photo doit dire la même chose : si l’on voit une ampoule allumée, l’acheteur croit qu’elle est comprise. Vérifiez aussi que la phrase se voit sur un petit écran : testez votre boutique sur téléphone."
+        },
+        {
+          "type": "p",
+          "text": "Si vous vendez un confort :"
+        },
+        {
+          "type": "p",
+          "text": "« En option : un chiffon et de la cire pour l’entretien, 6 €. La lampe s’en passe très bien la première année. »"
+        },
+        {
+          "type": "p",
+          "text": "Et laissez la case vide. Un supplément payant demande l’accord exprès de l’acheteur : il ne se coche pas d’avance (Institut national de la consommation)."
+        },
+        {
+          "type": "h2",
+          "text": "Trois erreurs qui coûtent cher"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Dire « offert » après avoir monté le prix. Écrivez « inclus ». C’est exact, et cela suffit.",
+              "Inclure sans le dire. L’acheteur achète une deuxième ampoule en route, puis se sent bête.",
+              "Tout inclure. Chaque objet ajouté pèse dans le colis et dans le prix. S’arrêter à l’indispensable, c’est aussi respecter ceux qui ont déjà le reste."
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "La fiche à recopier"
+        },
+        {
+          "type": "table",
+          "label": "La fiche à recopier",
+          "headers": {
+            "fr": [
+              "À noter",
+              "Votre réponse"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Produit et accessoire",
+                ""
+              ],
+              [
+                "Sans lui, le produit marche ? (non / moins bien)",
+                ""
+              ],
+              [
+                "Sur dix acheteurs, combien l’avaient ?",
+                ""
+              ],
+              [
+                "Le même pour tous ?",
+                ""
+              ],
+              [
+                "Coût de l’accessoire, emballage compris",
+                ""
+              ],
+              [
+                "Messages reçus à ce sujet, pour dix ventes",
+                ""
+              ],
+              [
+                "Ma décision",
+                ""
+              ],
+              [
+                "La phrase écrite près du prix",
+                ""
+              ],
+              [
+                "Date où je vérifie",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Aujourd’hui, ouvrez votre page produit et cherchez ce qui n’est pas dans la boîte. Si un acheteur en a besoin le premier soir, ajoutez une phrase près du prix. Cela prend cinq minutes et peut éviter un retour."
+        },
+        {
+          "type": "h2",
+          "text": "Pour aller plus loin"
+        },
+        {
+          "type": "p",
+          "text": "Cette fiche suffit si vous n’avez qu’un accessoire en tête."
+        },
+        {
+          "type": "p",
+          "text": "Si vous voulez aller plus loin, « Et avec ceci ? » suit une relieuse imaginaire qui cherche quoi proposer après la première vente : trouver ce qui manque, choisir un seul complément, compter ce qu’il laisse et écrire une offre que l’on peut refuser. L’ebook réunit 18 chapitres et 12 outils, dans un fichier EPUB en français. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle, ses exemples sont fictifs et il ne promet aucun revenu. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Votre accessoire est décidé. L’ebook vous aide à trouver le complément suivant et à le proposer une seule fois.",
+          "button": "Voir Et avec ceci ?"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Pour continuer",
+          "items": [
+            {
+              "title": "Coffret ou remise pour votre promotion de Noël ? Comparez la marge avant de choisir",
+              "url": "/fr/articles/promotion-noel-coffret-ou-remise/"
+            },
+            {
+              "title": "Des visites, mais peu de commandes : tester votre boutique sur téléphone en dix tâches",
+              "url": "/fr/articles/tester-boutique-en-ligne-telephone/"
+            }
           ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "Institut national de la consommation, Vous refusez de payer des frais supplémentaires que vous n’aviez pas préalablement acceptés, consulté le 24 décembre 2026",
+              "url": "https://www.inc-conso.fr/node/8169"
+            },
+            {
+              "label": "Service Public, Affichage des prix : règles à respecter, vérifié le 2 juillet 2024, consulté le 24 décembre 2026",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34344"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale. Pour un cas précis, demandez conseil à un professionnel du droit."
         }
-      },
-      {
-        "type": "h2",
-        "text": "Par quoi commencer"
-      },
-      {
-        "type": "p",
-        "text": "Aujourd’hui, ouvrez votre page produit et cherchez ce qui n’est pas dans la boîte. Si un acheteur en a besoin le premier soir, ajoutez une phrase près du prix. Cela prend cinq minutes et peut éviter un retour."
-      },
-      {
-        "type": "h2",
-        "text": "Pour aller plus loin"
-      },
-      {
-        "type": "p",
-        "text": "Cette fiche suffit si vous n’avez qu’un accessoire en tête."
-      },
-      {
-        "type": "p",
-        "text": "Si vous voulez aller plus loin, « Et avec ceci ? » suit une relieuse imaginaire qui cherche quoi proposer après la première vente : trouver ce qui manque, choisir un seul complément, compter ce qu’il laisse et écrire une offre que l’on peut refuser. L’ebook réunit 18 chapitres et 12 outils, dans un fichier EPUB en français. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle, ses exemples sont fictifs et il ne promet aucun revenu. C’est notre produit : nous sommes payés si vous l’achetez."
-      },
-      {
-        "type": "cta",
-        "text": "Votre accessoire est décidé. L’ebook vous aide à trouver le complément suivant et à le proposer une seule fois.",
-        "button": "Voir Et avec ceci ?"
-      },
-      {
-        "type": "relatedProducts",
-        "title": "Pour continuer",
-        "items": [
-          {
-            "title": "Coffret ou remise pour votre promotion de Noël ? Comparez la marge avant de choisir",
-            "url": "/fr/articles/promotion-noel-coffret-ou-remise/"
-          },
-          {
-            "title": "Des visites, mais peu de commandes : tester votre boutique sur téléphone en dix tâches",
-            "url": "/fr/articles/tester-boutique-en-ligne-telephone/"
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "Somebody bought two things from you. One is on the shelf, wrapped and ready. The other won’t be done for two weeks. Do you send the first one now, or wait and send a single box?"
+        },
+        {
+          "type": "p",
+          "text": "Here’s the short answer. If the ready item is useful by itself and you can afford a second label, ship it now and pay the extra postage yourself. If the two only work together, wait. Either way, write to the customer before the ship date you promised, with a real date and an easy way to cancel. If you’re going to miss that date, US rules require it."
+        },
+        {
+          "type": "p",
+          "text": "Below you’ll find four questions to settle it, the math on a second box, and two emails you can copy."
+        },
+        {
+          "type": "h2",
+          "text": "Our example: Dana, a mug, and a teapot"
+        },
+        {
+          "type": "p",
+          "text": "This example is fictional, numbers included. Dana makes pottery in Santa Fe. On Monday, March 1, a customer named Paul orders a mug for $34 and the matching teapot for $88. Dana’s shop page says, “Ships within 7 days,” so both should leave by Monday, March 8."
+        },
+        {
+          "type": "p",
+          "text": "The mug is on the shelf. Then the teapot cracks in the kiln. She can make another, let it dry, fire it, and ship it on Monday, March 15."
+        },
+        {
+          "type": "p",
+          "text": "Her first instinct is to hold the mug, send everything together, and say nothing until it’s fixed. That’s the one choice she shouldn’t make."
+        },
+        {
+          "type": "h2",
+          "text": "Question 1. Is the ready item useful by itself?"
+        },
+        {
+          "type": "p",
+          "text": "Picture the customer opening a box with only that item in it. Would they use it that day?"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Yes. A mug without its teapot is still a mug.",
+              "No. A lid without its jar, or a pattern without its fabric, is a puzzle in a box. Wait, and say why."
+            ]
           }
-        ]
-      },
-      {
-        "type": "sources",
-        "title": "Sources et références",
-        "items": [
-          {
-            "label": "Institut national de la consommation, Vous refusez de payer des frais supplémentaires que vous n’aviez pas préalablement acceptés, consulté le 24 décembre 2026",
-            "url": "https://www.inc-conso.fr/node/8169"
+        },
+        {
+          "type": "h2",
+          "text": "Question 2. Is there a date behind the order?"
+        },
+        {
+          "type": "p",
+          "text": "A birthday changes everything, and you usually can’t see it from the order. Look for a gift note, a different shipping address, or a message at checkout. If you find one, ask. A gift might need to arrive all at once, or it might need to arrive by Friday, even if half of it comes later."
+        },
+        {
+          "type": "h2",
+          "text": "Question 3. What does the second box really cost?"
+        },
+        {
+          "type": "p",
+          "text": "Dana weighs both and does the math."
+        },
+        {
+          "type": "table",
+          "label": "Question 3. What does the second box really cost?",
+          "headers": {
+            "en": [
+              "Cost",
+              "One box",
+              "Two boxes"
+            ]
           },
-          {
-            "label": "Service Public, Affichage des prix : règles à respecter, vérifié le 2 juillet 2024, consulté le 24 décembre 2026",
-            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34344"
+          "rows": {
+            "en": [
+              [
+                "Postage",
+                "$14.50",
+                "$9.20 + $13.10 = $22.30"
+              ],
+              [
+                "Box and padding",
+                "$1.50",
+                "$3.00"
+              ],
+              [
+                "Total",
+                "$16.00",
+                "$25.30"
+              ]
+            ]
           }
-        ]
-      },
-      {
-        "type": "p",
-        "text": "Information générale. Pour un cas précis, demandez conseil à un professionnel du droit."
-      }
-    ]
+        },
+        {
+          "type": "p",
+          "text": "Splitting costs her $9.30 more. After clay, glaze, fees, and the first box, she expected to keep about $60 from this order. The second box takes a little over 15 percent of that. It stings, but the order still pays."
+        },
+        {
+          "type": "p",
+          "text": "On a $15 order, the same $9.30 could wipe out everything. Then waiting makes more sense, and a kind email does the work the second box would have done."
+        },
+        {
+          "type": "p",
+          "text": "Should the customer pay for it? No, not if the delay is yours. They already paid for shipping once."
+        },
+        {
+          "type": "h2",
+          "text": "Question 4. Can you still keep your ship date?"
+        },
+        {
+          "type": "p",
+          "text": "This is the question people skip. The Federal Trade Commission has a rule for things ordered online, by phone, or by mail. If your page gives a shipping time, you need a reasonable basis to believe you’ll meet it. If it gives none, the limit is 30 days (16 CFR 435.2)."
+        },
+        {
+          "type": "p",
+          "text": "The rule talks about shipping the merchandise people ordered. It has no exception for a seller who’d like to save on postage. So if Dana holds the mug until March 15, the mug is late too. Splitting the order leaves her with one late item to explain instead of two."
+        },
+        {
+          "type": "p",
+          "text": "If you’re going to miss the date, you have to write first, without being asked, and no later than that date. The customer gets a choice: accept the delay, or cancel and get a prompt refund."
+        },
+        {
+          "type": "p",
+          "text": "What silence means depends on your new date:"
+        },
+        {
+          "type": "table",
+          "label": "Question 4. Can you still keep your ship date?",
+          "headers": {
+            "en": [
+              "Your new ship date",
+              "If they don’t answer"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "30 days late or less",
+                "They’ve accepted the wait, as long as your message told them so"
+              ],
+              [
+                "More than 30 days late, or you don’t know",
+                "In most cases the order is canceled and you refund it. The message has to say so"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If you miss the second date as well, you ask again, and this time silence means no."
+        },
+        {
+          "type": "p",
+          "text": "A few things fall outside this rule, including seeds and growing plants (16 CFR 435.3). Your state or your selling platform may ask for more."
+        },
+        {
+          "type": "h2",
+          "text": "Read your four answers"
+        },
+        {
+          "type": "table",
+          "label": "Read your four answers",
+          "headers": {
+            "en": [
+              "Your situation",
+              "What to do"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Useful by itself, second box affordable",
+                "Ship now, and pay for the second box"
+              ],
+              [
+                "The two only work together",
+                "Hold both, and write today"
+              ],
+              [
+                "It’s a gift, or there’s a date",
+                "Ask first, with two clear options"
+              ],
+              [
+                "The second box would eat the profit, and you can still meet your date",
+                "Hold both, and tell them the day"
+              ],
+              [
+                "The second box would eat the profit, and you’ll miss your date",
+                "Offer the choice: wait for one box, or cancel the late item for a refund"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Dana ships the mug on March 2 and pays for the second box."
+        },
+        {
+          "type": "h2",
+          "text": "The two emails to copy"
+        },
+        {
+          "type": "h3",
+          "text": "When you’re splitting the order and one item will be late"
+        },
+        {
+          "type": "p",
+          "text": "Subject: Your mug ships today. The teapot needs one more week"
+        },
+        {
+          "type": "p",
+          "text": "“Hi Paul,"
+        },
+        {
+          "type": "p",
+          "text": "“Your mug is on its way: [tracking link]. The teapot cracked in the kiln, so I’m making you a new one. It will ship by Monday, March 15, instead of March 8. There’s no extra shipping charge."
+        },
+        {
+          "type": "p",
+          "text": "“If that works for you, you don’t need to do anything: unless I hear from you before it ships, I’ll take it that the new date is fine. If you’d rather not wait, reply ‘cancel the teapot’ before it ships and I’ll refund it in full, right away."
+        },
+        {
+          "type": "p",
+          "text": "“Dana”"
+        },
+        {
+          "type": "h3",
+          "text": "When it might be a gift, and you still have time"
+        },
+        {
+          "type": "p",
+          "text": "Subject: Quick question about your order"
+        },
+        {
+          "type": "p",
+          "text": "“Hi Paul,"
+        },
+        {
+          "type": "p",
+          "text": "“Your mug is ready now. The teapot will be ready on March 15. Which would you like?"
+        },
+        {
+          "type": "p",
+          "text": "“A. The mug now, the teapot on the 15th, at no extra cost."
+        },
+        {
+          "type": "p",
+          "text": "“B. Both in one box on the 15th."
+        },
+        {
+          "type": "p",
+          "text": "“C. Just the mug, and a refund for the teapot."
+        },
+        {
+          "type": "p",
+          "text": "“If there’s a date you need them by, tell me and I’ll be honest about whether I can make it.”"
+        },
+        {
+          "type": "p",
+          "text": "The second email doesn’t replace the first one. If Paul hasn’t picked an option by March 8, Dana still owes him the delay notice."
+        },
+        {
+          "type": "h2",
+          "text": "If they cancel the late item"
+        },
+        {
+          "type": "p",
+          "text": "Refund what they paid, minus what they would have paid for the shipped item alone. That’s how the FTC’s guide for businesses puts it. If you charge one flat shipping fee, you can keep it when part of the order has shipped. If shipping goes up with each item, refund the late item’s share (FTC business guide)."
+        },
+        {
+          "type": "p",
+          "text": "For most card, cash, and check payments, “prompt” means within seven working days of the cancellation (16 CFR 435.1). Doing it the same day is easier to remember, and nobody has to write to you twice."
+        },
+        {
+          "type": "h2",
+          "text": "Four small mistakes that cause big emails"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Sending half an order without a word. They open the box, find one item, and think you forgot. Put a note inside: “Box 1 of 2. Your teapot ships by March 15.”",
+              "Marking the whole order as shipped. If your shop lets you mark items one at a time, do that. If it doesn’t, say it in the email.",
+              "Giving a hopeful date. You need a reason to believe the new date, too. Add the days you know you’ll lose.",
+              "Letting the page keep promising. While the teapot is out, change its page: “Ships by March 15.”"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "The card to keep by your packing table"
+        },
+        {
+          "type": "table",
+          "label": "The card to keep by your packing table",
+          "headers": {
+            "en": [
+              "Before you pack a partial order",
+              "Your answer"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Ready item, and is it useful by itself?",
+                ""
+              ],
+              [
+                "Ship date promised on the page",
+                ""
+              ],
+              [
+                "Gift, or a date to meet?",
+                ""
+              ],
+              [
+                "Extra cost of a second box",
+                ""
+              ],
+              [
+                "New date, and why I believe it",
+                ""
+              ],
+              [
+                "Email sent on",
+                ""
+              ],
+              [
+                "Note in box 1",
+                ""
+              ],
+              [
+                "Page updated",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to start"
+        },
+        {
+          "type": "p",
+          "text": "Open your last five orders with more than one item. Would they all have been ready the same day? If not, write both dates on the product page today, before the next person buys."
+        },
+        {
+          "type": "p",
+          "text": "If you only had one late teapot, this page is all you need. If you’d like more of your orders to have two items in them, and want both to be worth it, “Anything Else?” follows a fictional bookbinder as she picks one useful extra, counts what it leaves her, and tests the whole purchase before opening it. It’s an EPUB ebook with 18 chapters and 12 tools. It was drafted with an AI tool, its examples are fictional, and it doesn’t promise any income. It’s our product: we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "This order is sorted out. The ebook helps you choose the next useful extra and offer it once.",
+          "button": "See Anything Else?"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Keep going",
+          "items": [
+            {
+              "title": "Visits but few orders: test your online store on a phone in ten tasks",
+              "url": "/en/articles/visits-but-few-orders-test-your-online-store-on-a-phone-in-ten-tasks/"
+            },
+            {
+              "title": "Christmas Gift Set or Discount? Compare the Margin Before You Choose",
+              "url": "/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Federal Trade Commission, Business Guide to the FTC’s Mail, Internet, or Telephone Order Merchandise Rule, read December 24, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule"
+            },
+            {
+              "label": "Definitions, 16 CFR 435.1, Cornell Legal Information Institute, read December 24, 2026",
+              "url": "https://www.law.cornell.edu/cfr/text/16/435.1"
+            },
+            {
+              "label": "Mail, internet, or telephone order sales, 16 CFR 435.2, Cornell Legal Information Institute, read December 24, 2026",
+              "url": "https://www.law.cornell.edu/cfr/text/16/435.2"
+            },
+            {
+              "label": "Limited applicability, 16 CFR 435.3, Cornell Legal Information Institute, read December 24, 2026",
+              "url": "https://www.law.cornell.edu/cfr/text/16/435.3"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, for sales in the United States. For a specific case, talk to a lawyer."
+        }
+      ]
+    }
   },
   {
     "id": "tester-guide-avant-vente",
