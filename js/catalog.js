@@ -667,26 +667,22 @@
 
   async function init() {
     try {
-      const [productsResponse, productTypesResponse, categoriesResponse, etsyResponse, payhipResponse, appleBooksResponse] = await Promise.all([
+      const [productsResponse, productTypesResponse, categoriesResponse, etsyResponse, payhipResponse] = await Promise.all([
         fetch('/data/products.json', { headers: { Accept: 'application/json' } }),
         fetch('/data/product-types.json', { headers: { Accept: 'application/json' } }),
         fetch('/data/categories.json', { headers: { Accept: 'application/json' } }),
         fetch('/api/etsy-products', { headers: { Accept: 'application/json' } }).catch(() => null),
-        fetch('/api/payhip-products', { headers: { Accept: 'application/json' } }).catch(() => null),
-        root.hasAttribute('data-apple-books')
-          ? fetch('/api/apple-books?catalog_version=20261213', { headers: { Accept: 'application/json' } }).catch(() => null)
-          : null
+        fetch('/api/payhip-products', { headers: { Accept: 'application/json' } }).catch(() => null)
       ]);
       if (!productsResponse.ok) throw new Error(`Product data returned ${productsResponse.status}`);
       if (!productTypesResponse.ok) throw new Error(`Product type data returned ${productTypesResponse.status}`);
       if (!categoriesResponse.ok) throw new Error(`Category data returned ${categoriesResponse.status}`);
-      const [sourceProducts, families, categoryTree, etsyPayload, payhipPayload, appleBooksPayload] = await Promise.all([
+      const [sourceProducts, families, categoryTree, etsyPayload, payhipPayload] = await Promise.all([
         productsResponse.json(),
         productTypesResponse.json(),
         categoriesResponse.json(),
         etsyResponse?.ok ? etsyResponse.json().catch(() => ({})) : Promise.resolve({}),
-        payhipResponse?.ok ? payhipResponse.json().catch(() => ({})) : {},
-        appleBooksResponse?.ok ? appleBooksResponse.json().catch(() => ({})) : {}
+        payhipResponse?.ok ? payhipResponse.json().catch(() => ({})) : {}
       ]);
       if (!Array.isArray(sourceProducts)) throw new Error('Product data must be a JSON array');
       if (!Array.isArray(families)) throw new Error('Product type data must be a JSON array');
@@ -730,25 +726,7 @@
           return true;
         });
       };
-      const appleBookIdFromUrl = (value) => String(value || '')
-        .match(/^https:\/\/books\.apple\.com\/[^/]+\/book\/(?:[^/?#]+\/)?id(\d+)(?:[/?#]|$)/i)?.[1];
-      const knownAppleBookIds = new Set(sourceProducts.flatMap((product) => {
-        const { purchaseUrl } = product || {};
-        const urls = typeof purchaseUrl === 'object' && purchaseUrl ? Object.values(purchaseUrl) : [purchaseUrl];
-        return urls.map(appleBookIdFromUrl).filter(Boolean);
-      }));
-      const importedAppleBooks = (Array.isArray(appleBooksPayload.products) ? appleBooksPayload.products : [])
-        .filter((product) => {
-          const purchaseUrl = product?.purchaseUrl;
-          const urls = typeof purchaseUrl === 'object' && purchaseUrl ? Object.values(purchaseUrl) : [purchaseUrl];
-          const editionIds = [String(product?.appleBooksId || ''), ...asValues(product?.aliasIds)
-            .map((id) => String(id).match(/^apple-books-(\d+)$/)?.[1]).filter(Boolean)];
-          const hasMatchingEdition = urls.some((url) => editionIds.includes(appleBookIdFromUrl(url)));
-          return hasMatchingEdition && !editionIds.some((id) => knownAppleBookIds.has(id));
-        });
-
-      const products = await syncEtsyPrices(uniqueProducts([...sourceProducts, ...importedProducts, ...importedPayhip])
-        .concat(importedAppleBooks).map(classify));
+      const products = await syncEtsyPrices(uniqueProducts([...sourceProducts, ...importedProducts, ...importedPayhip]).map(classify));
       catalogProducts = products;
       productTypeFamilies = families;
 

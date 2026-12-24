@@ -59,8 +59,8 @@ test('preview host noindex and default locale work with a plain product link',as
   assert.equal(response.headers.get('x-robots-tag'),'noindex');
   assert.ok((await response.text()).includes('rel="canonical" href="'+route(id,'en')+'"'));
 });
-test('Etsy, Payhip and Apple resolve through existing read-only feeds including aliases',async()=>{
-  for(const [request,id,feed] of [['etsy-123','etsy-123','etsy-products?listing_id=123&catalog_version=20261206'],['payhip-Ab12','payhip-Ab12','payhip-products?product_key=Ab12'],['apple-books-23','apple-books-24','apple-books?catalog_version=20261213']]){
+test('Etsy and Payhip resolve through existing read-only feeds including aliases',async()=>{
+  for(const [request,id,feed] of [['etsy-123','etsy-123','etsy-products?listing_id=123&catalog_version=20261206'],['payhip-Ab12','payhip-Ab12','payhip-products?product_key=Ab12']]){
     const product={id,title:'An item',description:'The guide',status:'published',language:'en',aliasIds:[request]};
     let called=0;
     const match=await resolveProduct(request,'https://preview.example',async(url,options)=>{
@@ -70,7 +70,7 @@ test('Etsy, Payhip and Apple resolve through existing read-only feeds including 
     assert.equal(match.id,id); assert.equal(called,1);
   }
   assert.equal(await resolveProduct('etsy-123','https://preview.example',async()=>{throw Error('offline');}),null);
-  assert.equal(await resolveProduct('apple-books-bad','https://preview.example',()=>assert.fail('unexpected fetch')),null);
+  assert.equal(await resolveProduct('apple-books-23','https://preview.example',()=>assert.fail('unexpected fetch')),null);
   assert.equal((await resolveProduct(id,'https://preview.example',()=>assert.fail('unexpected fetch'))).id,id);
 });
 test('Netlify preview Etsy reads the public production feed without credentials', async()=>{

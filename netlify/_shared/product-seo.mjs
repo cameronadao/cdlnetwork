@@ -103,7 +103,6 @@ export function renderProductSeo(html, product, requestedLang) {
 function feedPath(id) {
   if (/^etsy-\d{1,20}$/.test(id)) return '/api/etsy-products?listing_id='+id.slice(5)+'&catalog_version=20261206';
   if (/^payhip-[a-z0-9]{4,32}$/i.test(id)) return '/api/payhip-products?product_key='+id.slice(7);
-  if (/^apple-books-\d{1,20}$/.test(id)) return '/api/apple-books?catalog_version=20261213';
   return null;
 }
 export async function resolveProduct(id, origin, fetcher = fetch) {

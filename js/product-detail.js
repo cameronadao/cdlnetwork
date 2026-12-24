@@ -188,18 +188,6 @@
         console.error('Unable to load the Payhip product:', error);
       }
     }
-    if (!product && /^apple-books-\d+$/.test(id)) {
-      try {
-        const response = await fetch('/api/apple-books?catalog_version=20261213', { headers: { Accept: 'application/json' } });
-        if (!response.ok) throw new Error(`Apple Books returned ${response.status}`);
-        const payload = await response.json();
-        product = Array.isArray(payload.products) ? payload.products.find((item) => item.id === id || asValues(item.aliasIds).includes(id)) : null;
-      } catch (error) {
-        console.error('Unable to load the Apple Books product:', error);
-        showState('Product information unavailable', 'We could not load the product catalogue. Please try again later.');
-        return;
-      }
-    }
     if (!product) {
       showState('Product not found', 'We could not find a product with this identifier.');
       return;

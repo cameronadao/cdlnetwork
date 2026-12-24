@@ -16,7 +16,7 @@ test('every product published on the site has a category', () => {
 
 test('categories only name products that exist on the site or in the shop feeds', () => {
   const known = new Set(products.map(p => p.id));
-  assert.deepEqual(filed.filter(id => !known.has(id) && !/^(?:etsy|apple-books)-\d+$/.test(id)),[]);
+  assert.deepEqual(filed.filter(id => !known.has(id) && !/^etsy-\d+$/.test(id)),[]);
 });
 
 test('category addresses, old and new, each lead to one place', () => {
