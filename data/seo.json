@@ -641,6 +641,16 @@
         "description": "Une idée, un essai lavé cinq fois, un prix calculé. 18 chapitres et 12 outils pour vendre sans stock. Ebook EPUB en français."
       }
     },
+    "a-friend-sent-me": {
+      "en": {
+        "title": "Get Recommended by Your Clients",
+        "description": "Find out who sends you clients, give them a sentence to repeat, and ask without begging. 18 chapters, 12 tools. EPUB ebook."
+      },
+      "fr": {
+        "title": "Se faire recommander par ses clients",
+        "description": "Sachez qui vous envoie des clients, donnez une phrase à répéter et demandez sans quémander. 18 chapitres, 12 outils. Ebook EPUB."
+      }
+    },
     "who-gets-this-one": {
       "en": {
         "title": "Sort a Small Email List: Guide",
