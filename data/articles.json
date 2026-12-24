@@ -289,331 +289,680 @@
     "id": "repondre-demande-recommandation-groupe",
     "audience": "business-builder",
     "title": {
-      "fr": "« Vous connaissez quelqu’un qui… ? » : répondre quand dix personnes l’ont déjà fait"
+      "fr": "« Vous connaissez quelqu’un qui… ? » : répondre quand dix personnes l’ont déjà fait",
+      "en": "Someone Asks “How Much?” in a Group. Should You Post Your Price?"
     },
     "seoTitle": {
-      "fr": "Répondre à une demande de recommandation | CDB Projects"
+      "fr": "Répondre à une demande de recommandation | CDB Projects",
+      "en": "Should You Post Your Price in a Group? | CDB Projects"
     },
     "metaDescription": {
-      "fr": "On cherche votre métier dans un groupe, et dix personnes ont déjà répondu. Trois questions pour décider, un message en cinq lignes et une fiche."
+      "fr": "On cherche votre métier dans un groupe, et dix personnes ont déjà répondu. Trois questions pour décider, un message en cinq lignes et une fiche.",
+      "en": "Someone asks “how much?” in a group. Build an honest range from your last ten jobs, then post it with a reply to copy and a price card."
     },
     "summary": {
-      "fr": "On cherche votre métier dans un groupe, et dix personnes ont déjà répondu. Trois questions pour décider, un message en cinq lignes et une fiche à recopier."
+      "fr": "On cherche votre métier dans un groupe, et dix personnes ont déjà répondu. Trois questions pour décider, un message en cinq lignes et une fiche à recopier.",
+      "en": "Someone asks “how much?” in a group. Build an honest range from your last ten jobs, then post it with a reply to copy and a price card."
     },
     "category": {
       "fr": "Trouver des clients · Méthode",
       "en": "Finding Clients · How-to"
     },
     "publishedAt": "2026-12-24",
-    "image": "/assets/images/editorial/repondre-demande-recommandation-groupe-photo.webp",
+    "image": {
+      "fr": "/assets/images/editorial/repondre-demande-recommandation-groupe-photo.webp",
+      "en": "/assets/images/editorial/post-your-price-in-a-group-photo.webp"
+    },
     "imageAlt": {
       "fr": "L’intérieur d’un piano ouvert, avec ses marteaux en bois et ses touches",
-      "en": "The inside of an open piano, with its wooden hammers and keys"
+      "en": "Two old upholstered armchairs sitting outdoors in the sun"
     },
     "url": {
       "fr": "/article-repondre-demande-recommandation-groupe.html?lang=fr",
-      "en": "/article-repondre-demande-recommandation-groupe.html?lang=fr"
+      "en": "/article-post-your-price-in-a-group.html?lang=en"
     },
     "productUrl": {
-      "fr": "/product.html?id=one-answer-at-a-time&lang=fr"
+      "fr": "/product.html?id=one-answer-at-a-time&lang=fr",
+      "en": "/product.html?id=one-answer-at-a-time&lang=en"
     },
     "status": "published",
     "productLabel": {
-      "fr": "Voir « Une réponse à la fois »"
+      "fr": "Voir « Une réponse à la fois »",
+      "en": "See “One Answer at a Time”"
     },
-    "sections": [
-      {
-        "type": "lead",
-        "text": "Le message est passé à 18 h 40 dans le groupe du quartier : « Bonjour, on cherche un accordeur de piano, vous avez quelqu’un de bien ? » C’est votre métier. Mais vous l’ouvrez à 21 h, et il y a déjà dix réponses. Des prénoms, deux liens, un « MP »."
-      },
-      {
-        "type": "p",
-        "text": "Faut-il écrire quand même ?"
-      },
-      {
-        "type": "p",
-        "text": "La réponse courte : oui, si votre message aide à choisir, même quelqu’un qui ne vous choisira pas. Dites que c’est votre métier, donnez un prix ou une fourchette, une date possible, et une question utile à poser à n’importe quel professionnel. Si vous n’avez que « moi, je le fais » à écrire, passez votre tour."
-      },
-      {
-        "type": "p",
-        "text": "Voici comment décider en deux minutes, le message à écrire et ceux à éviter."
-      },
-      {
-        "type": "h2",
-        "text": "L’exemple suivi : Mathilde, accordeuse à Angers"
-      },
-      {
-        "type": "p",
-        "text": "Exemple fictif, chiffres compris. Mathilde accorde des pianos à domicile. Elle lit le groupe de son quartier depuis un an. Ce soir-là, sous la demande, il y a :"
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "six prénoms sans explication ;",
-            "deux liens vers des sites ;",
-            "un « MP » ;",
-            "un « le mien est super mais il a pris sa retraite »."
-          ]
-        }
-      },
-      {
-        "type": "p",
-        "text": "Personne n’a donné de prix. Personne n’a demandé quel piano, ni depuis combien de temps il n’a pas été accordé."
-      },
-      {
-        "type": "p",
-        "text": "La place est là : celle de la première réponse utile."
-      },
-      {
-        "type": "h2",
-        "text": "Trois questions avant d’écrire"
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "La personne cherche-t-elle encore ? Relisez tout le fil, jusqu’en bas. Si elle a écrit « merci, j’ai trouvé », c’est fini. Aimez la bonne réponse et fermez.",
-            "Pouvez-vous vraiment le faire ? La bonne ville, le bon type de travail, une date dans un délai normal. Si c’est un piano à queue et que vous n’en faites pas, dites plutôt qui s’en occupe.",
-            "Que manque-t-il dans les réponses ? Un prix, un délai, une question que personne n’a posée. Si rien ne manque, dites seulement votre métier et votre date libre."
-          ]
-        }
-      },
-      {
-        "type": "table",
-        "label": "Trois questions avant d’écrire",
-        "headers": {
-          "fr": [
-            "Elle cherche encore ?",
-            "C’est dans vos cordes ?",
-            "Il manque une information ?",
-            "Que faire"
-          ]
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Le message est passé à 18 h 40 dans le groupe du quartier : « Bonjour, on cherche un accordeur de piano, vous avez quelqu’un de bien ? » C’est votre métier. Mais vous l’ouvrez à 21 h, et il y a déjà dix réponses. Des prénoms, deux liens, un « MP »."
         },
-        "rows": {
-          "fr": [
-            [
-              "Oui",
-              "Oui",
-              "Oui",
-              "Écrire, en cinq lignes"
-            ],
-            [
-              "Oui",
-              "Oui",
-              "Non",
-              "Écrire une ligne, avec votre date libre"
-            ],
-            [
-              "Oui",
-              "Non",
-              "Peu importe",
-              "Nommer un confrère, et dire pourquoi lui"
-            ],
-            [
-              "Non",
-              "Peu importe",
-              "Peu importe",
-              "Ne rien écrire"
+        {
+          "type": "p",
+          "text": "Faut-il écrire quand même ?"
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : oui, si votre message aide à choisir, même quelqu’un qui ne vous choisira pas. Dites que c’est votre métier, donnez un prix ou une fourchette, une date possible, et une question utile à poser à n’importe quel professionnel. Si vous n’avez que « moi, je le fais » à écrire, passez votre tour."
+        },
+        {
+          "type": "p",
+          "text": "Voici comment décider en deux minutes, le message à écrire et ceux à éviter."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : Mathilde, accordeuse à Angers"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif, chiffres compris. Mathilde accorde des pianos à domicile. Elle lit le groupe de son quartier depuis un an. Ce soir-là, sous la demande, il y a :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "six prénoms sans explication ;",
+              "deux liens vers des sites ;",
+              "un « MP » ;",
+              "un « le mien est super mais il a pris sa retraite »."
             ]
-          ]
-        }
-      },
-      {
-        "type": "p",
-        "text": "Regardez aussi les règles du groupe. Certains interdisent aux professionnels de se proposer eux-mêmes. En cas de doute, une question au modérateur suffit : « Puis-je répondre quand quelqu’un cherche mon métier ? »"
-      },
-      {
-        "type": "h2",
-        "text": "Le message en cinq lignes"
-      },
-      {
-        "type": "p",
-        "text": "Celui de Mathilde :"
-      },
-      {
-        "type": "p",
-        "text": "« Bonsoir, je suis accordeuse à Angers, donc pas neutre ! Pour vous donner un ordre d’idée, un accord à domicile coûte 95 € chez moi, déplacement compris. Si le piano n’a pas été accordé depuis plus de cinq ans, il faut parfois deux passages : demandez-le à la personne que vous choisirez, ça évite les surprises. C’est un piano droit ? J’ai une place jeudi 14, et mes coordonnées sont dans mon profil. »"
-      },
-      {
-        "type": "p",
-        "text": "Ligne par ligne :"
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Qui vous êtes, et votre intérêt. « Je suis accordeuse, donc pas neutre. »",
-            "Un prix, même une fourchette. Il aide à comparer toutes les réponses, pas seulement la vôtre.",
-            "Un conseil qui sert chez n’importe qui. C’est la ligne qui change tout.",
-            "Une question facile. On y répond en un mot.",
-            "Une date vraie, et où vous joindre. Sans demander à la personne de vous écrire en privé."
-          ]
-        }
-      },
-      {
-        "type": "p",
-        "text": "À vous :"
-      },
-      {
-        "type": "p",
-        "text": "« Bonjour, je suis [métier] à [ville], donc pas neutre. En général, [travail demandé] coûte [prix ou fourchette], [ce qui est compris]. Pensez à demander à la personne que vous choisirez : [question utile]. [Une question facile] ? J’ai une place le [vraie date], et mes coordonnées sont dans mon profil. »"
-      },
-      {
-        "type": "h2",
-        "text": "Les réponses qui vous desservent"
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "« MP » ou « regardez vos messages ». La personne a posé sa question en public. Elle n’a pas demandé dix conversations privées, et ceux qui lisent n’apprennent rien. Attendez qu’elle vous écrive.",
-            "« C’est moi le meilleur du quartier. » Personne ne peut le vérifier.",
-            "« Attention à celui du dessus. » Critiquer un confrère devant ses voisins se retourne souvent contre vous.",
-            "La cliente complice. Un proche qui écrit « elle est géniale, j’ai essayé » sans avoir essayé, c’est un faux avis."
-          ]
-        }
-      },
-      {
-        "type": "p",
-        "text": "Le droit européen interdit aux professionnels les faux avis de consommateurs, comme il leur interdit de se faire passer pour un client (directive 2005/29/CE, annexe I). Une vraie cliente peut répondre, avec ses mots. Si c’est votre sœur, elle le dit."
-      },
-      {
-        "type": "h2",
-        "text": "Et si l’on vous recommande ?"
-      },
-      {
-        "type": "p",
-        "text": "C’est la meilleure situation, et on la gâche facilement en se taisant. Répondez sous le message, en une ligne : « Merci Karine ! Je confirme, je passe dans le quartier le jeudi. » La personne voit que vous existez et que vous répondez."
-      },
-      {
-        "type": "p",
-        "text": "Ne recopiez pas les noms du fil dans un fichier de prospection. Un message public n’est pas une permission de démarcher : la CNIL rappelle les règles qui s’appliquent aux données trouvées en ligne."
-      },
-      {
-        "type": "h2",
-        "text": "Après : une relance, pas trois"
-      },
-      {
-        "type": "p",
-        "text": "La personne répond « merci, je regarde ». Laissez passer trois jours. Puis écrivez, dans le même fil : « Avez-vous trouvé ? Sinon, ma place de jeudi est encore libre. » Seulement si c’est vrai. Ensuite, c’est terminé."
-      },
-      {
-        "type": "p",
-        "text": "Si elle demande un devis, vous sortez du groupe et vous entrez dans une vente ordinaire. Nos articles sur la relance d’un devis et sur le site d’auto-entrepreneur, en bas de page, prennent la suite."
-      },
-      {
-        "type": "h2",
-        "text": "La fiche à recopier"
-      },
-      {
-        "type": "table",
-        "label": "La fiche à recopier",
-        "headers": {
-          "fr": [
-            "À noter",
-            "Votre réponse"
-          ]
+          }
         },
-        "rows": {
-          "fr": [
-            [
-              "La demande, mot pour mot",
-              ""
-            ],
-            [
+        {
+          "type": "p",
+          "text": "Personne n’a donné de prix. Personne n’a demandé quel piano, ni depuis combien de temps il n’a pas été accordé."
+        },
+        {
+          "type": "p",
+          "text": "La place est là : celle de la première réponse utile."
+        },
+        {
+          "type": "h2",
+          "text": "Trois questions avant d’écrire"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "La personne cherche-t-elle encore ? Relisez tout le fil, jusqu’en bas. Si elle a écrit « merci, j’ai trouvé », c’est fini. Aimez la bonne réponse et fermez.",
+              "Pouvez-vous vraiment le faire ? La bonne ville, le bon type de travail, une date dans un délai normal. Si c’est un piano à queue et que vous n’en faites pas, dites plutôt qui s’en occupe.",
+              "Que manque-t-il dans les réponses ? Un prix, un délai, une question que personne n’a posée. Si rien ne manque, dites seulement votre métier et votre date libre."
+            ]
+          }
+        },
+        {
+          "type": "table",
+          "label": "Trois questions avant d’écrire",
+          "headers": {
+            "fr": [
               "Elle cherche encore ?",
-              ""
-            ],
-            [
-              "Ce qui manque dans les réponses",
-              ""
-            ],
-            [
-              "Mon prix ou ma fourchette",
-              ""
-            ],
-            [
-              "Le conseil qui sert chez n’importe qui",
-              ""
-            ],
-            [
-              "Ma question facile",
-              ""
-            ],
-            [
-              "Ma vraie date libre",
-              ""
-            ],
-            [
-              "Ce qui s’est passé, une semaine après",
-              ""
+              "C’est dans vos cordes ?",
+              "Il manque une information ?",
+              "Que faire"
             ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Oui",
+                "Oui",
+                "Oui",
+                "Écrire, en cinq lignes"
+              ],
+              [
+                "Oui",
+                "Oui",
+                "Non",
+                "Écrire une ligne, avec votre date libre"
+              ],
+              [
+                "Oui",
+                "Non",
+                "Peu importe",
+                "Nommer un confrère, et dire pourquoi lui"
+              ],
+              [
+                "Non",
+                "Peu importe",
+                "Peu importe",
+                "Ne rien écrire"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Regardez aussi les règles du groupe. Certains interdisent aux professionnels de se proposer eux-mêmes. En cas de doute, une question au modérateur suffit : « Puis-je répondre quand quelqu’un cherche mon métier ? »"
+        },
+        {
+          "type": "h2",
+          "text": "Le message en cinq lignes"
+        },
+        {
+          "type": "p",
+          "text": "Celui de Mathilde :"
+        },
+        {
+          "type": "p",
+          "text": "« Bonsoir, je suis accordeuse à Angers, donc pas neutre ! Pour vous donner un ordre d’idée, un accord à domicile coûte 95 € chez moi, déplacement compris. Si le piano n’a pas été accordé depuis plus de cinq ans, il faut parfois deux passages : demandez-le à la personne que vous choisirez, ça évite les surprises. C’est un piano droit ? J’ai une place jeudi 14, et mes coordonnées sont dans mon profil. »"
+        },
+        {
+          "type": "p",
+          "text": "Ligne par ligne :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Qui vous êtes, et votre intérêt. « Je suis accordeuse, donc pas neutre. »",
+              "Un prix, même une fourchette. Il aide à comparer toutes les réponses, pas seulement la vôtre.",
+              "Un conseil qui sert chez n’importe qui. C’est la ligne qui change tout.",
+              "Une question facile. On y répond en un mot.",
+              "Une date vraie, et où vous joindre. Sans demander à la personne de vous écrire en privé."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "À vous :"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour, je suis [métier] à [ville], donc pas neutre. En général, [travail demandé] coûte [prix ou fourchette], [ce qui est compris]. Pensez à demander à la personne que vous choisirez : [question utile]. [Une question facile] ? J’ai une place le [vraie date], et mes coordonnées sont dans mon profil. »"
+        },
+        {
+          "type": "h2",
+          "text": "Les réponses qui vous desservent"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "« MP » ou « regardez vos messages ». La personne a posé sa question en public. Elle n’a pas demandé dix conversations privées, et ceux qui lisent n’apprennent rien. Attendez qu’elle vous écrive.",
+              "« C’est moi le meilleur du quartier. » Personne ne peut le vérifier.",
+              "« Attention à celui du dessus. » Critiquer un confrère devant ses voisins se retourne souvent contre vous.",
+              "La cliente complice. Un proche qui écrit « elle est géniale, j’ai essayé » sans avoir essayé, c’est un faux avis."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Le droit européen interdit aux professionnels les faux avis de consommateurs, comme il leur interdit de se faire passer pour un client (directive 2005/29/CE, annexe I). Une vraie cliente peut répondre, avec ses mots. Si c’est votre sœur, elle le dit."
+        },
+        {
+          "type": "h2",
+          "text": "Et si l’on vous recommande ?"
+        },
+        {
+          "type": "p",
+          "text": "C’est la meilleure situation, et on la gâche facilement en se taisant. Répondez sous le message, en une ligne : « Merci Karine ! Je confirme, je passe dans le quartier le jeudi. » La personne voit que vous existez et que vous répondez."
+        },
+        {
+          "type": "p",
+          "text": "Ne recopiez pas les noms du fil dans un fichier de prospection. Un message public n’est pas une permission de démarcher : la CNIL rappelle les règles qui s’appliquent aux données trouvées en ligne."
+        },
+        {
+          "type": "h2",
+          "text": "Après : une relance, pas trois"
+        },
+        {
+          "type": "p",
+          "text": "La personne répond « merci, je regarde ». Laissez passer trois jours. Puis écrivez, dans le même fil : « Avez-vous trouvé ? Sinon, ma place de jeudi est encore libre. » Seulement si c’est vrai. Ensuite, c’est terminé."
+        },
+        {
+          "type": "p",
+          "text": "Si elle demande un devis, vous sortez du groupe et vous entrez dans une vente ordinaire. Nos articles sur la relance d’un devis et sur le site d’auto-entrepreneur, en bas de page, prennent la suite."
+        },
+        {
+          "type": "h2",
+          "text": "La fiche à recopier"
+        },
+        {
+          "type": "table",
+          "label": "La fiche à recopier",
+          "headers": {
+            "fr": [
+              "À noter",
+              "Votre réponse"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "La demande, mot pour mot",
+                ""
+              ],
+              [
+                "Elle cherche encore ?",
+                ""
+              ],
+              [
+                "Ce qui manque dans les réponses",
+                ""
+              ],
+              [
+                "Mon prix ou ma fourchette",
+                ""
+              ],
+              [
+                "Le conseil qui sert chez n’importe qui",
+                ""
+              ],
+              [
+                "Ma question facile",
+                ""
+              ],
+              [
+                "Ma vraie date libre",
+                ""
+              ],
+              [
+                "Ce qui s’est passé, une semaine après",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La dernière ligne compte. Après dix fiches, vous verrez si ce groupe vous amène du travail ou seulement des notifications."
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Écrivez dès maintenant le conseil qui sert, même chez un confrère. Gardez-le dans votre téléphone. La prochaine demande passera peut-être un soir où vous serez fatigué."
+        },
+        {
+          "type": "h2",
+          "text": "Pour aller plus loin"
+        },
+        {
+          "type": "p",
+          "text": "Cette fiche suffit pour un groupe de quartier."
+        },
+        {
+          "type": "p",
+          "text": "Pour aller plus loin, « Une réponse à la fois » suit une photographe imaginaire dans les communautés en ligne : choisir les bons lieux, lire les règles, répondre en six lignes, écrire une annonce et compter ce que tout cela rapporte. L’ebook réunit 18 chapitres et 12 outils, dans un fichier EPUB en français. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle, ses exemples sont fictifs et il ne promet ni clients ni revenu. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Votre message est prêt. L’ebook vous aide à choisir les lieux où l’écrire, et à dire ce que vous vendez au bon endroit.",
+          "button": "Voir Une réponse à la fois"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Pour continuer",
+          "items": [
+            {
+              "title": "Prospection B2B et relance de devis : une méthode simple à tenir",
+              "url": "/fr/articles/organiser-prospection-b2b-relance-devis/"
+            },
+            {
+              "title": "Créer un site internet quand on est auto-entrepreneur",
+              "url": "/fr/articles/site-auto-entrepreneur/"
+            }
           ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "CNIL, La réutilisation des données publiquement accessibles en ligne à des fins de démarchage commercial, consulté le 24 décembre 2026",
+              "url": "https://www.cnil.fr/fr/la-reutilisation-des-donnees-publiquement-accessibles-en-ligne-des-fins-de-demarchage-commercial"
+            },
+            {
+              "label": "Union européenne, Directive 2005/29/CE relative aux pratiques commerciales déloyales, version consolidée, annexe I, consulté le 24 décembre 2026",
+              "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02005L0029-20220528"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale. Pour un cas précis, demandez conseil à un professionnel du droit."
         }
-      },
-      {
-        "type": "p",
-        "text": "La dernière ligne compte. Après dix fiches, vous verrez si ce groupe vous amène du travail ou seulement des notifications."
-      },
-      {
-        "type": "h2",
-        "text": "Par quoi commencer"
-      },
-      {
-        "type": "p",
-        "text": "Écrivez dès maintenant le conseil qui sert, même chez un confrère. Gardez-le dans votre téléphone. La prochaine demande passera peut-être un soir où vous serez fatigué."
-      },
-      {
-        "type": "h2",
-        "text": "Pour aller plus loin"
-      },
-      {
-        "type": "p",
-        "text": "Cette fiche suffit pour un groupe de quartier."
-      },
-      {
-        "type": "p",
-        "text": "Pour aller plus loin, « Une réponse à la fois » suit une photographe imaginaire dans les communautés en ligne : choisir les bons lieux, lire les règles, répondre en six lignes, écrire une annonce et compter ce que tout cela rapporte. L’ebook réunit 18 chapitres et 12 outils, dans un fichier EPUB en français. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle, ses exemples sont fictifs et il ne promet ni clients ni revenu. C’est notre produit : nous sommes payés si vous l’achetez."
-      },
-      {
-        "type": "cta",
-        "text": "Votre message est prêt. L’ebook vous aide à choisir les lieux où l’écrire, et à dire ce que vous vendez au bon endroit.",
-        "button": "Voir Une réponse à la fois"
-      },
-      {
-        "type": "relatedProducts",
-        "title": "Pour continuer",
-        "items": [
-          {
-            "title": "Prospection B2B et relance de devis : une méthode simple à tenir",
-            "url": "/fr/articles/organiser-prospection-b2b-relance-devis/"
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "A neighbor posts a picture of a tired armchair: “Anybody know what it costs to get something like this redone?” That’s your trade. You start typing “Depends, message me,” and you stop. It does depend. It also doesn’t help."
+        },
+        {
+          "type": "p",
+          "text": "The short answer: yes, post a number, in the thread. If the price is always the same, give it. If it moves, give a range and say what moves it. If you honestly can’t tell without looking, say what you’d need to see, and give the smallest bill you’d ever send. “Message me” on its own is the one reply to skip."
+        },
+        {
+          "type": "p",
+          "text": "Here’s how to find a range you can stand behind, what to write, and what to do when somebody says it’s too much."
+        },
+        {
+          "type": "h2",
+          "text": "The example: Renee, an upholsterer in Duluth"
+        },
+        {
+          "type": "p",
+          "text": "Renee is made up, and so are her numbers. She redoes chairs in a shop behind her house. In a group for people with old homes, someone has asked about a wing chair that belonged to their grandmother. There are six replies: three people say “it’s expensive,” two say “not worth it,” and one says “DM’d you.”"
+        },
+        {
+          "type": "p",
+          "text": "Nobody has given a number. The person who asked still can’t tell whether to save up or let the chair go."
+        },
+        {
+          "type": "h2",
+          "text": "Step 1. Decide what kind of price you have"
+        },
+        {
+          "type": "table",
+          "label": "Step 1. Decide what kind of price you have",
+          "headers": {
+            "en": [
+              "Your price",
+              "What to post",
+              "Example"
+            ]
           },
-          {
-            "title": "Créer un site internet quand on est auto-entrepreneur",
-            "url": "/fr/articles/site-auto-entrepreneur/"
+          "rows": {
+            "en": [
+              [
+                "Always the same",
+                "The price, and what it covers",
+                "“Dining seat, my labor: $60 each, you bring the fabric”"
+              ],
+              [
+                "Moves, for reasons the person can see",
+                "A range, plus the one or two things that move it",
+                "A wing chair"
+              ],
+              [
+                "Can’t be known without a look",
+                "Your smallest bill, and what you need to see",
+                "A sofa with a cracked frame"
+              ]
+            ]
           }
-        ]
-      },
-      {
-        "type": "sources",
-        "title": "Sources et références",
-        "items": [
-          {
-            "label": "CNIL, La réutilisation des données publiquement accessibles en ligne à des fins de démarchage commercial, consulté le 24 décembre 2026",
-            "url": "https://www.cnil.fr/fr/la-reutilisation-des-donnees-publiquement-accessibles-en-ligne-des-fins-de-demarchage-commercial"
+        },
+        {
+          "type": "p",
+          "text": "Most trades sit in the middle row. That’s where people write “it depends” and leave it there. Finish the sentence: it depends on what?"
+        },
+        {
+          "type": "p",
+          "text": "You should end up with: one row, and only one, for the job in the picture."
+        },
+        {
+          "type": "h2",
+          "text": "Step 2. Build the range from your last ten jobs"
+        },
+        {
+          "type": "p",
+          "text": "Don’t guess. Pull your last ten invoices for the same kind of job."
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Line them up from lowest to highest.",
+              "Set aside the ones with a story, and write the story down.",
+              "The low and high of what’s left are your range."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Renee’s last ten wing chairs, labor only: $480, $650, $680, $700, $720, $750, $780, $800, $850, $1,150."
+        },
+        {
+          "type": "p",
+          "text": "The $480 chair only needed its seat done. The $1,150 one had broken springs. She sets both aside. Her labor runs from $650 to $850. Fabric for a wing chair costs her customers $150 to $350, so the whole job runs $800 to $1,200."
+        },
+        {
+          "type": "p",
+          "text": "The two odd chairs aren’t wasted. They’re the sentence that comes after the range: “more if the springs are gone, less if it’s only the seat.”"
+        },
+        {
+          "type": "p",
+          "text": "If your high is more than twice your low, you’re probably looking at two different jobs. Split them, and give a range for each. That’s a rule of thumb, not a law."
+        },
+        {
+          "type": "p",
+          "text": "No ten jobs yet? Use the ones you have, and say so: “I’ve done three of these.”"
+        },
+        {
+          "type": "p",
+          "text": "You should end up with: two numbers, and two reasons a job would land outside them."
+        },
+        {
+          "type": "h2",
+          "text": "Step 3. Write the reply"
+        },
+        {
+          "type": "p",
+          "text": "“I’m an upholsterer here in Duluth, so weigh this accordingly. In my shop, a wing chair like that runs $800 to $1,200, fabric included. Broken springs push it higher. If only the seat is worn, it’s a lot less. Press down on the seat: if it sinks and stays down, plan on the high end, whoever you hire. Is it the whole chair, or mostly the seat?”"
+        },
+        {
+          "type": "p",
+          "text": "What each part is doing:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Who you are. One line, so nobody has to guess why you’re answering.",
+              "The number, and what’s in it. “Fabric included” saves an argument later.",
+              "What moves it. Two things, no more.",
+              "Something they can check tonight. It works even if they hire somebody else.",
+              "One easy question. They can answer it without leaving the thread."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Yours to fill in:"
+        },
+        {
+          "type": "p",
+          "text": "“I’m a [trade] in [place], so weigh this accordingly. In my shop, [this job] runs [low] to [high], [what’s included]. [Thing 1] pushes it higher. [Thing 2] brings it down. You can check by [simple test]. Is it [A] or [B]?”"
+        },
+        {
+          "type": "p",
+          "text": "And when you really can’t say without a look:"
+        },
+        {
+          "type": "p",
+          "text": "“I’d be guessing from one picture. My smallest repair is [price]. If you post a photo of [the part that matters], I can tell you which side of [amount] you’re on.”"
+        },
+        {
+          "type": "p",
+          "text": "If the group doesn’t allow prices or offers, follow its rule. You can still post the test."
+        },
+        {
+          "type": "h2",
+          "text": "“But my competitors will see it”"
+        },
+        {
+          "type": "p",
+          "text": "They might. They can also ask a friend to call you. A price you set on your own and show to customers is ordinary advertising."
+        },
+        {
+          "type": "p",
+          "text": "What you can’t do is settle prices with the competition. The Federal Trade Commission describes price fixing as an agreement among competitors, written, spoken, or inferred from what they do, to raise, lower, or hold prices. It adds that even a public invitation to coordinate can raise concerns (FTC, “Price Fixing”)."
+        },
+        {
+          "type": "p",
+          "text": "So answer the neighbor. And stay out of the thread, in a group for people in your trade, where someone writes “let’s all stop going under $900.”"
+        },
+        {
+          "type": "h2",
+          "text": "Don’t post a price you won’t honor"
+        },
+        {
+          "type": "p",
+          "text": "A low number pulls in replies. If you never meant to work at that price, it has a name: bait advertising. The FTC’s guides define it as an insincere offer to sell a product or service, made to switch people to something else. They count “any form of public notice” as advertising (16 CFR § 238.0). A comment in a group is public enough to be careful with."
+        },
+        {
+          "type": "p",
+          "text": "The test is simple. If the person wrote back “great, the plain version, at your low number,” would you do it? If not, raise the low number."
+        },
+        {
+          "type": "h2",
+          "text": "When someone says it’s too much"
+        },
+        {
+          "type": "p",
+          "text": "“That’s crazy, you can buy a new one for $300.” Agree with the part that’s true. “You can, and if you don’t love this chair, that may be the better buy.” One reply, then stop."
+        },
+        {
+          "type": "p",
+          "text": "“My cousin does it for $200.” You can say, “That’s a good price. Ask whether it includes the fabric.” Don’t guess at the cousin’s work."
+        },
+        {
+          "type": "p",
+          "text": "“Can you do it for $600?” Don’t haggle in front of everybody. Change the job, not the price: “For $600 I could redo the seat and leave the back.” Only if that’s true."
+        },
+        {
+          "type": "p",
+          "text": "Or nobody answers at all. That happens. The next person with an old chair may find the thread by searching for it."
+        },
+        {
+          "type": "h2",
+          "text": "From the range to the real price"
+        },
+        {
+          "type": "p",
+          "text": "A range in a thread isn’t an estimate. Once the person says “okay, let’s talk,” look at the chair and put it in writing. For work on a home, the FTC tells customers to expect four things in a written estimate: the work, the materials, the completion date, and the price (FTC, “How To Avoid a Home Improvement Scam”). It’s a good list for a chair, too."
+        },
+        {
+          "type": "p",
+          "text": "If the estimate comes in above your range, say why before they ask. Our routine for following up on a quote, linked at the end of this page, takes it from there."
+        },
+        {
+          "type": "p",
+          "text": "You’ll also want your range somewhere other than an old comment. If you don’t have a page for it, the second link at the end of this page helps you choose what kind to make."
+        },
+        {
+          "type": "h2",
+          "text": "The price card"
+        },
+        {
+          "type": "p",
+          "text": "Fill in one per job you’re asked about often. Keep it on your phone."
+        },
+        {
+          "type": "table",
+          "label": "The price card",
+          "headers": {
+            "en": [
+              "To note",
+              "Renee",
+              "You"
+            ]
           },
-          {
-            "label": "Union européenne, Directive 2005/29/CE relative aux pratiques commerciales déloyales, version consolidée, annexe I, consulté le 24 décembre 2026",
-            "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02005L0029-20220528"
+          "rows": {
+            "en": [
+              [
+                "The job, in the customer’s words",
+                "“Get a wing chair redone”",
+                ""
+              ],
+              [
+                "My low and high",
+                "$800 to $1,200",
+                ""
+              ],
+              [
+                "What’s included",
+                "Labor and fabric",
+                ""
+              ],
+              [
+                "What pushes it up",
+                "Broken springs",
+                ""
+              ],
+              [
+                "What brings it down",
+                "Only the seat is worn",
+                ""
+              ],
+              [
+                "A test they can do at home",
+                "Press on the seat",
+                ""
+              ],
+              [
+                "My easy question",
+                "Whole chair, or mostly the seat?",
+                ""
+              ],
+              [
+                "Date I last checked these numbers",
+                "December 2026",
+                ""
+              ]
+            ]
           }
-        ]
-      },
-      {
-        "type": "p",
-        "text": "Information générale. Pour un cas précis, demandez conseil à un professionnel du droit."
-      }
-    ]
+        },
+        {
+          "type": "p",
+          "text": "The last line matters. Prices get old, and threads stick around. When your range changes, go back and edit your comment if the group lets you, or add the new number under it."
+        },
+        {
+          "type": "h2",
+          "text": "Start here"
+        },
+        {
+          "type": "p",
+          "text": "Tonight, pull ten invoices for the job you’re asked about most. Write down the low, the high, and the two that don’t fit. That’s your next answer, and it’s already done."
+        },
+        {
+          "type": "p",
+          "text": "If this one question is all that was holding you up, the card is enough. One Answer at a Time covers what surrounds it: choosing the right communities, reading their rules, answering in six lines, posting an ad where ads belong, and counting what it all brings in. The ebook has 18 chapters and 12 tools, in English, as an EPUB file. It was written with help from an AI tool, its examples are made up, and it doesn’t promise clients or income. It’s our product: we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "Your price card is ready. The ebook helps you choose where to use it, and what to answer around it.",
+          "button": "See One Answer at a Time"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Keep going",
+          "items": [
+            {
+              "title": "B2B outreach and quote follow-up: a simple routine you can keep",
+              "url": "/en/articles/b2b-outreach-and-quote-follow-up-a-simple-routine-you-can-keep/"
+            },
+            {
+              "title": "Business website, landing page or online store: which one do you need?",
+              "url": "/en/articles/business-website-landing-page-or-online-store-which-one-do-you-need/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Federal Trade Commission, Price Fixing (Guide to Antitrust Laws), read December 24, 2026",
+              "url": "https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/dealings-competitors/price-fixing"
+            },
+            {
+              "label": "Bait advertising defined, 16 CFR 238.0, Cornell Legal Information Institute, read December 24, 2026",
+              "url": "https://www.law.cornell.edu/cfr/text/16/238.0"
+            },
+            {
+              "label": "Federal Trade Commission, How To Avoid a Home Improvement Scam, July 2022, read December 24, 2026",
+              "url": "https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, for work in the United States. For a specific case, talk to a lawyer."
+        }
+      ]
+    }
   },
   {
     "id": "combien-de-t-shirts-commander-association",
