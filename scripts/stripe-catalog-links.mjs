@@ -619,6 +619,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "here-let-me-show-you",
+    "Here, Let Me Show You (EPUB ebook, English)",
+    699,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "attendez-je-vous-montre",
+    "Attendez, je vous montre (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "a-friend-sent-me",
     "A Friend Sent Me (EPUB ebook, English)",
     799,
