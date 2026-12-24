@@ -61,7 +61,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
 | article | `/fr/articles/de-la-part-d-un-ami-vous-me-faites-un-prix/` | `/en/articles/a-prospect-wants-to-call-a-past-client/` | `article-de-la-part-d-un-ami-vous-me-faites-un-prix.html, article-a-prospect-wants-to-call-a-past-client.html` |
-| article | `/fr/articles/demande-liste-adresses-email-que-repondre/` | — | `article-demande-liste-adresses-email-que-repondre.html` |
+| article | `/fr/articles/demande-liste-adresses-email-que-repondre/` | `/en/articles/i-never-signed-up-for-this-what-to-reply-and-what-to-check/` | `article-demande-liste-adresses-email-que-repondre.html, article-never-signed-up-what-to-reply.html` |
 | article | `/fr/articles/repondre-demande-recommandation-groupe/` | `/en/articles/someone-asks-how-much-in-a-group-should-you-post-your-price/` | `article-repondre-demande-recommandation-groupe.html, article-post-your-price-in-a-group.html` |
 | article | `/fr/articles/combien-de-t-shirts-commander-association/` | `/en/articles/how-to-make-a-t-shirt-size-chart-people-can-actually-use/` | `article-combien-de-t-shirts-commander-association.html, article-t-shirt-size-chart.html` |
 | article | `/fr/articles/accessoire-inclus-ou-vendu-a-part/` | `/en/articles/one-item-is-running-late-ship-what-you-have-or-hold-the-order/` | `article-accessoire-inclus-ou-vendu-a-part.html, article-ship-partial-order-or-wait.html` |
