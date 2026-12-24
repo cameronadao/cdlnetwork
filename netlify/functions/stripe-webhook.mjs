@@ -85,6 +85,12 @@ const stripeDeliveryProducts = {
   "une-reponse-a-la-fois": {
     "title": "Une réponse à la fois"
   },
+  "the-shirt-they-wear-again": {
+    "title": "The Shirt They Wear Again"
+  },
+  "le-t-shirt-quon-remet": {
+    "title": "Le t-shirt qu'on remet"
+  },
   "anything-else": {
     "title": "Anything Else?"
   },

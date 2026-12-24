@@ -631,6 +631,16 @@
         "description": "Choisissez deux lieux, écoutez, répondez vraiment, dites ce que vous vendez. 18 chapitres, 12 outils, plan de 30 jours. Ebook EPUB."
       }
     },
+    "the-shirt-they-wear-again": {
+      "en": {
+        "title": "Print-on-Demand T-Shirt Guide",
+        "description": "Find one idea, wash the sample five times, set a price that adds up. 18 chapters, 12 tools, no inventory. EPUB ebook."
+      },
+      "fr": {
+        "title": "Vendre un t-shirt à la demande",
+        "description": "Une idée, un essai lavé cinq fois, un prix calculé. 18 chapitres et 12 outils pour vendre sans stock. Ebook EPUB en français."
+      }
+    },
     "anything-else": {
       "en": {
         "title": "Honest Upsell Guide for Makers",
