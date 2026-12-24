@@ -2,92 +2,250 @@
   {
     "id": "business-builder",
     "name": "Business Builder",
-    "description": "Digital resources for entrepreneurs, freelancers and online business owners.",
-    "order": 1,
+    "aliases": [
+      "digital-creators"
+    ],
+    "products": [],
     "subcategories": [
-      "Affiliate Marketing",
-      "Business & Money",
-      "Freelance",
-      "Marketing",
-      "Internet Marketing",
-      "Ecommerce"
-    ]
-  },
-  {
-    "id": "family-niches-market",
-    "name": "Family & Niches Market",
-    "description": "Digital products for families, parents, pet lovers and specialized interests.",
-    "order": 2,
-    "subcategories": [
-      "Entertainment",
-      "Holidays",
-      "Parenting",
-      "Pets & Animals"
+      {
+        "id": "business-templates",
+        "name": "TEMPLATES",
+        "products": [
+          "etsy-4626092201",
+          "apple-books-6843301285",
+          "apple-books-6843052713"
+        ]
+      },
+      {
+        "id": "ecommerce",
+        "name": "E-COMMERCE",
+        "aliases": [
+          "e-commerce",
+          "plr-print-on-demand"
+        ],
+        "products": [
+          "the-shop-in-their-pocket",
+          "cdl-master-library-400000-digital-products"
+        ]
+      },
+      {
+        "id": "internet-marketing",
+        "name": "INTERNET MARKETING",
+        "aliases": [
+          "marketing",
+          "affiliate-marketing",
+          "seo",
+          "blogging",
+          "social-media-networking",
+          "writing-publishing"
+        ],
+        "products": [
+          "who-gets-this-one",
+          "one-answer-at-a-time",
+          "the-shirt-they-wear-again",
+          "anything-else",
+          "small-useful-finished",
+          "worth-recommending",
+          "write-to-the-people-who-said-yes",
+          "before-you-put-your-name-on-it",
+          "faceless-marketing-faceless-instagram-ebook-template",
+          "etsy-4569454342",
+          "etsy-4569411589"
+        ],
+        "sections": [
+          {
+            "id": "internet-marketing-templates",
+            "name": "TEMPLATES",
+            "products": [
+              "etsy-4617045137",
+              "instagram-b-roll-hooks-bonus"
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "lifestyle-hobbyist",
     "name": "Lifestyle & Hobbyist",
-    "description": "Resources for everyday living, hobbies, creativity, travel and personal interests.",
-    "order": 3,
+    "aliases": [
+      "beauty-professionals"
+    ],
+    "products": [],
     "subcategories": [
-      "Cooking & Recipes",
-      "Music",
-      "Diet & Cooking",
-      "Lifestyle & Travel",
-      "Hobbies & Free Time",
-      "Sports & Outdoors",
-      "Fashion & Beauty"
+      {
+        "id": "beauty-fashion",
+        "name": "BEAUTY & FASHION",
+        "aliases": [
+          "fashion-beauty"
+        ],
+        "products": [],
+        "sections": [
+          {
+            "id": "beauty-fashion-templates",
+            "name": "TEMPLATES",
+            "products": [
+              "etsy-4633981573",
+              "etsy-4633927809",
+              "etsy-4633863816",
+              "etsy-4624836019",
+              "etsy-4624733718",
+              "etsy-4623813287",
+              "etsy-4623387359",
+              "etsy-4623375699",
+              "etsy-4623098079",
+              "beauty-business-templates-bundle-150",
+              "beauty-feed-method-30-day-workbook",
+              "beauty-business-studio-complete-template-collection",
+              "beauty-academy-workbook-template-bundle",
+              "beauty-instagram-kit-160-templates-fr-en"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lifestyle-travel",
+        "name": "LIFESTYLE & TRAVEL",
+        "products": [
+          "vacation-planner-pro-digital-excel",
+          "etsy-4517829497"
+        ]
+      },
+      {
+        "id": "music",
+        "name": "MUSIC",
+        "products": [
+          "michael-jackson-songs-context-truth"
+        ]
+      }
     ]
   },
   {
-    "id": "digital-creators",
-    "name": "Digital Creators",
-    "description": "Tools and resources for bloggers, writers, publishers and content creators.",
-    "order": 4,
+    "id": "family-niches-market",
+    "name": "Family & Niche Markets",
+    "aliases": [
+      "family-niche-markets"
+    ],
+    "products": [],
     "subcategories": [
-      "Blogging",
-      "Social Media & Networking",
-      "Writing & Publishing",
-      "SEO"
+      {
+        "id": "holidays",
+        "name": "HOLIDAYS",
+        "products": [
+          "ultimate-guide-stress-free-christmas",
+          "apple-books-6838911853",
+          "the-thanksgiving-method"
+        ]
+      },
+      {
+        "id": "cooking-recipes",
+        "name": "COOKING & RECIPES",
+        "aliases": [
+          "diet-cooking"
+        ],
+        "products": [
+          "the-chefs-method"
+        ]
+      },
+      {
+        "id": "kids-collections",
+        "name": "KIDS COLLECTIONS",
+        "aliases": [
+          "parenting"
+        ],
+        "products": [
+          "the-ultimate-junior-explorer-collection"
+        ]
+      }
     ]
   },
   {
     "id": "specialists",
-    "name": "Specialists",
-    "description": "Specialized digital resources, technical tools and professional learning materials.",
-    "order": 5,
+    "name": "Specialist",
+    "aliases": [
+      "specialist"
+    ],
+    "products": [],
     "subcategories": [
-      "PLR & PRINT ON DEMAND",
-      "Internet",
-      "Language Learning",
-      "Audiobooks",
-      "Technology & Learning",
-      "Canva Planners"
+      {
+        "id": "technology-learning",
+        "name": "TECHNOLOGY & LEARNING",
+        "products": [
+          "the-ai-marketing-edge-bundle",
+          "the-ai-marketing-edge-resources-report",
+          "the-ai-marketing-edge-cheat-sheet",
+          "the-ai-marketing-edge",
+          "etsy-4561127334",
+          "etsy-4561114970",
+          "etsy-4561108822",
+          "etsy-4561070649",
+          "etsy-4561064631",
+          "etsy-4561057643",
+          "etsy-4561074930",
+          "etsy-4556776979",
+          "etsy-4556772568",
+          "etsy-4542956167",
+          "etsy-4535762176",
+          "etsy-4479121975",
+          "etsy-4556205590"
+        ]
+      },
+      {
+        "id": "language-learning",
+        "name": "LANGUAGE LEARNING",
+        "products": [
+          "etsy-4556937409",
+          "etsy-4573859880",
+          "etsy-4573812695"
+        ]
+      }
     ]
   },
   {
-    "id": "personal-growth",
-    "name": "Personal Growth",
-    "description": "Resources for self-improvement, personal development, health and fitness.",
-    "order": 6,
-    "subcategories": [
-      "Self Improvement",
-      "Health & Fitness"
-    ]
-  },
-  {
-    "id": "love-relationships",
-    "name": "Love & Relationships",
-    "description": "Digital resources dedicated to relationships, love and emotional connection.",
-    "order": 7,
+    "id": "daily-grace-room",
+    "name": "Daily Grace Room",
+    "aliases": [
+      "spirituality",
+      "personal-growth",
+      "personal-growth-coach"
+    ],
+    "products": [
+      "the-power-of-affirmative-prayer-complete-guide-co-creating-reality",
+      "digitals-planners-journals-canva-templates",
+      "walking-with-jesus-through-lent-46-day-devotional-ash-wednesday-resurrection-sunday",
+      "the-bible-explained-a-complete-guide-to-the-66-books",
+      "etsy-4575801449",
+      "etsy-4568038770",
+      "etsy-4567219720",
+      "etsy-4556212319",
+      "etsy-4556210697",
+      "etsy-4556217542",
+      "etsy-4556199127",
+      "etsy-4556209108",
+      "etsy-4556203420",
+      "etsy-4556013869",
+      "etsy-4556004965",
+      "etsy-4555999487",
+      "etsy-4555903023",
+      "etsy-4555877747",
+      "etsy-4555870638",
+      "etsy-4555854693",
+      "etsy-4555858270",
+      "etsy-4555850648",
+      "etsy-4554772054"
+    ],
     "subcategories": []
   },
   {
-    "id": "spirituality",
-    "name": "Spirituality",
-    "description": "Inspirational and spiritual resources for reflection, faith and daily growth.",
-    "order": 8,
+    "id": "relation-core",
+    "name": "Relation Core",
+    "aliases": [
+      "love-relationships"
+    ],
+    "products": [
+      "the-resonance-blueprint",
+      "the-art-of-the-first-date-masterclass-guide"
+    ],
     "subcategories": []
   }
 ]

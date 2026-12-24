@@ -20,36 +20,9 @@
   const pageSize = 15;
   let currentPage = 1;
 
-  const audiences = [
-    ['business-builder', 'Business Builder'],
-    ['family-niches-market', 'Family & Niches Market'],
-    ['lifestyle-hobbyist', 'Lifestyle & Hobbyist'],
-    ['digital-creators', 'Digital Creators'],
-    ['specialists', 'Specialists'],
-    ['love-relationships', 'Love & Relationships'],
-    ['personal-growth', 'Personal Growth'],
-    ['spirituality', 'Spirituality']
-  ];
-
-  const subcategoriesByAudience = {
-    'business-builder': ['AFFILIATE MARKETING', 'BUSINESS & MONEY', 'FREELANCE', 'MARKETING', 'INTERNET MARKETING', 'ECOMMERCE'],
-    'family-niches-market': ['ENTERTAINMENT', 'HOLIDAYS', 'PARENTING', 'PETS & ANIMALS'],
-    'lifestyle-hobbyist': ['COOKING & RECIPES', 'MUSIC', 'DIET & COOKING', 'LIFESTYLE & TRAVEL', 'HOBBIES & FREE TIME', 'SPORTS & OUTDOORS', 'FASHION & BEAUTY'],
-    'digital-creators': ['BLOGGING', 'SOCIAL MEDIA & NETWORKING', 'WRITING & PUBLISHING', 'SEO'],
-    'specialists': ['PLR & PRINT ON DEMAND', 'INTERNET', 'LANGUAGE LEARNING', 'AUDIOBOOKS', 'TECHNOLOGY & LEARNING', 'CANVA PLANNERS'],
-    'personal-growth': ['SELF IMPROVEMENT', 'HEALTH & FITNESS'],
-    'love-relationships': [],
-    'spirituality': []
-  };
-  const subcategories = [...new Set(Object.values(subcategoriesByAudience).flat())];
+  // The one place that files products: data/categories.json (category > subcategory > section).
+  let categories = [];
   const productLanguages = [['en', 'English'], ['fr', 'French']];
-  const fashionBeautyProductIds = new Set([
-    'etsy-4624836019', 'etsy-4624733718', 'etsy-4623813287', 'etsy-4623387359', 'etsy-4623375699',
-    'beauty-business-templates-bundle-150', 'beauty-feed-method-30-day-workbook',
-    'beauty-business-studio-complete-template-collection', 'beauty-academy-workbook-template-bundle',
-    'beauty-instagram-kit-160-templates-fr-en'
-  ]);
-
   const slug = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const searchNormalize = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -242,13 +215,11 @@
   "etsy-4633863816": {
     "en": {
       "title": "Christmas Business Marketing Kit for Shops",
-      "shortDescription": "Plan a holiday offer and coordinate preorders, in-store pickup and campaign materials.",
-      "subcategory": "HOLIDAYS"
+      "shortDescription": "Plan a holiday offer and coordinate preorders, in-store pickup and campaign materials."
     },
     "fr": {
       "title": "Kit marketing de Noël pour boutique",
-      "shortDescription": "Préparez une offre de Noël, les précommandes, le retrait et vos supports de campagne.",
-      "subcategory": "HOLIDAYS"
+      "shortDescription": "Préparez une offre de Noël, les précommandes, le retrait et vos supports de campagne."
     }
   },
   "etsy-4467969354": {
@@ -482,41 +453,67 @@
     typeSelect.innerHTML = `<option value="">${escapeHtml(t('All product types'))}</option>${groups}`;
   }
 
-  fillSelect(audienceSelect, audiences, 'All audiences');
+  const fillAudienceSelect = () => fillSelect(audienceSelect, categories.map(({ id, name }) => [id, name]), 'All audiences');
   const fillSubcategorySelect = (audienceId = '', selectedValue = '') => {
     if (!subcategorySelect) return;
-    const groups = audienceId
-      ? audiences.filter(([id]) => id === audienceId)
-      : audiences;
-    const options = groups.map(([id, label]) => {
-      const values = subcategoriesByAudience[id] || [];
-      if (!values.length) return '';
-      const items = values.map((value) =>
-        `<option value="${escapeHtml(slug(value))}">${escapeHtml(t(value))}</option>`
-      ).join('');
-      return `<optgroup label="${escapeHtml(t(label))}">${items}</optgroup>`;
+    const option = (id, label) => `<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`;
+    const options = categories.filter(({ id }) => !audienceId || id === audienceId).map((category) => {
+      const items = category.subcategories.map((sub) => option(sub.id, t(sub.name))
+        + (sub.sections || []).map((section) => option(section.id, `${t(sub.name)} — ${t(section.name)}`)).join('')).join('');
+      return items && `<optgroup label="${escapeHtml(t(category.name))}">${items}</optgroup>`;
     }).join('');
     subcategorySelect.innerHTML = `<option value="">${escapeHtml(t('All subcategories'))}</option>${options}`;
-    if (selectedValue && [...subcategorySelect.options].some((option) => option.value === selectedValue)) {
+    if (selectedValue && [...subcategorySelect.options].some((item) => item.value === selectedValue)) {
       subcategorySelect.value = selectedValue;
     }
   };
-  fillSubcategorySelect();
+  // Earlier names still arrive through old links and through the Etsy feed.
+  const currentId = (list, value) => list.find((item) => item.id === slug(value) || item.aliases?.includes(slug(value)))?.id || '';
+  const allSubcategories = () => categories.flatMap((category) => category.subcategories);
+  const currentSubcategoryId = (value) => allSubcategories().flatMap((sub) => sub.sections || [])
+    .find((section) => section.id === slug(value))?.id || currentId(allSubcategories(), value);
+
+  function classify(product) {
+    const categoryIds = [], subcategoryIds = [], names = [];
+    let label = '';
+    for (const category of categories) {
+      let found = category.products.includes(product.id);
+      for (const sub of category.subcategories) {
+        const section = (sub.sections || []).find((item) => item.products.includes(product.id));
+        if (!section && !sub.products.includes(product.id)) continue;
+        found = true;
+        subcategoryIds.push(sub.id, ...(section ? [section.id] : []));
+        names.push(sub.name, ...(section ? [section.name] : []));
+        label ||= sub.name;
+      }
+      if (found) { categoryIds.push(category.id); names.push(category.name); }
+    }
+    if (!categoryIds.length) {
+      // Not filed yet, such as a new Etsy listing: keep the feed's guess while that category exists.
+      for (const category of categories) {
+        if (!asValues(product.audiences || product.audience).some((value) => currentId([category], value))) continue;
+        categoryIds.push(category.id); names.push(category.name);
+        const sub = category.subcategories.find((item) => currentId([item], product.subcategory));
+        if (sub) { subcategoryIds.push(sub.id); names.push(sub.name); label ||= sub.name; }
+      }
+    }
+    label ||= categories.find(({ id }) => id === categoryIds[0])?.name || product.productGroup || '';
+    return { ...product, categoryIds, subcategoryIds, categoryNames: names, categoryLabel: label };
+  }
+
   fillSelect(languageSelect, productLanguages, 'All languages');
 
   function matches(product) {
     const searchTerm = searchNormalize(searchInput?.value);
     const localizedFields = Object.values(product.translations || {}).flatMap((translation) => [translation?.title, translation?.shortDescription, translation?.description]);
     const searchableText = searchNormalize([
-      product.title, product.id, product.subcategory, product.productType,
-      ...asValues(product.audiences || product.audience || product.marketSegments),
+      product.title, product.id, product.productType, ...product.categoryNames,
       ...asValues(product.productGroups || product.productGroup || product.group),
       product.shortDescription, product.description, ...localizedFields
     ].filter(Boolean).join(' '));
     const searchMatch = !searchTerm || searchableText.includes(searchTerm);
-    const audienceValue = (product.audiences || product.audience || product.marketSegments || []);
-    const audienceMatch = !audienceSelect?.value || asValues(audienceValue).some((value) => slug(value) === audienceSelect.value);
-    const subcategoryMatch = !subcategorySelect?.value || slug(product.subcategory) === subcategorySelect.value;
+    const audienceMatch = !audienceSelect?.value || product.categoryIds.includes(audienceSelect.value);
+    const subcategoryMatch = !subcategorySelect?.value || product.subcategoryIds.includes(subcategorySelect.value);
     const selectedType = typeSelect?.value || '';
     const selectedFamily = productTypeFamilies.find((family) => family.id === selectedType);
     const typeMatch = !selectedType || (selectedFamily
@@ -543,8 +540,7 @@
       : '<div class="catalog-card-placeholder" aria-hidden="true">CDB</div>';
     const cardDescription = translation.shortDescription || translation.description || product.shortDescription || product.description;
     const description = cardDescription ? `<p>${escapeHtml(t(cardDescription))}</p>` : '';
-    const displayAudience = Array.isArray(product.audience) ? product.audience[0] : product.audience;
-    const category = t(translation.subcategory || product.subcategory || displayAudience || product.productGroup || '');
+    const category = t(product.categoryLabel);
     const paidPrice = product.isFree !== true && product.price !== undefined && Number(product.price) > 0;
     const promoActive = (window.CDB_STORE_LINKS.isChristmasSale(product.id) || (window.CDB_SPIRITUALITY_SALE?.isActive() && window.CDB_SPIRITUALITY_SALE.appliesTo(product))) && paidPrice;
     const regularPrice = product.price !== undefined ? formatPrice(product.price, product.currency) : '';
@@ -659,7 +655,7 @@
     const selectedSubcategory = subcategorySelect?.value || '';
     const selectedType = typeSelect?.value || '';
     const selectedLanguage = languageSelect?.value || '';
-    fillSelect(audienceSelect, audiences, 'All audiences');
+    fillAudienceSelect();
     if (audienceSelect) audienceSelect.value = selectedAudience;
     fillSubcategorySelect(selectedAudience, selectedSubcategory);
     fillSelect(languageSelect, productLanguages, 'All languages');
@@ -671,9 +667,10 @@
 
   async function init() {
     try {
-      const [productsResponse, productTypesResponse, etsyResponse, payhipResponse, appleBooksResponse] = await Promise.all([
+      const [productsResponse, productTypesResponse, categoriesResponse, etsyResponse, payhipResponse, appleBooksResponse] = await Promise.all([
         fetch('/data/products.json', { headers: { Accept: 'application/json' } }),
         fetch('/data/product-types.json', { headers: { Accept: 'application/json' } }),
+        fetch('/data/categories.json', { headers: { Accept: 'application/json' } }),
         fetch('/api/etsy-products', { headers: { Accept: 'application/json' } }).catch(() => null),
         fetch('/api/payhip-products', { headers: { Accept: 'application/json' } }).catch(() => null),
         root.hasAttribute('data-apple-books')
@@ -682,15 +679,19 @@
       ]);
       if (!productsResponse.ok) throw new Error(`Product data returned ${productsResponse.status}`);
       if (!productTypesResponse.ok) throw new Error(`Product type data returned ${productTypesResponse.status}`);
-      const [sourceProducts, families, etsyPayload, payhipPayload, appleBooksPayload] = await Promise.all([
+      if (!categoriesResponse.ok) throw new Error(`Category data returned ${categoriesResponse.status}`);
+      const [sourceProducts, families, categoryTree, etsyPayload, payhipPayload, appleBooksPayload] = await Promise.all([
         productsResponse.json(),
         productTypesResponse.json(),
+        categoriesResponse.json(),
         etsyResponse?.ok ? etsyResponse.json().catch(() => ({})) : Promise.resolve({}),
         payhipResponse?.ok ? payhipResponse.json().catch(() => ({})) : {},
         appleBooksResponse?.ok ? appleBooksResponse.json().catch(() => ({})) : {}
       ]);
       if (!Array.isArray(sourceProducts)) throw new Error('Product data must be a JSON array');
       if (!Array.isArray(families)) throw new Error('Product type data must be a JSON array');
+      if (!Array.isArray(categoryTree)) throw new Error('Category data must be a JSON array');
+      categories = categoryTree;
       const knownListingIds = new Set(sourceProducts.flatMap((product) => [
         ...asValues(product?.etsyListingId).map(String),
         ...asValues(product?.aliasIds).map((id) => String(id).match(/^etsy-(\d+)$/)?.[1]).filter(Boolean)
@@ -746,29 +747,17 @@
           return hasMatchingEdition && !editionIds.some((id) => knownAppleBookIds.has(id));
         });
 
-      const normalizedProducts = uniqueProducts([...sourceProducts, ...importedProducts, ...importedPayhip]).concat(importedAppleBooks).map((product) => {
-        const listingId = String(product?.etsyListingId || '');
-        if (!fashionBeautyProductIds.has(String(product?.id || '')) && !fashionBeautyProductIds.has(`etsy-${listingId}`)) return product;
-        const translations = { ...(product.translations || {}) };
-        for (const language of ['en', 'fr']) {
-          translations[language] = { ...(translations[language] || {}), subcategory: language === 'fr' ? 'MODE ET BEAUTÉ' : 'FASHION & BEAUTY' };
-        }
-        return { ...product, audience: 'Lifestyle & Hobbyist', subcategory: 'FASHION & BEAUTY', translations };
-      });
-      const products = await syncEtsyPrices(normalizedProducts.map((product) => {
-        if (product.id === 'the-bible-explained-a-complete-guide-to-the-66-books') {
-          return { ...product, audience: ['Personal Growth', 'Spirituality'], subcategory: null };
-        }
-        return product;
-      }));
+      const products = await syncEtsyPrices(uniqueProducts([...sourceProducts, ...importedProducts, ...importedPayhip])
+        .concat(importedAppleBooks).map(classify));
       catalogProducts = products;
       productTypeFamilies = families;
 
       fillProductTypeSelect();
 
       const params = new URLSearchParams(location.search);
-      if (audienceSelect && params.has('audience')) audienceSelect.value = slug(params.get('audience'));
-      if (subcategorySelect && params.has('subcategory')) fillSubcategorySelect(audienceSelect?.value || '', slug(params.get('subcategory')));
+      fillAudienceSelect();
+      if (audienceSelect && params.has('audience')) audienceSelect.value = currentId(categories, params.get('audience'));
+      fillSubcategorySelect(audienceSelect?.value || '', currentSubcategoryId(params.get('subcategory')));
       if (typeSelect && params.has('type')) typeSelect.value = slug(params.get('type'));
       if (languageSelect && params.has('language')) languageSelect.value = slug(params.get('language'));
 
