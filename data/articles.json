@@ -1,5 +1,703 @@
 [
   {
+    "id": "de-la-part-d-un-ami-vous-me-faites-un-prix",
+    "audience": "business-builder",
+    "title": {
+      "fr": "« Je viens de la part d’un ami, vous me faites un prix ? » Que répondre",
+      "en": "A Prospect Wants to Call a Past Client"
+    },
+    "seoTitle": {
+      "fr": "« Vous me faites un prix ? » Que répondre | CDB Projects",
+      "en": "A Client Wants References: Whom to Pick | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Un client vient de la part d’un ami et demande une remise. Le vrai coût de 10 %, trois réponses possibles et des phrases à garder près du téléphone.",
+      "en": "A prospect asks to talk to past clients. How to choose three people, ask their permission first, and brief the prospect. Messages you can copy."
+    },
+    "summary": {
+      "fr": "Un client vient de la part d’un ami et demande une remise. Le vrai coût de 10 %, trois réponses possibles et une fiche à recopier.",
+      "en": "Whom do you pick, and what do you say first? How to choose three people, ask them before you share a number, and brief the prospect."
+    },
+    "category": {
+      "fr": "Trouver des clients · Méthode",
+      "en": "Finding Clients · How-to"
+    },
+    "publishedAt": "2026-12-24",
+    "image": {
+      "fr": "/assets/images/editorial/de-la-part-d-un-ami-vous-me-faites-un-prix-photo.webp",
+      "en": "/assets/images/editorial/a-prospect-wants-to-call-a-past-client-photo.webp"
+    },
+    "imageAlt": {
+      "fr": "Deux mains gantées de jaune taillent un arbuste au sécateur",
+      "en": "A new wooden fence along the yard of a small house"
+    },
+    "url": {
+      "fr": "/article-de-la-part-d-un-ami-vous-me-faites-un-prix.html?lang=fr",
+      "en": "/article-a-prospect-wants-to-call-a-past-client.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=a-friend-sent-me&lang=fr",
+      "en": "/product.html?id=a-friend-sent-me&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « De la part d’une amie »",
+      "en": "See “A Friend Sent Me”"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "La phrase arrive souvent à la fin de l’appel, sur un ton léger. Vous êtes content que l’on ait parlé de vous. Vous ne voulez pas vexer la personne, ni celle qui l’a envoyée. Alors vous dites : « Allez, moins 10 %. »"
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : gardez le même prix pour le même travail, et remerciez pour la recommandation. Si le budget est vraiment serré, retirez une partie du travail plutôt qu’une partie du prix. Et si vous voulez accorder une remise, décidez avant l’appel à qui, combien et pourquoi."
+        },
+        {
+          "type": "p",
+          "text": "Voici le calcul à faire une fois, trois réponses possibles et des phrases à garder près du téléphone."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : la haie de Solène"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif, chiffres compris. Solène est jardinière près de Dijon. Elle taille les haies des particuliers : 180 € pour une haie moyenne, évacuation des branches comprise."
+        },
+        {
+          "type": "p",
+          "text": "Un homme l’appelle. « Je viens de la part de Bernard, votre client de la rue des Tilleuls. Vous me faites un petit prix ? »"
+        },
+        {
+          "type": "p",
+          "text": "Bernard a payé 180 €. Il ne le dira peut-être pas. Ou peut-être que si, dimanche, par-dessus la haie."
+        },
+        {
+          "type": "h2",
+          "text": "D’abord, comprendre la question"
+        },
+        {
+          "type": "p",
+          "text": "Elle peut vouloir dire trois choses, et elles n’appellent pas la même réponse."
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "« C’est l’usage, je tente. » La personne demande partout. Un non aimable lui suffit.",
+              "« Est-ce que Bernard a eu mieux ? » Elle a peur de payer plus que lui. Il faut la rassurer sur le prix, pas le baisser.",
+              "« C’est trop cher pour moi. » Il y a un vrai problème de budget. On peut chercher une solution."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Pour le savoir, posez une seule question : « Vous aviez un budget en tête ? » Puis attendez."
+        },
+        {
+          "type": "h2",
+          "text": "Ensuite, compter ce que coûte « un petit prix »"
+        },
+        {
+          "type": "p",
+          "text": "Une remise de 10 % ne prend pas 10 % de ce qui vous reste. Elle prend davantage, parce que vos frais, eux, ne baissent pas."
+        },
+        {
+          "type": "table",
+          "label": "Ensuite, compter ce que coûte « un petit prix »",
+          "headers": {
+            "fr": [
+              "Pour une haie",
+              "Prix normal",
+              "Moins 10 %"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Prix payé",
+                "180 €",
+                "162 €"
+              ],
+              [
+                "Trajet et déchetterie",
+                "– 28 €",
+                "– 28 €"
+              ],
+              [
+                "Ce qui reste",
+                "152 €",
+                "134 €"
+              ],
+              [
+                "Temps total",
+                "3 h 30",
+                "3 h 30"
+              ],
+              [
+                "Par heure",
+                "environ 43 €",
+                "environ 38 €"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Avant cotisations, impôts, matériel et TVA éventuelle."
+        },
+        {
+          "type": "p",
+          "text": "Solène perd 18 € sur 152, soit près de 12 % de ce qui lui restait. Sur dix haies, cela fait 180 €. Pour retrouver la même somme, il lui faudrait tailler une douzaine de haies au lieu de dix."
+        },
+        {
+          "type": "p",
+          "text": "Refaites ce tableau avec votre propre prix. Il prend dix minutes, et vous n’aurez plus à calculer au téléphone."
+        },
+        {
+          "type": "h2",
+          "text": "Les trois réponses possibles"
+        },
+        {
+          "type": "table",
+          "label": "Les trois réponses possibles",
+          "headers": {
+            "fr": [
+              "Situation",
+              "Réponse",
+              "Ce que vous dites"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "La personne tente, ou compare",
+                "Même prix",
+                "« C’est le même tarif pour tout le monde. »"
+              ],
+              [
+                "Le budget est serré",
+                "Moins de travail",
+                "« Je peux faire autrement, pour moins cher. »"
+              ],
+              [
+                "Vous avez une vraie raison de baisser",
+                "Une remise écrite",
+                "« C’est 10 % en février, pour tous. »"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h3",
+          "text": "Même prix"
+        },
+        {
+          "type": "p",
+          "text": "« Merci, ça me fait plaisir que Bernard ait parlé de moi. Mon tarif est le même pour tout le monde, lui compris : 180 €, branches évacuées. Je peux passer voir la haie jeudi ? »"
+        },
+        {
+          "type": "p",
+          "text": "Trois choses comptent dans ces phrases. Le merci vient en premier. Le prix est dit avec ce qu’il comprend. Et la conversation avance vers la suite."
+        },
+        {
+          "type": "p",
+          "text": "Ne vous excusez pas et n’inventez rien sur vos charges. Une justification trop longue ressemble à une négociation qui commence."
+        },
+        {
+          "type": "p",
+          "text": "Attention à « lui compris » : dites-le seulement si c’est vrai, et si Bernard serait d’accord pour qu’on parle de son chantier. Dans le doute, « pour tout le monde » suffit."
+        },
+        {
+          "type": "h3",
+          "text": "Moins de travail"
+        },
+        {
+          "type": "p",
+          "text": "« Si 180 €, c’est trop, je peux tailler sans emporter les branches. Vous les gardez pour le paillage ou vous les déposez vous-même. Dans ce cas, c’est 145 €. »"
+        },
+        {
+          "type": "p",
+          "text": "Le prix baisse, et chacun voit pourquoi. Solène s’évite la déchetterie et une bonne demi-heure. L’homme garde le choix."
+        },
+        {
+          "type": "p",
+          "text": "Cherchez dans votre propre travail ce qui peut s’enlever sans abîmer le résultat : une option, un déplacement, une retouche, un format plus court. S’il n’y a rien à enlever, dites-le."
+        },
+        {
+          "type": "h3",
+          "text": "Une remise, mais une vraie"
+        },
+        {
+          "type": "p",
+          "text": "Une remise se défend quand elle a une raison qui ne dépend pas du nom cité : un mois creux, deux haies dans la même rue, un travail plus simple que prévu. Posez-vous alors cette question : est-ce que je serais à l’aise si tous mes clients la voyaient ?"
+        },
+        {
+          "type": "p",
+          "text": "Écrivez-la. Si vous établissez une facture, la remise accordée au moment de la vente doit y figurer (Entreprendre Service Public, vérifié le 11 août 2026). Cette page précise qu’elle ne traite pas le cas des micro-entrepreneurs : si c’est le vôtre, cherchez la fiche qui vous concerne."
+        },
+        {
+          "type": "p",
+          "text": "Vos tarifs doivent aussi pouvoir être connus avant que le client ne s’engage, sans qu’il ait à les demander (Service Public, vérifié le 2 juillet 2024). Un tarif lisible rend la question plus rare. Si le vôtre existe en plusieurs versions, commencez par une carte de tarifs unique : notre article, en bas de page, prend un exemple dans la beauté, mais la méthode sert à tous."
+        },
+        {
+          "type": "h2",
+          "text": "« Mais Bernard m’a dit que vous me feriez un prix »"
+        },
+        {
+          "type": "p",
+          "text": "C’est le cas délicat. Bernard a promis quelque chose que vous n’avez pas décidé. Ne le corrigez pas devant son ami."
+        },
+        {
+          "type": "p",
+          "text": "« C’est gentil de sa part. Je n’ai pas de tarif spécial, et je préfère vous le dire tout de suite. Ce que je peux vous promettre, c’est de venir voir la haie avant, et de vous annoncer le prix exact. »"
+        },
+        {
+          "type": "p",
+          "text": "Puis appelez Bernard, sans reproche : « Merci d’avoir parlé de moi. Pour la prochaine fois, je fais le même prix à tout le monde. Ça vous évitera d’être embêté. » Ne lui dites pas si son ami a accepté."
+        },
+        {
+          "type": "h2",
+          "text": "Quand il vaut mieux dire oui"
+        },
+        {
+          "type": "p",
+          "text": "Vous avez peut-être déjà promis une remise aux personnes recommandées, sur votre site ou sur votre carte. Dans ce cas, tenez parole, aux conditions écrites. Vous pourrez changer la règle pour les prochains."
+        },
+        {
+          "type": "p",
+          "text": "Et si la personne a peu de moyens et que vous avez envie de l’aider, faites-le. Appelez cela un coup de main. Ce n’est pas un tarif."
+        },
+        {
+          "type": "h2",
+          "text": "La fiche à recopier"
+        },
+        {
+          "type": "table",
+          "label": "La fiche à recopier",
+          "headers": {
+            "fr": [
+              "À noter",
+              "Votre réponse"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Mon prix, et ce qu’il comprend",
+                ""
+              ],
+              [
+                "Ce qui me reste au prix normal",
+                ""
+              ],
+              [
+                "Ce qui me reste avec 10 % de moins",
+                ""
+              ],
+              [
+                "Ce que je peux retirer du travail, et le prix qui va avec",
+                ""
+              ],
+              [
+                "Les seules raisons pour lesquelles j’accorde une remise",
+                ""
+              ],
+              [
+                "Ma phrase pour « même prix »",
+                ""
+              ],
+              [
+                "Ma phrase pour « moins de travail »",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Écrivez votre phrase « même prix » et lisez-la à voix haute trois fois. La première fois, elle sonnera faux. À la troisième, elle sera à vous. Posez-la près du téléphone."
+        },
+        {
+          "type": "p",
+          "text": "Si la demande arrive par écrit, après un devis, une réponse courte et une date suffisent. Notre article sur la relance de devis, en bas de page, prend la suite."
+        },
+        {
+          "type": "h2",
+          "text": "Pour aller plus loin"
+        },
+        {
+          "type": "p",
+          "text": "Cette fiche suffit pour répondre à la question du prix."
+        },
+        {
+          "type": "p",
+          "text": "Si vous voulez comprendre d’où viennent les personnes qui citent un nom, et comment remercier celle qui a parlé de vous, « De la part d’une amie » suit une accordeuse de pianos imaginaire, de l’appel du mardi jusqu’au bilan d’une saison. L’ebook réunit 18 chapitres et 12 outils, dans un fichier EPUB en français. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle, ses exemples sont fictifs et il ne promet ni clients ni revenu. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Votre réponse sur le prix est prête. L’ebook vous aide à savoir qui parle de vous, et à rendre la recommandation facile.",
+          "button": "Voir De la part d’une amie"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Pour continuer",
+          "items": [
+            {
+              "title": "Prospection B2B et relance de devis : une méthode simple à tenir",
+              "url": "/fr/articles/organiser-prospection-b2b-relance-devis/"
+            },
+            {
+              "title": "Carte de tarifs beauté : une référence unique pour tous vos supports",
+              "url": "/fr/articles/carte-tarifs-beaute-reference-unique/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "Entreprendre Service Public, Mentions obligatoires sur une facture, page vérifiée le 11 août 2026, consulté le 24 décembre 2026",
+              "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F31808"
+            },
+            {
+              "label": "Service Public, Affichage des prix : règles à respecter, page vérifiée le 2 juillet 2024, consulté le 24 décembre 2026",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34344"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale. Pour un cas précis, demandez conseil à votre comptable ou à un professionnel du droit."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "“Your quote looks good. Could I talk to a couple of people you’ve worked for?”"
+        },
+        {
+          "type": "p",
+          "text": "It’s a fair request, and it tends to arrive at a bad time. You want the job, so you text back the first two names that come to mind. One of them is on vacation. The other picks up and says, “Who? Oh, the fence guy. Yeah, he was fine.”"
+        },
+        {
+          "type": "p",
+          "text": "The short answer: don’t send a name until that person has said yes. Pick two or three clients whose job looked like this one. Include one where something went wrong and you fixed it. Then tell the prospect what they can ask, and leave the conversation alone."
+        },
+        {
+          "type": "p",
+          "text": "Here’s how to choose, the messages to send, and a small list to keep so you’re ready next time."
+        },
+        {
+          "type": "h2",
+          "text": "The example: Calvin’s fences"
+        },
+        {
+          "type": "p",
+          "text": "Fictional example. Calvin builds wooden fences in Boise, Idaho. A couple with a sloping yard has his quote. It’s the largest job he’s bid on this year, and they’ve asked for three references."
+        },
+        {
+          "type": "p",
+          "text": "He’s built about sixty fences. He doesn’t have a list."
+        },
+        {
+          "type": "h2",
+          "text": "Why people ask"
+        },
+        {
+          "type": "p",
+          "text": "They aren’t always suspicious. Sometimes they’ve been told to do it. California’s contractors board, for example, publishes a consumer guide with a checklist that asks homeowners whether they got at least three local references, whether they called them, and whether they went to see the finished work (Contractors State License Board). That’s guidance for one state and one trade. Still, it tells you what a careful customer has in mind."
+        },
+        {
+          "type": "p",
+          "text": "So take the question as a sign they’re close to deciding. Say, “Of course. Let me check with a couple of people first, and I’ll get back to you by Thursday.”"
+        },
+        {
+          "type": "p",
+          "text": "That sentence buys you two days. It also shows the prospect how you’ll treat their phone number later."
+        },
+        {
+          "type": "h2",
+          "text": "Whom to pick"
+        },
+        {
+          "type": "p",
+          "text": "Your happiest client isn’t always the most useful one. Go through your past jobs and look for three different people."
+        },
+        {
+          "type": "table",
+          "label": "Whom to pick",
+          "headers": {
+            "en": [
+              "Pick",
+              "Why the prospect cares",
+              "Calvin’s choice"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Someone with the same problem",
+                "They can talk about the hard part",
+                "The Reyes family, also on a slope"
+              ],
+              [
+                "Someone from over a year ago",
+                "They know how it held up",
+                "Mrs. Novak, two winters"
+              ],
+              [
+                "Someone whose job hit a snag",
+                "They saw how you handle trouble",
+                "Dev, whose posts came in the wrong size"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The third one makes people nervous. Think about what the prospect is really trying to find out, though. They already assume things go wrong sometimes. They’d like to know if you return calls when it happens."
+        },
+        {
+          "type": "p",
+          "text": "Leave out:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Anyone who paid less because of who they are. Your cousin, your neighbor, the client you gave a discount to in exchange for a kind word. If you do use one, say so in the same message. The FTC’s advice to advertisers is to make that kind of connection clear when people wouldn’t expect it (FTC). A private reference isn’t an ad, but the reason holds: the listener would weigh the words differently if they knew.",
+              "Anyone whose project was private. If simply having hired you says something about their health, money, or family, don’t ask.",
+              "Anyone you’ve asked in the last few months. Nobody signed up to be your sales department."
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Ask them first"
+        },
+        {
+          "type": "p",
+          "text": "Send it to one person at a time. Say who might call, how, and when, and make it easy to pass."
+        },
+        {
+          "type": "p",
+          "text": "“Hi Ms. Reyes, it’s Calvin, who built your fence in 2025. A couple with a steep backyard is thinking about hiring me and would like to talk to somebody who’s been through it. Would you be OK with one short call this week? They’d have your first name and whichever number you prefer. If you’d rather not, no problem at all, just say so.”"
+        },
+        {
+          "type": "p",
+          "text": "If you don’t hear back, that’s a no. Don’t nudge. Go to the next person on your list."
+        },
+        {
+          "type": "p",
+          "text": "When they agree, add two lines:"
+        },
+        {
+          "type": "p",
+          "text": "“Thank you. Tell them whatever you like, including the part about the gate. I won’t ask what you said.”"
+        },
+        {
+          "type": "p",
+          "text": "Then keep that promise."
+        },
+        {
+          "type": "h2",
+          "text": "What you send the prospect"
+        },
+        {
+          "type": "p",
+          "text": "Names with no context lead to vague calls. Give one line about each person, and only what they’ve agreed to share."
+        },
+        {
+          "type": "p",
+          "text": "“Here are two people who said they’re happy to talk. Both prefer a text first."
+        },
+        {
+          "type": "p",
+          "text": "“Ana R., sloped yard, fence built in 2025. Evenings are best: [number]."
+        },
+        {
+          "type": "p",
+          "text": "“Dev, flat yard, 2024. The first posts were the wrong size and I had to reorder. Ask him how that went: [number]."
+        },
+        {
+          "type": "p",
+          "text": "“You might ask what surprised them, whether the final price matched the quote, and what they’d do differently. Would you like a third?”"
+        },
+        {
+          "type": "p",
+          "text": "Calvin asked Dev before he mentioned the posts. It’s Dev’s story too."
+        },
+        {
+          "type": "p",
+          "text": "Notice what the message doesn’t do. It doesn’t call them “satisfied customers.” The prospect will decide that."
+        },
+        {
+          "type": "h2",
+          "text": "If you’re new and have nobody to offer"
+        },
+        {
+          "type": "p",
+          "text": "Say it plainly. Don’t borrow a friend."
+        },
+        {
+          "type": "p",
+          "text": "“I’ve only been on my own since spring, so I can’t give you three. I can give you one client, and my former boss, who can tell you about my work. You’re also welcome to come see a fence I finished last month, if the owner agrees.”"
+        },
+        {
+          "type": "p",
+          "text": "You could also break the job in two, with a small first step the prospect can judge for themselves. Some people will still say no. It’s better to lose that job than to have your brother-in-law play a customer."
+        },
+        {
+          "type": "h2",
+          "text": "Afterward"
+        },
+        {
+          "type": "p",
+          "text": "Whatever the prospect decides, thank the people who took the call. Keep it short and don’t share the result if the prospect might mind."
+        },
+        {
+          "type": "p",
+          "text": "“Thanks for taking that call, Ana. I appreciate your time.”"
+        },
+        {
+          "type": "p",
+          "text": "If the job goes to someone else, you may be tempted to ask what your reference said. Don’t. Ask the prospect instead: “Was there anything you wished you’d known earlier?” If you need a calm way to do that after a quote, use the simple follow-up routine linked at the bottom of this page."
+        },
+        {
+          "type": "h2",
+          "text": "The list to keep"
+        },
+        {
+          "type": "p",
+          "text": "Fill this in once, while nobody’s waiting."
+        },
+        {
+          "type": "table",
+          "label": "The list to keep",
+          "headers": {
+            "en": [
+              "What to note",
+              "Person 1",
+              "Person 2",
+              "Person 3"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "First name",
+                "",
+                "",
+                ""
+              ],
+              [
+                "What their job was like",
+                "",
+                "",
+                ""
+              ],
+              [
+                "What went wrong, if anything",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Said yes on (date)",
+                "",
+                "",
+                ""
+              ],
+              [
+                "How they’d like to be reached",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Any discount or personal tie?",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Last time I asked",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "A yes given today doesn’t last forever. Ask again each time, even if it’s only one line."
+        },
+        {
+          "type": "h2",
+          "text": "Where to start"
+        },
+        {
+          "type": "p",
+          "text": "Pick the job you’d most like to have again. Think of one past client who had the same problem, and write to them today. You don’t need a prospect in front of you: “Would you be open to a call someday, if somebody asks?” is easier to answer when nothing’s urgent."
+        },
+        {
+          "type": "h2",
+          "text": "Going further"
+        },
+        {
+          "type": "p",
+          "text": "This list covers the moment a prospect asks for names."
+        },
+        {
+          "type": "p",
+          "text": "If you’d like more people to arrive already knowing one, “A Friend Sent Me” follows a fictional piano tuner from a Tuesday phone call to the end of a season: who sends her clients, what they say about her, how she asks, and how she says thanks. The ebook has 18 chapters and 12 tools, in one EPUB file in English. It was drafted with help from an AI tool, its examples are fictional, and it promises no clients and no income. It’s our product: we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "Your list of references is ready. The ebook helps you find out who talks about you, and make it easy for them.",
+          "button": "See A Friend Sent Me"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Keep going",
+          "items": [
+            {
+              "title": "B2B outreach and quote follow-up: a simple routine you can keep",
+              "url": "/en/articles/b2b-outreach-and-quote-follow-up-a-simple-routine-you-can-keep/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Contractors State License Board, California Department of Consumer Affairs, Terms of Agreement: A Consumer Guide to Home Improvement Contracts, checklist read December 24, 2026",
+              "url": "https://www2.cslb.ca.gov/Resources/GuidesAndPublications/HomeImprovementContractsConsumerGuide.pdf"
+            },
+            {
+              "label": "Federal Trade Commission, FTC’s Endorsement Guides: What People Are Asking, read in part December 24, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal advice. Licensed professions may have their own rules about using clients as references."
+        }
+      ]
+    }
+  },
+  {
     "id": "demande-liste-adresses-email-que-repondre",
     "audience": "business-builder",
     "title": {
