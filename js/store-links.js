@@ -74,6 +74,7 @@
     "apple-books-6843052713": {fr:"https://buy.stripe.com/6oU4gzgagdie6jm93t4Vy1j",en:"https://buy.stripe.com/7sY28r3nucea4beenN4Vy1k"},
     "one-answer-at-a-time": {fr:"https://buy.stripe.com/14A5kD5vC3HEfTWdjJ4Vy1F",en:"https://buy.stripe.com/bJe00jf6c0vs2366Vl4Vy1E"},
     "the-shirt-they-wear-again": {fr:"https://buy.stripe.com/28E28re28guq4be93t4Vy1J",en:"https://buy.stripe.com/5kQeVdaPW4LI8ru3J94Vy1I"},
+    "who-gets-this-one": {fr:"https://buy.stripe.com/28EeVd4ryba6ePS0wX4Vy1H",en:"https://buy.stripe.com/4gMbJ13nu91Y9vy1B14Vy1G"},
     "anything-else": {fr:"https://buy.stripe.com/fZu4gz1fmdiecHKbbB4Vy1D",en:"https://buy.stripe.com/4gMaEXe28guq4bebbB4Vy1C"},
     "small-useful-finished": {fr:"https://buy.stripe.com/fZu5kD5vCguqbDGenN4Vy1B",en:"https://buy.stripe.com/eVqdR9f6c91Y6jm6Vl4Vy1A"},
     "worth-recommending": {fr:"https://buy.stripe.com/6oU8wPgag4LI236gvV4Vy1z",en:"https://buy.stripe.com/4gMfZh2jq5PMgY02F54Vy1y"},
