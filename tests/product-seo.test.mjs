@@ -100,6 +100,14 @@ test('the published offer never differs from the price shown',()=>{
   assert.equal(offer(chef).price,chef.price);
   if (Date.now()<Date.parse('2026-12-27T00:00:00+01:00')) assert.equal(offer(catalog.find(p=>p.id===id)),undefined);
 });
+test('the site build, which reads its own copy of the catalogue, still publishes the offer',()=>{
+  const bible=structuredClone(catalog.find(p=>p.id==='the-bible-explained-a-complete-guide-to-the-66-books'));
+  for (const lang of ['fr','en']) {
+    const {offers}=JSON.parse(renderProductSeo(base,bible,lang).match(/id="product-structured-data">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(offers.price,bible.price);
+    assert.equal(offers.priceCurrency,'EUR');
+  }
+});
 test('upstream errors, unpublished products, or future template changes fail open',async()=>{
   const upstream=new Response('not found',{status:404});
   assert.equal(await handle(new Request(path(id)),{next:async()=>upstream}),upstream);
