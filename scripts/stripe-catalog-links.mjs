@@ -591,6 +591,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "anything-else",
+    "Anything Else? (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "et-avec-ceci",
+    "Et avec ceci ? (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "small-useful-finished",
     "Small, Useful, Finished (EPUB ebook, English)",
     799,

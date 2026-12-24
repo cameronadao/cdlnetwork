@@ -621,6 +621,16 @@
         "description": "A 10-PDF bundle on marketing in the age of AI, from search intent to semantic SEO."
       }
     },
+    "anything-else": {
+      "en": {
+        "title": "Honest Upsell Guide for Makers",
+        "description": "Offer customers one useful extra, once, without pushing. 18 chapters, 12 tools, a 30-day plan. EPUB ebook, no income promises."
+      },
+      "fr": {
+        "title": "Vente additionnelle sans forcer",
+        "description": "Proposez un complément utile à vos clients, une seule fois. 18 chapitres, 12 outils, un plan de 30 jours. Ebook EPUB en français."
+      }
+    },
     "small-useful-finished": {
       "en": {
         "title": "First Digital Product Guide",

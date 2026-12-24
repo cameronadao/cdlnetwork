@@ -945,6 +945,18 @@
       "path": "Follow_Through_EN.epub"
     }
   ],
+  "anything-else": [
+    {
+      "name": "Anything_Else_EN.epub",
+      "path": "Anything_Else_EN.epub"
+    }
+  ],
+  "et-avec-ceci": [
+    {
+      "name": "Et_avec_ceci_FR.epub",
+      "path": "Et_avec_ceci_FR.epub"
+    }
+  ],
   "small-useful-finished": [
     {
       "name": "Small_Useful_Finished_EN.epub",
