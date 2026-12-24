@@ -60,6 +60,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | `/fr/articles/accessoire-inclus-ou-vendu-a-part/` | — | `article-accessoire-inclus-ou-vendu-a-part.html` |
 | article | `/fr/articles/tester-guide-avant-vente/` | `/en/articles/what-to-say-to-someone-testing-your-guide-and-what-to-keep-to-yourself/` | `article-tester-guide-avant-vente.html, article-testing-your-guide.html` |
 | article | `/fr/articles/signaler-lien-affilie/` | `/en/articles/do-you-have-to-disclose-an-affiliate-link-what-to-write-and-where/` | `article-signaler-lien-affilie.html, article-how-to-disclose-an-affiliate-link.html` |
 | article | `/fr/articles/newsletter-a-qui-ecrire/` | `/en/articles/your-first-newsletter-who-can-you-actually-write-to/` | `article-newsletter-a-qui-ecrire.html` |

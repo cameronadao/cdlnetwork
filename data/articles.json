@@ -1,5 +1,410 @@
 [
   {
+    "id": "accessoire-inclus-ou-vendu-a-part",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Accessoire inclus ou vendu à part ? Trois questions pour décider"
+    },
+    "seoTitle": {
+      "fr": "Accessoire inclus ou vendu à part : comment décider | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Ampoule, pile, attache : faut-il l’inclure dans le prix ? Trois questions, un calcul pour dix ventes et la phrase à écrire près du prix."
+    },
+    "summary": {
+      "fr": "Une ampoule, une pile, une attache : dans la boîte ou en option ? Trois questions, un calcul pour dix ventes et la phrase à écrire près du prix."
+    },
+    "category": {
+      "fr": "Vente en ligne · Méthode",
+      "en": "Online Selling · How-to"
+    },
+    "publishedAt": "2026-12-24",
+    "image": "/assets/images/editorial/accessoire-inclus-ou-vendu-a-part-photo.webp",
+    "imageAlt": {
+      "fr": "Une lampe allumée, au pied en bois tourné, devant un mur clair",
+      "en": "A lit lamp with a turned wooden base in front of a pale wall"
+    },
+    "url": {
+      "fr": "/article-accessoire-inclus-ou-vendu-a-part.html?lang=fr",
+      "en": "/article-accessoire-inclus-ou-vendu-a-part.html?lang=fr"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=anything-else&lang=fr"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Et avec ceci ? »"
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": "Vous vendez une lampe. Il faut une ampoule. Vous la glissez dans la boîte, ou vous la proposez à côté, à quelques euros ?"
+      },
+      {
+        "type": "p",
+        "text": "La réponse courte : si le produit ne peut pas servir sans l’accessoire, et que la plupart de vos acheteurs ne l’ont pas chez eux, mettez-le dans la boîte et dans le prix. S’il rend seulement l’usage plus agréable, vendez-le à part. Et si vous ne l’incluez pas alors qu’il est indispensable, écrivez-le clairement près du prix."
+      },
+      {
+        "type": "p",
+        "text": "Voici les trois questions qui départagent les cas, un calcul complet et une fiche à remplir."
+      },
+      {
+        "type": "h2",
+        "text": "L’exemple suivi : la lampe d’Étienne"
+      },
+      {
+        "type": "p",
+        "text": "Exemple fictif, chiffres compris. Étienne tourne des lampes en bois à Limoges. Il les vend 68 €, sans ampoule. Le culot est petit, ce n’est pas celui des plafonniers."
+      },
+      {
+        "type": "p",
+        "text": "Il reçoit souvent le même message, le soir : « J’ai branché la lampe, elle ne marche pas. » Elle marche très bien. Il manque l’ampoule."
+      },
+      {
+        "type": "p",
+        "text": "Il pense ajouter une ampoule à 7 € sur sa page. Est-ce la bonne idée ?"
+      },
+      {
+        "type": "h2",
+        "text": "Question 1. Le produit fonctionne-t-il sans ?"
+      },
+      {
+        "type": "p",
+        "text": "Imaginez votre acheteur chez lui, la boîte ouverte, le soir, les magasins fermés. Peut-il faire ce pour quoi il a payé ?"
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Non, rien ne se passe. La lampe sans ampoule, le jouet sans pile, le cadre sans attache. L’accessoire est indispensable.",
+            "Oui, mais moins bien. Le chiffon pour cirer le bois, l’étui, la rallonge. L’accessoire est un confort."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "En France, cette différence a une conséquence. Si le prix affiché ne comprend pas un élément indispensable à l’usage du produit, vous devez le dire explicitement. Service Public donne l’exemple d’une batterie et d’un chargeur non inclus (Service Public, fiche vérifiée le 2 juillet 2024)."
+      },
+      {
+        "type": "p",
+        "text": "Vous avez donc le droit de vendre la lampe sans ampoule. Vous n’avez pas le droit de laisser l’acheteur le découvrir."
+      },
+      {
+        "type": "p",
+        "text": "Résultat attendu : un mot, « indispensable » ou « confort »."
+      },
+      {
+        "type": "h2",
+        "text": "Question 2. Vos acheteurs l’ont-ils déjà ?"
+      },
+      {
+        "type": "p",
+        "text": "Inclure un câble que tout le monde possède, c’est remplir des tiroirs. Ne supposez pas : demandez à vos dix derniers acheteurs."
+      },
+      {
+        "type": "p",
+        "text": "« Bonjour [prénom], une question rapide sur votre [produit]. Quand vous l’avez reçu, aviez-vous déjà [accessoire] chez vous, ou avez-vous dû l’acheter ? Votre réponse m’aidera à décider si je le mets dans la boîte. »"
+      },
+      {
+        "type": "p",
+        "text": "Sur les dix acheteurs d’Étienne, trois avaient la bonne ampoule. Sept sont allés en acheter une, et deux d’entre eux se sont trompés de culot."
+      },
+      {
+        "type": "p",
+        "text": "Résultat attendu : un nombre sur dix."
+      },
+      {
+        "type": "h2",
+        "text": "Question 3. Pouvez-vous choisir à leur place ?"
+      },
+      {
+        "type": "p",
+        "text": "Certains accessoires dépendent de la personne : une taille, une couleur, une prise étrangère. Si vous en choisissez un, vous vous tromperez souvent. Vendez-les à part, avec un choix clair."
+      },
+      {
+        "type": "p",
+        "text": "D’autres sont les mêmes pour tout le monde. Une ampoule de lumière douce, au bon culot, convient à presque tous les acheteurs d’Étienne."
+      },
+      {
+        "type": "p",
+        "text": "Résultat attendu : « le même pour tous » ou « cela dépend »."
+      },
+      {
+        "type": "h2",
+        "text": "Lire vos trois réponses"
+      },
+      {
+        "type": "table",
+        "label": "Lire vos trois réponses",
+        "headers": {
+          "fr": [
+            "Le produit marche sans ?",
+            "Combien l’ont déjà ?",
+            "Le même pour tous ?",
+            "Décision"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Non",
+              "Moins de la moitié",
+              "Oui",
+              "Inclure, et ajuster le prix"
+            ],
+            [
+              "Non",
+              "Moins de la moitié",
+              "Non",
+              "Faire choisir sur la page, avant le paiement"
+            ],
+            [
+              "Non",
+              "Plus de la moitié",
+              "Peu importe",
+              "Vendre à part et écrire « non inclus » près du prix"
+            ],
+            [
+              "Oui, moins bien",
+              "Peu importe",
+              "Peu importe",
+              "Vendre à part, sans insister"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "La limite de « la moitié » est un repère pratique, pas une règle officielle. Si vous êtes à cinq sur dix, regardez combien de messages vous recevez."
+      },
+      {
+        "type": "h2",
+        "text": "Faites le calcul pour dix ventes"
+      },
+      {
+        "type": "p",
+        "text": "La vente à part semble souvent plus rentable. Comptez aussi ce qu’elle provoque."
+      },
+      {
+        "type": "p",
+        "text": "Pour Étienne, une ampoule et sa protection coûtent 4,50 €."
+      },
+      {
+        "type": "table",
+        "label": "Faites le calcul pour dix ventes",
+        "headers": {
+          "fr": [
+            "Pour dix lampes",
+            "Ampoule vendue à part, 7 €",
+            "Ampoule incluse, lampe à 73 €"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Encaissé en plus",
+              "7 ampoules, soit 49 €",
+              "10 × 5 €, soit 50 €"
+            ],
+            [
+              "Coût des ampoules",
+              "7 × 4,50 €, soit 31,50 €",
+              "10 × 4,50 €, soit 45 €"
+            ],
+            [
+              "Un retour « elle ne marche pas »",
+              "9 € de port",
+              "0 €"
+            ],
+            [
+              "Ce qui reste",
+              "8,50 €",
+              "5 €"
+            ],
+            [
+              "Messages à traiter",
+              "3, soit 30 minutes",
+              "0"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Hors taxes, cotisations et frais de paiement."
+      },
+      {
+        "type": "p",
+        "text": "L’ampoule à part laisse 3,50 € de plus, et coûte une demi-heure de messages le soir. Étienne l’inclut. Un autre choisirait l’inverse avec d’autres chiffres, et ce serait défendable. L’important est de voir les deux colonnes."
+      },
+      {
+        "type": "p",
+        "text": "Ce calcul suppose que la lampe se vend aussi bien à 73 € qu’à 68 €. Il ne le sait pas encore. Il le regardera sur les trente prochaines ventes. Pour comparer deux offres de la même façon en décembre, voyez coffret ou remise pour votre promotion de Noël."
+      },
+      {
+        "type": "h2",
+        "text": "Les phrases à écrire sur la page"
+      },
+      {
+        "type": "p",
+        "text": "Si vous incluez :"
+      },
+      {
+        "type": "p",
+        "text": "« Prête à brancher : l’ampoule est dans la boîte. »"
+      },
+      {
+        "type": "p",
+        "text": "Si vous n’incluez pas un élément indispensable :"
+      },
+      {
+        "type": "p",
+        "text": "« 68 €, ampoule non incluse. Il vous faut une ampoule à petit culot (E14). »"
+      },
+      {
+        "type": "p",
+        "text": "Mettez cette phrase près du prix, pas en bas de la description. La photo doit dire la même chose : si l’on voit une ampoule allumée, l’acheteur croit qu’elle est comprise. Vérifiez aussi que la phrase se voit sur un petit écran : testez votre boutique sur téléphone."
+      },
+      {
+        "type": "p",
+        "text": "Si vous vendez un confort :"
+      },
+      {
+        "type": "p",
+        "text": "« En option : un chiffon et de la cire pour l’entretien, 6 €. La lampe s’en passe très bien la première année. »"
+      },
+      {
+        "type": "p",
+        "text": "Et laissez la case vide. Un supplément payant demande l’accord exprès de l’acheteur : il ne se coche pas d’avance (Institut national de la consommation)."
+      },
+      {
+        "type": "h2",
+        "text": "Trois erreurs qui coûtent cher"
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Dire « offert » après avoir monté le prix. Écrivez « inclus ». C’est exact, et cela suffit.",
+            "Inclure sans le dire. L’acheteur achète une deuxième ampoule en route, puis se sent bête.",
+            "Tout inclure. Chaque objet ajouté pèse dans le colis et dans le prix. S’arrêter à l’indispensable, c’est aussi respecter ceux qui ont déjà le reste."
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "La fiche à recopier"
+      },
+      {
+        "type": "table",
+        "label": "La fiche à recopier",
+        "headers": {
+          "fr": [
+            "À noter",
+            "Votre réponse"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Produit et accessoire",
+              ""
+            ],
+            [
+              "Sans lui, le produit marche ? (non / moins bien)",
+              ""
+            ],
+            [
+              "Sur dix acheteurs, combien l’avaient ?",
+              ""
+            ],
+            [
+              "Le même pour tous ?",
+              ""
+            ],
+            [
+              "Coût de l’accessoire, emballage compris",
+              ""
+            ],
+            [
+              "Messages reçus à ce sujet, pour dix ventes",
+              ""
+            ],
+            [
+              "Ma décision",
+              ""
+            ],
+            [
+              "La phrase écrite près du prix",
+              ""
+            ],
+            [
+              "Date où je vérifie",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Par quoi commencer"
+      },
+      {
+        "type": "p",
+        "text": "Aujourd’hui, ouvrez votre page produit et cherchez ce qui n’est pas dans la boîte. Si un acheteur en a besoin le premier soir, ajoutez une phrase près du prix. Cela prend cinq minutes et peut éviter un retour."
+      },
+      {
+        "type": "h2",
+        "text": "Pour aller plus loin"
+      },
+      {
+        "type": "p",
+        "text": "Cette fiche suffit si vous n’avez qu’un accessoire en tête."
+      },
+      {
+        "type": "p",
+        "text": "Si vous voulez aller plus loin, « Et avec ceci ? » suit une relieuse imaginaire qui cherche quoi proposer après la première vente : trouver ce qui manque, choisir un seul complément, compter ce qu’il laisse et écrire une offre que l’on peut refuser. L’ebook réunit 18 chapitres et 12 outils, dans un fichier EPUB en français. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle, ses exemples sont fictifs et il ne promet aucun revenu. C’est notre produit : nous sommes payés si vous l’achetez."
+      },
+      {
+        "type": "cta",
+        "text": "Votre accessoire est décidé. L’ebook vous aide à trouver le complément suivant et à le proposer une seule fois.",
+        "button": "Voir Et avec ceci ?"
+      },
+      {
+        "type": "relatedProducts",
+        "title": "Pour continuer",
+        "items": [
+          {
+            "title": "Coffret ou remise pour votre promotion de Noël ? Comparez la marge avant de choisir",
+            "url": "/fr/articles/promotion-noel-coffret-ou-remise/"
+          },
+          {
+            "title": "Des visites, mais peu de commandes : tester votre boutique sur téléphone en dix tâches",
+            "url": "/fr/articles/tester-boutique-en-ligne-telephone/"
+          }
+        ]
+      },
+      {
+        "type": "sources",
+        "title": "Sources et références",
+        "items": [
+          {
+            "label": "Institut national de la consommation, Vous refusez de payer des frais supplémentaires que vous n’aviez pas préalablement acceptés, consulté le 24 décembre 2026",
+            "url": "https://www.inc-conso.fr/node/8169"
+          },
+          {
+            "label": "Service Public, Affichage des prix : règles à respecter, vérifié le 2 juillet 2024, consulté le 24 décembre 2026",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34344"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Information générale. Pour un cas précis, demandez conseil à un professionnel du droit."
+      }
+    ]
+  },
+  {
     "id": "tester-guide-avant-vente",
     "audience": "business-builder",
     "title": {
