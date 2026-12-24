@@ -605,6 +605,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "the-shirt-they-wear-again",
+    "The Shirt They Wear Again (EPUB ebook, English)",
+    699,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "le-t-shirt-quon-remet",
+    "Le t-shirt qu'on remet (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "anything-else",
     "Anything Else? (EPUB ebook, English)",
     799,
