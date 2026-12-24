@@ -641,6 +641,16 @@
         "description": "Une idée, un essai lavé cinq fois, un prix calculé. 18 chapitres et 12 outils pour vendre sans stock. Ebook EPUB en français."
       }
     },
+    "who-gets-this-one": {
+      "en": {
+        "title": "Sort a Small Email List: Guide",
+        "description": "Find out where your addresses came from, ask one question, and write to the right people. 18 chapters, 12 tools. EPUB ebook."
+      },
+      "fr": {
+        "title": "Trier une petite liste e-mail",
+        "description": "Retrouvez d’où viennent vos adresses, posez une question, écrivez aux bonnes personnes. 18 chapitres, 12 outils. Ebook EPUB en français."
+      }
+    },
     "anything-else": {
       "en": {
         "title": "Honest Upsell Guide for Makers",
