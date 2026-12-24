@@ -79,6 +79,12 @@ const stripeDeliveryProducts = {
   "apple-books-6843050582": {
     "title": "De la bibliothèque au catalogue"
   },
+  "one-answer-at-a-time": {
+    "title": "One Answer at a Time"
+  },
+  "une-reponse-a-la-fois": {
+    "title": "Une réponse à la fois"
+  },
   "anything-else": {
     "title": "Anything Else?"
   },

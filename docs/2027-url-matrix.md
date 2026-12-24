@@ -107,6 +107,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/beauty-brand-identity-consistent-touchpoints/` | `/en/articles/beauty-salon-brand-identity-keep-every-touchpoint-consistent/` | `identite-visuelle-institut-beaute-coherence-supports.html` |
 | article | `/fr/articles/campagne-noel-librairie-precommandes-retrait/` | `/en/articles/how-to-plan-a-christmas-bookshop-campaign-from-preorders-to-collection/` | `article-campagne-noel-librairie.html` |
 | article | `/fr/articles/promotion-noel-coffret-ou-remise/` | `/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/` | `article-promotion-noel-coffret-ou-remise.html` |
+| product | `/fr/produits/one-answer-at-a-time/` | `/en/products/one-answer-at-a-time/` | `/product.html?id=one-answer-at-a-time` |
 | product | `/fr/produits/anything-else/` | `/en/products/anything-else/` | `/product.html?id=anything-else` |
 | product | `/fr/produits/small-useful-finished/` | `/en/products/small-useful-finished/` | `/product.html?id=small-useful-finished` |
 | product | `/fr/produits/worth-recommending/` | `/en/products/worth-recommending/` | `/product.html?id=worth-recommending` |
