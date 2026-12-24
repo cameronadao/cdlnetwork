@@ -1,5 +1,291 @@
 [
   {
+    "id": "demande-liste-adresses-email-que-repondre",
+    "audience": "business-builder",
+    "title": {
+      "fr": "On vous demande votre liste d’adresses e-mail : que répondre ?"
+    },
+    "seoTitle": {
+      "fr": "On vous demande votre liste d’e-mails : que répondre ?"
+    },
+    "metaDescription": {
+      "fr": "Un ami ou une entreprise veut vos adresses clients ? Pourquoi dire non, quoi proposer à la place, et trois messages prêts à copier."
+    },
+    "summary": {
+      "fr": "Un ami ou une entreprise veut vos adresses clients ? Pourquoi dire non, quoi proposer à la place, et trois messages prêts à copier."
+    },
+    "category": {
+      "fr": "E-mails · Méthode",
+      "en": "Email · How-to"
+    },
+    "publishedAt": "2026-12-24",
+    "image": "/assets/images/editorial/demande-liste-adresses-email-que-repondre-photo.webp",
+    "imageAlt": {
+      "fr": "Une main écarte les fiches d’un tiroir en bois",
+      "en": "A hand parting the cards in a wooden drawer"
+    },
+    "url": {
+      "fr": "/article-demande-liste-adresses-email-que-repondre.html?lang=fr",
+      "en": "/article-demande-liste-adresses-email-que-repondre.html?lang=fr"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=who-gets-this-one&lang=fr"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Chacun son courrier »"
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": "Un ami ouvre sa salle de spectacle. Il vous écrit : « Tu as bien 300 clients dans ta liste ? Tu me passes les adresses ? Juste une fois. » Vous voulez l’aider. Et vous sentez que quelque chose cloche."
+      },
+      {
+        "type": "p",
+        "text": "La réponse courte : ne donnez pas les adresses. Proposez d’écrire vous-même, dans votre prochaine lettre, si le sujet peut intéresser vos lecteurs. Ceux qui veulent en savoir plus iront vers votre ami de leur plein gré."
+      },
+      {
+        "type": "p",
+        "text": "Voici pourquoi, un tableau pour décider en deux minutes, et les messages à envoyer."
+      },
+      {
+        "type": "h2",
+        "text": "L’exemple suivi : Yann et la salle de Quimper"
+      },
+      {
+        "type": "p",
+        "text": "Exemple fictif, chiffres compris. Yann torréfie du café à Quimper. Il a 310 adresses : des clients qui ont demandé à savoir quand un nouveau café arrive. Son amie Lena ouvre une petite salle de concert dans la même rue. Elle lui demande son fichier."
+      },
+      {
+        "type": "p",
+        "text": "Yann connaît Lena depuis vingt ans. Il a tout de même un doute : personne, sur ces 310, n’a demandé des concerts."
+      },
+      {
+        "type": "h2",
+        "text": "Pourquoi « juste une fois » ne change rien"
+      },
+      {
+        "type": "p",
+        "text": "Vos clients ont donné leur adresse à vous, pour une raison précise. La CNIL le dit pour les fichiers de clients : pour transmettre des adresses à un partenaire qui veut démarcher par e-mail, il faut obtenir l’accord des personnes pour cette transmission. Cela vaut que le fichier soit vendu ou donné (CNIL, page consultée le 24 décembre 2026, en bas de page)."
+      },
+      {
+        "type": "p",
+        "text": "L’amitié n’entre pas dans la règle. Le prix non plus."
+      },
+      {
+        "type": "p",
+        "text": "Il y a aussi une raison plus simple. Imaginez un client de Yann qui reçoit un e-mail de la salle de concert. Il ne connaît pas Lena. Il se demande d’où vient son adresse. Lena perd un spectateur, et Yann, un peu de confiance."
+      },
+      {
+        "type": "h2",
+        "text": "Trois demandes, trois réponses"
+      },
+      {
+        "type": "table",
+        "label": "Trois demandes, trois réponses",
+        "headers": {
+          "fr": [
+            "On vous demande…",
+            "Répondez",
+            "À la place"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Le fichier, gratuitement ou contre de l’argent",
+              "Non",
+              "Une mention dans votre lettre"
+            ],
+            [
+              "D’écrire vous-même un mot dans votre lettre",
+              "Peut-être",
+              "Passez les trois questions ci-dessous"
+            ],
+            [
+              "D’échanger vos deux fichiers",
+              "Non",
+              "Chacun parle de l’autre, dans sa propre lettre"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Un échange de fichiers, ce sont deux transmissions. Il pose deux fois le même problème."
+      },
+      {
+        "type": "h2",
+        "text": "Avant d’écrire à sa place : trois questions"
+      },
+      {
+        "type": "h3",
+        "text": "1. Mes lecteurs seraient-ils contents de l’apprendre ?"
+      },
+      {
+        "type": "p",
+        "text": "Les clients de Yann habitent presque tous Quimper. Une salle au bout de la rue, oui, sans doute. Une salle à Lyon, non."
+      },
+      {
+        "type": "h3",
+        "text": "2. Est-ce que cela tient dans ma promesse ?"
+      },
+      {
+        "type": "p",
+        "text": "Yann a promis des nouvelles de ses cafés. Une ligne en bas de lettre passe. Un e-mail entier sur les concerts, non : ce ne serait plus la lettre que les gens ont demandée. Pour revoir ce que vos lecteurs ont accepté, lisez notre article sur la première newsletter, en bas de page."
+      },
+      {
+        "type": "h3",
+        "text": "3. Qu’est-ce que je reçois en échange ?"
+      },
+      {
+        "type": "p",
+        "text": "Deux places offertes, une commission, un service : dites-le dans la même phrase. Notre article sur les liens affiliés, en bas de page, vous aidera à trouver les mots."
+      },
+      {
+        "type": "p",
+        "text": "Trois réponses claires ? Écrivez une ligne. Un doute sur la première ? Refusez gentiment."
+      },
+      {
+        "type": "h2",
+        "text": "Les messages à copier"
+      },
+      {
+        "type": "p",
+        "text": "Pour dire non au fichier, et oui à l’ami :"
+      },
+      {
+        "type": "p",
+        "text": "« Je ne peux pas te passer les adresses : les gens me les ont données pour avoir des nouvelles de mes cafés. En revanche, je peux parler de ta salle dans ma lettre de février. Envoie-moi trois phrases, une date et un lien. »"
+      },
+      {
+        "type": "p",
+        "text": "La ligne dans votre lettre :"
+      },
+      {
+        "type": "p",
+        "text": "« Dans la rue : Lena ouvre une salle de 60 places au numéro 14. Premier concert le 12 février. Elle m’a offert deux places ; j’y serai. Le programme est ici. »"
+      },
+      {
+        "type": "p",
+        "text": "Pour refuser une entreprise que vous ne connaissez pas :"
+      },
+      {
+        "type": "p",
+        "text": "« Merci pour votre proposition. Je ne transmets pas les adresses de mes clients et je n’envoie pas de message pour d’autres entreprises. Bonne continuation. »"
+      },
+      {
+        "type": "h2",
+        "text": "Et si vous avez déjà donné le fichier ?"
+      },
+      {
+        "type": "p",
+        "text": "Cela arrive, souvent de bonne foi. Ne le laissez pas courir."
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Demandez à la personne de ne rien envoyer et de supprimer sa copie.",
+            "Notez la date, ce que contenait le fichier et à qui il est parti.",
+            "Si des messages sont déjà partis, ou si le fichier contenait plus que des adresses, demandez conseil. Selon le risque pour les personnes, une notification à la CNIL peut être nécessaire, dans les 72 heures (CNIL, règles sur les violations de données)."
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "La fiche à garder près de l’ordinateur"
+      },
+      {
+        "type": "table",
+        "label": "La fiche à garder près de l’ordinateur",
+        "headers": {
+          "fr": [
+            "À noter",
+            "Votre réponse"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Qui demande ?",
+              ""
+            ],
+            [
+              "Que veut-il : le fichier, une mention, un échange ?",
+              ""
+            ],
+            [
+              "Mes lecteurs seraient-ils contents ?",
+              ""
+            ],
+            [
+              "Est-ce dans ma promesse ?",
+              ""
+            ],
+            [
+              "Ce que je reçois, et la phrase qui le dit",
+              ""
+            ],
+            [
+              "Ma réponse, et la date",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Par quoi commencer"
+      },
+      {
+        "type": "p",
+        "text": "Écrivez votre « non » aujourd’hui, avant que l’on vous le demande. Copiez le premier message, changez le café pour votre métier et rangez-le dans vos brouillons. Le jour venu, il vous évitera de céder par gêne."
+      },
+      {
+        "type": "p",
+        "text": "Si vous n’avez qu’une demande à régler, cette page suffit. Si votre liste mélange des gens venus par plusieurs portes, « Chacun son courrier » suit une grainetière imaginaire qui apprend à trier la sienne : retrouver l’origine de chaque adresse, demander à chacun ce qu’il veut, et retirer les bonnes personnes avant chaque envoi. L’ebook réunit 18 chapitres et 12 outils, dans un fichier EPUB en français. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle, et ses exemples sont fictifs."
+      },
+      {
+        "type": "cta",
+        "text": "Votre réponse est prête. L’ebook vous aide à savoir d’où vient chaque adresse, et à écrire aux bonnes personnes.",
+        "button": "Voir Chacun son courrier"
+      },
+      {
+        "type": "relatedProducts",
+        "title": "Pour continuer",
+        "items": [
+          {
+            "title": "Première newsletter : à qui avez-vous vraiment le droit d’écrire ?",
+            "url": "/fr/articles/newsletter-a-qui-ecrire/"
+          },
+          {
+            "title": "Faut-il signaler un lien affilié, et avec quels mots ?",
+            "url": "/fr/articles/signaler-lien-affilie/"
+          }
+        ]
+      },
+      {
+        "type": "sources",
+        "title": "Sources et références",
+        "items": [
+          {
+            "label": "CNIL, La prospection B to C : quelles règles pour transmettre des données à des partenaires ?, consulté le 24 décembre 2026",
+            "url": "https://www.cnil.fr/fr/la-prospection-b-to-c-quelles-regles-pour-transmettre-des-donnees-des-partenaires"
+          },
+          {
+            "label": "CNIL, Violations de données personnelles : les règles à suivre, consulté le 24 décembre 2026",
+            "url": "https://www.cnil.fr/fr/violations-de-donnees-personnelles-les-regles-suivre"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Information générale. Pour un cas précis, demandez conseil à un professionnel du droit."
+      }
+    ]
+  },
+  {
     "id": "repondre-demande-recommandation-groupe",
     "audience": "business-builder",
     "title": {
