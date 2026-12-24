@@ -1,5 +1,335 @@
 [
   {
+    "id": "repondre-demande-recommandation-groupe",
+    "audience": "business-builder",
+    "title": {
+      "fr": "« Vous connaissez quelqu’un qui… ? » : répondre quand dix personnes l’ont déjà fait"
+    },
+    "seoTitle": {
+      "fr": "Répondre à une demande de recommandation | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "On cherche votre métier dans un groupe, et dix personnes ont déjà répondu. Trois questions pour décider, un message en cinq lignes et une fiche."
+    },
+    "summary": {
+      "fr": "On cherche votre métier dans un groupe, et dix personnes ont déjà répondu. Trois questions pour décider, un message en cinq lignes et une fiche à recopier."
+    },
+    "category": {
+      "fr": "Trouver des clients · Méthode",
+      "en": "Finding Clients · How-to"
+    },
+    "publishedAt": "2026-12-24",
+    "image": "/assets/images/editorial/repondre-demande-recommandation-groupe-photo.webp",
+    "imageAlt": {
+      "fr": "L’intérieur d’un piano ouvert, avec ses marteaux en bois et ses touches",
+      "en": "The inside of an open piano, with its wooden hammers and keys"
+    },
+    "url": {
+      "fr": "/article-repondre-demande-recommandation-groupe.html?lang=fr",
+      "en": "/article-repondre-demande-recommandation-groupe.html?lang=fr"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=one-answer-at-a-time&lang=fr"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Une réponse à la fois »"
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": "Le message est passé à 18 h 40 dans le groupe du quartier : « Bonjour, on cherche un accordeur de piano, vous avez quelqu’un de bien ? » C’est votre métier. Mais vous l’ouvrez à 21 h, et il y a déjà dix réponses. Des prénoms, deux liens, un « MP »."
+      },
+      {
+        "type": "p",
+        "text": "Faut-il écrire quand même ?"
+      },
+      {
+        "type": "p",
+        "text": "La réponse courte : oui, si votre message aide à choisir, même quelqu’un qui ne vous choisira pas. Dites que c’est votre métier, donnez un prix ou une fourchette, une date possible, et une question utile à poser à n’importe quel professionnel. Si vous n’avez que « moi, je le fais » à écrire, passez votre tour."
+      },
+      {
+        "type": "p",
+        "text": "Voici comment décider en deux minutes, le message à écrire et ceux à éviter."
+      },
+      {
+        "type": "h2",
+        "text": "L’exemple suivi : Mathilde, accordeuse à Angers"
+      },
+      {
+        "type": "p",
+        "text": "Exemple fictif, chiffres compris. Mathilde accorde des pianos à domicile. Elle lit le groupe de son quartier depuis un an. Ce soir-là, sous la demande, il y a :"
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "six prénoms sans explication ;",
+            "deux liens vers des sites ;",
+            "un « MP » ;",
+            "un « le mien est super mais il a pris sa retraite »."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Personne n’a donné de prix. Personne n’a demandé quel piano, ni depuis combien de temps il n’a pas été accordé."
+      },
+      {
+        "type": "p",
+        "text": "La place est là : celle de la première réponse utile."
+      },
+      {
+        "type": "h2",
+        "text": "Trois questions avant d’écrire"
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "La personne cherche-t-elle encore ? Relisez tout le fil, jusqu’en bas. Si elle a écrit « merci, j’ai trouvé », c’est fini. Aimez la bonne réponse et fermez.",
+            "Pouvez-vous vraiment le faire ? La bonne ville, le bon type de travail, une date dans un délai normal. Si c’est un piano à queue et que vous n’en faites pas, dites plutôt qui s’en occupe.",
+            "Que manque-t-il dans les réponses ? Un prix, un délai, une question que personne n’a posée. Si rien ne manque, dites seulement votre métier et votre date libre."
+          ]
+        }
+      },
+      {
+        "type": "table",
+        "label": "Trois questions avant d’écrire",
+        "headers": {
+          "fr": [
+            "Elle cherche encore ?",
+            "C’est dans vos cordes ?",
+            "Il manque une information ?",
+            "Que faire"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Oui",
+              "Oui",
+              "Oui",
+              "Écrire, en cinq lignes"
+            ],
+            [
+              "Oui",
+              "Oui",
+              "Non",
+              "Écrire une ligne, avec votre date libre"
+            ],
+            [
+              "Oui",
+              "Non",
+              "Peu importe",
+              "Nommer un confrère, et dire pourquoi lui"
+            ],
+            [
+              "Non",
+              "Peu importe",
+              "Peu importe",
+              "Ne rien écrire"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Regardez aussi les règles du groupe. Certains interdisent aux professionnels de se proposer eux-mêmes. En cas de doute, une question au modérateur suffit : « Puis-je répondre quand quelqu’un cherche mon métier ? »"
+      },
+      {
+        "type": "h2",
+        "text": "Le message en cinq lignes"
+      },
+      {
+        "type": "p",
+        "text": "Celui de Mathilde :"
+      },
+      {
+        "type": "p",
+        "text": "« Bonsoir, je suis accordeuse à Angers, donc pas neutre ! Pour vous donner un ordre d’idée, un accord à domicile coûte 95 € chez moi, déplacement compris. Si le piano n’a pas été accordé depuis plus de cinq ans, il faut parfois deux passages : demandez-le à la personne que vous choisirez, ça évite les surprises. C’est un piano droit ? J’ai une place jeudi 14, et mes coordonnées sont dans mon profil. »"
+      },
+      {
+        "type": "p",
+        "text": "Ligne par ligne :"
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Qui vous êtes, et votre intérêt. « Je suis accordeuse, donc pas neutre. »",
+            "Un prix, même une fourchette. Il aide à comparer toutes les réponses, pas seulement la vôtre.",
+            "Un conseil qui sert chez n’importe qui. C’est la ligne qui change tout.",
+            "Une question facile. On y répond en un mot.",
+            "Une date vraie, et où vous joindre. Sans demander à la personne de vous écrire en privé."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "À vous :"
+      },
+      {
+        "type": "p",
+        "text": "« Bonjour, je suis [métier] à [ville], donc pas neutre. En général, [travail demandé] coûte [prix ou fourchette], [ce qui est compris]. Pensez à demander à la personne que vous choisirez : [question utile]. [Une question facile] ? J’ai une place le [vraie date], et mes coordonnées sont dans mon profil. »"
+      },
+      {
+        "type": "h2",
+        "text": "Les réponses qui vous desservent"
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "« MP » ou « regardez vos messages ». La personne a posé sa question en public. Elle n’a pas demandé dix conversations privées, et ceux qui lisent n’apprennent rien. Attendez qu’elle vous écrive.",
+            "« C’est moi le meilleur du quartier. » Personne ne peut le vérifier.",
+            "« Attention à celui du dessus. » Critiquer un confrère devant ses voisins se retourne souvent contre vous.",
+            "La cliente complice. Un proche qui écrit « elle est géniale, j’ai essayé » sans avoir essayé, c’est un faux avis."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Le droit européen interdit aux professionnels les faux avis de consommateurs, comme il leur interdit de se faire passer pour un client (directive 2005/29/CE, annexe I). Une vraie cliente peut répondre, avec ses mots. Si c’est votre sœur, elle le dit."
+      },
+      {
+        "type": "h2",
+        "text": "Et si l’on vous recommande ?"
+      },
+      {
+        "type": "p",
+        "text": "C’est la meilleure situation, et on la gâche facilement en se taisant. Répondez sous le message, en une ligne : « Merci Karine ! Je confirme, je passe dans le quartier le jeudi. » La personne voit que vous existez et que vous répondez."
+      },
+      {
+        "type": "p",
+        "text": "Ne recopiez pas les noms du fil dans un fichier de prospection. Un message public n’est pas une permission de démarcher : la CNIL rappelle les règles qui s’appliquent aux données trouvées en ligne."
+      },
+      {
+        "type": "h2",
+        "text": "Après : une relance, pas trois"
+      },
+      {
+        "type": "p",
+        "text": "La personne répond « merci, je regarde ». Laissez passer trois jours. Puis écrivez, dans le même fil : « Avez-vous trouvé ? Sinon, ma place de jeudi est encore libre. » Seulement si c’est vrai. Ensuite, c’est terminé."
+      },
+      {
+        "type": "p",
+        "text": "Si elle demande un devis, vous sortez du groupe et vous entrez dans une vente ordinaire. Nos articles sur la relance d’un devis et sur le site d’auto-entrepreneur, en bas de page, prennent la suite."
+      },
+      {
+        "type": "h2",
+        "text": "La fiche à recopier"
+      },
+      {
+        "type": "table",
+        "label": "La fiche à recopier",
+        "headers": {
+          "fr": [
+            "À noter",
+            "Votre réponse"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "La demande, mot pour mot",
+              ""
+            ],
+            [
+              "Elle cherche encore ?",
+              ""
+            ],
+            [
+              "Ce qui manque dans les réponses",
+              ""
+            ],
+            [
+              "Mon prix ou ma fourchette",
+              ""
+            ],
+            [
+              "Le conseil qui sert chez n’importe qui",
+              ""
+            ],
+            [
+              "Ma question facile",
+              ""
+            ],
+            [
+              "Ma vraie date libre",
+              ""
+            ],
+            [
+              "Ce qui s’est passé, une semaine après",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "La dernière ligne compte. Après dix fiches, vous verrez si ce groupe vous amène du travail ou seulement des notifications."
+      },
+      {
+        "type": "h2",
+        "text": "Par quoi commencer"
+      },
+      {
+        "type": "p",
+        "text": "Écrivez dès maintenant le conseil qui sert, même chez un confrère. Gardez-le dans votre téléphone. La prochaine demande passera peut-être un soir où vous serez fatigué."
+      },
+      {
+        "type": "h2",
+        "text": "Pour aller plus loin"
+      },
+      {
+        "type": "p",
+        "text": "Cette fiche suffit pour un groupe de quartier."
+      },
+      {
+        "type": "p",
+        "text": "Pour aller plus loin, « Une réponse à la fois » suit une photographe imaginaire dans les communautés en ligne : choisir les bons lieux, lire les règles, répondre en six lignes, écrire une annonce et compter ce que tout cela rapporte. L’ebook réunit 18 chapitres et 12 outils, dans un fichier EPUB en français. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle, ses exemples sont fictifs et il ne promet ni clients ni revenu. C’est notre produit : nous sommes payés si vous l’achetez."
+      },
+      {
+        "type": "cta",
+        "text": "Votre message est prêt. L’ebook vous aide à choisir les lieux où l’écrire, et à dire ce que vous vendez au bon endroit.",
+        "button": "Voir Une réponse à la fois"
+      },
+      {
+        "type": "relatedProducts",
+        "title": "Pour continuer",
+        "items": [
+          {
+            "title": "Prospection B2B et relance de devis : une méthode simple à tenir",
+            "url": "/fr/articles/organiser-prospection-b2b-relance-devis/"
+          },
+          {
+            "title": "Créer un site internet quand on est auto-entrepreneur",
+            "url": "/fr/articles/site-auto-entrepreneur/"
+          }
+        ]
+      },
+      {
+        "type": "sources",
+        "title": "Sources et références",
+        "items": [
+          {
+            "label": "CNIL, La réutilisation des données publiquement accessibles en ligne à des fins de démarchage commercial, consulté le 24 décembre 2026",
+            "url": "https://www.cnil.fr/fr/la-reutilisation-des-donnees-publiquement-accessibles-en-ligne-des-fins-de-demarchage-commercial"
+          },
+          {
+            "label": "Union européenne, Directive 2005/29/CE relative aux pratiques commerciales déloyales, version consolidée, annexe I, consulté le 24 décembre 2026",
+            "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02005L0029-20220528"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Information générale. Pour un cas précis, demandez conseil à un professionnel du droit."
+      }
+    ]
+  },
+  {
     "id": "accessoire-inclus-ou-vendu-a-part",
     "audience": "business-builder",
     "title": {
