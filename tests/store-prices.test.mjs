@@ -75,9 +75,8 @@ test('products moved from Apple Books, Payhip and Etsy open Stripe in the right 
   assert.match(after.resolve({id: simplified}, 'fr').url, /4Vy0D\?locale=fr$/);
   assert.match(during.resolve({id: 'apple-books-6843052713'}, 'fr').url, /4Vy1j\?locale=fr$/);
   assert.match(during.resolve({id: 'apple-books-6843052713'}, 'en').url, /4Vy1k\?locale=en$/);
-  const applePrices = read('netlify/functions/apple-books.mjs').match(/const STRIPE_PRICES = \{([\s\S]*?)\};/)[1];
-  for (const [, id, price] of applePrices.matchAll(/'(\d+)': ([\d.]+)/g))
-    assert.equal(Math.round(price * 100), stripeCents[`apple-books-${id}`], id);
+  for (const product of JSON.parse(read('data/products.json')))
+    if (/^apple-books-/.test(product.id)) assert.equal(Math.round(product.price * 100), stripeCents[product.id], product.id);
   assert.equal(during.halfPrice(6.99), 3.49);
   assert.match(during.resolve({id: faceless}, 'fr').url, /4Vy03\?locale=fr$/);
   assert.match(during.resolve({id: faceless}, 'en').url, /4Vy02\?locale=en$/);
@@ -87,7 +86,7 @@ test('products moved from Apple Books, Payhip and Etsy open Stripe in the right 
 
 test('the shop lists every published product, including those with one link per language', () => {
   const source = read('js/catalog.js');
-  const start = source.indexOf('const payhipKeyFromUrl'), end = source.indexOf('const appleBookIdFromUrl');
+  const start = source.indexOf('const payhipKeyFromUrl'), end = source.indexOf('const products = await syncEtsyPrices');
   const importLines = /const knownPayhipKeys[\s\S]*?(?=const uniqueProducts)/;
   const uniqueProducts = vm.runInNewContext(`(() => { ${source.slice(start, end).replace(importLines, '')} return uniqueProducts; })()`);
   const products = JSON.parse(read('data/products.json'));

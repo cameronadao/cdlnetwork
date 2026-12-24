@@ -642,6 +642,8 @@
     },
     "status": "published",
     "aliasIds": [
+      "apple-books-6850849545",
+      "apple-books-6850851455",
       "la-boutique-dans-leur-poche"
     ],
     "purchaseUrl": {
@@ -682,6 +684,10 @@
     ],
     "publishedAt": "2026-11-30T00:00:00+01:00",
     "status": "published",
+    "aliasIds": [
+      "apple-books-6841104562",
+      "apple-books-6841092783"
+    ],
     "purchaseUrl": {
       "fr": "https://books.apple.com/fr/book/le-guide-ultime-pour-un-no%C3%ABl-sans-stress/id6841092783",
       "en": "https://books.apple.com/fr/book/the-ultimate-guide-to-a-stress-free-christmas/id6841104562"
@@ -1571,6 +1577,84 @@
         "shortDescription": "A 150-template collection for shaping a beauty studio’s brand, social content, client materials and organisation.",
         "description": "**150 editable templates for a beauty business**\n\nBeauty Business Studio is a digital template collection for beauty professionals who want a more consistent way to present and organise their business. The product cover presents templates for visual identity, social media, beauty service cards, client consultations and appointment organisation.\n\nThe cover identifies PowerPoint and Canva as editing tools and describes the collection for professional use. This is a digital product; no physical item is shipped."
       }
+    }
+  },
+  {
+    "id": "apple-books-6843301285",
+    "title": "Follow Through",
+    "shortDescription": "Find where your plan breaks down, and try a different way to follow through.",
+    "description": "You start a project with energy. Then a time slot disappears, the task slips another day, and starting again feels harder. Where did the plan break down?\n\nFollow Through helps you examine five links: Choose, Plan, Start, Repeat, and Recover. The Stall Audit helps you decide where to begin. If-then plans, a seven-day log, and a lapse protocol give you ways to try a different action and observe what changes.\n\nThe book includes 24 chapters, five case studies, 29 tools to copy, and a flexible 12-week plan. Pick one goal and work on the part that’s holding you up today.",
+    "category": "Learning & Guides",
+    "productGroup": "Learning & Guides",
+    "productFamily": "learning-guides",
+    "productType": "guidebook",
+    "author": "CDB Projects",
+    "language": [
+      "en"
+    ],
+    "price": 7.99,
+    "currency": "EUR",
+    "isFree": false,
+    "formats": [
+      "EPUB"
+    ],
+    "publishedAt": "2026-12-05T10:06:05Z",
+    "status": "published",
+    "purchaseUrl": "https://books.apple.com/us/book/follow-through/id6843301285?uo=4",
+    "translations": {
+      "en": {
+        "title": "Follow Through",
+        "shortDescription": "Find where your plan breaks down, and try a different way to follow through.",
+        "description": "You start a project with energy. Then a time slot disappears, the task slips another day, and starting again feels harder. Where did the plan break down?\n\nFollow Through helps you examine five links: Choose, Plan, Start, Repeat, and Recover. The Stall Audit helps you decide where to begin. If-then plans, a seven-day log, and a lapse protocol give you ways to try a different action and observe what changes.\n\nThe book includes 24 chapters, five case studies, 29 tools to copy, and a flexible 12-week plan. Pick one goal and work on the part that’s holding you up today."
+      }
+    },
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/4f/37/f4/4f37f428-c2ec-5395-c777-264821baba89/0a2e85ec-f8d6-4217-a384-239135a3377f_cover_image.jpg/600x600bb.jpg"
+  },
+  {
+    "id": "apple-books-6843052713",
+    "title": "From Library to Catalog",
+    "shortDescription": "Turn a content library you already paid for into a focused catalog.",
+    "description": "What should you do with a content library you’ve already paid for? Follow the decisions from reviewing licenses to choosing a product, publishing it, and maintaining a focused catalog. Learn to document permissions, research reader demand, and prepare a second-language edition for its own market. Includes 32 chapters, 24 tools to copy, and a 90-day plan.",
+    "category": "Learning & Guides",
+    "productGroup": "Learning & Guides",
+    "productFamily": "learning-guides",
+    "productType": "guidebook",
+    "author": "CDB Projects",
+    "language": [
+      "en",
+      "fr"
+    ],
+    "price": 9.99,
+    "currency": "EUR",
+    "isFree": false,
+    "formats": [
+      "EPUB"
+    ],
+    "publishedAt": "2026-12-04T17:42:56Z",
+    "status": "published",
+    "aliasIds": [
+      "apple-books-6843050582"
+    ],
+    "purchaseUrl": {
+      "en": "https://books.apple.com/us/book/from-library-to-catalog/id6843052713?uo=4",
+      "fr": "https://books.apple.com/fr/book/de-la-biblioth%C3%A8que-au-catalogue/id6843050582?uo=4"
+    },
+    "translations": {
+      "en": {
+        "title": "From Library to Catalog",
+        "shortDescription": "Turn a content library you already paid for into a focused catalog.",
+        "description": "What should you do with a content library you’ve already paid for? Follow the decisions from reviewing licenses to choosing a product, publishing it, and maintaining a focused catalog. Learn to document permissions, research reader demand, and prepare a second-language edition for its own market. Includes 32 chapters, 24 tools to copy, and a 90-day plan."
+      },
+      "fr": {
+        "title": "De la bibliothèque au catalogue",
+        "shortDescription": "Transformez une bibliothèque de contenus déjà payée en un catalogue choisi.",
+        "description": "Que faire de la bibliothèque de contenus que vous avez déjà payée ? Ce guide suit les décisions depuis le premier contrôle de licence jusqu’au choix d’un produit et à la revue du catalogue. Apprenez à documenter vos décisions, à enquêter sur la demande et à préparer une seconde édition adaptée à son marché. Trente-deux chapitres, vingt-quatre outils à recopier et un plan sur 90 jours accompagnent la mise en pratique."
+      }
+    },
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/f6/3b/51/f63b516b-dae7-b407-330a-66237ac68a53/d4ab4e9f-aac2-43b4-8cf9-31cf2d2be85a_cover_image.png/600x600bb.jpg",
+    "covers": {
+      "en": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/f6/3b/51/f63b516b-dae7-b407-330a-66237ac68a53/d4ab4e9f-aac2-43b4-8cf9-31cf2d2be85a_cover_image.png/600x600bb.jpg",
+      "fr": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/39/fb/71/39fb717d-9243-b487-8ab1-cc6aeae6c5c7/2eba9270-0966-46fc-99c8-11b4eff3128d_cover_image.png/600x600bb.jpg"
     }
   }
 ]

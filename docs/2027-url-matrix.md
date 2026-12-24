@@ -145,3 +145,5 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | product | `/fr/produits/beauty-instagram-kit-160-templates-fr-en/` | `/en/products/beauty-instagram-kit-160-templates-fr-en/` | `/product.html?id=beauty-instagram-kit-160-templates-fr-en` |
 | product | `/fr/produits/beauty-academy-workbook-template-bundle/` | `/en/products/beauty-academy-workbook-template-bundle/` | `/product.html?id=beauty-academy-workbook-template-bundle` |
 | product | `/fr/produits/beauty-business-templates-bundle-150/` | `/en/products/beauty-business-templates-bundle-150/` | `/product.html?id=beauty-business-templates-bundle-150` |
+| product | — | `/en/products/apple-books-6843301285/` | `/product.html?id=apple-books-6843301285` |
+| product | `/fr/produits/apple-books-6843052713/` | `/en/products/apple-books-6843052713/` | `/product.html?id=apple-books-6843052713` |
