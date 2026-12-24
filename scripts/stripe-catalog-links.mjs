@@ -619,6 +619,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "who-gets-this-one",
+    "Who Gets This One? (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "chacun-son-courrier",
+    "Chacun son courrier (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "anything-else",
     "Anything Else? (EPUB ebook, English)",
     799,

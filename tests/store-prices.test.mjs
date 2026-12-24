@@ -25,7 +25,7 @@ test('catalogue prices match the amounts charged by Stripe', () => {
 
 test('a product with one price per language shows the amount each edition charges', async () => {
   const page = read('product.html');
-  for (const [id, french] of [['the-shirt-they-wear-again', 'le-t-shirt-quon-remet'], ['worth-recommending', 'ce-qui-merite-detre-recommande'], ['small-useful-finished', 'petit-utile-fini'], ['anything-else', 'et-avec-ceci'], ['one-answer-at-a-time', 'une-reponse-a-la-fois']]) {
+  for (const [id, french] of [['the-shirt-they-wear-again', 'le-t-shirt-quon-remet'], ['worth-recommending', 'ce-qui-merite-detre-recommande'], ['small-useful-finished', 'petit-utile-fini'], ['anything-else', 'et-avec-ceci'], ['who-gets-this-one', 'chacun-son-courrier'], ['one-answer-at-a-time', 'une-reponse-a-la-fois']]) {
     const book = await resolveProduct(id);
     assert.equal(Math.round(book.prices.en * 100), stripeCents[id]);
     assert.equal(Math.round(book.prices.fr * 100), stripeCents[french]);
@@ -42,7 +42,7 @@ test('Resonance and First Date use their own links, the only ones the webhook de
   const webhook = read('netlify/functions/stripe-webhook.mjs');
   const files = JSON.parse(read('netlify/functions/_shared/delivery-assets.json'));
   // French editions sold under their own Stripe product.
-  const french = ['apple-books-6838908579', 'apple-books-6843050582', 'avant-dy-mettre-votre-nom', 'ce-qui-merite-detre-recommande', 'ecrire-a-ceux-qui-ont-dit-oui', 'et-avec-ceci', 'la-boutique-dans-leur-poche', 'le-t-shirt-quon-remet', 'marketing-sans-visage-faceless-instagram-ebook-template-fr', 'petit-utile-fini', 'une-reponse-a-la-fois'];
+  const french = ['apple-books-6838908579', 'apple-books-6843050582', 'avant-dy-mettre-votre-nom', 'ce-qui-merite-detre-recommande', 'chacun-son-courrier', 'ecrire-a-ceux-qui-ont-dit-oui', 'et-avec-ceci', 'la-boutique-dans-leur-poche', 'le-t-shirt-quon-remet', 'marketing-sans-visage-faceless-instagram-ebook-template-fr', 'petit-utile-fini', 'une-reponse-a-la-fois'];
   for (const id of [...Object.keys(during.stripe), ...french]) assert(webhook.includes(`"${id}": {`) && files[id]?.length, id);
 });
 
