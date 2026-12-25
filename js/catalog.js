@@ -628,13 +628,13 @@
         const previous = document.createElement('button');
         previous.type = 'button'; previous.textContent = language === 'fr' ? 'Précédent' : 'Previous';
         previous.disabled = currentPage === 1;
-        previous.addEventListener('click', () => { currentPage -= 1; render(products); grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        previous.addEventListener('click', () => { currentPage -= 1; render(products); grid.scrollIntoView({ block: 'start' }); });
         const indicator = document.createElement('span');
         indicator.textContent = language === 'fr' ? `Page ${currentPage} sur ${pageCount}` : `Page ${currentPage} of ${pageCount}`;
         const next = document.createElement('button');
         next.type = 'button'; next.textContent = language === 'fr' ? 'Suivant' : 'Next';
         next.disabled = currentPage === pageCount;
-        next.addEventListener('click', () => { currentPage += 1; render(products); grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        next.addEventListener('click', () => { currentPage += 1; render(products); grid.scrollIntoView({ block: 'start' }); });
         pagination.append(previous, indicator, next);
       }
     }

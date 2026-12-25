@@ -444,6 +444,7 @@
         target.querySelectorAll('[data-cover-src]').forEach(option => option.setAttribute('aria-pressed', 'false'));
         currentIndex = (index + galleryImages.length) % galleryImages.length;
         image.src = galleryImages[currentIndex];
+        if (!reducedMotion) image.animate?.([{ opacity: .2 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
         image.alt = `${t('Cover of {title}', { title: rawTitle })} — ${currentIndex + 1} / ${galleryImages.length}`;
         counter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
         dots.forEach((dot, dotIndex) => {
