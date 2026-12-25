@@ -28,9 +28,9 @@ test('other pages receive no service data',()=>{
   const shop = entries.find(e=>e.files.fr==='shop.html');
   assert.deepEqual(serviceSchemas(page,shop,'fr',origin+shop.routes.fr),[]);
 });
-test('every page footer leads to the quote form and the shop',async()=>{
+test('every page footer leads to the quote form, the shop and business development',async()=>{
   for (const file of ['index.html','shop.html','articles.html','web-design.html','refund-policy.html']) {
     const html = await readFile(file,'utf8'), footer = html.slice(html.lastIndexOf('<footer'));
-    for (const link of ['href="/devis"','href="/quote"','href="/shop.html"']) assert.ok(footer.includes(link),file+' '+link);
+    for (const link of ['href="/devis"','href="/quote"','href="/shop.html"','href="/business-development"']) assert.ok(footer.includes(link),file+' '+link);
   }
 });
