@@ -647,6 +647,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "the-page-missing-from-the-box",
+    "The Page Missing from the Box (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "la-page-qui-manquait-dans-la-boite",
+    "La page qui manquait dans la boîte (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "a-friend-sent-me",
     "A Friend Sent Me (EPUB ebook, English)",
     799,

@@ -103,6 +103,12 @@ const stripeDeliveryProducts = {
   "trois-clients-dabord": {
     "title": "Trois clients d'abord"
   },
+  "the-page-missing-from-the-box": {
+    "title": "The Page Missing from the Box"
+  },
+  "la-page-qui-manquait-dans-la-boite": {
+    "title": "La page qui manquait dans la boîte"
+  },
   "a-friend-sent-me": {
     "title": "A Friend Sent Me"
   },
