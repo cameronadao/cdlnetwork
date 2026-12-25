@@ -3,6 +3,7 @@ import { resolve, dirname, join } from 'node:path';
 import { makeMatrix, origin } from './locale-routes.mjs';
 import { applySeo, seoFor, WRITTEN_IN } from './seo.mjs';
 import { renderArticle, articleSchema, breadcrumbSchema } from './article-html.mjs';
+import { serviceSchemas } from './service-schema.mjs';
 import { renderProductSeo } from '../netlify/_shared/product-seo.mjs';
 
 const root = process.cwd();
@@ -145,6 +146,7 @@ for (const entry of entries) {
       '<link rel="canonical" href="'+canonical+'">',
       ...(entry.main ? [] : alternates(entry.routes)),
       ...(article && entry.kind==='article' ? [articleSchema(html,article,lang,canonical)] : []),
+      ...serviceSchemas(html,entry,lang,canonical),
       ...(entry.kind==='page' ? [] : [breadcrumbSchema([
         [lang==='fr' ? 'Accueil' : 'Home',origin+'/'+lang+'/'],
         entry.kind==='product' ? [lang==='fr' ? 'Boutique' : 'Shop',origin+(lang==='fr' ? '/fr/boutique/' : '/en/shop/')]
