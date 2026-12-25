@@ -675,6 +675,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "theyd-rather-not-say",
+    "They'd Rather Not Say (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "sans-avoir-a-le-dire",
+    "Sans avoir à le dire (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "a-friend-sent-me",
     "A Friend Sent Me (EPUB ebook, English)",
     799,

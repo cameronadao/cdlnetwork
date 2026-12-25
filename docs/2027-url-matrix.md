@@ -60,6 +60,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | `/fr/articles/client-raconte-sa-vie-message-que-repondre/` | `/en/articles/what-did-my-wife-buy-what-to-say-when-someone-asks-about-a-customer-s-order/` | `article-client-raconte-sa-vie-message-que-repondre.html, article-someone-asks-about-a-customers-order.html` |
 | article | `/fr/articles/trop-complique-remboursement-que-repondre/` | `/en/articles/it-doesn-t-work-four-questions-to-ask-before-you-refund-replace-or-explain/` | `article-trop-complique-remboursement-que-repondre.html, article-it-doesnt-work-what-to-ask.html` |
 | article | `/fr/articles/super-idee-savoir-si-quelqu-un-paierait/` | `/en/articles/how-much-can-you-afford-to-lose-testing-a-business-idea/` | `article-super-idee-savoir-si-quelqu-un-paierait.html, article-afford-to-lose-testing-a-business-idea.html` |
 | article | `/fr/articles/corriger-refaire-supprimer-video-youtube/` | `/en/articles/can-you-send-me-a-video-of-it-how-to-get-one-you-can-actually-use/` | `article-corriger-refaire-supprimer-video-youtube.html, article-ask-a-customer-for-a-video-of-the-problem.html` |
@@ -114,6 +115,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/beauty-brand-identity-consistent-touchpoints/` | `/en/articles/beauty-salon-brand-identity-keep-every-touchpoint-consistent/` | `identite-visuelle-institut-beaute-coherence-supports.html` |
 | article | `/fr/articles/campagne-noel-librairie-precommandes-retrait/` | `/en/articles/how-to-plan-a-christmas-bookshop-campaign-from-preorders-to-collection/` | `article-campagne-noel-librairie.html` |
 | article | `/fr/articles/promotion-noel-coffret-ou-remise/` | `/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/` | `article-promotion-noel-coffret-ou-remise.html` |
+| product | `/fr/produits/theyd-rather-not-say/` | `/en/products/theyd-rather-not-say/` | `/product.html?id=theyd-rather-not-say` |
 | product | `/fr/produits/one-more-leg-to-stand-on/` | `/en/products/one-more-leg-to-stand-on/` | `/product.html?id=one-more-leg-to-stand-on` |
 | product | `/fr/produits/the-page-missing-from-the-box/` | `/en/products/the-page-missing-from-the-box/` | `/product.html?id=the-page-missing-from-the-box` |
 | product | `/fr/produits/three-customers-first/` | `/en/products/three-customers-first/` | `/product.html?id=three-customers-first` |
