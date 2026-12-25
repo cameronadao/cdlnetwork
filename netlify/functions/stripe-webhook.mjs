@@ -109,6 +109,12 @@ const stripeDeliveryProducts = {
   "la-page-qui-manquait-dans-la-boite": {
     "title": "La page qui manquait dans la boîte"
   },
+  "one-more-leg-to-stand-on": {
+    "title": "One More Leg to Stand On"
+  },
+  "un-pied-de-plus-sous-la-table": {
+    "title": "Un pied de plus sous la table"
+  },
   "a-friend-sent-me": {
     "title": "A Friend Sent Me"
   },
