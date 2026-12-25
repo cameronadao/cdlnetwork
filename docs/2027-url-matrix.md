@@ -60,6 +60,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | `/fr/articles/trop-complique-remboursement-que-repondre/` | `/en/articles/it-doesn-t-work-four-questions-to-ask-before-you-refund-replace-or-explain/` | `article-trop-complique-remboursement-que-repondre.html, article-it-doesnt-work-what-to-ask.html` |
 | article | `/fr/articles/super-idee-savoir-si-quelqu-un-paierait/` | `/en/articles/how-much-can-you-afford-to-lose-testing-a-business-idea/` | `article-super-idee-savoir-si-quelqu-un-paierait.html, article-afford-to-lose-testing-a-business-idea.html` |
 | article | `/fr/articles/corriger-refaire-supprimer-video-youtube/` | `/en/articles/can-you-send-me-a-video-of-it-how-to-get-one-you-can-actually-use/` | `article-corriger-refaire-supprimer-video-youtube.html, article-ask-a-customer-for-a-video-of-the-problem.html` |
 | article | `/fr/articles/de-la-part-d-un-ami-vous-me-faites-un-prix/` | `/en/articles/a-prospect-wants-to-call-a-past-client/` | `article-de-la-part-d-un-ami-vous-me-faites-un-prix.html, article-a-prospect-wants-to-call-a-past-client.html` |
