@@ -697,6 +697,16 @@
         "description": "Calculez combien de mois vous tiendriez, choisissez un seul revenu à ajouter, essayez-le en petit. 18 chapitres, 12 outils. EPUB."
       }
     },
+    "theyd-rather-not-say": {
+      "en": {
+        "title": "How to Serve Embarrassed Customers",
+        "description": "Kind words, real privacy, and one clear offer for customers who find it hard to ask. 18 chapters, 12 tools. EPUB ebook."
+      },
+      "fr": {
+        "title": "Servir un client gêné avec tact : le guide",
+        "description": "Des mots justes, une vraie discrétion et une petite offre claire pour les clients qui n'osent pas demander. 18 chapitres, 12 outils. EPUB."
+      }
+    },
     "a-friend-sent-me": {
       "en": {
         "title": "Get Recommended by Your Clients",
