@@ -60,6 +60,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | `/fr/articles/client-demande-exclusivite-que-repondre/` | `/en/articles/your-biggest-customer-wants-60-days-to-pay-what-should-you-say/` | `article-client-demande-exclusivite-que-repondre.html, article-biggest-customer-wants-60-days-to-pay.html` |
 | article | `/fr/articles/client-raconte-sa-vie-message-que-repondre/` | `/en/articles/what-did-my-wife-buy-what-to-say-when-someone-asks-about-a-customer-s-order/` | `article-client-raconte-sa-vie-message-que-repondre.html, article-someone-asks-about-a-customers-order.html` |
 | article | `/fr/articles/trop-complique-remboursement-que-repondre/` | `/en/articles/it-doesn-t-work-four-questions-to-ask-before-you-refund-replace-or-explain/` | `article-trop-complique-remboursement-que-repondre.html, article-it-doesnt-work-what-to-ask.html` |
 | article | `/fr/articles/super-idee-savoir-si-quelqu-un-paierait/` | `/en/articles/how-much-can-you-afford-to-lose-testing-a-business-idea/` | `article-super-idee-savoir-si-quelqu-un-paierait.html, article-afford-to-lose-testing-a-business-idea.html` |

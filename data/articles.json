@@ -1,5 +1,556 @@
 [
   {
+    "id": "client-demande-exclusivite-que-repondre",
+    "audience": "business-builder",
+    "title": {
+      "fr": "« Je voudrais que vous ne travailliez que pour nous » : que répondre à une demande d’exclusivité ?",
+      "en": "Your Biggest Customer Wants 60 Days to Pay. What Should You Say?"
+    },
+    "seoTitle": {
+      "fr": "Un client demande l’exclusivité : que répondre ? | CDB Projects",
+      "en": "Customer Wants Net 60 Terms: What to Say | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Quatre questions à poser, le calcul de ce qu’une exclusivité vous coûte, trois réponses à copier et une liste à relire avant de signer.",
+      "en": "What 60 days really costs a one-person business, four things to trade it for, what three state and city laws say, and replies you can copy."
+    },
+    "summary": {
+      "fr": "Ni oui ni non sur place. Quatre questions, un petit calcul, trois réponses à copier et ce qu’il faut écrire avant de signer.",
+      "en": "Don’t agree yet, and don’t get mad. Work out what the extra month costs you, then trade it for something."
+    },
+    "category": {
+      "fr": "Relation client · Méthode",
+      "en": "Getting paid · How-to"
+    },
+    "publishedAt": "2026-12-25",
+    "image": {
+      "fr": "/assets/images/editorial/client-demande-exclusivite-que-repondre-photo.webp",
+      "en": "/assets/images/editorial/biggest-customer-wants-60-days-to-pay-photo.webp"
+    },
+    "imageAlt": {
+      "fr": "Un tabouret en bois sombre, seul dans la lumière d’une fenêtre",
+      "en": "A small wooden stool standing alone against a gray wall"
+    },
+    "url": {
+      "fr": "/article-client-demande-exclusivite-que-repondre.html?lang=fr",
+      "en": "/article-biggest-customer-wants-60-days-to-pay.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=one-more-leg-to-stand-on&lang=fr",
+      "en": "/product.html?id=one-more-leg-to-stand-on&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Un pied de plus sous la table »",
+      "en": "See “One More Leg to Stand On”"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "La phrase arrive souvent à la fin d’un rendez-vous agréable. « On est contents de vous. On aimerait que vous ne preniez pas d’autres clients dans le métier. »"
+        },
+        {
+          "type": "p",
+          "text": "C’est flatteur. On a envie de dire oui avant le café."
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : ne dites ni oui ni non sur place. Demandez quatre choses, à savoir l’exclusivité sur quoi, où, jusqu’à quand et contre quoi. Une exclusivité est un renoncement, donc elle a un prix. Si personne ne parle de ce prix, c’est vous qui le payez."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple : les aquariums d’Hélène"
+        },
+        {
+          "type": "p",
+          "text": "Cet exemple est fictif, montants compris. Hélène entretient des aquariums à Brest. Elle nettoie les vitres, surveille l’eau et connaît le nom de plusieurs poissons. Un groupe de trois cabinets dentaires lui verse 900 € par mois, sur les 2 600 € qu’elle encaisse. Il lui demande de ne plus travailler pour d’autres dentistes."
+        },
+        {
+          "type": "p",
+          "text": "Or elle en a deux autres. Ensemble, ils paient 350 € par mois."
+        },
+        {
+          "type": "p",
+          "text": "Si elle dit oui sans rien demander, elle perd 350 €. Le groupe, lui, passe de 35 % à 40 % de ce qui lui reste, sans payer un euro de plus. Elle gagne moins et dépend davantage."
+        },
+        {
+          "type": "h2",
+          "text": "Les quatre questions"
+        },
+        {
+          "type": "p",
+          "text": "1. L’exclusivité sur quoi ? « Le métier » ne veut rien dire. Un dentiste, un orthodontiste et une clinique vétérinaire, est-ce le même métier ? Faites écrire la liste."
+        },
+        {
+          "type": "p",
+          "text": "2. Où ? Une rue, une ville, un département, la France. Le client craint en général le concurrent d’en face, pas celui de Strasbourg."
+        },
+        {
+          "type": "p",
+          "text": "3. Jusqu’à quand ? Une exclusivité sans date de fin est un engagement que l’on oublie jusqu’au jour où il gêne. Six mois ou un an, puis on en reparle."
+        },
+        {
+          "type": "p",
+          "text": "4. Contre quoi ? Un volume garanti, un tarif plus élevé, une durée ferme, un préavis plus long. Il faut au moins une chose que vous n’aviez pas hier."
+        },
+        {
+          "type": "p",
+          "text": "Et une cinquième, à garder pour vous : pourquoi le demande-t-il ? Un client a peur que ses secrets circulent ? Un engagement de confidentialité peut suffire. Il a peur que vous n’ayez plus de temps pour lui ? Donnez-lui un délai garanti. Dans les deux cas, vous réglez son problème sans fermer votre porte."
+        },
+        {
+          "type": "h2",
+          "text": "Combien ça coûte"
+        },
+        {
+          "type": "p",
+          "text": "Trois lignes suffisent."
+        },
+        {
+          "type": "table",
+          "label": "Combien ça coûte",
+          "headers": {
+            "fr": [
+              "Ce que je perds",
+              "Hélène",
+              "Vous"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Les clients que je devrais quitter, par mois",
+                "350 €",
+                ""
+              ],
+              [
+                "Les demandes que je refuserais, en moyenne par mois",
+                "150 €",
+                ""
+              ],
+              [
+                "Ce que je perds en tout",
+                "500 €",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La deuxième ligne est une estimation. Regardez les demandes reçues l’an dernier dans ce métier. Hélène en a eu deux, et une seule a abouti, pour 150 € par mois."
+        },
+        {
+          "type": "p",
+          "text": "Une exclusivité complète lui coûte donc environ 500 € par mois. En gardant ses deux dentistes actuels, elle ne coûte plus que 150 €. Voilà son point de départ."
+        },
+        {
+          "type": "h2",
+          "text": "Ce qu’il faut savoir en France"
+        },
+        {
+          "type": "p",
+          "text": "Deux points, à vérifier pour votre situation."
+        },
+        {
+          "type": "p",
+          "text": "Votre indépendance se juge sur les faits. Un travailleur indépendant choisit ses clients, ses tarifs et ses horaires. Il est présumé indépendant, mais cette présomption peut tomber si les conditions réelles du travail montrent un lien de subordination (Justice.fr). Bpifrance Création range la question « Travaillez-vous pour plusieurs clients ? » parmi celles à se poser, et précise que le risque est plus grand avec un client unique (Bpifrance Création, juin 2026). Une exclusivité ne fait pas de vous un salarié à elle seule. Ajoutée à des horaires imposés, à du matériel fourni et à des tarifs que vous ne fixez plus, elle mérite un rendez-vous avec un avocat."
+        },
+        {
+          "type": "p",
+          "text": "Le départ du client se prépare. Rompre brutalement une relation commerciale établie, sans préavis écrit suffisant, peut obliger à réparer le dommage (Cour d’appel de Paris, fiche 13 A, 2024). Il y a des exceptions, et une procédure est longue. Un préavis écrit dans l’accord est plus simple."
+        },
+        {
+          "type": "h2",
+          "text": "Trois réponses à copier"
+        },
+        {
+          "type": "p",
+          "text": "Sur le moment :"
+        },
+        {
+          "type": "p",
+          "text": "« Merci, cela me fait plaisir. Je ne réponds jamais à cette question tout de suite. Pouvez-vous m’écrire pour quels métiers, dans quelle zone et pour combien de temps ? Je vous fais une proposition sous huit jours. »"
+        },
+        {
+          "type": "p",
+          "text": "La contre-proposition :"
+        },
+        {
+          "type": "p",
+          "text": "« Je peux m’engager à ne pas accepter de nouveau cabinet dentaire à Brest pendant douze mois. Je garde mes clients actuels. En échange, le forfait passe à 1 050 € par mois, garanti douze mois, avec trois mois de préavis écrit de part et d’autre. »"
+        },
+        {
+          "type": "p",
+          "text": "Le refus qui rassure :"
+        },
+        {
+          "type": "p",
+          "text": "« Je préfère rester libre de mes clients, c’est ce qui me permet de tenir dans la durée. En revanche, je peux vous garantir un passage sous 48 heures en cas de problème, et m’engager par écrit à ne rien dire de ce que je vois chez vous. »"
+        },
+        {
+          "type": "h2",
+          "text": "Faut-il parfois dire oui sans hésiter ?"
+        },
+        {
+          "type": "p",
+          "text": "Oui. Si vous n’avez personne d’autre dans ce métier, si le contrat est signé pour un an et si le tarif augmente, l’exclusivité vous coûte peu. Dites oui, et notez la date de fin dans votre agenda, avec un rappel deux mois avant."
+        },
+        {
+          "type": "p",
+          "text": "Dites plutôt non si le client pèse déjà plus de la moitié de vos revenus et n’offre qu’une promesse orale. Vous lui donneriez votre dernière issue."
+        },
+        {
+          "type": "h2",
+          "text": "Avant de signer : la petite fiche"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Les métiers concernés, nommés un par un",
+              "La zone",
+              "La date de fin",
+              "Les clients actuels que je garde",
+              "Le minimum payé chaque mois, même s’il commande moins",
+              "Le préavis, en mois, des deux côtés"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La cinquième ligne est la plus oubliée. Sans minimum, vous refusez du travail pour quelqu’un qui a le droit de ne rien commander."
+        },
+        {
+          "type": "p",
+          "text": "Si vous devez rappeler des prospects laissés de côté, notre routine de relance de devis vous fera gagner du temps."
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Avant de répondre, calculez la part de ce client dans vos douze derniers mois. Une division suffit. Si le nombre vous surprend, l’exclusivité est peut-être le mauvais sujet, et le vrai sujet est de ne plus dépendre d’une seule personne."
+        },
+        {
+          "type": "p",
+          "text": "C’est ce qu’aide à faire « Un pied de plus sous la table » : compter ce qui vous porte, calculer combien de mois vous tiendriez, puis ajouter une seule source de revenus, essayée en petit. L’ebook réunit 18 chapitres et 12 outils. Il ne promet aucun revenu."
+        },
+        {
+          "type": "cta",
+          "text": "Avant de donner l’exclusivité à un client, comptez ce qui vous porte. L’ebook vous aide à ajouter une seule source de revenus, essayée en petit.",
+          "button": "Acheter Un pied de plus sous la table"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Pour continuer",
+          "items": [
+            {
+              "title": "Prospection B2B et relance de devis : une méthode simple à tenir",
+              "url": "/fr/articles/organiser-prospection-b2b-relance-devis/"
+            },
+            {
+              "title": "« Je viens de la part d’un ami, vous me faites un prix ? » Que répondre",
+              "url": "/fr/articles/de-la-part-d-un-ami-vous-me-faites-un-prix/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "Justice.fr, Comment différencier le travailleur indépendant du salarié ?, consulté le 25 décembre 2026",
+              "url": "https://www.justice.fr/fiche/differencier-travailleur-independant-salarie"
+            },
+            {
+              "label": "Bpifrance Création, Indépendance juridique (micro-entreprise), juin 2026, consulté le 25 décembre 2026",
+              "url": "https://bpifrance-creation.fr/encyclopedie/micro-entreprise-regime-auto-entrepreneur/lessentiel-ce-regime/independance-juridique"
+            },
+            {
+              "label": "Cour d’appel de Paris, Fiche n° 13 A, rupture brutale des relations commerciales établies, janvier 2024, consulté le 24 décembre 2026",
+              "url": "https://www.cours-appel.justice.fr/sites/default/files/2024-01/Fiche%20n%C2%B013%20A%20-%20Rupture%20brutale%20Dans%20quels%20cas.pdf"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale. Ce n’est pas un conseil juridique. Une clause d’exclusivité importante se fait relire par un avocat avant la signature."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "The email is polite and comes from someone named Accounts. “We’re standardizing our vendor terms. Going forward, payment will be net 60.”"
+        },
+        {
+          "type": "p",
+          "text": "Nothing else changes, it says. Same work, same price."
+        },
+        {
+          "type": "p",
+          "text": "The short answer: don’t agree yet, and don’t get mad. Moving from 30 days to 60 means you lend that customer about one extra month of work for as long as you work together. Figure out what that month costs you, then trade it for something: a deposit, materials paid up front, a higher price, or an end date. If you do agree, know that the date you sign usually becomes the date that counts."
+        },
+        {
+          "type": "h2",
+          "text": "The Example: Loretta’s Bakery Windows"
+        },
+        {
+          "type": "p",
+          "text": "This example is fictional, numbers included. Loretta paints window lettering in Rockford, Illinois. Cinnamon rolls, holiday hours, the occasional apology for a broken oven. Five bakeries under one owner pay her $1,500 a month, out of about $3,400. That’s 44 percent."
+        },
+        {
+          "type": "p",
+          "text": "They’ve always paid in 30 days. Now they want 60."
+        },
+        {
+          "type": "p",
+          "text": "Under the old terms, Loretta was usually owed about $1,500. Under the new ones, she’d usually be owed about $3,000. The second $1,500 isn’t lost. It just lives at the bakeries now, and it won’t come home until they pay down that balance or she stops working for them."
+        },
+        {
+          "type": "p",
+          "text": "Meanwhile she buys about $280 of paint and brushes every month, and the paint store doesn’t do net 60."
+        },
+        {
+          "type": "h2",
+          "text": "Do This Math Before You Answer"
+        },
+        {
+          "type": "table",
+          "label": "Do This Math Before You Answer",
+          "headers": {
+            "en": [
+              "The line",
+              "Loretta",
+              "You"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "What they pay me in a month",
+                "$1,500",
+                ""
+              ],
+              [
+                "Extra months I’d wait",
+                "1",
+                ""
+              ],
+              [
+                "Extra money I’d be out",
+                "$1,500",
+                ""
+              ],
+              [
+                "What I have saved",
+                "$2,000",
+                ""
+              ],
+              [
+                "What I spend on materials for them each month",
+                "$280",
+                ""
+              ],
+              [
+                "Their share of my income",
+                "44%",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Compare lines three and four. Loretta could carry the bakeries, and she’d have $500 left for everything else that breaks that year. That’s a real answer, and it isn’t yes."
+        },
+        {
+          "type": "p",
+          "text": "If the extra money is small next to your savings, you may decide it’s not worth a conversation. That’s fine too. At least you decided."
+        },
+        {
+          "type": "h2",
+          "text": "Four Things to Trade It For"
+        },
+        {
+          "type": "p",
+          "text": "A deposit. Half up front, half at 60 days. On each month’s work, they still get their 60 days for part of it, and you’re out less."
+        },
+        {
+          "type": "p",
+          "text": "Materials first. You wait for your labor. You don’t wait for paint. This one is easy to explain, because everybody understands paint."
+        },
+        {
+          "type": "p",
+          "text": "A price for the wait. If you’d rather be paid sooner, quote two prices: one for 30 days, and a higher one for 60. Then let them choose. You aren’t punishing anyone. You’re selling two different things."
+        },
+        {
+          "type": "p",
+          "text": "An end date. Net 60 through June, then back to 30. Companies change terms when cash is tight. Ask if that’s what this is."
+        },
+        {
+          "type": "p",
+          "text": "Pick one. Asking for all four sounds like a fight."
+        },
+        {
+          "type": "h2",
+          "text": "What Does the Law Say About It?"
+        },
+        {
+          "type": "p",
+          "text": "It depends where you are, and on whether you count as a freelance worker under that state’s law. Three examples, checked in December 2026:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Illinois. The Freelance Worker Protection Act calls for a written contract and for full payment by the due date in it. If there’s no due date, payment is owed within 30 days of finishing the work. It covers independent contractors whose work is worth $500 or more over 120 days, with exceptions such as construction (Illinois Department of Labor).",
+              "California. For contracts signed or renewed since January 1, 2025, the same 30-day fallback applies to certain professional services worth $250 or more. Once you’ve started, the customer can’t make you take less money in exchange for paying on time (SB 988).",
+              "New York City. Contracts worth $800 or more must be in writing and must include a payment date. With no date, it’s 30 days after the work is done (NYC Department of Consumer and Worker Protection)."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "See the pattern? In all three places, the 30 days are for when nobody wrote a date down. These rules don’t stop you from agreeing to 60. So the date in your contract matters more than the email from Accounts, and it’s worth a careful look before you sign a new one."
+        },
+        {
+          "type": "p",
+          "text": "Already have a signed agreement that says 30 days? Read it. A message announcing new terms and an agreement to change them are two different things. If the amount is large, ask a lawyer in your state."
+        },
+        {
+          "type": "h2",
+          "text": "Replies You Can Copy"
+        },
+        {
+          "type": "p",
+          "text": "The first one, the same day:"
+        },
+        {
+          "type": "p",
+          "text": "“Thanks for letting me know. Our current agreement says 30 days, so I’d like to look at what this changes on my end. Is this permanent, or for a set period? I’ll get back to you by Friday.”"
+        },
+        {
+          "type": "p",
+          "text": "The trade:"
+        },
+        {
+          "type": "p",
+          "text": "“I can do 60 days on labor if materials are paid when I order them. That’s about $280 a month. Everything else stays the same. Would you like me to send a one-page update for both of us to sign?”"
+        },
+        {
+          "type": "p",
+          "text": "Two prices:"
+        },
+        {
+          "type": "p",
+          "text": "“I can offer either one: $1,500 a month at 30 days, or $1,575 at 60. Let me know which works better for you.”"
+        },
+        {
+          "type": "p",
+          "text": "The friendly no:"
+        },
+        {
+          "type": "p",
+          "text": "“I’m a one-person shop, so I can’t wait 60 days for a month’s work. I’d like to keep doing your windows at 30. If your system can’t do that, is paying by card an option?”"
+        },
+        {
+          "type": "p",
+          "text": "That last line is worth trying. Sometimes it isn’t the owner who wants 60 days. It’s the software."
+        },
+        {
+          "type": "h2",
+          "text": "When Is It Okay to Just Say Yes?"
+        },
+        {
+          "type": "p",
+          "text": "When the customer is small for you, pays exactly when they say, and you’ve got the savings. A reliable 60 beats a 30 that’s really 75. Check your last six invoices from them and count the actual days."
+        },
+        {
+          "type": "p",
+          "text": "Be careful when the customer is large for you and already pays late. Net 60 won’t fix that. Late just starts later."
+        },
+        {
+          "type": "h2",
+          "text": "Keep This by Your Invoices"
+        },
+        {
+          "type": "p",
+          "text": "For each customer, write down four things:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "The customer’s name",
+              "The terms on paper",
+              "The days they really take",
+              "The most they’ve owed you at once"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Be honest about the third one. If new work is slow because old quotes are sitting there, our simple follow-up routine can help you wake a few up."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Before you reply to Accounts, work out one number: this customer’s share of your last twelve months. If saying no feels impossible, that number is probably why."
+        },
+        {
+          "type": "p",
+          "text": "One More Leg to Stand On is about changing it. You count what’s holding you up, work out how long you’d last, and add one new source of income, tried small. The ebook has 18 chapters and 12 tools. It doesn’t promise any income."
+        },
+        {
+          "type": "cta",
+          "text": "Before you answer Accounts, find out what’s holding you up. The ebook helps you add one more source of income, tried small.",
+          "button": "Buy One More Leg to Stand On"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Keep going",
+          "items": [
+            {
+              "title": "B2B outreach and quote follow-up: a simple routine you can keep",
+              "url": "/en/articles/b2b-outreach-and-quote-follow-up-a-simple-routine-you-can-keep/"
+            },
+            {
+              "title": "A Prospect Wants to Call a Past Client",
+              "url": "/en/articles/a-prospect-wants-to-call-a-past-client/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Illinois Department of Labor, Freelance Worker Protection Act FAQ, accessed December 25, 2026",
+              "url": "https://labor.illinois.gov/faqs/freelance-worker-protection-act.html"
+            },
+            {
+              "label": "California Legislature, SB 988, Freelance Worker Protection Act, accessed December 25, 2026",
+              "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB988"
+            },
+            {
+              "label": "NYC Department of Consumer and Worker Protection, Freelance Workers, accessed December 25, 2026",
+              "url": "https://www.nyc.gov/site/dca/workers/workersrights/freelancer-workers.page"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal advice. Other states and cities have their own rules, and some workers aren’t covered. New York State has its own law as well; it isn’t covered here."
+        }
+      ]
+    }
+  },
+  {
     "id": "client-raconte-sa-vie-message-que-repondre",
     "audience": "business-builder",
     "title": {
