@@ -1,5 +1,681 @@
 [
   {
+    "id": "corriger-refaire-supprimer-video-youtube",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Votre vidéo n’est plus juste : la corriger, la refaire ou la supprimer ?",
+      "en": "“Can You Send Me a Video of It?” How to Get One You Can Actually Use"
+    },
+    "seoTitle": {
+      "fr": "Corriger ou supprimer une vidéo YouTube ? | CDB Projects",
+      "en": "How to Ask a Customer for a Video of the Problem | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Un prix a changé, un geste manque : faut-il couper, corriger, refaire ou supprimer votre vidéo ? Trois questions pour décider et trois textes à copier.",
+      "en": "“It’s making a noise.” Ask for three short clips instead of one blurry video. A message to copy, when not to film, and how to reply."
+    },
+    "summary": {
+      "fr": "Un prix a changé, un geste manque. Trois questions pour décider quoi faire de votre vidéo, trois textes à copier et une fiche de contrôle.",
+      "en": "Ask for three short clips instead of one blurry video. A message to copy, when to tell people not to film, and how to read what comes back."
+    },
+    "category": {
+      "fr": "Vidéo · Méthode",
+      "en": "Video · How-to"
+    },
+    "publishedAt": "2026-12-25",
+    "image": {
+      "fr": "/assets/images/editorial/corriger-refaire-supprimer-video-youtube-photo.webp",
+      "en": "/assets/images/editorial/ask-a-customer-for-a-video-photo.webp"
+    },
+    "imageAlt": {
+      "fr": "Une clé à molette en métal posée sur un fond clair",
+      "en": "An old metal faucet, close up, in black and white"
+    },
+    "url": {
+      "fr": "/article-corriger-refaire-supprimer-video-youtube.html?lang=fr",
+      "en": "/article-ask-a-customer-for-a-video-of-the-problem.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=here-let-me-show-you&lang=fr",
+      "en": "/product.html?id=here-let-me-show-you&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Attendez, je vous montre »",
+      "en": "See “Here, Let Me Show You”"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Un client entre et dit : « J’ai fait comme dans votre vidéo. » Vous souriez. Puis vous vous rappelez que, dans cette vidéo, vous donnez un prix d’il y a deux ans, et que vous oubliez un geste."
+        },
+        {
+          "type": "p",
+          "text": "Que faut-il faire ? Cela dépend de ce qui est faux."
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : si quelqu’un peut se blesser ou casser quelque chose, retirez la vidéo de la vue du public aujourd’hui, puis refaites-la. Si l’erreur tient dans un passage que l’on peut enlever, coupez-le. Si c’est un prix, une adresse ou un modèle qui a changé, corrigez le texte autour. Ne supprimez presque jamais tout de suite : c’est la seule décision que l’on ne peut pas annuler."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : Sabine, réparatrice de vélos à Dijon"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif, chiffres compris. Sabine a mis en ligne « Changer une chambre à air sans se pincer les doigts ». La vidéo a deux ans, 1 900 vues, et une vingtaine de commentaires. En la regardant de nouveau, elle note trois choses :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "à 0 min 40, elle annonce la réparation à 12 € ; c’est 15 € maintenant",
+              "à 2 min 10, elle montre un outil qu’elle ne vend plus",
+              "à la fin, elle remonte la roue et ne dit pas de vérifier le frein avant de rouler."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Les deux premières sont agaçantes. La troisième est grave."
+        },
+        {
+          "type": "h2",
+          "text": "Le tri en trois questions"
+        },
+        {
+          "type": "p",
+          "text": "1. Quelqu’un peut-il se faire mal, ou abîmer quelque chose, en suivant la vidéo ? Si oui, arrêtez-vous là. On ne laisse pas en ligne une vidéo dangereuse parce qu’elle marche bien."
+        },
+        {
+          "type": "p",
+          "text": "2. L’erreur est-elle dans le geste, ou autour ? Un prix, un horaire, une adresse sont autour. Un mauvais ordre de montage est dans le geste."
+        },
+        {
+          "type": "p",
+          "text": "3. La vidéo reste-t-elle compréhensible sans le passage faux ? Regardez-la en sautant ces secondes. Si l’on suit encore, une coupe suffit."
+        },
+        {
+          "type": "table",
+          "label": "Le tri en trois questions",
+          "headers": {
+            "fr": [
+              "Ce qui ne va pas",
+              "Que faire",
+              "Le même lien fonctionne encore ?"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Un risque pour quelqu’un",
+                "Passer la vidéo en privé, puis la refaire",
+                "Non, il faudra donner le nouveau"
+              ],
+              [
+                "Un passage faux, que l’on peut enlever",
+                "Couper le passage",
+                "Oui"
+              ],
+              [
+                "Un prix, une adresse, un modèle ancien",
+                "Corriger la description et épingler un commentaire",
+                "Oui"
+              ],
+              [
+                "Le geste entier a changé",
+                "Refaire, et envoyer les gens de l’ancienne vers la nouvelle",
+                "Oui, les deux restent"
+              ],
+              [
+                "Rien de faux, seulement une image moche",
+                "Ne rien faire",
+                "Oui"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La dernière ligne compte. Une coiffure de l’année dernière n’est pas une erreur."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que YouTube permet, et ce qu’il ne permet pas"
+        },
+        {
+          "type": "p",
+          "text": "On ne peut pas remplacer une vidéo. Chaque fichier mis en ligne reçoit une nouvelle adresse (YouTube, remplacer ou supprimer). Si votre lien est imprimé sur des cartes, pensez-y avant de tout recommencer."
+        },
+        {
+          "type": "p",
+          "text": "On peut couper. Sur ordinateur, l’éditeur de YouTube Studio enlève le début, le milieu ou la fin. L’adresse, les vues et les commentaires ne changent pas. Il y a des limites : la vidéo doit durer moins de six heures, et la modification peut être refusée pour une vidéo jamais modifiée qui dépasse 100 000 vues (YouTube, couper une vidéo). La page anglaise ajoute que l’on ne peut plus revenir à l’original après l’enregistrement. Gardez donc votre fichier de départ."
+        },
+        {
+          "type": "p",
+          "text": "On peut cacher sans détruire. Une vidéo privée n’est vue que par vous et les personnes que vous choisissez. Une vidéo non répertoriée reste visible par tous ceux qui ont le lien (YouTube, visibilité). Pour un danger, « non répertoriée » ne suffit donc pas."
+        },
+        {
+          "type": "p",
+          "text": "Supprimer est définitif. Les commentaires partent avec, et parfois ils contiennent mieux que la vidéo."
+        },
+        {
+          "type": "h2",
+          "text": "Trois textes à copier"
+        },
+        {
+          "type": "p",
+          "text": "En haut de la description, quand un détail a changé :"
+        },
+        {
+          "type": "p",
+          "text": "« Mise à jour du [date] : le prix annoncé à [minute] a changé. Il est maintenant de [prix]. Le reste de la vidéo est toujours valable. »"
+        },
+        {
+          "type": "p",
+          "text": "En commentaire épinglé, quand il manque quelque chose sans danger :"
+        },
+        {
+          "type": "p",
+          "text": "« Une précision que j’ai oubliée : [la précision]. Merci à la personne qui me l’a signalé. »"
+        },
+        {
+          "type": "p",
+          "text": "Un commentaire épinglé demande l’accès aux fonctionnalités avancées de la chaîne. Et sur téléphone, il faut ouvrir les commentaires pour le voir (YouTube, commentaires). Ne lui confiez jamais une consigne de sécurité."
+        },
+        {
+          "type": "p",
+          "text": "Pour une ancienne vidéo remplacée, au tout début de la description :"
+        },
+        {
+          "type": "p",
+          "text": "« J’ai refait cette vidéo en [mois et année], avec [ce qui change]. La nouvelle est ici : [lien]. »"
+        },
+        {
+          "type": "p",
+          "text": "Changez aussi le titre de l’ancienne : ajoutez « (ancienne version) » à la fin. Celui qui la trouve par la recherche doit le savoir avant de cliquer."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que Sabine a fait"
+        },
+        {
+          "type": "p",
+          "text": "Le frein d’abord. Elle a passé la vidéo en privé le soir même. Elle ne pouvait pas ajouter la vérification au bon endroit : l’outil enlève des images, il ne filme pas à sa place."
+        },
+        {
+          "type": "p",
+          "text": "Le samedi, elle a tout refait, en deux minutes trente. La roue, le frein, un essai à l’arrêt. Pas de prix à l’oral, cette fois. Il est sur sa page, où elle peut le changer en une minute."
+        },
+        {
+          "type": "p",
+          "text": "Puis elle a cherché où traînait l’ancien lien : sa réponse type par message, une facture, et un petit carton près de la caisse. Trois endroits. Elle les a notés à côté du titre de la nouvelle vidéo."
+        },
+        {
+          "type": "p",
+          "text": "Et les clients qui avaient suivi l’ancienne ? Elle a écrit aux quatre personnes à qui elle se souvenait de l’avoir envoyée : « J’ai oublié une étape dans la vidéo. Vérifiez votre frein avant de repartir. »"
+        },
+        {
+          "type": "h2",
+          "text": "Pour que cela n’arrive pas trop souvent"
+        },
+        {
+          "type": "p",
+          "text": "Trois habitudes réduisent les corrections :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Ne dites pas les prix à voix haute. Écrivez-les sur une page de votre site et donnez l’adresse. Si vous n’en avez pas encore, notre article, en bas de page, compare un site vitrine, une page de vente et une boutique.",
+              "Dites la date quand elle compte. « En 2026, le formulaire ressemble à ceci. »",
+              "Regardez vos vidéos une fois par an, en vitesse normale, un crayon à la main. Commencez par celles que les clients citent."
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "La fiche de contrôle"
+        },
+        {
+          "type": "table",
+          "label": "La fiche de contrôle",
+          "headers": {
+            "fr": [
+              "À noter",
+              "Votre vidéo"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Titre et date de mise en ligne",
+                ""
+              ],
+              [
+                "Ce qui n’est plus juste, avec la minute",
+                ""
+              ],
+              [
+                "Quelqu’un peut-il se faire mal ?",
+                ""
+              ],
+              [
+                "Le passage peut-il être coupé ?",
+                ""
+              ],
+              [
+                "Où le lien est-il imprimé ou enregistré ?",
+                ""
+              ],
+              [
+                "Décision : couper, corriger le texte, refaire, cacher",
+                ""
+              ],
+              [
+                "Fait le",
+                ""
+              ],
+              [
+                "À revoir le",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Ouvrez votre vidéo la plus vue et posez-vous la première question, celle du danger. Si la réponse est non, vous avez le temps. Le reste peut attendre samedi."
+        },
+        {
+          "type": "p",
+          "text": "Vous n’avez pas encore de vidéo ? C’est plus simple de partir avec un plan qui vieillit bien. « Attendez, je vous montre » aide à choisir dix questions de clients, à préparer chaque réponse en six lignes et à contrôler la vidéo avant de la publier. L’ebook réunit 18 chapitres et 12 outils, dans un fichier EPUB en français. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle et ses exemples sont fictifs. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Votre vidéo est triée. L’ebook vous aide à préparer la suivante, avec un plan qui vieillit bien.",
+          "button": "Acheter Attendez, je vous montre"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Pour continuer",
+          "items": [
+            {
+              "title": "Site vitrine, landing page ou boutique en ligne : lequel choisir ?",
+              "url": "/fr/articles/site-vitrine-landing-page-ou-boutique/"
+            },
+            {
+              "title": "Prospection B2B et relance de devis : une méthode simple à tenir",
+              "url": "/fr/articles/organiser-prospection-b2b-relance-devis/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "Aide YouTube, Remplacer ou supprimer vos vidéos, consulté le 24 décembre 2026",
+              "url": "https://support.google.com/youtube/answer/55770?hl=fr"
+            },
+            {
+              "label": "Aide YouTube, Couper vos vidéos, consulté le 24 décembre 2026",
+              "url": "https://support.google.com/youtube/answer/9057455?hl=fr"
+            },
+            {
+              "label": "YouTube Help, Trim your videos (page anglaise, pour le retour à l’original), consulté le 24 décembre 2026",
+              "url": "https://support.google.com/youtube/answer/9057455?hl=en"
+            },
+            {
+              "label": "Aide YouTube, Modifier les paramètres de confidentialité de vos vidéos, consulté le 24 décembre 2026",
+              "url": "https://support.google.com/youtube/answer/157177?hl=fr"
+            },
+            {
+              "label": "Aide YouTube, Publier des commentaires et utiliser les fonctionnalités d’interaction, consulté le 24 décembre 2026",
+              "url": "https://support.google.com/youtube/answer/6000964?hl=fr"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale. Les écrans de YouTube peuvent changer."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "A customer texts you: “It’s making a noise.” You ask for a video. You get eleven seconds of a dark cabinet, a thumb, and a dog barking. You still don’t know what’s making the noise, and now you have to ask again."
+        },
+        {
+          "type": "p",
+          "text": "The short answer: don’t ask for “a video.” Ask for three short shots, say what each one should show, and tell people when not to film at all. One wide, one close, one of the problem happening. Then reply with what you can tell, what you can’t, and the next step."
+        },
+        {
+          "type": "p",
+          "text": "Here’s the message to send, how to read what comes back, and what never to promise from a clip."
+        },
+        {
+          "type": "h2",
+          "text": "The example: Walt, a plumber in Knoxville"
+        },
+        {
+          "type": "p",
+          "text": "Walt is made up, and so are his numbers. He works alone. Last month he drove to nine small jobs where he didn’t have the right part in the truck. Nine second trips. Five of those customers had already texted him something: a blurry photo, or a video that never showed the brand of the faucet."
+        },
+        {
+          "type": "p",
+          "text": "He isn’t trying to fix sinks by phone. He wants to show up once."
+        },
+        {
+          "type": "h2",
+          "text": "First: when not to ask for a video"
+        },
+        {
+          "type": "p",
+          "text": "Some problems shouldn’t be filmed. If a customer mentions the smell of gas, the answer isn’t “Can you get closer?” The Kansas utility regulator tells people who smell gas to stop what they’re doing and leave right away, and not to use anything electrical, cell phones included. The call gets made from somewhere safe (Kansas Corporation Commission)."
+        },
+        {
+          "type": "p",
+          "text": "Make your own short list for your trade. Walt’s looks like this:"
+        },
+        {
+          "type": "table",
+          "label": "First: when not to ask for a video",
+          "headers": {
+            "en": [
+              "What the customer says",
+              "What Walt answers"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "“I smell gas”",
+                "“Leave the house now. Don’t use your phone inside. Call 911 or the gas company once you’re away from it.”"
+              ],
+              [
+                "“There’s water near an outlet”",
+                "“Stay away from it and don’t film. I’m calling you.”"
+              ],
+              [
+                "“I’d have to get up on the roof”",
+                "“Please don’t. I’ll look when I get there.”"
+              ],
+              [
+                "“It’s dripping under the sink”",
+                "The three-shot message below"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Keep the list where you can see it. You’ll want it on a busy morning, when you’re answering with one hand."
+        },
+        {
+          "type": "h2",
+          "text": "The three-shot message"
+        },
+        {
+          "type": "p",
+          "text": "This is the one Walt sends. Change the nouns and it works for a dishwasher, a gate, a couch, or a laptop."
+        },
+        {
+          "type": "p",
+          "text": "“Happy to take a look before I drive out. Could you send me three short clips, about ten seconds each?”"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Standing back, so I can see the whole sink and cabinet.",
+              "Up close on the part that drips, with a light on it.",
+              "The drip happening. Run the water and hold still."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "“If there’s a brand name anywhere on the faucet, a photo of that helps too. No need to touch or take anything apart. If anything seems unsafe, skip it and call me.”"
+        },
+        {
+          "type": "p",
+          "text": "Every line has a job."
+        },
+        {
+          "type": "p",
+          "text": "“Before I drive out” tells them why it’s worth two minutes. They aren’t doing you a favor. They’re saving themselves a second appointment."
+        },
+        {
+          "type": "p",
+          "text": "Three clips, not one. People who film in one take swing the phone around. Three separate jobs slow them down."
+        },
+        {
+          "type": "p",
+          "text": "“Hold still.” The two most useful words in the whole message."
+        },
+        {
+          "type": "p",
+          "text": "The brand. For Walt, that photo settles which part goes in the truck. In your trade it might be a model number, a fabric tag, or a serial plate."
+        },
+        {
+          "type": "p",
+          "text": "“No need to take anything apart.” Without that line, somebody will."
+        },
+        {
+          "type": "p",
+          "text": "If a clip comes through too blurry to use, some phones and carriers shrink videos sent by text. Ask for a still photo of the same spot, or give people one other way to send a file. One. Not four."
+        },
+        {
+          "type": "h2",
+          "text": "Reading what comes back"
+        },
+        {
+          "type": "p",
+          "text": "Watch it twice, once with the sound off. Then sort it."
+        },
+        {
+          "type": "table",
+          "label": "Reading what comes back",
+          "headers": {
+            "en": [
+              "What you can see",
+              "What you can say",
+              "Next step"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "A problem you know, and the exact part",
+                "“This looks like [problem]. I’ll bring [part].”",
+                "Book the visit"
+              ],
+              [
+                "A problem you know, but not the part",
+                "“I think it’s [problem]. I need to know [one thing].”",
+                "Ask one more question"
+              ],
+              [
+                "Two or three possible causes",
+                "“It could be [A] or [B]. I can’t tell from here.”",
+                "Book a visit to diagnose"
+              ],
+              [
+                "Something beyond your trade",
+                "“That one isn’t for me. You want a [trade].”",
+                "Pass it on"
+              ],
+              [
+                "Something the customer can handle",
+                "“Try this first. If it still drips, text me.”",
+                "Check back in two days"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The third row is the honest one, and it’s the one people skip. A clip shows you a drip. It doesn’t show you the pipe behind the wall."
+        },
+        {
+          "type": "h2",
+          "text": "Don’t turn a clip into a price you can’t keep"
+        },
+        {
+          "type": "p",
+          "text": "You can give a range from a video. Say what it’s based on, and say what could change it:"
+        },
+        {
+          "type": "p",
+          "text": "“From the video, this looks like a worn cartridge. That’s usually $140 to $190 with the part. If the valve behind it is damaged, it’ll cost more, and I’d show you before doing anything.”"
+        },
+        {
+          "type": "p",
+          "text": "That’s an estimate, and the message says so. If you aren’t sure how wide to make the range, our article on posting your price in a group, linked below, walks through building one from your last ten jobs."
+        },
+        {
+          "type": "h2",
+          "text": "It’s their kitchen"
+        },
+        {
+          "type": "p",
+          "text": "People film more than they mean to. The mail on the counter. A kid in the doorway. The prescription bottle beside the sink."
+        },
+        {
+          "type": "p",
+          "text": "So decide three things now, before the next clip arrives:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Who sees it. You, and whoever comes along on the job.",
+              "How long you keep it. Walt deletes clips once the job is paid and the warranty note is written.",
+              "What you’ll never do without asking. Post it. A great before-and-after still belongs to the person whose cabinet it is. Ask in writing, say where it will appear, and take no for an answer."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If a clip shows something private, delete it and say so: “I got the video, but there’s some mail in it. I’ve deleted it. Could you film just the faucet?” People remember that."
+        },
+        {
+          "type": "h2",
+          "text": "What happened to Walt"
+        },
+        {
+          "type": "p",
+          "text": "He used the message for a month. Twenty-two customers got it. Seventeen sent something back, and twelve of those were good enough to choose a part. He still made three second trips. The month before, he’d made nine."
+        },
+        {
+          "type": "p",
+          "text": "Remember, he’s made up. Your numbers will be your own, so keep score: how many you asked, how many replied, how many trips you saved."
+        },
+        {
+          "type": "h2",
+          "text": "The card to keep"
+        },
+        {
+          "type": "table",
+          "label": "The card to keep",
+          "headers": {
+            "en": [
+              "To fill in",
+              "Your trade"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "When I tell people not to film",
+                ""
+              ],
+              [
+                "Shot 1, standing back, shows",
+                ""
+              ],
+              [
+                "Shot 2, up close, shows",
+                ""
+              ],
+              [
+                "Shot 3, the problem happening",
+                ""
+              ],
+              [
+                "The label or number I need",
+                ""
+              ],
+              [
+                "The one way to send a file",
+                ""
+              ],
+              [
+                "How long I keep the clips",
+                ""
+              ],
+              [
+                "Second trips this month",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to start"
+        },
+        {
+          "type": "p",
+          "text": "Write your three shots today, for the job you get called about most. Save the message on your phone. Send it to the next person who texts you, “It’s making a noise.”"
+        },
+        {
+          "type": "p",
+          "text": "After a few weeks you may notice something else. Half of those clips show the same problem, and you keep typing the same reply. That’s when it makes sense to pick up the phone and film the answer yourself. “Here, Let Me Show You” helps you do it: which questions to film, a six-line plan, a one-hour edit, and a title people will type. The ebook has 18 chapters and 12 tools, in one EPUB file in English. It was written with the help of an AI tool, and its examples are made up. It’s our product, so we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "Your message is ready. The ebook helps you film the answer you keep typing.",
+          "button": "See Here, Let Me Show You"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Keep going",
+          "items": [
+            {
+              "title": "Someone Asks “How Much?” in a Group. Should You Post Your Price?",
+              "url": "/en/articles/someone-asks-how-much-in-a-group-should-you-post-your-price/"
+            },
+            {
+              "title": "B2B outreach and quote follow-up: a simple routine you can keep",
+              "url": "/en/articles/b2b-outreach-and-quote-follow-up-a-simple-routine-you-can-keep/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Source",
+          "items": [
+            {
+              "label": "Kansas Corporation Commission, Natural Gas Safety, read December 24, 2026",
+              "url": "https://www.kcc.ks.gov/natural-gas-pipeline-safety-liquid-pipeline/natural-gas-safety"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information. In an emergency, follow the instructions of your gas company and local fire department."
+        }
+      ]
+    }
+  },
+  {
     "id": "de-la-part-d-un-ami-vous-me-faites-un-prix",
     "audience": "business-builder",
     "title": {
