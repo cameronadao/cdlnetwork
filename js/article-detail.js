@@ -261,7 +261,7 @@
       if (section.type === 'lead') element.className = 'article-detail-lead';
       if (section.type === 'h2') {
         const id = slug(t(section.text)); element.id = id;
-        const link = document.createElement('a'); link.href = `#${id}`; link.textContent = t(section.text); link.addEventListener('click', (event) => { event.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); });
+        const link = document.createElement('a'); link.href = `#${id}`; link.textContent = t(section.text); link.addEventListener('click', (event) => { event.preventDefault(); document.getElementById(id)?.scrollIntoView(); });
         toc.append(link);
       }
       content.append(element);

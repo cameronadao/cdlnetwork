@@ -14,7 +14,8 @@
     --font-body: 'DM Sans', sans-serif;
 
     --container: 1240px;
-    --transition: all 0.35s ease;
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --transition: all 0.3s var(--ease-out);
 }
 
 /* =========================================
@@ -2400,73 +2401,6 @@ img {
 
 
 /* =========================================
-   CDB PROJECTS — SCROLL REVEAL
-========================================= */
-
-/* Animations enabled only when JavaScript is active */
-
-.js .reveal {
-    opacity: 1;
-    transform: none;
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.js .reveal-left {
-    opacity: 1;
-    transform: none;
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.js .reveal-right {
-    opacity: 1;
-    transform: none;
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Visible state */
-
-.js .reveal.is-visible,
-.js .reveal-left.is-visible,
-.js .reveal-right.is-visible {
-    opacity: 1;
-    transform: translate(0, 0);
-}
-
-/* Staggered delays */
-
-.js .reveal-delay-1 {
-    transition-delay: 0.1s;
-}
-
-.js .reveal-delay-2 {
-    transition-delay: 0.2s;
-}
-
-.js .reveal-delay-3 {
-    transition-delay: 0.3s;
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-    .js .reveal,
-    .js .reveal-left,
-    .js .reveal-right {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-}
-
-
-
-/* =========================================
    RESPONSIVE — TABLETS & SMALL LAPTOPS
 ========================================= */
 
@@ -2964,27 +2898,11 @@ img {
 }
 
 .scroll-progress-bar {
-    width: 0;
+    width: 100%;
     height: 100%;
     background: var(--black);
-    transition: width 0.1s linear;
-}
-
-
-/* SCROLL REVEAL */
-
-/* Keep page content visible even if the reveal observer is unavailable. */
-.reveal {
-    opacity: 1;
-    transform: none;
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
-}
-
-.reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+    transform: scaleX(0);
+    transform-origin: left;
 }
 
 
@@ -3037,11 +2955,6 @@ img {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
-    }
-
-    .reveal {
-        opacity: 1;
-        transform: none;
     }
 }
 
@@ -4890,7 +4803,7 @@ html[lang="fr"] .testimonial-quote-fr {
 
 .mega-dropdown .mega-menu {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr 0.55fr;
+    grid-template-columns: 0.55fr 0.8fr 1.2fr;
     gap: 28px;
     width: min(1000px, calc(100vw - 48px));
     padding: 28px;
@@ -4927,6 +4840,7 @@ html[lang="fr"] .testimonial-quote-fr {
     list-style: none;
 }
 
+.mega-quicklinks ul,
 .mega-audiences ul {
     grid-template-columns: 1fr;
 }
@@ -6667,4 +6581,140 @@ body.free-download-open { overflow: hidden; }
   .visual-main .label-one, .visual-main .label-two { max-width: 44%; margin-top: -34px; }
   .resource-sheet { flex-basis: 132px; width: 132px; padding: 13px; }
   .resource-sheet strong, .resource-sheet.sheet-one strong { font-size: 16px; }
+}
+
+
+/* =========================================
+   SHOP ACCESS
+   In the main menu on desktop; beside the menu button on phones, so the shop is one tap away.
+========================================= */
+.header-shop { display: none; }
+.shop-nav-link { color: var(--black); font-weight: 800; }
+.nav-link { white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .header-shop {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    margin-left: auto;
+    margin-right: 10px;
+    padding: 0 14px;
+    background: var(--black);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .header-shop ~ .store-mobile-nav { margin-left: 0; }
+}
+
+/* Small laptops and landscape tablets: the whole menu stays on one line. */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .header .navbar { width: calc(100% - 40px); }
+  .header .navbar .brand-name { display: none; }
+  .header .nav-menu { gap: clamp(8px, 1.1vw, 14px); }
+  .header .nav-menu .nav-link { font-size: 11.5px; }
+  .header .nav-menu .nav-cta { padding: 12px; font-size: 11.5px; white-space: nowrap; }
+  .header .nav-menu .language-switch button { padding: 0 5px; }
+}
+
+.header .navbar .logo { flex: none; }
+
+/* Tighter still: the logo already leads home, and OnTourWithCam returns above 1080px. */
+@media (min-width: 901px) and (max-width: 1160px) {
+  .header .nav-menu > .nav-link[href="/"],
+  .header .nav-menu > .nav-link[href="/fr/"],
+  .header .nav-menu > .nav-link[href="/en/"],
+  .header .nav-menu .nav-cta span { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1080px) {
+  .header .nav-menu > [data-ontourwithcam-link] { display: none; }
+}
+
+@media (max-width: 420px) {
+  .header .navbar .logo { gap: 0; }
+  .header .navbar .brand-name { display: none; }
+}
+
+
+/* =========================================
+   MOTION
+   One rule everywhere: things travel the way the ↗ points, land quickly, then hold still.
+   Text being read never moves. Works with js/motion.js.
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Set by js/motion.js on blocks below the fold, just before they enter. */
+  .motion-wait { opacity: 0; }
+
+  /* Pages hand over instead of flashing; header and chosen cover stay in view. */
+  @view-transition { navigation: auto; }
+  .header { view-transition-name: cdb-header; }
+  .product-detail-media .product-detail-cover,
+  .article-detail-aside > img:first-of-type { view-transition-name: cdb-cover; }
+  ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: var(--ease-out); }
+  /* Card and page crop the cover differently: crop on the way, never stretch. */
+  ::view-transition-old(cdb-cover), ::view-transition-new(cdb-cover) { height: 100%; object-fit: cover; overflow: clip; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+
+  /* Home page: the headline is still, the black panel assembles around the logo. */
+  .hero-visual .visual-circle { animation: cdb-assemble .9s var(--ease-out) backwards; --from: scale(.88); }
+  .hero-visual .visual-label { animation: cdb-assemble .8s var(--ease-out) .18s backwards; }
+  .hero-visual .label-one { --from: translate(46px, 34px); }
+  .hero-visual .label-two { --from: translate(-46px, 34px); animation-delay: .28s; }
+  .hero-visual .label-three { --from: translate(-46px, -34px); animation-delay: .38s; }
+  .hero-visual .visual-circle, .hero-visual .visual-label { transition: translate .7s var(--ease-out); }
+  .hero-visual .visual-circle { translate: calc(var(--px, 0) * -5px) calc(var(--py, 0) * -5px); }
+  .hero-visual .visual-label { translate: calc(var(--px, 0) * 11px) calc(var(--py, 0) * 9px); }
+  .hero-scroll span { display: inline-block; animation: cdb-nudge 1.4s ease-in-out 1.2s 3; }
+
+  /* Presses are felt. */
+  :is(.btn, .nav-cta, .header-shop, .round-arrow, .product-detail-buy, .category-cta, .content-pagination button, .articles-audience-filters button, .back-to-top):active { scale: .97; transition-duration: .08s; }
+
+  /* Mobile menu: links follow the panel. */
+  @media (max-width: 900px) {
+    .nav-menu.is-open > * { animation: cdb-assemble .4s var(--ease-out) backwards; --from: translateY(-10px); }
+    .nav-menu.is-open > :nth-child(2) { animation-delay: .03s; }
+    .nav-menu.is-open > :nth-child(3) { animation-delay: .06s; }
+    .nav-menu.is-open > :nth-child(4) { animation-delay: .09s; }
+    .nav-menu.is-open > :nth-child(n+5) { animation-delay: .12s; }
+    .nav-dropdown.is-open .dropdown-menu { animation: cdb-assemble .3s var(--ease-out); --from: translateY(-8px); }
+  }
+
+  /* Dialogs open and close; [hidden] and close() keep working as before. */
+  .contact-modal, .cal-booking-modal, .free-download-modal { transition: opacity .22s ease, display .22s allow-discrete; }
+  .contact-modal[hidden], .cal-booking-modal[hidden], .free-download-modal[hidden] { opacity: 0; pointer-events: none; }
+  .contact-modal-panel, .cal-booking-panel, .free-download-panel { transition: translate .34s var(--ease-out); }
+  [hidden] > :is(.contact-modal-panel, .cal-booking-panel, .free-download-panel) { translate: 0 16px; }
+
+  .store-drawer { translate: 100% 0; transition: translate .34s var(--ease-out), display .34s allow-discrete, overlay .34s allow-discrete; }
+  .store-drawer[open] { translate: 0 0; }
+  .store-drawer::backdrop { opacity: 0; transition: opacity .3s ease, display .3s allow-discrete, overlay .3s allow-discrete; }
+  .store-drawer[open]::backdrop { opacity: 1; }
+  :is(.store-zoom-dialog, .store-restock-dialog)[open] { animation: cdb-assemble .28s var(--ease-out); --from: scale(.96); }
+  .store-announcement:not(:empty) { animation: cdb-assemble .28s var(--ease-out); --from: translateY(12px); }
+  .store-sticky { transition: translate .3s var(--ease-out); }
+
+  @starting-style {
+    :is(.contact-modal, .cal-booking-modal, .free-download-modal):not([hidden]) { opacity: 0; }
+    :not([hidden]) > :is(.contact-modal-panel, .cal-booking-panel, .free-download-panel) { translate: 0 16px; }
+    .store-drawer[open] { translate: 100% 0; }
+    .store-drawer[open]::backdrop { opacity: 0; }
+    .store-sticky:not([hidden]) { translate: 0 100%; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .cdb-arrow { display: inline-block; }
+  :is(a, button):is(:hover, :focus-visible) .cdb-arrow { animation: cdb-arrow .42s var(--ease-out); }
+}
+
+@keyframes cdb-assemble { from { opacity: 0; transform: var(--from, none); } }
+@keyframes cdb-nudge { 50% { transform: translateY(5px); } }
+@keyframes cdb-arrow {
+  0% { translate: 0 0; opacity: 1; }
+  40% { translate: .55em -.55em; opacity: 0; }
+  41% { translate: -.55em .55em; opacity: 0; }
+  100% { translate: 0 0; opacity: 1; }
 }

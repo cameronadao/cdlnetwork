@@ -166,58 +166,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    /* =====================================
-       2. SCROLL REVEAL ANIMATIONS
-    ===================================== */
-
-    const revealElements = document.querySelectorAll(`
-        .intro-content,
-        .section-heading,
-        .expertise-card,
-        .product-item,
-        .service-row,
-        .portfolio-item,
-        .resources-content,
-        .about-grid,
-        .contact-content
-    `);
-
+    /* Entrances and list motion live in js/motion.js. */
     const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
-
-    if (!reduceMotion && "IntersectionObserver" in window) {
-
-        revealElements.forEach(element => {
-            element.classList.add("reveal");
-        });
-
-        const revealObserver = new IntersectionObserver(
-            (entries, observer) => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add("is-visible");
-
-                        observer.unobserve(entry.target);
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.12,
-                rootMargin: "0px 0px -40px 0px"
-            }
-        );
-
-        revealElements.forEach(element => {
-            revealObserver.observe(element);
-        });
-
-    }
 
 
     /* =====================================
@@ -262,10 +214,10 @@ document.addEventListener("DOMContentLoaded", () => {
             window.innerHeight;
 
         const progress = scrollableHeight > 0
-            ? (window.scrollY / scrollableHeight) * 100
+            ? Math.min(1, window.scrollY / scrollableHeight)
             : 0;
 
-        progressBar.style.width = `${progress}%`;
+        progressBar.style.transform = `scaleX(${progress})`;
 
     }
 
@@ -448,58 +400,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-/* =========================================
-   CDB PROJECTS — SCROLL REVEAL
-========================================= */
-
-document.documentElement.classList.add("js");
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const elements = document.querySelectorAll(
-        ".reveal, .reveal-left, .reveal-right"
-    );
-
-    // Respect accessibility preferences
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        elements.forEach(element => {
-            element.classList.add("is-visible");
-        });
-        return;
-    }
-
-    // Browser compatibility fallback
-    if (!("IntersectionObserver" in window)) {
-        elements.forEach(element => {
-            element.classList.add("is-visible");
-        });
-        return;
-    }
-
-    const observer = new IntersectionObserver((entries, observer) => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("is-visible");
-
-                observer.unobserve(entry.target);
-
-            }
-
-        });
-
-    }, {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px"
-    });
-
-    elements.forEach(element => {
-        observer.observe(element);
-    });
-
-});
+/* Load the motion layer on every page using the shared site script. */
+if (!document.querySelector('script[src="/js/motion.js"]')) {
+    const motionScript = document.createElement("script");
+    motionScript.src = "/js/motion.js";
+    document.head.append(motionScript);
+}
 
 
 /* =========================================
@@ -596,35 +502,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
     const faqItems = document.querySelectorAll(".faq-item");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    faqItems.forEach((item) => {
+    // The answer unfolds from its current height, so a quick second click never jumps.
+    function setOpen(item, open) {
         const button = item.querySelector(".faq-question");
         const answer = item.querySelector(".faq-answer");
-
         if (!button || !answer) return;
+        if ((button.getAttribute("aria-expanded") === "true") === open) return;
 
-        button.addEventListener("click", () => {
-            const isCurrentlyOpen =
-                button.getAttribute("aria-expanded") === "true";
+        const from = answer.hidden ? 0 : answer.offsetHeight;
+        answer.getAnimations?.().forEach(animation => animation.cancel());
+        item.classList.toggle("is-open", open);
+        button.setAttribute("aria-expanded", String(open));
+        answer.hidden = false;
 
-            // Close all FAQ items
-            faqItems.forEach((otherItem) => {
-                const otherButton =
-                    otherItem.querySelector(".faq-question");
-                const otherAnswer =
-                    otherItem.querySelector(".faq-answer");
+        if (reduceMotion.matches || !answer.animate) {
+            answer.hidden = !open;
+            return;
+        }
 
-                otherItem.classList.remove("is-open");
-                otherButton.setAttribute("aria-expanded", "false");
-                otherAnswer.hidden = true;
-            });
+        const closed = { height: "0px", paddingTop: "0px", paddingBottom: "0px", opacity: 0 };
+        const { paddingTop, paddingBottom } = getComputedStyle(answer);
+        const start = from ? { height: `${from}px`, paddingTop, paddingBottom, opacity: 1 } : closed;
+        const end = open
+            ? { height: `${answer.offsetHeight}px`, paddingTop, paddingBottom, opacity: 1 }
+            : closed;
+        answer.style.overflow = "hidden";
+        const animation = answer.animate([start, end], {
+            duration: open ? 340 : 240,
+            easing: "cubic-bezier(.22, 1, .36, 1)"
+        });
+        animation.onfinish = () => {
+            answer.style.overflow = "";
+            answer.hidden = !open;
+        };
+    }
 
-            // Open the selected item if it was previously closed
-            if (!isCurrentlyOpen) {
-                item.classList.add("is-open");
-                button.setAttribute("aria-expanded", "true");
-                answer.hidden = false;
-            }
+    faqItems.forEach((item) => {
+        item.querySelector(".faq-question")?.addEventListener("click", (event) => {
+            const open = event.currentTarget.getAttribute("aria-expanded") !== "true";
+            faqItems.forEach((other) => setOpen(other, other === item && open));
         });
     });
 });
