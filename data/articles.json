@@ -1,5 +1,625 @@
 [
   {
+    "id": "trop-complique-remboursement-que-repondre",
+    "audience": "business-builder",
+    "title": {
+      "fr": "« C’est trop compliqué, je voudrais être remboursé » : que répondre ?",
+      "en": "“It Doesn’t Work.” Four Questions to Ask Before You Refund, Replace, or Explain"
+    },
+    "seoTitle": {
+      "fr": "Client qui veut être remboursé : que répondre ? | CDB Projects",
+      "en": "Customer Says “It Doesn’t Work”: What to Reply | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "« C’est trop compliqué, remboursez-moi. » Deux questions pour savoir ce que vous devez, trois réponses à copier et une fiche à garder.",
+      "en": "Before you refund, replace, or explain, ask four short questions. Includes a decision table, four replies to copy, and a simple log."
+    },
+    "summary": {
+      "fr": "Le client est-il encore dans ses 14 jours ? Et sinon, qu’est-ce qui bloque ? Deux questions, trois réponses à copier et une fiche à garder.",
+      "en": "Your customer sends three words and no photo. Four questions tell you what went wrong, with four replies to copy and a simple log."
+    },
+    "category": {
+      "fr": "Service client · Méthode",
+      "en": "Customer service · How-to"
+    },
+    "publishedAt": "2026-12-25",
+    "image": {
+      "fr": "/assets/images/editorial/trop-complique-remboursement-que-repondre-photo.webp",
+      "en": "/assets/images/editorial/it-doesnt-work-what-to-ask-photo.webp"
+    },
+    "imageAlt": {
+      "fr": "Un carton brun fermé posé sur une table en bois",
+      "en": "A closed kraft mailing box lying in sunlight"
+    },
+    "url": {
+      "fr": "/article-trop-complique-remboursement-que-repondre.html?lang=fr",
+      "en": "/article-it-doesnt-work-what-to-ask.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=the-page-missing-from-the-box&lang=fr",
+      "en": "/product.html?id=the-page-missing-from-the-box&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « La page qui manquait dans la boîte »",
+      "en": "See “The Page Missing from the Box”"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Le message arrive un dimanche soir. « Bonjour, c’est trop compliqué pour moi, je voudrais être remboursé. » Vous savez que le produit fonctionne. Vous avez envie d’expliquer."
+        },
+        {
+          "type": "p",
+          "text": "Attendez une minute. Cette phrase peut vouloir dire plusieurs choses, et une seule se règle avec une explication."
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : si la personne a acheté à distance et se trouve encore dans ses 14 jours, elle peut en général changer d’avis sans se justifier. Remboursez, et proposez votre aide sans en faire une condition. Si le délai est passé, cherchez ce qui bloque : un objet défectueux ou une notice de montage incompréhensible peuvent relever de la garantie légale. Dans les autres cas, vous n’êtes pas forcément tenu de rembourser, mais vous pouvez aider."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : Solène et le kit de reliure"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif, chiffres compris. Solène vend en ligne un kit pour relier un carnet à la main, 34 euros. Une cliente, Mme Ferrand, lui écrit :"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour, j’ai essayé trois fois, c’est trop compliqué. Je voudrais être remboursée. Merci. »"
+        },
+        {
+          "type": "p",
+          "text": "Solène commence une réponse de quinze lignes sur le point de chaînette. Puis elle l’efface et cherche une date."
+        },
+        {
+          "type": "h2",
+          "text": "Première question : quand a-t-elle reçu le colis ?"
+        },
+        {
+          "type": "p",
+          "text": "Pour un achat à distance, un consommateur dispose d’au moins 14 jours pour changer d’avis. Pour un bien, le délai se compte à partir du lendemain de la réception. La personne n’a pas à donner de raison (Service Public, droit de rétractation)."
+        },
+        {
+          "type": "p",
+          "text": "« Trop compliqué » n’a donc pas à être discuté. Ce n’est pas un argument, c’est une politesse."
+        },
+        {
+          "type": "p",
+          "text": "Trois points à connaître avant de répondre :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Elle doit le dire par écrit, avec le formulaire ou un autre message clair. Renvoyer le colis sans un mot ne suffit pas.",
+              "Vous remboursez tout ce qu’elle a versé, frais de livraison compris. Si elle avait choisi une livraison plus chère que celle que vous proposiez, la différence reste pour elle.",
+              "Le retour est à sa charge, si vous l’avez prévenue. Sinon, il est pour vous."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Si vous n’avez jamais informé vos clients de ce droit, le délai s’allonge de douze mois. Vérifiez votre page de vente ce soir."
+        },
+        {
+          "type": "p",
+          "text": "Il existe des exceptions : un objet nettement personnalisé, par exemple, ou un fichier téléchargé quand l’acheteur a accepté que cela commence tout de suite et a renoncé à ce droit. Choisir une couleur dans votre gamme ne suffit pas à rendre un objet personnalisé."
+        },
+        {
+          "type": "p",
+          "text": "Mme Ferrand a reçu son kit neuf jours plus tôt. La question est réglée."
+        },
+        {
+          "type": "h2",
+          "text": "Deuxième question : et si le délai est passé ?"
+        },
+        {
+          "type": "p",
+          "text": "Là, il faut savoir ce que « compliqué » recouvre. Demandez-le, en une phrase : « À quel moment avez-vous arrêté ? »"
+        },
+        {
+          "type": "table",
+          "label": "Deuxième question : et si le délai est passé ?",
+          "headers": {
+            "fr": [
+              "Ce qu’elle répond",
+              "Ce que c’est peut-être",
+              "Que faire"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "« L’aiguille passe pas dans les trous »",
+                "Un défaut",
+                "Garantie légale : réparer ou remplacer"
+              ],
+              [
+                "« Je comprends rien au schéma 2 »",
+                "Peut-être une notice en cause",
+                "Regarder votre notice avant de répondre"
+              ],
+              [
+                "« Je pensais que c’était un carnet déjà fait »",
+                "Une annonce mal comprise",
+                "Relire l’annonce, honnêtement"
+              ],
+              [
+                "« J’ai plus le temps »",
+                "Un changement d’avis",
+                "Votre geste, si vous voulez"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La deuxième ligne surprend beaucoup de vendeurs. Parmi les défauts couverts par la garantie légale de conformité, Service Public cite le manuel d’installation incomplet ou incompréhensible, quand il empêche de monter l’appareil correctement (Service Public, garantie de conformité). Un kit de reliure n’est pas une armoire, et je ne peux pas vous dire comment un juge verrait le vôtre. Mais « la notice est dedans, il suffit de la lire » n’est pas une défense solide."
+        },
+        {
+          "type": "p",
+          "text": "Quand un défaut est reconnu, l’acheteur choisit entre la réparation et le remplacement, sans frais pour lui. Si l’un est nettement plus cher que l’autre, vous pouvez imposer le moins coûteux. Le remboursement vient ensuite, notamment si rien n’a été fait dans le mois."
+        },
+        {
+          "type": "h2",
+          "text": "Les réponses à copier"
+        },
+        {
+          "type": "p",
+          "text": "Dans les 14 jours :"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour [nom]. C’est noté, je vous rembourse. Voici l’adresse pour le retour : [adresse], avant le [date]. Le renvoi est à votre charge, comme indiqué au moment de l’achat. Si vous avez une minute, à quel moment avez-vous arrêté ? Votre réponse ne change rien au remboursement. Elle m’aidera pour les suivants. [Votre prénom] »"
+        },
+        {
+          "type": "p",
+          "text": "La phrase « ne change rien au remboursement » est la plus importante. Sans elle, votre question ressemble à un obstacle."
+        },
+        {
+          "type": "p",
+          "text": "Après les 14 jours, quand vous ne savez pas encore :"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour [nom]. Merci de me l’avoir écrit. Pouvez-vous me dire à quel moment cela bloque, avec une photo si c’est plus simple ? S’il y a un défaut, je m’en occupe. Si c’est ma notice, je vous montre. [Votre prénom] »"
+        },
+        {
+          "type": "p",
+          "text": "Quand la personne a juste envie d’essayer encore :"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour [nom]. Vous êtes à l’étape 2, c’est là que l’on s’arrête le plus souvent. Laissez l’étape 3 pour demain. Faites seulement ceci : [un geste]. Puis envoyez-moi une photo, même si c’est moche. [Votre prénom] »"
+        },
+        {
+          "type": "p",
+          "text": "N’envoyez pas ce troisième message à quelqu’un qui vient de demander un remboursement. Il demandait son argent, pas un cours."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que Solène a fait"
+        },
+        {
+          "type": "p",
+          "text": "Elle a répondu en cinq lignes, avec la première version. Mme Ferrand a renvoyé le kit. Dans le colis, un mot : « Je me suis arrêtée au moment d’attacher le deuxième cahier. Sur le dessin on ne voit pas d’où vient le fil. »"
+        },
+        {
+          "type": "p",
+          "text": "Solène a sorti sa notice. On ne voyait pas d’où venait le fil."
+        },
+        {
+          "type": "p",
+          "text": "Elle avait perdu une vente et des frais d’envoi. Elle a ouvert un cahier et recopié la phrase, avec la date. Trois semaines après, une autre personne a écrit : « Je bloque au deuxième cahier. » Cette fois, elle savait quoi redessiner."
+        },
+        {
+          "type": "h2",
+          "text": "La fiche à garder"
+        },
+        {
+          "type": "table",
+          "label": "La fiche à garder",
+          "headers": {
+            "fr": [
+              "À noter",
+              "Ce client"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Date de réception",
+                ""
+              ],
+              [
+                "Encore dans les 14 jours ?",
+                ""
+              ],
+              [
+                "Ses mots exacts",
+                ""
+              ],
+              [
+                "Où il s’est arrêté",
+                ""
+              ],
+              [
+                "Défaut, notice, annonce ou changement d’avis ?",
+                ""
+              ],
+              [
+                "Ma réponse, et la date",
+                ""
+              ],
+              [
+                "Remboursé le",
+                ""
+              ],
+              [
+                "À corriger chez moi",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La dernière ligne vaut les sept autres. Si vous vendez aussi des accessoires qui aident à commencer, demandez-vous s’ils ne devraient pas être dans la boîte : notre article sur les accessoires, en bas de page, aide à trancher."
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Reprenez vos trois dernières demandes de remboursement et cherchez la phrase où la personne dit qu’elle s’est arrêtée. Si deux d’entre elles s’arrêtent au même endroit, vous savez quoi corriger en premier."
+        },
+        {
+          "type": "p",
+          "text": "C’est le travail que prolonge « La page qui manquait dans la boîte » : relever les blocages, écrire une page avec les mots des clients et la faire essayer en silence. L’ebook réunit 18 chapitres et 12 outils, dans un fichier EPUB en français. Il ne promet pas moins de retours. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle et ses exemples sont fictifs. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Vous savez où vos clients s’arrêtent. L’ebook vous aide à écrire la page qui leur manque.",
+          "button": "Acheter La page qui manquait dans la boîte"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Pour continuer",
+          "items": [
+            {
+              "title": "Accessoire inclus ou vendu à part ? Trois questions pour décider",
+              "url": "/fr/articles/accessoire-inclus-ou-vendu-a-part/"
+            },
+            {
+              "title": "Votre guide est-il vraiment clair ? Faites-le essayer avant de le vendre",
+              "url": "/fr/articles/tester-guide-avant-vente/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "Service Public, Achat à distance : droit de rétractation du consommateur, consulté le 24 décembre 2026",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10485"
+            },
+            {
+              "label": "Service Public, Achat d’un produit : garantie légale de conformité, consulté le 24 décembre 2026",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F11094"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale sur les ventes à des consommateurs en France. Ce n’est pas un conseil juridique. Les conditions de votre place de marché peuvent s’ajouter."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "Three words, no photo, sent from a phone at 9:40 p.m. “It doesn’t work.”"
+        },
+        {
+          "type": "p",
+          "text": "You know the thing worked when it left your table. So you type out how to use it. Or you panic and send a refund. Either one might be right. You can’t tell yet, because “it doesn’t work” isn’t a problem. It’s a mood."
+        },
+        {
+          "type": "p",
+          "text": "The short answer: write back the same day, say you’ll sort it out, and ask for one photo and the last thing that went right. That usually tells you which of four situations you’re in: it’s broken, it’s the wrong thing, it’s being used differently than you pictured, or the person has simply had enough. Each one gets a different reply."
+        },
+        {
+          "type": "h2",
+          "text": "The example: Nadine’s sprouting jars"
+        },
+        {
+          "type": "p",
+          "text": "This example is fictional, numbers included. Nadine sells sprouting jars from Dayton, Ohio: a glass jar, a mesh lid, a stand, a packet of seeds, $28. A customer named Mr. Boyd writes:"
+        },
+        {
+          "type": "p",
+          "text": "“It doesn’t work.”"
+        },
+        {
+          "type": "p",
+          "text": "Nadine has had this message before. Once it meant a cracked lid. Once it meant a man who’d put the jar in the refrigerator."
+        },
+        {
+          "type": "h2",
+          "text": "Ask these four, in this order"
+        },
+        {
+          "type": "p",
+          "text": "You won’t need all of them. Stop as soon as you know."
+        },
+        {
+          "type": "p",
+          "text": "1. “Is everything okay, and is anything cracked, sharp, or leaking?” Safety first, even for a jar. If something could hurt someone, tell them to stop using it and skip straight to making it right."
+        },
+        {
+          "type": "p",
+          "text": "2. “Could you send me one photo of it as it is now?” Not a set of photos. One. Sometimes that’s all you need, because you can see it."
+        },
+        {
+          "type": "p",
+          "text": "3. “What’s the last thing that went the way you expected?” This is a kinder question than “What did you do?” Nobody has to confess. And it points to the exact place where things turned."
+        },
+        {
+          "type": "p",
+          "text": "4. “What would you like to have happen?” Ask it last, and mean it. Some people want a new lid. Some want ten more minutes of help. Some want to be done."
+        },
+        {
+          "type": "p",
+          "text": "Don’t ask whether they read the instructions. If they did, it’s insulting. If they didn’t, they’ll say yes."
+        },
+        {
+          "type": "h2",
+          "text": "What the answers tell you"
+        },
+        {
+          "type": "table",
+          "label": "What the answers tell you",
+          "headers": {
+            "en": [
+              "What you see or hear",
+              "What it probably is",
+              "Your next move"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "A crack, a missing piece, a part that won’t fit",
+                "A defect",
+                "Replace or refund. No homework for the customer"
+              ],
+              [
+                "The right item, but not what they pictured",
+                "A listing problem",
+                "Follow your return policy, then reread your listing"
+              ],
+              [
+                "It’s intact, and one step went sideways",
+                "A sticking point",
+                "One step, one photo, and an offer to check back"
+              ],
+              [
+                "“I’m just over it”",
+                "They’re finished",
+                "Follow your policy, kindly, without a lesson"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Mr. Boyd sent a photo. The jar was fine. The seeds were sitting in an inch of water. The last thing that went right? “I filled it up like it said.”"
+        },
+        {
+          "type": "p",
+          "text": "It did say that. “Fill the jar with water.” The next line, about draining it, was on the back of the card."
+        },
+        {
+          "type": "h2",
+          "text": "What do you owe in the United States?"
+        },
+        {
+          "type": "p",
+          "text": "It depends on your state, your own policy, and what went wrong."
+        },
+        {
+          "type": "p",
+          "text": "A change of mind is mostly a matter of store policy, and states add their own rules. California’s attorney general, for example, explains that when a store clearly displays a limited or no-refund policy, refunds aren’t required by law. A California retailer that doesn’t accept ordinary returns within seven days has to display that policy, and if it doesn’t, the buyer can return the item for a full refund within 30 days (California Department of Justice, Refund Policies). Look up your own state, and the rules of the marketplace you sell on."
+        },
+        {
+          "type": "p",
+          "text": "A product that isn’t fit for its ordinary use is a different matter. The Uniform Commercial Code, the model that state sales laws draw on, says that when a merchant sells goods, there’s an implied warranty that they’re fit for the ordinary purposes such goods are used for, unless it has been excluded or modified (UCC § 2-314). “All sales final” doesn’t automatically settle that one."
+        },
+        {
+          "type": "p",
+          "text": "So don’t wave a no-returns policy at someone holding a cracked lid."
+        },
+        {
+          "type": "h2",
+          "text": "Replies you can copy"
+        },
+        {
+          "type": "p",
+          "text": "The first reply, before you know anything:"
+        },
+        {
+          "type": "p",
+          "text": "“Hi [name], I’m sorry, that’s annoying. I’ll get it sorted out with you. Could you send me one photo of it as it is right now, and tell me the last thing that went the way you expected? [Your name]”"
+        },
+        {
+          "type": "p",
+          "text": "When it’s a defect:"
+        },
+        {
+          "type": "p",
+          "text": "“Thanks, I can see it. That’s my problem, not yours. I can send a new [part] tomorrow or refund you today. Which would you rather have? [Your name]”"
+        },
+        {
+          "type": "p",
+          "text": "When it’s one step:"
+        },
+        {
+          "type": "p",
+          "text": "“Good news: nothing’s broken. Pour all the water out and stand the jar upside down in the rack. That’s the only thing to change tonight. My card should have said so on the front, and I’m fixing it. I’ll check in Thursday. If you’d rather send it back, that’s fine too: [your return policy]. [Your name]”"
+        },
+        {
+          "type": "p",
+          "text": "When they’re finished:"
+        },
+        {
+          "type": "p",
+          "text": "“Understood. Here’s how to send it back: [steps]. Your refund will go out by [date]. [Your name]”"
+        },
+        {
+          "type": "p",
+          "text": "Notice what’s missing from all four: “as stated in the instructions.”"
+        },
+        {
+          "type": "h2",
+          "text": "What Nadine did"
+        },
+        {
+          "type": "p",
+          "text": "She sent the third reply. On Thursday she wrote one line: “Any tails yet?” Mr. Boyd sent back a photo of a jar full of something green and slightly alarming."
+        },
+        {
+          "type": "p",
+          "text": "Then she took a pen and moved “Drain it” to the front of the card, right under “Fill it.” Now it’s there when the customer is standing at the sink, which is when it matters."
+        },
+        {
+          "type": "p",
+          "text": "She also wrote his message down, with the date. If you do that each time, you’ll see which one keeps coming back."
+        },
+        {
+          "type": "h2",
+          "text": "The log to copy"
+        },
+        {
+          "type": "p",
+          "text": "One column per message, filled in the same day."
+        },
+        {
+          "type": "table",
+          "label": "The log to copy",
+          "headers": {
+            "en": [
+              "To write down",
+              "Message 1",
+              "Message 2",
+              "Message 3"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Date",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Their exact words",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Last thing that went right",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Which of the four",
+                "",
+                "",
+                ""
+              ],
+              [
+                "What I sent",
+                "",
+                "",
+                ""
+              ],
+              [
+                "What I’ll change",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Read it once a month. Two messages with the same “last thing that went right” are worth more than a survey."
+        },
+        {
+          "type": "h2",
+          "text": "Where to start"
+        },
+        {
+          "type": "p",
+          "text": "Save the first reply on your phone tonight. You’ll need it on a day when you don’t feel patient."
+        },
+        {
+          "type": "p",
+          "text": "If the third row of the table is where most of your messages land, the problem usually sits on the page and not in the customer. “The Page Missing from the Box” helps you log those sticking points, write one page in your customers’ words, and test it in silence on one person. The ebook has 18 chapters and 12 tools, in one EPUB file in English. It doesn’t promise fewer returns. It was written with the help of an AI tool, and its examples are made up. It’s our product, so we get paid if you buy it."
+        },
+        {
+          "type": "p",
+          "text": "Is part of the order late instead? One of the articles below covers that message. The other tells you what to say to someone who tests a guide for you."
+        },
+        {
+          "type": "cta",
+          "text": "You know where your customers stop. The ebook helps you write the page they were missing.",
+          "button": "See The Page Missing from the Box"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Keep going",
+          "items": [
+            {
+              "title": "One Item Is Running Late: Ship What You Have, or Hold the Order?",
+              "url": "/en/articles/one-item-is-running-late-ship-what-you-have-or-hold-the-order/"
+            },
+            {
+              "title": "What to Say to Someone Testing Your Guide (and What to Keep to Yourself)",
+              "url": "/en/articles/what-to-say-to-someone-testing-your-guide-and-what-to-keep-to-yourself/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "California Department of Justice, Refund Policies, read December 24, 2026",
+              "url": "https://oag.ca.gov/consumers/general/refunds"
+            },
+            {
+              "label": "Uniform Commercial Code § 2-314, Legal Information Institute, Cornell Law School, read December 24, 2026",
+              "url": "https://www.law.cornell.edu/ucc/2/2-314"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal advice. Sales law varies by state."
+        }
+      ]
+    }
+  },
+  {
     "id": "super-idee-savoir-si-quelqu-un-paierait",
     "audience": "business-builder",
     "title": {
