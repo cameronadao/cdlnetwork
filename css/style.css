@@ -6610,7 +6610,7 @@ body.free-download-open { overflow: hidden; }
 }
 
 /* Small laptops and landscape tablets: the whole menu stays on one line. */
-@media (min-width: 901px) and (max-width: 1240px) {
+@media (min-width: 901px) and (max-width: 1320px) {
   .header .navbar { width: calc(100% - 40px); }
   .header .navbar .brand-name { display: none; }
   .header .nav-menu { gap: clamp(8px, 1.1vw, 14px); }
@@ -6621,6 +6621,13 @@ body.free-download-open { overflow: hidden; }
 
 .header .navbar .logo { flex: none; }
 
+/* Large screens: the header keeps the page width, so the menu stays compact on one line. */
+@media (min-width: 1321px) {
+  .header .nav-menu { gap: 10px; }
+  .header .nav-menu .nav-link { font-size: 12px; }
+  .header .nav-menu .nav-cta { padding: 13px 14px; white-space: nowrap; }
+}
+
 /* Tighter still: the logo already leads home, and OnTourWithCam returns above 1080px. */
 @media (min-width: 901px) and (max-width: 1160px) {
   .header .nav-menu > .nav-link[href="/"],
@@ -6630,6 +6637,11 @@ body.free-download-open { overflow: hidden; }
 }
 @media (min-width: 901px) and (max-width: 1080px) {
   .header .nav-menu > [data-ontourwithcam-link] { display: none; }
+}
+/* The shop adds a favourites button: keep the French labels inside the margin. */
+@media (min-width: 901px) and (max-width: 980px) {
+  .header .nav-menu { gap: 7px; }
+  .header .nav-menu .nav-cta { padding: 12px 9px; }
 }
 
 @media (max-width: 420px) {
