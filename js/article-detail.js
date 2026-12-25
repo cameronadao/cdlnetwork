@@ -283,7 +283,7 @@
     const isBeautyBrandIdentityArticle = currentArticle.id === 'beauty-brand-identity-consistent-touchpoints';
     const isChristmasCandleArticle = currentArticle.id === 'etiquette-bougie-noel-impression';
     const isChristmasGuideArticle = currentArticle.id === 'noel-sans-stress-methode-organisation';
-    const isEbookGuideArticle = ['tester-boutique-en-ligne-telephone', 'licence-plr-dix-questions', 'newsletter-a-qui-ecrire', 'signaler-lien-affilie', 'tester-guide-avant-vente', 'accessoire-inclus-ou-vendu-a-part', 'repondre-demande-recommandation-groupe', 'combien-de-t-shirts-commander-association', 'demande-liste-adresses-email-que-repondre', 'de-la-part-d-un-ami-vous-me-faites-un-prix', 'corriger-refaire-supprimer-video-youtube'].includes(currentArticle.id);
+    const isEbookGuideArticle = ['tester-boutique-en-ligne-telephone', 'licence-plr-dix-questions', 'newsletter-a-qui-ecrire', 'signaler-lien-affilie', 'tester-guide-avant-vente', 'accessoire-inclus-ou-vendu-a-part', 'repondre-demande-recommandation-groupe', 'combien-de-t-shirts-commander-association', 'demande-liste-adresses-email-que-repondre', 'de-la-part-d-un-ami-vous-me-faites-un-prix', 'corriger-refaire-supprimer-video-youtube', 'super-idee-savoir-si-quelqu-un-paierait'].includes(currentArticle.id);
     if (productLink) {
       productLink.href = t(currentArticle.productUrl);
       productLink.textContent = currentArticle.productLabel

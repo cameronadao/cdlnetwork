@@ -1,5 +1,754 @@
 [
   {
+    "id": "super-idee-savoir-si-quelqu-un-paierait",
+    "audience": "business-builder",
+    "title": {
+      "fr": "« C’est une super idée ! » Comment savoir si quelqu’un paierait vraiment ?",
+      "en": "How Much Can You Afford to Lose Testing a Business Idea?"
+    },
+    "seoTitle": {
+      "fr": "Idée d’entreprise : paierait-on vraiment ? | CDB Projects",
+      "en": "How Much to Spend Testing a Business Idea | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "On vous dit « super idée » ? Une échelle de 0 à 4, trois questions et un message à copier pour savoir si quelqu’un paierait vraiment.",
+      "en": "Find an amount you can afford to lose, release it in three stages, and set a limit on your hours. With a worked example and a one-page sheet."
+    },
+    "summary": {
+      "fr": "Un compliment ne coûte rien. Une échelle de 0 à 4, trois questions et un message à copier pour savoir si quelqu’un paierait vraiment.",
+      "en": "Pick a number you could lose without missing a bill, then spend it in three stages. With a worked example and a one-page sheet to fill in."
+    },
+    "category": {
+      "fr": "Entreprise · Méthode",
+      "en": "Business · How-to"
+    },
+    "publishedAt": "2026-12-25",
+    "image": {
+      "fr": "/assets/images/editorial/super-idee-savoir-si-quelqu-un-paierait-photo.webp",
+      "en": "/assets/images/editorial/afford-to-lose-testing-a-business-idea-photo.webp"
+    },
+    "imageAlt": {
+      "fr": "Deux femmes discutent en souriant à la terrasse d’un café",
+      "en": "Hands holding a glass jar of coins labeled “Savings”"
+    },
+    "url": {
+      "fr": "/article-super-idee-savoir-si-quelqu-un-paierait.html?lang=fr",
+      "en": "/article-afford-to-lose-testing-a-business-idea.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=three-customers-first&lang=fr",
+      "en": "/product.html?id=three-customers-first&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Trois clients d’abord »",
+      "en": "See “Three Customers First”"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Vous racontez votre projet à un ami. Il pose sa tasse et dit : « Mais c’est une super idée ! » Vous rentrez chez vous le cœur léger. Le lendemain, une question arrive : est-ce qu’il paierait ?"
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : ne regardez pas ce que la personne dit, regardez ce qu’elle vous donne. Un compliment ne lui coûte rien. Une date, un effort ou un paiement lui coûtent quelque chose. Demandez donc ce qu’elle a déjà fait pour régler ce problème, puis proposez-lui une petite étape, avec un jour et un prix. Sa réponse vous en dira plus que dix « super idée »."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : Farid et ses couteaux, à Limoges"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif, chiffres compris. Farid aime aiguiser les couteaux. Il voudrait le faire pour les gens du quartier, le samedi, dans son garage. Il en parle à sept personnes. Les sept lui disent que c’est une super idée."
+        },
+        {
+          "type": "p",
+          "text": "Il est à deux doigts d’acheter une machine à 600 €. Sa sœur lui demande combien de couteaux on lui a déjà apportés."
+        },
+        {
+          "type": "p",
+          "text": "Zéro."
+        },
+        {
+          "type": "h2",
+          "text": "Pourquoi « super idée » ne veut pas dire « j’achète »"
+        },
+        {
+          "type": "p",
+          "text": "Personne ne vous ment. Votre ami répond à une autre question. Vous demandez « tu paierais ? », il entend « tu me soutiens ? »."
+        },
+        {
+          "type": "p",
+          "text": "Et même sans amitié, dire et payer sont deux choses différentes. Des chercheurs ont réuni 28 études qui comparaient ce que les gens déclaraient vouloir payer et ce qu’ils payaient pour de bon. Dans la moitié des mesures, la somme annoncée dépassait la somme réelle d’au moins 35 %, parfois de beaucoup plus (Murphy et ses collègues, 2003). Ces études portaient sur d’autres sujets que le vôtre. Gardez l’idée, pas le pourcentage."
+        },
+        {
+          "type": "h2",
+          "text": "L’échelle des réponses"
+        },
+        {
+          "type": "p",
+          "text": "Après chaque conversation, cherchez ce que la personne a donné."
+        },
+        {
+          "type": "table",
+          "label": "L’échelle des réponses",
+          "headers": {
+            "fr": [
+              "Ce qu’elle vous donne",
+              "Ce que vous entendez",
+              "Ce que cela vaut"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "0. Un compliment",
+                "« Super idée ! » « Il faut que tu te lances ! »",
+                "C’est gentil. Ne comptez pas dessus"
+              ],
+              [
+                "1. Un souvenir précis",
+                "« La dernière fois, j’ai payé 5 € le couteau au marché »",
+                "Le problème existe pour elle"
+              ],
+              [
+                "2. Un effort",
+                "Elle vous envoie une photo, cherche une date, pose des questions pratiques",
+                "Elle s’y voit déjà"
+              ],
+              [
+                "3. Un engagement",
+                "« Samedi à 10 h, je viens »",
+                "Bon signe, à confirmer le jour même"
+              ],
+              [
+                "4. Un paiement",
+                "Elle paie",
+                "La seule réponse sûre"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Une personne peut monter d’une marche, ou s’arrêter. Un refus clair compte aussi : il vous fait gagner du temps. C’est le « on verra » qui en prend."
+        },
+        {
+          "type": "h2",
+          "text": "Étape 1. Demander ce qui s’est déjà passé"
+        },
+        {
+          "type": "p",
+          "text": "Laissez votre idée de côté cinq minutes. Trois questions suffisent pour commencer :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "« La dernière fois que ça t’est arrivé, c’était quand ? »",
+              "« Tu as fait quoi ? »",
+              "« Et ça t’a coûté combien, en argent ou en temps ? »"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Puis taisez-vous. Si la personne cherche longtemps et ne trouve rien, vous avez une réponse. Ce problème ne la gêne pas assez."
+        },
+        {
+          "type": "p",
+          "text": "Farid rappelle ses sept personnes. Deux paient déjà quelqu’un, au marché. Une a acheté un aiguiseur, qui dort dans un tiroir. Les quatre autres appuient plus fort sur les tomates."
+        },
+        {
+          "type": "p",
+          "text": "Voilà déjà un autre paysage. Il a trois personnes qui ont essayé quelque chose, et quatre qui vivent très bien avec un mauvais couteau."
+        },
+        {
+          "type": "h2",
+          "text": "Étape 2. Proposer une petite étape"
+        },
+        {
+          "type": "p",
+          "text": "Il faut maintenant une vraie demande, facile à accepter et facile à refuser. Elle contient quatre choses : ce que vous faites, un jour, un prix, une question fermée."
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour [prénom], tu m’avais parlé de [le problème, avec ses mots]. Je peux [ce que vous faites] le [jour]. C’est [prix]. Je te garde une place ? Si ça ne te dit rien, réponds non, ça m’aide aussi. »"
+        },
+        {
+          "type": "p",
+          "text": "La dernière phrase compte. Sans elle, les gens gênés répondent « je te redis »."
+        },
+        {
+          "type": "p",
+          "text": "Farid écrit à ses sept personnes, une par une : « Samedi matin, je peux aiguiser quatre couteaux pendant que tu bois un café. 16 €. Je te mets à 10 h ou à 11 h ? » Pour l’essai, il se sert des pierres qu’il a déjà."
+        },
+        {
+          "type": "h2",
+          "text": "Étape 3. Traduire les réponses"
+        },
+        {
+          "type": "table",
+          "label": "Étape 3. Traduire les réponses",
+          "headers": {
+            "fr": [
+              "On vous répond",
+              "Ce que vous pouvez faire"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "« Trop bien, tiens-moi au courant ! »",
+                "Demandez une fois : « Je te mets à 10 h ou à 11 h ? »"
+              ],
+              [
+                "« Je te redis. »",
+                "Notez « pas maintenant ». Une seule relance, à une date choisie"
+              ],
+              [
+                "« C’est un peu cher. »",
+                "« Tu fais comment aujourd’hui, et ça te coûte combien ? »"
+              ],
+              [
+                "« Tu devrais en parler à ma cousine. »",
+                "« Tu veux bien lui demander si je peux l’appeler ? »"
+              ],
+              [
+                "« Non, merci. »",
+                "« Merci de ta franchise. C’est le prix, le moment, ou tu n’en as pas besoin ? »"
+              ],
+              [
+                "Rien",
+                "Une relance, puis on s’arrête"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Ne discutez pas un refus. Vous cherchez une information, pas une victoire."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que Farid a appris"
+        },
+        {
+          "type": "p",
+          "text": "Sur sept personnes, deux sont venues et ont payé. Une avait pris une place et s’est décommandée. Deux ont dit « je te redis ». Une a dit non. La dernière n’a pas répondu."
+        },
+        {
+          "type": "p",
+          "text": "Sept compliments, deux paiements : 32 €. Farid est un peu vexé, puis il regarde qui a payé. Une personne qui allait déjà au marché, et celle de l’aiguiseur dans le tiroir. Aucune des quatre qui se débrouillaient avec leurs tomates."
+        },
+        {
+          "type": "p",
+          "text": "La machine attendra. Avant d’en acheter une, il veut parler à d’autres personnes qui paient déjà pour leurs couteaux."
+        },
+        {
+          "type": "p",
+          "text": "Deux paiements ne prouvent pas qu’il existe un marché. Ils disent seulement à qui poser la question ensuite."
+        },
+        {
+          "type": "h2",
+          "text": "Trois cas où il faut se méfier"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Votre famille paie. C’est peut-être pour vous faire plaisir. Notez-la à part.",
+              "Vous offrez l’essai. Vous apprenez si le travail plaît, pas si quelqu’un paierait.",
+              "On vous dit oui en groupe. Reposez la question à chacun, seul à seul."
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Avant d’encaisser"
+        },
+        {
+          "type": "p",
+          "text": "Prendre de l’argent, même un peu, demande de l’ordre. Si vous comptez vendre, déclarez votre activité. En micro-entreprise, l’immatriculation se fait en ligne et elle est gratuite, sauf pour les agents commerciaux (Service Public Entreprendre)."
+        },
+        {
+          "type": "p",
+          "text": "Si un particulier réserve à distance, par message ou par téléphone, il a en principe au moins quatorze jours pour changer d’avis, et vous devez l’en informer. Des règles précises s’appliquent quand le service commence avant la fin de ce délai (Service Public). Lisez-les avant le premier rendez-vous."
+        },
+        {
+          "type": "h2",
+          "text": "La fiche à recopier"
+        },
+        {
+          "type": "p",
+          "text": "Une colonne par personne, remplie le jour même."
+        },
+        {
+          "type": "table",
+          "label": "La fiche à recopier",
+          "headers": {
+            "fr": [
+              "À noter",
+              "Personne 1",
+              "Personne 2",
+              "Personne 3"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Son prénom",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Ce qu’elle a déjà fait ou payé",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Ce que j’ai proposé, avec le prix",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Sa réponse exacte",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Marche, de 0 à 4",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Relisez-la avec un crayon. Barrez tous les 0. Ce qui reste est votre vrai point de départ."
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Il ne reste rien : changez de personnes, ou d’idée. Vous n’avez rien dépensé.",
+              "Il reste des 1 et des 2 : faites une vraie demande, avec un jour et un prix.",
+              "Il reste des 3 et des 4 : servez ces personnes, et comptez vos heures."
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Pensez à la dernière personne qui vous a dit « super idée ». Envoyez-lui la première question : « La dernière fois que ça t’est arrivé, c’était quand ? » C’est tout pour aujourd’hui."
+        },
+        {
+          "type": "p",
+          "text": "Pour vérifier une seule idée auprès de quelques proches, cette méthode suffit. Si vous hésitez entre plusieurs idées, ou si vous voulez aller jusqu’à une décision, « Trois clients d’abord » prend la suite : trier ses idées, fixer ce que l’on accepte de perdre, écrire son offre, servir trois clients et faire ses comptes. L’ebook réunit 18 chapitres et 12 outils, avec un exemple rempli. C’est un fichier EPUB en français. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle, ses exemples sont fictifs et il ne promet ni clients ni revenu. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Vous savez ce que valent les réponses. L’ebook vous aide pour la suite, jusqu’à votre décision.",
+          "button": "Voir Trois clients d’abord"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Pour continuer",
+          "items": [
+            {
+              "title": "Comment valider son idée d’entreprise : la méthode pour poser des fondations solides",
+              "url": "/fr/articles/valider-idee-entreprise-methode-fondations/"
+            },
+            {
+              "title": "Prospection B2B et relance de devis : une méthode simple à tenir",
+              "url": "/fr/articles/organiser-prospection-b2b-relance-devis/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "Murphy, Allen, Stevens et Weatherhead (2003), A Meta-Analysis of Hypothetical Bias in Stated Preference Valuation, résumé lu en anglais, consulté le 25 décembre 2026",
+              "url": "https://ideas.repec.org/p/ags/umamwp/14518.html"
+            },
+            {
+              "label": "Service Public Entreprendre, Comment devenir micro-entrepreneur ?, consulté le 25 décembre 2026",
+              "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23961"
+            },
+            {
+              "label": "Service Public, Achat à distance : droit de rétractation du consommateur, consulté le 25 décembre 2026",
+              "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10485"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale. Ce n’est pas un conseil juridique."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "You have an idea and some savings. You’ve read that you have to invest in yourself. You’ve also met someone with a garage full of stuff they never sold. So how much do you put in?"
+        },
+        {
+          "type": "p",
+          "text": "The short answer: pick an amount you could lose completely without changing how you pay your bills. Write it down before you buy anything. Then don’t spend it all at once. Release it in three stages, and let each stage earn the next one. Set a limit on your hours too, because that’s the part people forget."
+        },
+        {
+          "type": "p",
+          "text": "There’s no magic number. For one person it’s $80. For another it’s $800. Here’s how to find yours."
+        },
+        {
+          "type": "h2",
+          "text": "The example: Dana’s garden plans, in Tulsa"
+        },
+        {
+          "type": "p",
+          "text": "Dana is made up, and so are her numbers. She dispatches school buses. Neighbors keep asking her what to plant where, so she wants to draw up small vegetable garden plans for a fee. On a Sunday night she makes a shopping list:"
+        },
+        {
+          "type": "table",
+          "label": "The example: Dana’s garden plans, in Tulsa",
+          "headers": {
+            "en": [
+              "Item",
+              "Price",
+              "What she could get back"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Soil test kits",
+                "$30",
+                "$0"
+              ],
+              [
+                "Measuring wheel",
+                "$40",
+                "$20, used"
+              ],
+              [
+                "Cards and a yard sign",
+                "$45",
+                "$0"
+              ],
+              [
+                "Garden design software, one year",
+                "$120",
+                "$0"
+              ],
+              [
+                "Website, one year",
+                "$190",
+                "$0"
+              ],
+              [
+                "Total",
+                "$425",
+                "$20"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The number to look at isn’t $425. It’s $425 minus what she could get back: $405. That’s what’s really at stake."
+        },
+        {
+          "type": "h2",
+          "text": "Step 1: Take the untouchable money off the table"
+        },
+        {
+          "type": "p",
+          "text": "Some money isn’t available, even if it’s sitting in your account:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "rent or mortgage, groceries, insurance, and everything due this month;",
+              "your emergency fund;",
+              "minimum payments on any debt;",
+              "money that belongs to somebody else’s plans too, unless they’ve agreed."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Don’t borrow to run a test, and that includes a credit card you can’t pay off this month. If the idea fails, you want to be done with it, not making payments on it."
+        },
+        {
+          "type": "p",
+          "text": "If nothing is left after this step, your number is zero. That’s a real answer. Plenty of ideas can be tested with a phone, a few evenings, and things you already own."
+        },
+        {
+          "type": "h2",
+          "text": "Step 2: Find the number"
+        },
+        {
+          "type": "p",
+          "text": "Take what’s left and try the empty-envelope test. Picture an envelope with that amount in it. Picture it empty three months from now, with nothing to show for it but what you learned. Then ask:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Would any bill be late?",
+              "Would I have to explain it to someone who didn’t know?",
+              "Would I start another project feeling scared?"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "One yes, and the number is too high. Cut it in half and ask again. When you get three nos, write the number down, date it, and show it to someone who shares your budget."
+        },
+        {
+          "type": "p",
+          "text": "Dana started at $400. The second question got her. She landed on $200."
+        },
+        {
+          "type": "h2",
+          "text": "Step 3: Release it in stages"
+        },
+        {
+          "type": "p",
+          "text": "Handing yourself the full amount on day one is how a test turns into a shopping trip. Split it, and tie each part to something that happened."
+        },
+        {
+          "type": "table",
+          "label": "Step 3: Release it in stages",
+          "headers": {
+            "en": [
+              "Stage",
+              "Dana can have lost, in total",
+              "What has to happen first"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "1",
+                "$50",
+                "Nothing. This is the price of finding out"
+              ],
+              [
+                "2",
+                "$100",
+                "One person outside the family has paid for a plan"
+              ],
+              [
+                "3",
+                "$200",
+                "Three people have paid, and one sent somebody else"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The proof has to come from somebody else. “I finished my logo” doesn’t open a stage. “Mrs. Alvarez paid me” does."
+        },
+        {
+          "type": "p",
+          "text": "Look at what this does to the shopping list. The software and the website don’t fit in stage 1. Dana doesn’t need them to draw one garden. She buys the soil test kits, borrows a tape measure, and draws on graph paper."
+        },
+        {
+          "type": "h2",
+          "text": "Watch the costs that don’t look like costs"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Annual plans. A yearly price is often lower per month, but you pay for months you may never use. Pay monthly during a test, even if it costs a little more.",
+              "Free trials. Put the cancellation date on your calendar the day you sign up.",
+              "Minimum orders. If a supplier wants 200 units, your test isn’t a test. Find a way to sell one.",
+              "Licenses and insurance. Some work can’t start without them. Requirements depend on the activity and the place, so check with your state, county, and city first. The U.S. Small Business Administration is a good starting point. If the license alone is over your limit, look for a smaller version of the idea that doesn’t need one."
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Set a limit on your hours"
+        },
+        {
+          "type": "p",
+          "text": "Researchers surveyed independent inventors who had been told by experts to drop their project. After that advice, 29 percent kept spending money on it. Even more, 51 percent, kept spending time. People who had already spent more were more likely to keep going (Åstebro and colleagues, 2007)."
+        },
+        {
+          "type": "p",
+          "text": "Inventors aren’t gardeners, and you may be right to continue. But it shows why the limit belongs on paper before you start. Once the money is gone, it argues for sending more after it."
+        },
+        {
+          "type": "p",
+          "text": "So write two more lines under the amount: hours per week, and the date you’ll decide. Dana put four hours and May 31."
+        },
+        {
+          "type": "h2",
+          "text": "Doesn’t spending more improve your odds?"
+        },
+        {
+          "type": "p",
+          "text": "Fair question. France’s statistics office followed people who signed up for a simple one-person business status in 2018. Among those who had put in nothing, 23 percent were still active five years later. For those who had put in less than 500 euros, it was 28 percent. Above that, it was about 34 percent, whatever the amount (Insee, 2025, in French)."
+        },
+        {
+          "type": "p",
+          "text": "Two things to keep in mind. It’s another country with other rules, and the study doesn’t say the money was the reason. People who invest may simply be more experienced. Still, notice where the numbers flatten out. In that study, a bigger check didn’t go with a better result."
+        },
+        {
+          "type": "h2",
+          "text": "What happened to Dana"
+        },
+        {
+          "type": "p",
+          "text": "By May 31 she had sold three plans at $40 each, so $120. She had spent $68: the soil kits, graph paper, copies, and gas. She’d worked 17 hours."
+        },
+        {
+          "type": "p",
+          "text": "$120 minus $68 is $52. Divided by 17 hours, that’s about $3 an hour, before taxes."
+        },
+        {
+          "type": "p",
+          "text": "Nobody had sent her a new customer, so stage 3 stayed closed. She hadn’t lost any money, and $132 of her $200 had never left the envelope. She also knew something the software would never have told her: the drawing was quick, and the driving was eating her Saturdays. Her next test is a plan by video call, at a higher price, with a new date."
+        },
+        {
+          "type": "p",
+          "text": "That’s what a limit is for. It doesn’t make the idea good. It lets you find out while you can still afford another try."
+        },
+        {
+          "type": "h2",
+          "text": "Your one-page limit"
+        },
+        {
+          "type": "p",
+          "text": "Copy this onto paper and fill it in before you buy anything."
+        },
+        {
+          "type": "table",
+          "label": "Your one-page limit",
+          "headers": {
+            "en": [
+              "Line",
+              "Your answer"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "The idea, in one sentence",
+                ""
+              ],
+              [
+                "Money I won’t touch",
+                ""
+              ],
+              [
+                "The most I can lose in total",
+                ""
+              ],
+              [
+                "Stage 1 amount",
+                ""
+              ],
+              [
+                "What someone else must do to open stage 2",
+                ""
+              ],
+              [
+                "Stage 2 amount, and what opens stage 3",
+                ""
+              ],
+              [
+                "Hours per week",
+                ""
+              ],
+              [
+                "The date I’ll decide",
+                ""
+              ],
+              [
+                "Who has seen this page",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "When the date comes, there are only three choices: continue inside a new limit, change one thing and test again, or stop. “Just another couple of weeks” isn’t one of them."
+        },
+        {
+          "type": "h2",
+          "text": "Start here"
+        },
+        {
+          "type": "p",
+          "text": "Write down your shopping list tonight, with a price and a resale value next to each item. Cross out everything you don’t need to serve one person. For a lot of ideas, what’s left fits in stage 1."
+        },
+        {
+          "type": "p",
+          "text": "If you already know your idea and only needed a number, this page is enough. If you’re still choosing between ideas, or you want help with what comes after the limit, “Three Customers First” covers the rest: whom to talk to, how to write a clear offer, how to serve three paying customers, and how to decide with real numbers. It has 18 short chapters and 12 tools, with a filled-in example. It’s one EPUB file in English. It was written with the help of an AI tool, its examples are made up, and it doesn’t promise customers or income. It’s our product, so we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "You have your number. The ebook helps with what comes next, up to your decision.",
+          "button": "See Three Customers First"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Keep going",
+          "items": [
+            {
+              "title": "How to Validate a Business Idea and Build Strong Foundations",
+              "url": "/en/articles/how-to-validate-a-business-idea-and-build-strong-foundations/"
+            },
+            {
+              "title": "Someone Asks “How Much?” in a Group. Should You Post Your Price?",
+              "url": "/en/articles/someone-asks-how-much-in-a-group-should-you-post-your-price/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Åstebro, Jeffrey, and Adomdza (2007), Inventor Perseverance After Being Told to Quit, Journal of Behavioral Decision Making, abstract read December 25, 2026",
+              "url": "https://doi.org/10.1002/bdm.554"
+            },
+            {
+              "label": "Insee (2025), five-year follow-up of French micro-entrepreneurs registered in 2018, in French, read December 25, 2026",
+              "url": "https://www.insee.fr/fr/statistiques/8634000"
+            },
+            {
+              "label": "U.S. Small Business Administration, Launch your business, read December 25, 2026",
+              "url": "https://www.sba.gov/counseling/launch-your-business/#licenses-permits"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not financial, legal, or tax advice."
+        }
+      ]
+    }
+  },
+  {
     "id": "corriger-refaire-supprimer-video-youtube",
     "audience": "business-builder",
     "title": {
