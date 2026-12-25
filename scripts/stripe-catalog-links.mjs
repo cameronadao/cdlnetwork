@@ -661,6 +661,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "one-more-leg-to-stand-on",
+    "One More Leg to Stand On (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "un-pied-de-plus-sous-la-table",
+    "Un pied de plus sous la table (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "a-friend-sent-me",
     "A Friend Sent Me (EPUB ebook, English)",
     799,
