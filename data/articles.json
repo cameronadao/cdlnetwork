@@ -1,5 +1,643 @@
 [
   {
+    "id": "client-raconte-sa-vie-message-que-repondre",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Un client vous raconte sa vie dans un message : que répondre, et que garder ?",
+      "en": "“What Did My Wife Buy?” What to Say When Someone Asks About a Customer’s Order"
+    },
+    "seoTitle": {
+      "fr": "Un client raconte sa vie : que lui répondre ? | CDB Projects",
+      "en": "Someone’s Asking About a Customer’s Order: What to Say | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Un message très personnel, une vraie question au milieu. Quatre réponses à copier, ce qu’il faut noter, ce qu’il faut effacer et une liste à garder.",
+      "en": "A spouse calls about a charge. What can you tell them? Phrases that give nothing away, when you can say more, and a card to tape near the phone."
+    },
+    "summary": {
+      "fr": "Trente-deux lignes, et la question est tout en bas. Quatre réponses à copier, un tableau pour savoir quoi noter et une liste à garder près de vous.",
+      "en": "A polite caller wants to know what a customer bought. What to say, what gives it away, and a card to tape near the phone."
+    },
+    "category": {
+      "fr": "Service client · Méthode",
+      "en": "Customer service · How-to"
+    },
+    "publishedAt": "2026-12-25",
+    "image": {
+      "fr": "/assets/images/editorial/client-raconte-sa-vie-message-que-repondre-photo.webp",
+      "en": "/assets/images/editorial/someone-asks-about-a-customers-order-photo.webp"
+    },
+    "imageAlt": {
+      "fr": "Une feuille blanche posée sur une enveloppe en papier brun, près de tiges de blé",
+      "en": "A yellow rotary phone on a wooden table against a dark gray wall"
+    },
+    "url": {
+      "fr": "/article-client-raconte-sa-vie-message-que-repondre.html?lang=fr",
+      "en": "/article-someone-asks-about-a-customers-order.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=theyd-rather-not-say&lang=fr",
+      "en": "/product.html?id=theyd-rather-not-say&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Sans avoir à le dire »",
+      "en": "See “They’d Rather Not Say”"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Vous attendiez un tour de taille. Vous recevez trente-deux lignes. Il y a la maladie, l’hôpital, la fille qui se marie, et tout en bas : « Pardon, je vous raconte ma vie. »"
+        },
+        {
+          "type": "p",
+          "text": "Que répond-on à cela ? Et que fait-on du message, une fois le travail terminé ?"
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : répondez d’abord à la demande, avec un jour ou un prix. Une seule phrase pour le reste, sans poser de question. Ensuite, recopiez uniquement ce qu’il vous faut pour travailler. Le récit, lui, n’a rien à faire dans votre fichier client."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : Maud et le costume bleu"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif. Maud est retoucheuse à Quimper. Un soir, M. Kerbrat lui écrit. En voici la fin :"
+        },
+        {
+          "type": "p",
+          "text": "« [...] avec le traitement j’ai perdu dix-neuf kilos et le costume bleu, on dirait que je l’ai volé à quelqu’un. Ma fille se marie le 14 juin. Je ne veux pas qu’elle me voie flotter dedans. Est-ce que ça se reprend ou est-ce que c’est fichu ? Pardon, je vous raconte ma vie. »"
+        },
+        {
+          "type": "p",
+          "text": "Maud a commencé par écrire : « Je suis vraiment désolée pour votre maladie. Ma tante a eu la même chose. » Elle a regardé sa phrase. M. Kerbrat n’avait pas posé de question sur la tante."
+        },
+        {
+          "type": "h2",
+          "text": "Trouvez la demande"
+        },
+        {
+          "type": "p",
+          "text": "Dans un long message, elle tient souvent en une ligne. Cherchez le point d’interrogation. Ici : est-ce que ça se reprend ?"
+        },
+        {
+          "type": "p",
+          "text": "C’est à cela qu’il faut répondre en premier. La personne a peut-être relu son message dix fois avant de l’envoyer. Si votre réponse s’ouvre sur la maladie, elle comprend que vous n’avez vu que ça."
+        },
+        {
+          "type": "p",
+          "text": "Puis une phrase, une seule, qui montre que vous avez lu. Choisissez la partie qui regarde vers l’avant : le mariage, pas l’hôpital."
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour Monsieur Kerbrat, Oui, un costume se reprend, même de plusieurs tailles. Il faut que je le voie sur vous pour vous dire jusqu’où. Je peux vous recevoir mardi à 17 h ou samedi à 9 h. Le premier essayage dure vingt minutes et il est gratuit. Le 14 juin, c’est noté. On a le temps. Maud »"
+        },
+        {
+          "type": "p",
+          "text": "« Pardon, je vous raconte ma vie » n’a pas besoin de réponse. Si vous y tenez : « Vous avez bien fait de me le dire, je prévoirai une chaise. » Une chaise, c’est utile. « Ne vous excusez pas » rappelle seulement qu’il s’est excusé."
+        },
+        {
+          "type": "h2",
+          "text": "Quatre cas, quatre réponses"
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez aider, et le détail compte pour le travail."
+        },
+        {
+          "type": "p",
+          "text": "« Merci, cela m’aide à choisir. Je prendrai un tissu plus souple au col. Avez-vous une autre zone sensible ? Un oui ou un non me suffit. »"
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez aider, et le détail ne change rien."
+        },
+        {
+          "type": "p",
+          "text": "« C’est tout à fait possible. Il me faut trois choses : votre tour de taille, la longueur, et la date. Le reste, je n’en ai pas besoin. »"
+        },
+        {
+          "type": "p",
+          "text": "Ce n’est pas votre métier."
+        },
+        {
+          "type": "p",
+          "text": "« Je peux reprendre le costume. Pour la douleur à l’épaule, je ne saurais pas vous répondre, et votre pharmacien le pourra. Je vous attends mardi ? »"
+        },
+        {
+          "type": "p",
+          "text": "Le message vous inquiète pour la personne."
+        },
+        {
+          "type": "p",
+          "text": "« J’ai lu votre message et je m’inquiète pour vous. Est-ce que vous êtes en sécurité ce soir ? Le 3114 répond jour et nuit, si vous voulez parler à quelqu’un. »"
+        },
+        {
+          "type": "p",
+          "text": "Le 3114 est le numéro national de prévention du suicide, ouvert 24 heures sur 24 et 7 jours sur 7 (3114). Vous pouvez aussi l’appeler vous-même, parce qu’un message vous tracasse. En cas de danger immédiat, faites le 15 ou le 112."
+        },
+        {
+          "type": "h2",
+          "text": "Et le message, on en fait quoi ?"
+        },
+        {
+          "type": "p",
+          "text": "Sans rien demander, Maud a reçu une information de santé. Selon la CNIL, une information concernant une maladie est une donnée de santé (CNIL, donnée de santé). Ces données sont dites sensibles : en principe, il est interdit de les recueillir ou de les utiliser, sauf dans certains cas, comme un consentement exprès (CNIL, donnée sensible)."
+        },
+        {
+          "type": "p",
+          "text": "Vous n’êtes pas en faute parce que quelqu’un s’est confié. Mais ne recopiez pas la confidence. Les informations que vous gardez doivent être limitées à ce qui est nécessaire (CNIL, minimisation). Pour reprendre un costume, « 14 juin » est nécessaire. « Traitement », non."
+        },
+        {
+          "type": "table",
+          "label": "Et le message, on en fait quoi ?",
+          "headers": {
+            "fr": [
+              "Dans le message",
+              "Je le note ?",
+              "Où",
+              "Jusqu’à quand"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Son nom et son numéro",
+                "Oui",
+                "Agenda",
+                "La fin du travail"
+              ],
+              [
+                "« Le 14 juin »",
+                "Oui",
+                "Fiche de travail",
+                "Le 14 juin"
+              ],
+              [
+                "Les mesures",
+                "Oui",
+                "Fiche de travail",
+                "Le délai que je me suis fixé"
+              ],
+              [
+                "Le montant payé",
+                "Oui",
+                "Facture",
+                "10 ans"
+              ],
+              [
+                "« Dix-neuf kilos »",
+                "Non, je mesure",
+                "Nulle part",
+                ""
+              ],
+              [
+                "La maladie",
+                "Non",
+                "Nulle part",
+                ""
+              ],
+              [
+                "Le mariage de sa fille",
+                "Non, je m’en souviendrai",
+                "Nulle part",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Les dix ans de la facture viennent du Code de commerce. Pour beaucoup d’autres informations, aucun texte ne fixe la durée : c’est à vous de la choisir selon votre but (CNIL, durées de conservation). Écrivez-la quelque part. « Six mois après la livraison » est une durée. « On verra » n’en est pas une."
+        },
+        {
+          "type": "p",
+          "text": "Reste le message d’origine. Quand le travail est livré et payé, et qu’aucune réclamation n’est en cours, demandez-vous s’il vous sert encore. S’il ne sert plus, effacez-le, sans oublier la corbeille."
+        },
+        {
+          "type": "h2",
+          "text": "Trois gestes à éviter"
+        },
+        {
+          "type": "p",
+          "text": "Transférer le message. À une collègue, « pour avis ». Elle a besoin des mesures et de la date. Écrivez-lui ces deux lignes."
+        },
+        {
+          "type": "p",
+          "text": "Faire une capture d’écran. Elle part dans vos photos, puis dans la sauvegarde, puis sur la tablette du salon."
+        },
+        {
+          "type": "p",
+          "text": "En parler au comptoir. « J’ai un monsieur, le pauvre… » Dans une petite ville, « un monsieur » a un nom."
+        },
+        {
+          "type": "h2",
+          "text": "Ce qui s’est passé le mardi"
+        },
+        {
+          "type": "p",
+          "text": "M. Kerbrat est venu à 16 h 50. Il y avait une chaise. Il n’a pas parlé de l’hôpital. Il a parlé de la doublure, qui était grenat, et de sa femme qui l’avait choisie."
+        },
+        {
+          "type": "p",
+          "text": "Maud a repris le dos, les côtés et le pantalon. Sur la fiche, il y avait un prénom, une date, onze mesures."
+        },
+        {
+          "type": "p",
+          "text": "En partant, il a demandé : « Vous aviez bien eu mon message ? » Elle a répondu : « Oui. Le 14 juin. »"
+        },
+        {
+          "type": "h2",
+          "text": "La fiche à garder près de vous"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "J’ai trouvé la question dans le message",
+              "Ma réponse commence par elle",
+              "Je donne un jour, un prix ou un oui",
+              "Une seule phrase sur le reste, sans question",
+              "J’ai noté seulement ce qui sert au travail",
+              "Je n’ai rien transféré ni photographié",
+              "J’ai écrit la date à laquelle j’effacerai"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Ouvrez votre messagerie et cherchez le plus long message reçu ce mois-ci. Comptez les lignes dont vous avez eu besoin pour travailler. Ensuite, regardez votre page de contact : si elle dit « Expliquez-nous votre situation », c’est peut-être elle qui réclame trente-deux lignes. « Que faut-il reprendre, et pour quand ? » en demande deux."
+        },
+        {
+          "type": "p",
+          "text": "« Sans avoir à le dire » part de là et va plus loin : trier les questions que l’on pose, préparer sa première phrase, vider ses tiroirs et passer la main quand il le faut. L’ebook réunit 18 chapitres et 12 outils, dans un fichier EPUB en français. Il ne promet ni ventes ni revenu. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle et ses exemples sont fictifs. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Certains clients n’ouvrent qu’un peu la porte. L’ebook vous aide à les recevoir sans les obliger à s’expliquer.",
+          "button": "Acheter Sans avoir à le dire"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Pour continuer",
+          "items": [
+            {
+              "title": "Livret d’accueil client en institut de beauté : poser le cadre dès la première visite",
+              "url": "/fr/articles/livret-accueil-client-institut-beaute/"
+            },
+            {
+              "title": "Première newsletter : à qui avez-vous vraiment le droit d’écrire ?",
+              "url": "/fr/articles/newsletter-a-qui-ecrire/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "CNIL, Qu’est-ce qu’une donnée de santé ?, consulté le 25 décembre 2026",
+              "url": "https://www.cnil.fr/fr/quest-ce-ce-quune-donnee-de-sante"
+            },
+            {
+              "label": "CNIL, Donnée sensible, consulté le 25 décembre 2026",
+              "url": "https://www.cnil.fr/fr/definition/donnee-sensible"
+            },
+            {
+              "label": "CNIL, Minimisation, consulté le 25 décembre 2026",
+              "url": "https://www.cnil.fr/fr/definition/minimisation"
+            },
+            {
+              "label": "CNIL, Les durées de conservation des données, consulté le 25 décembre 2026",
+              "url": "https://www.cnil.fr/fr/les-durees-de-conservation-des-donnees"
+            },
+            {
+              "label": "3114, numéro national de prévention du suicide, consulté le 25 décembre 2026",
+              "url": "https://3114.fr/"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale, sans valeur de conseil juridique. Les professions de santé et certains métiers ont leurs propres règles."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "The caller is polite. He has a credit card statement in front of him and he’d like some help reading it. There’s a charge from your shop for $140. His wife must have made it. What was it for?"
+        },
+        {
+          "type": "p",
+          "text": "You know the answer. You could say it in three words. Don’t."
+        },
+        {
+          "type": "p",
+          "text": "Here’s the short version: unless you’re sure your customer wants this person to know, don’t confirm that they’re a customer at all. Say you only discuss orders with the person who placed them, tell the caller what they can do next, and then let your customer know in a way nobody else will read. You can do all of that without a single lie."
+        },
+        {
+          "type": "h2",
+          "text": "The Example: Lorna and the Ring"
+        },
+        {
+          "type": "p",
+          "text": "This example is fictional, prices included. Lorna repairs jewelry in Duluth. In March, a woman named Tess Aldren brought in her wedding ring with a hole where the small sapphire used to be. She’d lost the stone at the pool. She had looked for two days. She hadn’t told anyone."
+        },
+        {
+          "type": "p",
+          "text": "Lorna set a new one. $140. Tess wore the ring out the door."
+        },
+        {
+          "type": "p",
+          "text": "Three weeks later the phone rings. “Hi, this is Paul Aldren. I’ve got a charge here from you folks.”"
+        },
+        {
+          "type": "p",
+          "text": "He might be annoyed. He might be worried about fraud. He might be planning an anniversary present and hoping for a hint. Lorna can’t tell, and it isn’t her job to find out."
+        },
+        {
+          "type": "h2",
+          "text": "What to Say on the Phone"
+        },
+        {
+          "type": "p",
+          "text": "Pick one sentence and use it for everybody. If you use it only when there’s something to hide, it stops hiding anything."
+        },
+        {
+          "type": "p",
+          "text": "“I only talk about orders with the person who placed them. That goes for everyone, so please don’t read anything into it.”"
+        },
+        {
+          "type": "p",
+          "text": "Then give the caller something useful:"
+        },
+        {
+          "type": "p",
+          "text": "“If you don’t recognize a charge, the quickest thing is to ask the other people on the account. If nobody knows it, call the number on the back of the card.”"
+        },
+        {
+          "type": "p",
+          "text": "That second part matters. A person who’s worried about fraud deserves a real next step, and the card company is the right place for it. Federal law gives a cardholder sixty days after a statement is sent to report a billing error to the card issuer in writing (15 U.S.C. § 1666)."
+        },
+        {
+          "type": "p",
+          "text": "Four answers feel natural and give everything away:"
+        },
+        {
+          "type": "table",
+          "label": "What to Say on the Phone",
+          "headers": {
+            "en": [
+              "What slips out",
+              "What the caller learns"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "“I can’t tell you what she bought.”",
+                "She bought something"
+              ],
+              [
+                "“You’d have to ask her.”",
+                "There’s something to ask"
+              ],
+              [
+                "“Oh, it was only a repair!”",
+                "It was a repair, and you thought it needed an “only”"
+              ],
+              [
+                "“We have no record of that.”",
+                "Nothing true, and it may come back to you"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The last one is a lie told to someone holding a statement with your name on it. You don’t need it."
+        },
+        {
+          "type": "h2",
+          "text": "If They Push"
+        },
+        {
+          "type": "p",
+          "text": "People do. Usually they’re just tired."
+        },
+        {
+          "type": "p",
+          "text": "“But it’s my card.”"
+        },
+        {
+          "type": "p",
+          "text": "“Then the card company can walk you through it. They can see your account and I can’t.”"
+        },
+        {
+          "type": "p",
+          "text": "“I’m her husband.”"
+        },
+        {
+          "type": "p",
+          "text": "“I believe you. I’d say the same thing to her if she called about an order of yours.”"
+        },
+        {
+          "type": "p",
+          "text": "“Just tell me if it’s a mistake.”"
+        },
+        {
+          "type": "p",
+          "text": "“If anyone on the account thinks a charge is wrong, I’d like to fix it. The person who placed the order can reach me at this number until five.”"
+        },
+        {
+          "type": "p",
+          "text": "“I’m calling for my mother. She doesn’t hear well.”"
+        },
+        {
+          "type": "p",
+          "text": "This one is different, and it may be perfectly true. Ask for her to be on the line, or call the number you already have for her:"
+        },
+        {
+          "type": "p",
+          "text": "“Happy to help. Could you put her on for a second so she can tell me it’s okay? After that I’ll talk to you.”"
+        },
+        {
+          "type": "p",
+          "text": "Write down that she said yes, and the date. Next time will be easier."
+        },
+        {
+          "type": "h2",
+          "text": "When You Might Say More"
+        },
+        {
+          "type": "p",
+          "text": "“Never tell anyone anything” would be simple, but it doesn’t fit every call."
+        },
+        {
+          "type": "table",
+          "label": "When You Might Say More",
+          "headers": {
+            "en": [
+              "Who’s calling",
+              "What to do"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Someone your customer told you about ahead of time",
+                "Talk about what the customer agreed to, no further"
+              ],
+              [
+                "The person who paid, when the order is in their name",
+                "They’re the customer. Help them"
+              ],
+              [
+                "Someone picking up an order",
+                "Hand over a closed bag with a name or number on it. Keep the invoice inside"
+              ],
+              [
+                "A gift recipient with a problem",
+                "Fix the problem. Leave out the price and the note"
+              ],
+              [
+                "Police, a lawyer, or a court",
+                "Ask for the request in writing and get legal advice before you answer"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If you’re a health care provider covered by HIPAA, a counselor, or anyone else with a professional duty of confidentiality, your own rules come first. This page doesn’t replace them."
+        },
+        {
+          "type": "p",
+          "text": "One more thing to check tonight. Read what your website says about privacy. If it says “We never share your information with anyone,” then a chatty phone call isn’t just awkward. Federal law prohibits deceptive practices in commerce (15 U.S.C. § 45), and a promise you don’t keep is a bad place to be standing."
+        },
+        {
+          "type": "h2",
+          "text": "Tell Your Customer"
+        },
+        {
+          "type": "p",
+          "text": "She should hear about the call from you. But a voicemail saying “Your husband called about the ring” would undo the whole thing."
+        },
+        {
+          "type": "p",
+          "text": "Use the contact method she chose. Keep the message dull:"
+        },
+        {
+          "type": "p",
+          "text": "“Hi, it’s Lorna. Could you give me a call when you have a minute? Nothing’s wrong with your order.”"
+        },
+        {
+          "type": "p",
+          "text": "When she calls back, check that she can talk. Then say what happened, and nothing about what you think of it:"
+        },
+        {
+          "type": "p",
+          "text": "“Someone called asking about a charge. I said I only discuss orders with the person who placed them. I didn’t say whether you were a customer. I thought you’d want to know.”"
+        },
+        {
+          "type": "p",
+          "text": "That’s where your part ends. No “you should really tell him.”"
+        },
+        {
+          "type": "h2",
+          "text": "A Card to Tape Near the Phone"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "“I only talk about orders with the person who placed them. That goes for everyone.”",
+              "“If you don’t recognize a charge, call the number on the back of the card.”",
+              "Don’t say yes. Don’t say no. Don’t make anything up.",
+              "Write down the time and the name they gave.",
+              "Let the customer know, using the contact method they chose."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If anyone else ever picks up your phone, read it out loud with them once. The person who gives the secret away is nearly always the helpful one."
+        },
+        {
+          "type": "h2",
+          "text": "What Happened to Paul"
+        },
+        {
+          "type": "p",
+          "text": "He said, “Huh. Okay. Fair enough,” and hung up."
+        },
+        {
+          "type": "p",
+          "text": "Tess called back at lunch. She was quiet for a bit. Then she laughed and said he’d been asking about the pool."
+        },
+        {
+          "type": "p",
+          "text": "Lorna doesn’t know how it turned out. In June they both came in to have his watch battery changed. Tess was wearing the ring. Nobody mentioned it, including Lorna, who asked about the watch."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Add one line to your order form this week: “Is it okay to leave a message at this number?” It takes the customer one second, and it answers the hardest question on this page before anyone calls."
+        },
+        {
+          "type": "p",
+          "text": "“They’d Rather Not Say” covers what comes before and after that phone call: which questions to stop asking, what your package and your card statement give away, and how to say your prices without making anyone squirm. It’s an ebook with 18 chapters and 12 tools, in one EPUB file in English. It doesn’t promise sales or income. It was written with the help of an AI tool, and its examples are made up. It’s our product, so we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "Some customers open the door ten inches. The ebook helps you welcome them without making them explain.",
+          "button": "See They’d Rather Not Say"
+        },
+        {
+          "type": "relatedProducts",
+          "title": "Keep going",
+          "items": [
+            {
+              "title": "Beauty Client Welcome Guide: Set Expectations Before the First Visit",
+              "url": "/en/articles/beauty-client-welcome-guide-set-expectations-before-the-first-visit/"
+            },
+            {
+              "title": "“I Never Signed Up for This.” What to Reply, and What to Check",
+              "url": "/en/articles/i-never-signed-up-for-this-what-to-reply-and-what-to-check/"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "15 U.S.C. § 1666, Correction of billing errors, Legal Information Institute, Cornell Law School, read December 25, 2026",
+              "url": "https://www.law.cornell.edu/uscode/text/15/1666"
+            },
+            {
+              "label": "15 U.S.C. § 45, Unfair methods of competition unlawful, GovInfo, read December 25, 2026",
+              "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap2-subchapI-sec45.htm"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information for US sellers, not legal advice. State law and your profession’s rules may add to it."
+        }
+      ]
+    }
+  },
+  {
     "id": "trop-complique-remboursement-que-repondre",
     "audience": "business-builder",
     "title": {
