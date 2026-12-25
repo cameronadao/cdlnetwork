@@ -1,5 +1,72 @@
 [
   {
+    "id": "the-page-missing-from-the-box",
+    "title": "The Page Missing from the Box",
+    "shortDescription": "Find where your customers stop, then write the one page that helps them use what they bought.",
+    "description": "**At a yard sale in Knoxville, Della finds one of her own block-printing kits. Brand new. The gouge still has its cap. \"Never could figure out where you're supposed to start,\" says the man in the lawn chair.**\n\nThere were instructions in the box. Eight pages, every word correct. If you sell something people have to use, such as a kit, a tool, a template, a course, or a service, this book helps you find the spot where customers stop, then make the one small piece of help they were missing. Five moves, in order: Spot, Choose, Make, Test, Deliver. Della is a fictional character.\n\n**What you get**\n\n- 1 EPUB file in English, US edition\n- 18 short chapters, each ending with one thing to do\n- 12 tools, including the Sticking-Point Log, the Page Pattern, the Silent Test, and the Review\n- 5 fictional case studies\n- A thirty-day plan, wording you can borrow, and 17 references checked in December 2026\n\n**Who it is for**\n\n- People who work alone, or close to it, and sell something the customer has to use\n- It won't teach you to stack bonuses\n\n**How to read it**\n\nYou need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. This is not a PDF or an editable template. Copy the tools onto paper or into a spreadsheet to fill them in.\n\n**Good to know**\n\nThis book promises no sales, no drop in returns, and no income, and does not replace legal advice. It was drafted with an AI tool, from sources we consulted; some studies were read only as abstracts, and the book says so. The French edition, *La page qui manquait dans la boîte*, is sold separately on the French version of this page.",
+    "category": "Learning & Guides",
+    "productGroup": "Learning & Guides",
+    "productFamily": "learning-guides",
+    "productType": "guidebook",
+    "language": [
+      "en",
+      "fr"
+    ],
+    "price": 7.99,
+    "prices": {
+      "en": 7.99,
+      "fr": 7.99
+    },
+    "currency": "EUR",
+    "formats": [
+      "EPUB"
+    ],
+    "publishedAt": "2026-12-25T03:55:41+01:00",
+    "cover": "/assets/images/the-page-missing-from-the-box-en-0.jpg",
+    "covers": {
+      "en": "/assets/images/the-page-missing-from-the-box-en-0.jpg",
+      "fr": "/assets/images/the-page-missing-from-the-box-fr-0.jpg"
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/the-page-missing-from-the-box-en-0.jpg",
+        "/assets/images/the-page-missing-from-the-box-en-1.jpg",
+        "/assets/images/the-page-missing-from-the-box-en-2.jpg",
+        "/assets/images/the-page-missing-from-the-box-en-3.jpg",
+        "/assets/images/the-page-missing-from-the-box-en-4.jpg",
+        "/assets/images/the-page-missing-from-the-box-en-5.jpg"
+      ],
+      "fr": [
+        "/assets/images/the-page-missing-from-the-box-fr-0.jpg",
+        "/assets/images/the-page-missing-from-the-box-fr-1.jpg",
+        "/assets/images/the-page-missing-from-the-box-fr-2.jpg",
+        "/assets/images/the-page-missing-from-the-box-fr-3.jpg",
+        "/assets/images/the-page-missing-from-the-box-fr-4.jpg",
+        "/assets/images/the-page-missing-from-the-box-fr-5.jpg"
+      ]
+    },
+    "status": "published",
+    "aliasIds": [
+      "la-page-qui-manquait-dans-la-boite"
+    ],
+    "purchaseUrl": {
+      "en": "https://buy.stripe.com/7sYdR9e28dieePS2F54Vy1Q",
+      "fr": "https://buy.stripe.com/00wfZh2jq0vsbDG5Rh4Vy1R"
+    },
+    "translations": {
+      "en": {
+        "title": "The Page Missing from the Box",
+        "shortDescription": "Find where your customers stop, then write the one page that helps them use what they bought.",
+        "description": "**At a yard sale in Knoxville, Della finds one of her own block-printing kits. Brand new. The gouge still has its cap. \"Never could figure out where you're supposed to start,\" says the man in the lawn chair.**\n\nThere were instructions in the box. Eight pages, every word correct. If you sell something people have to use, such as a kit, a tool, a template, a course, or a service, this book helps you find the spot where customers stop, then make the one small piece of help they were missing. Five moves, in order: Spot, Choose, Make, Test, Deliver. Della is a fictional character.\n\n**What you get**\n\n- 1 EPUB file in English, US edition\n- 18 short chapters, each ending with one thing to do\n- 12 tools, including the Sticking-Point Log, the Page Pattern, the Silent Test, and the Review\n- 5 fictional case studies\n- A thirty-day plan, wording you can borrow, and 17 references checked in December 2026\n\n**Who it is for**\n\n- People who work alone, or close to it, and sell something the customer has to use\n- It won't teach you to stack bonuses\n\n**How to read it**\n\nYou need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. This is not a PDF or an editable template. Copy the tools onto paper or into a spreadsheet to fill them in.\n\n**Good to know**\n\nThis book promises no sales, no drop in returns, and no income, and does not replace legal advice. It was drafted with an AI tool, from sources we consulted; some studies were read only as abstracts, and the book says so. The French edition, *La page qui manquait dans la boîte*, is sold separately on the French version of this page."
+      },
+      "fr": {
+        "title": "La page qui manquait dans la boîte",
+        "shortDescription": "Trouver l’endroit où vos clients s’arrêtent, puis écrire la page qui les aide à se servir de leur achat.",
+        "description": "**À la braderie de Lille, Bérengère reconnaît une boîte. C’est elle qui l’a fermée. Le petit métier à tisser est neuf. « Je n’ai jamais su par où commencer », dit la dame.**\n\nAu fond de la boîte, il y a pourtant une notice. Huit pages, toutes exactes. Si vous vendez quelque chose dont il faut se servir, comme un kit, un outil, un modèle, un cours ou une prestation, ce livre vous aide à trouver l’endroit où vos clients s’arrêtent, puis à fabriquer la petite aide qui leur manque. Cinq gestes, dans l’ordre : Repérer, Choisir, Fabriquer, Essayer, Remettre. Bérengère est un personnage fictif.\n\n**Ce que vous recevez**\n\n- 1 fichier EPUB en français, avec les règles françaises\n- 18 chapitres courts, chacun suivi d’une action\n- 12 outils, dont le relevé des blocages, le patron de la page, l’essai muet et le bilan de l’aide\n- 5 études de cas fictives\n- Un plan de trente jours, des phrases à emprunter et 20 références vérifiées en décembre 2026\n\n**Pour qui**\n\n- Les personnes qui travaillent seules, ou presque, et vendent un produit dont le client doit se servir\n- Il ne vous apprendra pas à empiler des bonus\n\n**Pour le lire**\n\nIl faut une application ou une liseuse qui ouvre les fichiers EPUB, comme Livres d’Apple ou Google Play Livres. Ce n’est ni un PDF, ni un modèle à modifier. Recopiez les outils sur papier ou dans un tableur pour les remplir.\n\n**Bon à savoir**\n\nCe livre ne promet ni ventes, ni baisse des retours, ni revenu, et ne remplace pas un conseil juridique. Il a été rédigé avec un outil d’IA, à partir de sources consultées ; certaines études n’ont été lues qu’en résumé, et le livre le signale. L’édition anglaise, *The Page Missing from the Box*, est vendue séparément sur la version anglaise de cette page."
+      }
+    }
+  },
+  {
     "id": "three-customers-first",
     "title": "Three Customers First",
     "shortDescription": "Test an online business idea with three paying customers before you spend your savings.",
