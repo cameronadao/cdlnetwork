@@ -677,6 +677,16 @@
         "description": "Gardez une idée, faites une offre claire et servez trois clients avant d'y mettre vos économies. 18 chapitres, 12 outils. EPUB."
       }
     },
+    "the-page-missing-from-the-box": {
+      "en": {
+        "title": "Write a Quick Start Page Customers Use",
+        "description": "Find where customers stop, write the page they were missing, and test it in silence. 18 chapters, 12 tools. EPUB ebook."
+      },
+      "fr": {
+        "title": "Écrire une page de démarrage client",
+        "description": "Trouvez l'endroit où vos clients s'arrêtent, écrivez la page qui leur manque, essayez-la en silence. 18 chapitres, 12 outils. EPUB."
+      }
+    },
     "a-friend-sent-me": {
       "en": {
         "title": "Get Recommended by Your Clients",

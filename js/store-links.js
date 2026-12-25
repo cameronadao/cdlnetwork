@@ -76,6 +76,7 @@
     "the-shirt-they-wear-again": {fr:"https://buy.stripe.com/28E28re28guq4be93t4Vy1J",en:"https://buy.stripe.com/5kQeVdaPW4LI8ru3J94Vy1I"},
     "here-let-me-show-you": {fr:"https://buy.stripe.com/00weVd9LSba6fTW93t4Vy1N",en:"https://buy.stripe.com/00w14n5vC4LIbDG2F54Vy1M"},
     "three-customers-first": {fr:"https://buy.stripe.com/6oU8wP5vC0vs8ru3J94Vy1P",en:"https://buy.stripe.com/cNi3cv3nu2DAazCcfF4Vy1O"},
+    "the-page-missing-from-the-box": {fr:"https://buy.stripe.com/00wfZh2jq0vsbDG5Rh4Vy1R",en:"https://buy.stripe.com/7sYdR9e28dieePS2F54Vy1Q"},
     "a-friend-sent-me": {fr:"https://buy.stripe.com/6oUaEX5vC5PMcHK3J94Vy1L",en:"https://buy.stripe.com/dRm3cv5vC6TQcHK4Nd4Vy1K"},
     "who-gets-this-one": {fr:"https://buy.stripe.com/28EeVd4ryba6ePS0wX4Vy1H",en:"https://buy.stripe.com/4gMbJ13nu91Y9vy1B14Vy1G"},
     "anything-else": {fr:"https://buy.stripe.com/fZu4gz1fmdiecHKbbB4Vy1D",en:"https://buy.stripe.com/4gMaEXe28guq4bebbB4Vy1C"},
