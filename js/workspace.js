@@ -1662,8 +1662,12 @@ function studioLinks(parent){
  const links=add(parent,'nav','','studioLinks')
  links.setAttribute('aria-label','Accès rapides')
  for(const [name,url] of [
-  ['Instagram','https://www.instagram.com/'],['Facebook','https://www.facebook.com/'],
-  ['Pinterest','https://www.pinterest.fr/'],['TikTok','https://www.tiktok.com/'],
+  ['Instagram','https://www.instagram.com/cdbprojects'],
+  ['Facebook','https://www.facebook.com/cdlnetwork'],
+  ['Pinterest','https://www.pinterest.com/cdbproject'],
+  ['TikTok','https://www.tiktok.com/@cdbprojects'],
+  ['LinkedIn','https://www.linkedin.com/company/cdbprojects'],
+  ['YouTube','https://www.youtube.com/@CDBProject'],
   ['Apple Books','https://itunesconnect.apple.com/'],['Etsy','https://www.etsy.com/your/shops/me/dashboard'],
   ['X / Twitter','https://x.com/home'],['Cal.com','https://app.cal.com/bookings'],
   ['Notion','https://www.notion.so/'],['Claude','https://claude.ai/new'],
