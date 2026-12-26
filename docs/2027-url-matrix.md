@@ -116,6 +116,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/beauty-brand-identity-consistent-touchpoints/` | `/en/articles/beauty-salon-brand-identity-keep-every-touchpoint-consistent/` | `identite-visuelle-institut-beaute-coherence-supports.html` |
 | article | `/fr/articles/campagne-noel-librairie-precommandes-retrait/` | `/en/articles/how-to-plan-a-christmas-bookshop-campaign-from-preorders-to-collection/` | `article-campagne-noel-librairie.html` |
 | article | `/fr/articles/promotion-noel-coffret-ou-remise/` | `/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/` | `article-promotion-noel-coffret-ou-remise.html` |
+| product | `/fr/produits/we-met-on-saturday/` | `/en/products/we-met-on-saturday/` | `/product.html?id=we-met-on-saturday` |
 | product | `/fr/produits/the-first-revenue-stream/` | `/en/products/the-first-revenue-stream/` | `/product.html?id=the-first-revenue-stream` |
 | product | `/fr/produits/theyd-rather-not-say/` | `/en/products/theyd-rather-not-say/` | `/product.html?id=theyd-rather-not-say` |
 | product | `/fr/produits/one-more-leg-to-stand-on/` | `/en/products/one-more-leg-to-stand-on/` | `/product.html?id=one-more-leg-to-stand-on` |
