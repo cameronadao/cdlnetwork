@@ -1,5 +1,53 @@
 [
   {
+    "id": "the-first-revenue-stream",
+    "title": "The First Revenue Stream",
+    "shortDescription": "Make one small digital product and sell it by email, one step at a time.",
+    "description": "**Four projects started since March. Nothing online by July.**\n\nIf that sounds familiar, you may not need another tutorial. You need an order to do things in. This book follows one simple model, a small digital product sold through email, from choosing a market to reading your first numbers.\n\n**What you get**\n\n- 1 EPUB file in English\n- 13 short chapters, from choosing a market to growing what works\n- 3 worksheets: choose your niche, define your product, track your weekly numbers\n- An outline for your first seven emails and a sign-up page template\n- A 30-day plan, for one to two hours a day\n\n**Who it is for**\n\n- People who want to sell a first digital product and keep starting over\n- It won't help much if you already have a product that sells\n\n**How to read it**\n\nYou need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. This is not a PDF or an editable template. Copy the worksheets onto paper or into a spreadsheet to fill them in.\n\n**Good to know**\n\nThis book promises no income. The people and sales figures in the examples are invented. Tool prices and email rules were checked in December 2026 and will change. It is general information, not legal, tax, or financial advice. This edition was revised with the help of an AI tool. An earlier edition was published under the name CDL Network: if you own it, you already have the same method.",
+    "category": "Learning & Guides",
+    "productGroup": "Learning & Guides",
+    "productFamily": "learning-guides",
+    "productType": "guidebook",
+    "language": "en",
+    "price": 4.49,
+    "currency": "EUR",
+    "formats": [
+      "EPUB"
+    ],
+    "publishedAt": "2026-12-26T01:39:35+01:00",
+    "cover": "/assets/images/the-first-revenue-stream-0.jpg",
+    "gallery": {
+      "en": [
+        "/assets/images/the-first-revenue-stream-0.jpg",
+        "/assets/images/the-first-revenue-stream-1.jpg",
+        "/assets/images/the-first-revenue-stream-2.jpg",
+        "/assets/images/the-first-revenue-stream-3.jpg",
+        "/assets/images/the-first-revenue-stream-4.jpg"
+      ],
+      "fr": [
+        "/assets/images/the-first-revenue-stream-0.jpg",
+        "/assets/images/the-first-revenue-stream-1.jpg",
+        "/assets/images/the-first-revenue-stream-2.jpg",
+        "/assets/images/the-first-revenue-stream-3.jpg",
+        "/assets/images/the-first-revenue-stream-4.jpg"
+      ]
+    },
+    "status": "published",
+    "purchaseUrl": "https://buy.stripe.com/00waEX9LS0vsdLOdjJ4Vy1X",
+    "translations": {
+      "en": {
+        "title": "The First Revenue Stream",
+        "shortDescription": "Make one small digital product and sell it by email, one step at a time.",
+        "description": "**Four projects started since March. Nothing online by July.**\n\nIf that sounds familiar, you may not need another tutorial. You need an order to do things in. This book follows one simple model, a small digital product sold through email, from choosing a market to reading your first numbers.\n\n**What you get**\n\n- 1 EPUB file in English\n- 13 short chapters, from choosing a market to growing what works\n- 3 worksheets: choose your niche, define your product, track your weekly numbers\n- An outline for your first seven emails and a sign-up page template\n- A 30-day plan, for one to two hours a day\n\n**Who it is for**\n\n- People who want to sell a first digital product and keep starting over\n- It won't help much if you already have a product that sells\n\n**How to read it**\n\nYou need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. This is not a PDF or an editable template. Copy the worksheets onto paper or into a spreadsheet to fill them in.\n\n**Good to know**\n\nThis book promises no income. The people and sales figures in the examples are invented. Tool prices and email rules were checked in December 2026 and will change. It is general information, not legal, tax, or financial advice. This edition was revised with the help of an AI tool. An earlier edition was published under the name CDL Network: if you own it, you already have the same method."
+      },
+      "fr": {
+        "title": "The First Revenue Stream (livre en anglais)",
+        "shortDescription": "Créer un petit produit numérique et le vendre par e-mail, étape par étape. Livre en anglais.",
+        "description": "**Quatre projets lancés depuis mars. En juillet, toujours rien en ligne.**\n\nSi cela vous parle, vous n’avez peut-être pas besoin d’un tutoriel de plus, mais d’un ordre à suivre. Ce livre suit un seul modèle, un petit produit numérique vendu par e-mail, du choix du marché à la lecture de vos premiers chiffres.\n\n**Ce livre est en anglais.** Il n’existe pas encore en français.\n\n**Ce que vous recevez**\n\n- 1 fichier EPUB en anglais\n- 13 chapitres courts, du choix du marché à la suite de votre activité\n- 3 fiches à remplir : choisir son marché, définir son produit, suivre ses chiffres\n- La trame de vos sept premiers e-mails et un modèle de page d’inscription\n- Un plan de 30 jours, à raison d’une à deux heures par jour\n\n**Pour qui**\n\n- Les personnes qui veulent vendre un premier produit numérique et recommencent sans cesse\n- Il vous aidera peu si vous avez déjà un produit qui se vend\n\n**Comment le lire**\n\nIl vous faut une application ou une liseuse qui ouvre les fichiers EPUB, comme Apple Books ou Google Play Livres. Ce n’est ni un PDF, ni un modèle modifiable. Recopiez les fiches sur papier ou dans un tableur pour les remplir.\n\n**Bon à savoir**\n\nCe livre ne promet aucun revenu. Les personnes et les ventes des exemples sont inventées. Les tarifs des outils et les règles sur les e-mails ont été vérifiés en décembre 2026 et changeront. Il s’agit d’informations générales, pas d’un conseil juridique, fiscal ou financier. Les prix du livre sont en dollars et les règles citées sont surtout américaines et européennes. Cette édition a été revue avec l’aide d’un outil d’IA. Une édition précédente a paru sous le nom CDL Network : si vous l’avez, vous possédez déjà la même méthode."
+      }
+    }
+  },
+  {
     "id": "theyd-rather-not-say",
     "title": "They'd Rather Not Say",
     "shortDescription": "Serve embarrassed customers with kind words, real privacy, and one clear offer.",
