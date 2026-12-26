@@ -4,7 +4,7 @@ import { makeMatrix, origin } from './locale-routes.mjs';
 import { applySeo, seoFor, WRITTEN_IN } from './seo.mjs';
 import { renderArticle, articleSchema, breadcrumbSchema } from './article-html.mjs';
 import { serviceSchemas } from './service-schema.mjs';
-import { articleLinks, addRelated, fillArticleGrid, fillCatalogGrid } from './internal-links.mjs';
+import { articleLinks, addRelated, fillArticleGrid, fillCatalogGrid, fillCategory } from './internal-links.mjs';
 import { renderProductSeo } from '../netlify/_shared/product-seo.mjs';
 
 const root = process.cwd();
@@ -32,6 +32,7 @@ const products = JSON.parse(await readFile('data/products.json','utf8'));
 const articles = JSON.parse(await readFile('data/articles.json','utf8'));
 const seo = JSON.parse(await readFile('data/seo.json','utf8'));
 const related = JSON.parse(await readFile('data/related-articles.json','utf8'));
+const categories = JSON.parse(await readFile('data/category-pages.json','utf8'));
 const { entries, client } = await makeMatrix();
 const links = Object.fromEntries(['fr','en'].map(l=>[l,articleLinks(articles,entries,l)]));
 const articleAt = Object.fromEntries(['fr','en'].map(l=>[l,new Map([...links[l].values()].map(a=>[a.route,a.id]))]));
@@ -141,6 +142,7 @@ for (const entry of entries) {
     const articleId = articleAt[lang].get(entry.main?.[lang] || route);
     if (articleId) html = addRelated(html,articleId,lang,links[lang],related);
     if (entry.files[lang]==='articles.html') html = fillArticleGrid(html,links[lang]);
+    if (categories[entry.files[lang]]) html = fillCategory(html,entry.files[lang],lang,categories,entries,products);
     if (entry.files[lang]==='shop.html') html = fillCatalogGrid(html,entries,products,lang);
     html = html.replace(/<html\b[^>]*>/i, tag => {
       tag = tag.replace(/\s(?:lang|data-cdb-route-fr|data-cdb-route-en)="[^"]*"/g,'');

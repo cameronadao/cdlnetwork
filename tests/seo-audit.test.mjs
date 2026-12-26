@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { audit, readPage } from '../scripts/seo-audit.mjs';
-import { articleLinks, addRelated, relatedIds, fillArticleGrid, fillCatalogGrid } from '../scripts/internal-links.mjs';
+import { articleLinks, addRelated, relatedIds, fillArticleGrid, fillCatalogGrid, fillCategory } from '../scripts/internal-links.mjs';
 import { makeMatrix } from '../scripts/locale-routes.mjs';
 
 const json = async file => JSON.parse(await readFile(file,'utf8'));
@@ -52,4 +52,17 @@ test('the check reports blocking problems and ignores menu links', () => {
   assert.deepEqual(rules(issues,'/fr/c/'),['titre en double']);
   assert.deepEqual(rules(issues,'/fr/d/'),['noindex dans le sitemap','canonique différente']);
   assert.equal(issues.find(i=>i.url==='/fr/b/' && i.rule==='peu de liens internes').detail,'1 page(s)');
+});
+
+test('category pages show real products instead of an empty box, and link to each other', async () => {
+  const categories = await json('data/category-pages.json'), files = Object.keys(categories);
+  for (const file of files) {
+    for (const id of categories[file].products) assert.ok(products.some(p=>p.id===id && p.status==='published'),id);
+    for (const lang of ['fr','en']) {
+      const html = fillCategory(await readFile(file,'utf8'),file,lang,categories,entries,products), { links } = readPage(html);
+      assert.doesNotMatch(html,/category-empty|YOUR-PRODUCT-LINK/,file);
+      assert.ok(links.filter(l=>/^\/(fr\/produits|en\/products)\//.test(l)).length >= 3,lang+' '+file);
+      for (const other of files.filter(f=>f!==file)) assert.ok(links.includes(entries.find(e=>e.kind==='page' && e.files[lang]===other).routes[lang]),file+' -> '+other);
+    }
+  }
 });

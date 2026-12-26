@@ -9,8 +9,8 @@ import { pathToFileURL } from 'node:url';
 import { TITLE_MAX } from './seo.mjs';
 
 export const DESC_MIN = 70, DESC_MAX = 160, MIN_LINKS = 3;
-// Legal pages are reached from the footer: no content link expected.
-const LEGAL = /mentions-legales|legal-notice|confidentialite|privacy-policy|remboursements|refund-policy|conditions|terms/;
+// Reached from the menu or footer of every page: no content link expected.
+const MENU_PAGES = /\/(?:contact|ontourwithcam|notre-histoire|our-story)\/$|mentions-legales|legal-notice|confidentialite|privacy-policy|remboursements|refund-policy|conditions|terms/;
 const origin = 'https://cdbprojects.com';
 
 const decode = s => s.replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n))
@@ -64,7 +64,7 @@ export function audit(pages, {aliases = {}, products = {}} = {}) {
     if (p.title.length > TITLE_MAX) add('à améliorer','titre long',url,p.title.length+' : '+p.title);
     if (p.description.length < DESC_MIN || p.description.length > DESC_MAX)
       add('à améliorer','description hors cible',url,p.description.length+' caractères');
-    if (p.from.size < MIN_LINKS && !LEGAL.test(url)) add('à améliorer','peu de liens internes',url,p.from.size+' page(s)');
+    if (p.from.size < MIN_LINKS && !MENU_PAGES.test(url)) add('à améliorer','peu de liens internes',url,p.from.size+' page(s)');
     const key = url.split('/')[1]+'|'+p.title.toLowerCase();
     if (p.title) titles.set(key,[...(titles.get(key)||[]),url]);
   }

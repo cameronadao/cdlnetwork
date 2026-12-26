@@ -50,3 +50,27 @@ function fill(html, pattern, list) {
   if (!pattern.test(html)) throw Error('List container not found: '+pattern);
   return html.replace(pattern,(_,open,close)=>open+list+close);
 }
+
+// Category pages: the products they announce, then the other categories.
+export function fillCategory(html, file, lang, categories, entries, products) {
+  const routeOf = f => entries.find(e=>e.kind==='page' && e.files[lang]===f)?.routes[lang];
+  const cards = categories[file].products.flatMap(id=>{
+    const route = entries.find(e=>e.kind==='product' && e.id===id)?.routes[lang];
+    if (!route) return []; // Not offered in this language.
+    const product = products.find(p=>p.id===id), text = product.translations?.[lang] || {};
+    const cover = product.covers?.[lang] || product.cover, summary = text.shortDescription || local(product.shortDescription,lang);
+    return ['<article class="category-item"><a href="'+route+'">'+(cover ? '<img src="'+escape(cover)+'" alt="" loading="lazy">' : '')+
+      '<h3>'+escape(text.title || local(product.title,lang))+'</h3>'+(summary ? '<p>'+escape(summary)+'</p>' : '')+'</a></article>'];
+  }).join('');
+  const others = [...Object.keys(categories).filter(f=>f!==file).map(f=>[routeOf(f),categories[f].name[lang]]),
+    [routeOf('free-products.html'),lang==='fr' ? 'Produits gratuits' : 'Free products']];
+  const block = '<div class="category-grid">'+cards+'</div><nav class="category-others" aria-labelledby="autres-categories"><h3 id="autres-categories">'+
+    (lang==='fr' ? 'Autres catégories' : 'Other categories')+'</h3><ul>'+
+    others.map(([href,name])=>'<li><a href="'+href+'">'+escape(name)+'</a></li>').join('')+'</ul></nav>';
+  // Six pages have a "coming soon" box to replace, two have no product section.
+  const empty = /(<section\b[^>]*id="category-products"[^>]*>[\s\S]*?)<div class="category-empty">[\s\S]*?(<\/section>)/;
+  if (empty.test(html)) return html.replace(empty,(_,start,end)=>start+block+end);
+  const cta = /<section class="category-final-cta">/;
+  if (!cta.test(html)) throw Error('No place for products: '+file);
+  return html.replace(cta,found=>'<section class="category-products" id="category-products">'+block+'</section>'+found);
+}
