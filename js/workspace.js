@@ -1669,7 +1669,7 @@ function studioLinks(parent){
   ['LinkedIn','https://www.linkedin.com/company/cdbprojects'],
   ['YouTube','https://www.youtube.com/@CDBProject'],
   ['Apple Books','https://itunesconnect.apple.com/'],['Etsy','https://www.etsy.com/your/shops/me/dashboard'],
-  ['X / Twitter','https://x.com/home'],['Cal.com','https://app.cal.com/bookings'],
+  ['X / Twitter','https://x.com/CDBProjects'],['Cal.com','https://app.cal.com/bookings'],
   ['Notion','https://www.notion.so/'],['Claude','https://claude.ai/new'],
   ['ChatGPT','https://chatgpt.com/'],['Gemini','https://gemini.google.com/app']
  ]){
