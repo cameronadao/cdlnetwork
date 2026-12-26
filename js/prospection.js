@@ -205,7 +205,7 @@
 // ======================= Interface =======================
 const prosTabs=['Vue d’ensemble','Contacts','Entreprises','Import CSV','Historique']
 const prosState={loaded:false,loading:null,contacts:[],accounts:[],history:[],apolloReady:false,tab:0,busy:false,message:'',limit:60,
- filters:{contacts:{q:'',status:'',source:'',flag:''},accounts:{q:'',status:'',source:'',flag:''}},scope:{contacts:'Actifs',accounts:'Actifs'},selected:{contacts:new Set(),accounts:new Set()},csv:null}
+ filters:{contacts:{q:'',status:'',source:'',flag:'',registry:''},accounts:{q:'',status:'',source:'',flag:'',registry:''}},scope:{contacts:'Actifs',accounts:'Actifs'},selected:{contacts:new Set(),accounts:new Set()},csv:null}
 const freeMail=/^(gmail|googlemail|hotmail|outlook|live|msn|yahoo|icloud|me|mac|aol|gmx|proton|protonmail|orange|wanadoo|free|sfr|laposte|bbox|neuf|numericable|yandex|mail)\./
 async function prosLoad(){
  const v=await api('prospects')
@@ -333,8 +333,78 @@ function prosOverview(p,crm,inbound){
  for(const x of history.slice(0,4))add(h,'p',date(x.at)+' · '+prosRun(x))
  add(p,'small','Les données Apollo ne sont jamais inventées : seuls les champs renvoyés par Apollo ou présents dans le fichier sont enregistrés. Les e-mails non débloqués dans Apollo restent vides.')
 }
+// Statut de prospection séparé du statut commercial ; ne jamais déduire un accord du retour false.
+function prosRegistryState(reg,company){
+ if(reg?.opposition===true||reg?.administrative==='C')return 'blocked'
+ if(reg&&reg.verifiedFor!==undefined&&reg.verifiedFor!==(company||''))return 'unknown'
+ if(reg?.opposition===false&&reg?.diffusion!=='P'&&reg?.administrative==='A')return 'clear'
+ return 'unknown'
+}
+function prosRegistryLabel(reg,company){
+ if(reg?.opposition===true)return 'Opposition déclarée · Ne pas contacter'
+ if(reg?.administrative==='C')return 'Entreprise cessée · Ne pas contacter'
+ const state=prosRegistryState(reg,company)
+ if(state==='clear')return 'Aucune opposition déclarée'
+ return reg?'Statut à vérifier':'Annuaire non vérifié'
+}
+function prosRegistryBadge(parent,reg,company){
+ const state=prosRegistryState(reg,company)
+ return add(parent,'span',prosRegistryLabel(reg,company),'registryBadge registry-'+state)
+}
+function prosRegistryPanel(d,kind,r){
+ const box=add(d,'details','','enrich')
+ add(box,'summary','Annuaire des entreprises')
+ prosRegistryBadge(box,r.registry,r.company)
+ add(box,'small','Vérifie l’identité juridique et l’opposition à la prospection. L’absence d’opposition ne vaut pas consentement. Enregistre tes modifications de fiche avant de vérifier ou d’associer une entreprise.')
+ const q=ctrl(box,'Entreprise française ou SIREN','input',r.registry?.siren||r.company||'')
+ q.maxLength=100
+ const results=add(box,'div'),feedback=add(box,'p');feedback.setAttribute('role','status')
+ const controls=add(box,'div','','flex')
+ function card(p,x,saved=false){
+  const c=add(p,'div','','firm')
+  add(c,'strong',x.name||'Entreprise')
+  add(c,'p',[x.siren&&'SIREN '+x.siren,x.siret&&'SIRET '+x.siret,x.activity&&'APE '+x.activity,x.address].filter(Boolean).join(' · '))
+  prosRegistryBadge(c,x,saved?r.company:undefined)
+  if(x.diffusion==='P')add(c,'small','Diffusion partielle · ne pas réutiliser les données protégées.')
+  if(x.at)add(c,'small','Vérifié le '+date(x.at))
+  if(/^\d{9}$/.test(x.siren)){
+   const a=add(c,'a','Fiche officielle ↗');a.href='https://annuaire-entreprises.data.gouv.fr/entreprise/'+encodeURIComponent(x.siren);a.target='_blank';a.rel='noopener noreferrer'
+   if(!saved)bind(add(c,'button','Associer et vérifier','alt'),async()=>{
+    if(!confirm('Associer le SIREN '+x.siren+' ('+(x.name||'Entreprise')+') à cette fiche ? Les données commerciales existantes sont conservées.'))return
+    try{
+     await api('prRegistrySave',{kind,id:r.id,revision:r.rev||0,siren:x.siren,confirm:true})
+     await prosLoad();prosRedraw();prosOpen(kind,r.id)
+     const panel=$('prospectDialog').querySelector('.enrich');if(panel)panel.open=true
+     say('Annuaire vérifié et associé.')
+    }catch(e){feedback.textContent=e.message}
+   })
+  }
+ }
+ bind(add(controls,'button','Rechercher en France','alt'),async()=>{
+  feedback.textContent='Recherche en cours…';results.replaceChildren()
+  try{
+   const v=await api('prRegistryLookup',{kind,id:r.id,revision:r.rev||0,q:q.value.trim()})
+   feedback.textContent=(v.items||[]).length?'Choisis la bonne entreprise (nom, adresse, SIREN).':'Aucun résultat. Vérifie le nom ou le SIREN ; le statut reste inconnu.'
+   for(const x of v.items||[])card(results,x)
+  }catch(e){feedback.textContent=e.message}
+ })
+ if(r.registry?.siren){
+  bind(add(controls,'button','Actualiser la vérification','alt'),async()=>{
+   if(r.registry.verifiedFor!==undefined&&r.registry.verifiedFor!==(r.company||'')&&!confirm('Le nom de l’entreprise a changé. Confirmer que le SIREN '+r.registry.siren+' correspond toujours à cette fiche ?'))return
+   feedback.textContent='Vérification en cours…'
+   try{
+    await api('prRegistrySave',{kind,id:r.id,revision:r.rev||0,siren:r.registry.siren,confirm:true})
+    await prosLoad();prosRedraw();prosOpen(kind,r.id)
+    const panel=$('prospectDialog').querySelector('.enrich');if(panel)panel.open=true
+    say('Vérification actualisée.')
+   }catch(e){feedback.textContent=e.message}
+  })
+  card(box,r.registry,true)
+ }
+}
 function prosMatches(kind,r,f,crm){
  if(f.status&&(r.status||'Nouveau')!==f.status)return false
+ if(f.registry&&prosRegistryState(r.registry,r.company)!==f.registry)return false
  if(f.source&&!(r.sources||[r.source]).includes(f.source))return false
  if(f.flag==='dup'&&!(r.review?.length||(!r.leadId&&crm.match(kind,r))))return false
  if(f.flag==='crm'&&!crm.match(kind,r))return false
@@ -353,6 +423,7 @@ function prosList(p,kind,crm,records=prosState[kind]){
  const mk=(label,choices,key)=>{const s=add(filters,'select','');s.setAttribute('aria-label',label);for(const [t,v] of choices){const o=add(s,'option',t);o.value=v}s.value=f[key];s.onchange=()=>{f[key]=s.value;prosState.limit=60;draw()};return s}
  mk('Statut',[['Tous les statuts',''],...CDBProspect.STATUSES.map(x=>[x,x])],'status')
  mk('Source',[['Toutes les sources',''],['Apollo','Apollo'],['Import CSV','CSV'],['Saisie manuelle','Saisie manuelle'],...(kind==='contacts'?[['Fillout','Fillout']]:[])],'source')
+ mk('Annuaire',[['Tous · Annuaire',''],['Aucune opposition déclarée','clear'],['Ne pas contacter','blocked'],['À vérifier','unknown']],'registry')
  mk('Filtre',[['Tous',''],['Doublons à vérifier','dup'],['Déjà dans le CRM','crm'],['Hors CRM','nocrm'],['À qualifier','qualify']],'flag')
  dmScope(filters,prosState.scope[kind],v=>{prosState.scope[kind]=v;prosState.limit=60;draw()})
  const bulk=add(p,'div','','prBulk'),results=add(p,'div','','prResults')
@@ -376,7 +447,7 @@ function prosList(p,kind,crm,records=prosState[kind]){
     if(!confirm('Passer '+items.length+' fiche(s) au statut « '+status.value+' » ? Les fiches converties gardent leur statut.'))return false
     const v=await api('prUpdate',{kind,items,status:status.value})
     await prosLoad();prosRedraw()
-    say(v.updated+' fiche(s) mise(s) à jour'+(v.conflicts?' · '+v.conflicts+' ignorée(s) car modifiée(s) entre-temps':''),v.conflicts?'warn':'success')
+    say(v.updated+' fiche(s) mise(s) à jour'+(v.blocked?' · '+v.blocked+' exclue(s) de la prospection':'')+(v.conflicts?' · '+v.conflicts+' ignorée(s) car modifiée(s) entre-temps':''),(v.conflicts||v.blocked)?'warn':'success')
     return {remaining:[]}
    })
    if(chosen.some(r=>!r.archived))ui.button('Archiver',()=>dmAct('archive',chosen.map(pitem),after))
@@ -410,6 +481,7 @@ function prosList(p,kind,crm,records=prosState[kind]){
    const lead=crm.match(kind,r)
    if(lead)add(flags,'span',r.leadId?'Associé':'Déjà dans le CRM','warn')
    if(r.review?.length)add(flags,'span','Doublon possible','warn')
+   prosRegistryBadge(flags,r.registry,r.company)
    if(r.notes)add(flags,'span','Notes')
    if(r.archived)add(flags,'span','Archivé')
   }
@@ -430,6 +502,7 @@ function prosOpen(kind,id){
  add(flags,'span',r.status||'Nouveau','badge');add(flags,'span',(r.sources||[r.source]).join(' + '))
  if(lead)add(flags,'span',r.leadId?'Converti en dossier':'Déjà dans le CRM','warn')
  if(r.review?.length)add(flags,'span',r.review.length+' doublon(s) possible(s)','warn')
+ prosRegistryBadge(flags,r.registry,r.company)
  add(d,'small',['Importé le '+date(r.importedAt),r.syncedAt?'Synchronisé le '+date(r.syncedAt):'',r.apolloId?'Identifiant Apollo '+r.apolloId:''].filter(Boolean).join(' · '))
  const links=add(d,'p','','flex')
  const link=(t,u)=>{const a=add(links,'a',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer'}
@@ -438,8 +511,9 @@ function prosOpen(kind,id){
  if(r.personId)link('Profil Apollo ↗','https://app.apollo.io/#/people/'+encodeURIComponent(r.personId))
  if(r.apolloId)link('Voir dans Apollo ↗','https://app.apollo.io/#/'+(kind==='contacts'?'contacts/':'accounts/')+encodeURIComponent(r.apolloId))
  if(lead&&data.some(x=>x.id===lead.id))add(links,'button','Ouvrir le dossier CRM','alt').onclick=()=>{d.close();show(data.find(x=>x.id===lead.id))}
+ prosRegistryPanel(d,kind,r)
  const status=ctrl(d,'Statut','select')
- for(const s of CDBProspect.STATUSES){const o=add(status,'option',s);o.value=s;if(s==='Converti'&&!r.leadId)o.disabled=true}
+ for(const s of CDBProspect.STATUSES){const o=add(status,'option',s);o.value=s;if(s==='Converti'&&!r.leadId||s==='À contacter'&&prosRegistryState(r.registry,r.company)==='blocked')o.disabled=true}
  status.value=r.status||'Nouveau';status.disabled=!!r.leadId
  const grid=add(d,'div','','pair'),inputs={}
  for(const f of CDBProspect.FIELDS[kind]){
@@ -462,6 +536,7 @@ function prosOpen(kind,id){
  })
  if(kind==='contacts'&&!r.leadId){
   const conv=add(actions,'button','Convertir en dossier commercial','alt')
+  if(prosRegistryState(r.registry,r.company)==='blocked'){conv.disabled=true;conv.title='Opposition ou fermeture déclarée : ne pas prospecter.'}
   const choice=add(d,'div','','memo');choice.hidden=true
   const linked=new Set(prosState.contacts.map(other=>other.leadId))
   const targets=data.filter(x=>!x.deleted&&x.stage!=='Test'&&!linked.has(x.id))

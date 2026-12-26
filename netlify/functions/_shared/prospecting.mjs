@@ -4,6 +4,7 @@
 // modifiés à la main ne sont jamais écrasés, aucune opportunité n'est créée automatiquement.
 import {createHash,randomBytes} from 'node:crypto'
 import {ApolloError,discover} from './apollo.mjs'
+import {validFirm,firms,exactFirm,registryBlocked} from './registry.mjs'
 
 export const STATUSES=['Nouveau','À qualifier','Qualifié','À contacter','Contacté','En discussion','Non intéressé','Converti']
 export const LIMITS={contacts:5000,accounts:3000,batch:250,pages:50,history:100,notes:4000,bulk:500}
@@ -11,7 +12,7 @@ export const FIELDS={
  contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country'],
  accounts:['company','industry','size','website','domain','linkedin','phone','city','country']
 }
-export const actions=new Set(['prCreate','prDiscover','prospects','prSync','prImport','prUpdate','prResolve','prConvert'])
+export const actions=new Set(['prCreate','prDiscover','prospects','prSync','prImport','prUpdate','prResolve','prConvert','prRegistryLookup','prRegistrySave'])
 const KINDS=['contacts','accounts']
 const STALE=15*60000
 const leadKey=/^[a-f0-9]{64}$/,localKey=/^[a-f0-9]{24}$/
@@ -209,8 +210,32 @@ const label={contacts:'contacts',accounts:'entreprises'}
 // ---------- Actions ----------
 const ok=(x,status=200)=>[x,status]
 const no=(error,status=400,extra={})=>[{error,...extra},status]
-export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads,apolloReady=false}){
+export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads,apolloReady=false,registrySearch=firms,registryExact=exactFirm}){
  const kind=a.kind
+ if(['prRegistryLookup','prRegistrySave'].includes(a.action)){
+  if(!KINDS.includes(kind)||typeof a.id!=='string'||!localKey.test(a.id))return no('Fiche invalide.')
+  const found=(await read(pdb,kind)).list.find(r=>r.id===a.id&&!r.deleted)
+  if(!found)return no('Fiche introuvable.',404)
+  if(a.revision!==(found.rev||0))return no('Fiche modifiée entre-temps. Actualise avant de continuer.',409)
+  if(a.action==='prRegistryLookup'){
+   if(!validFirm(a.q))return no('Indique une raison sociale ou un SIREN (3 à 100 caractères).')
+   try{return ok({items:await registrySearch(a.q,{now})})}catch{return no('Annuaire indisponible. Réessaie plus tard.',503)}
+  }
+  if(a.confirm!==true||typeof a.siren!=='string'||!/^\d{9}$/.test(a.siren))return no('Confirme le SIREN à associer.')
+  // Relire la source officielle à la sauvegarde : ne jamais accepter un statut fourni par le navigateur.
+  let verified
+  try{verified=await registryExact(a.siren,{now})}catch{return no('Annuaire indisponible. Aucune modification enregistrée.',503)}
+  if(!verified||verified.siren!==a.siren)return no('SIREN introuvable dans l’annuaire. Aucune modification enregistrée.',404)
+  const out=await mutate(pdb,kind,list=>{
+   const r=list.find(x=>x.id===a.id&&!x.deleted)
+   if(!r||a.revision!==(r.rev||0))return {skipWrite:true,conflict:true}
+   // Ne pas écraser les champs commerciaux, les notes ou le statut du dossier.
+   r.registry={...verified,verifiedFor:r.company||''}
+   r.rev=(r.rev||0)+1;r.updatedAt=now
+   return {registry:r.registry,revision:r.rev}
+  })
+  return out.conflict?no('Fiche modifiée entre-temps. Actualise avant de continuer.',409):ok(out)
+ }
  if(a.action==='prDiscover'){
   if(!apolloReady)return no('Apollo non configuré.',503)
   const keywords=str(a.keywords,120),title=str(a.title,100),location=str(a.location,100),page=a.page??1
@@ -308,6 +333,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    for(const {id,revision} of a.items){
     const r=byId.get(id)
     if(!r||r.deleted||revision!==(r.rev||0)){res.conflicts++;continue}
+    if(a.status==='À contacter'&&registryBlocked(r)){res.blocked=(res.blocked||0)+1;continue}
     if(a.status!=null&&r.status!=='Converti')r.status=a.status
     if(a.notes!=null)r.notes=str(a.notes,LIMITS.notes)
     if(fields.length){
@@ -327,6 +353,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    return res.updated?res:{...res,skipWrite:true}
   })
   if(out.invalid)return no('Valeur invalide pour le champ '+out.invalid+'.')
+  if(single&&out.blocked)return no('Opposition ou fermeture déclarée : ne pas contacter cette entreprise.',409)
   if(single&&out.conflicts)return no('Fiche modifiée entre-temps (synchronisation ou autre onglet). Actualise avant de continuer.',409)
   return ok(out)
  }
@@ -342,6 +369,8 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
     return {kept:[src.id,dst.id]}
    }
    if(src.leadId&&dst.leadId&&src.leadId!==dst.leadId)return {linked:true,skipWrite:true}
+   if(src.registry?.siren&&dst.registry?.siren&&src.registry.siren!==dst.registry.siren)return {registryConflict:true,skipWrite:true}
+   if(src.registry&&(!dst.registry||registryBlocked(src)&&!registryBlocked(dst)||(!registryBlocked(dst)&&src.registry.at>dst.registry.at)))dst.registry=src.registry
    // Fusion manuelle : la fiche cible garde ses valeurs, seuls ses champs vides sont complétés.
    for(const f of FIELDS[kind])if(!dst[f]&&src[f]){dst[f]=src[f];if(src.edited?.[f])dst.edited={...(dst.edited||{}),[f]:true}}
    const ids=[src.apolloId,...(src.alias||[])].filter(x=>x&&x!==dst.apolloId)
@@ -360,6 +389,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
   })
   if(out.conflict)return no('Fiches modifiées entre-temps. Actualise avant de décider.',409)
   if(out.linked)return no('Les deux fiches sont liées à des dossiers différents. Fusion refusée.',409)
+  if(out.registryConflict)return no('Les fiches ont des SIREN vérifiés différents. Fusion refusée.',409)
   return ok(out)
  }
  if(a.action==='prConvert'){
@@ -370,6 +400,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
   if(p.deleted)return no('Prospect dans la corbeille. Restaure-le avant de le convertir.',409)
   if(a.revision!==(p.rev||0))return no('Fiche modifiée entre-temps. Actualise avant de convertir.',409)
   if(p.leadId)return no('Prospect déjà converti.',409,{leadId:p.leadId})
+  if(a.mode!=='link'&&registryBlocked(p))return no('Prospect exclu de la prospection selon l’Annuaire. Création d’un dossier de prospection bloquée.',409)
   const name=str(fullName(p)),email=normEmail(p.email)
   if(a.mode!=='link'&&(!name||!email))return no('Le CRM exige un nom et une adresse e-mail valide. Complète la fiche avant de convertir.')
   let leadId
@@ -386,6 +417,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    const answers=[['Fonction',p.title],['Secteur',p.industry],['Taille de l’entreprise',p.size],['Site internet',p.website],['LinkedIn',p.linkedin],['Ville',p.city],['Pays',p.country]].filter(([,v])=>v)
    const origin=(p.sources||[p.source]).join(' + ')
    const lead={id:leadId,name,email,form:'Saisie manuelle',company:str(p.company),phone:str(p.phone,50),service:'',source:'Prospection directe',initialPriority:'À qualifier',qualification:'',priority:'À qualifier',answers,score:null,created:now,stage:'Nouveau',due:null,notes:str(p.notes,6000),sent:[],revision:1,prospect:{id:p.id,source:origin,apolloId:p.apolloId||null},history:[{at:now,text:'Créé depuis Prospection · '+origin}]}
+   if(p.registry)lead.registry=p.registry
    const saved=await sales.setJSON('lead/'+leadId,lead,{onlyIfNew:true})
    if(!saved?.modified){
     const prior=await sales.get('lead/'+leadId,{type:'json'})

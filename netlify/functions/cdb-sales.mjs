@@ -10,6 +10,7 @@ import {createHash,createCipheriv,createDecipheriv,randomBytes} from 'node:crypt
 import {device,alertLead} from './_shared/crm-push.mjs'
 import {forms,store,prospectStore,hash,random,get,normalize,owner,base,mail,notify,rows} from './_shared/pipeline.mjs'
 import {apolloSearch} from './_shared/apollo.mjs'
+import {validFirm,firms,exactFirm,registryBlocked} from './_shared/registry.mjs'
 import {actions as prospectActions,handleProspecting} from './_shared/prospecting.mjs'
 import {actions as signActions,handleSignatures} from './_shared/signatures.mjs'
 import {actions as dataActions,handleData} from './_shared/data-management.mjs'
@@ -103,12 +104,6 @@ async function readChannel(channel,email,zo){
  }
  }
  return [...out.values()].sort((x,y)=>y.at-x.at)
-}
-const validFirm=q=>typeof q==='string'&&/^[\p{L}\d &.'’()+,-]{3,100}$/u.test(q)&&!/\.(fr|com|net|org|io)$/i.test(q)
-async function firms(q){
- const res=await fetch('https://recherche-entreprises.api.gouv.fr/search?etat_administratif=A&per_page=5&q='+encodeURIComponent(q),{redirect:'error',signal:AbortSignal.timeout(2500)})
- if(!res.ok)throw Error()
- return (await res.json()).results.map(x=>({name:x.nom_raison_sociale||x.nom_complet,siren:x.siren,siret:x.siege?.siret,address:x.siege?.adresse,activity:x.activite_principale,at:Date.now()}))
 }
 const host='https://cdbprojects.com'
 export default async function(req,context){
@@ -315,6 +310,7 @@ export default async function(req,context){
  try{return reply({items:await firms(a.q)})}catch{return fail('Annuaire indisponible. Réessaie plus tard.',503)}
  }
  if(a.action==='apolloPreview'){
+ if(registryBlocked(r))return fail('Opposition ou fermeture déclarée : ne pas contacter.',409)
  if(!process.env.APOLLO_API_KEY||a.confirm!==true||!r.email||r.stage==='Test'||a.revision!==(r.revision||0))return fail()
  try{
  const res=await fetch('https://api.apollo.io/api/v1/people/match',{method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json','X-Api-Key':process.env.APOLLO_API_KEY},body:JSON.stringify({email:r.email,reveal_personal_emails:false,reveal_phone_number:false})})
@@ -330,8 +326,11 @@ export default async function(req,context){
  else{
  if(fr&&!/^\d{9}$/.test(item.siren))return fail()
  const fields=fr?['name','siren','siret','address','activity']:['name','title','employer','industry','linkedin','city','country','headcount','domain']
- r[a.source]={...Object.fromEntries(fields.map(k=>[k,clean(item[k])])),at:now}
- if(fr){r.suggestions=[];if(!r.company)r.company=clean(item.name)}
+ if(fr){
+  let verified;try{verified=await exactFirm(item.siren,{now})}catch{return fail('Annuaire indisponible. Réessaie plus tard.',503)}
+  if(!verified)return fail('SIREN introuvable dans l’annuaire.',404)
+  r.registry=verified;r.suggestions=[];if(!r.company)r.company=clean(verified.name)
+ }else r[a.source]={...Object.fromEntries(fields.map(k=>[k,clean(item[k])])),at:now}
  log='Informations validées'
  }
  log+=fr?' · Annuaire des entreprises':' · Apollo'
@@ -649,4 +648,3 @@ export function pdfDoc(d){
  obj.forEach((s,i)=>{xref+=String(file.length).padStart(10,'0')+' 00000 n \n';file+=(i+1)+' 0 obj\n'+s+'\nendobj\n'})
  return Buffer.from(file+xref+'trailer\n<< /Size '+(obj.length+1)+' /Root 1 0 R >>\nstartxref\n'+file.length+'\n%%EOF\n').toString('base64')
 }
-
