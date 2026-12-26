@@ -3,7 +3,7 @@
 // Règles : rien n'est supprimé quand un élément disparaît d'Apollo, les statuts, notes et champs
 // modifiés à la main ne sont jamais écrasés, aucune opportunité n'est créée automatiquement.
 import {createHash,randomBytes} from 'node:crypto'
-import {ApolloError} from './apollo.mjs'
+import {ApolloError,discover} from './apollo.mjs'
 
 export const STATUSES=['Nouveau','À qualifier','Qualifié','À contacter','Contacté','En discussion','Non intéressé','Converti']
 export const LIMITS={contacts:5000,accounts:3000,batch:250,pages:50,history:100,notes:4000,bulk:500}
@@ -11,7 +11,7 @@ export const FIELDS={
  contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country'],
  accounts:['company','industry','size','website','domain','linkedin','phone','city','country']
 }
-export const actions=new Set(['prospects','prSync','prImport','prUpdate','prResolve','prConvert'])
+export const actions=new Set(['prCreate','prDiscover','prospects','prSync','prImport','prUpdate','prResolve','prConvert'])
 const KINDS=['contacts','accounts']
 const STALE=15*60000
 const leadKey=/^[a-f0-9]{64}$/,localKey=/^[a-f0-9]{24}$/
@@ -64,6 +64,7 @@ export function cleanItem(kind,raw){
  if(!o.domain&&o.website)o.domain=normDomain(o.website)
  const id=apolloOf(raw?.apolloId)
  if(id)o.apolloId=id
+ if(kind==='contacts'&&apolloOf(raw.personId))o.personId=apolloOf(raw.personId)
  const notes=str(raw?.notes,LIMITS.notes)
  if(notes)o.notes=notes
  return o
@@ -72,7 +73,7 @@ export function cleanItem(kind,raw){
 export function invalid(kind,raw,item,strict){
  if(strict&&str(raw?.email)&&!item.email)return 'e-mail invalide'
  if(strict&&str(raw?.linkedin)&&!item.linkedin)return 'URL LinkedIn invalide'
- if(kind==='contacts')return item.apolloId||item.email||item.linkedin||((item.firstName||item.lastName)&&item.company)?'':'identifiant manquant (e-mail, LinkedIn, ou nom et entreprise)'
+ if(kind==='contacts')return item.apolloId||item.personId||item.email||item.linkedin||((item.firstName||item.lastName)&&item.company)?'':'identifiant manquant (e-mail, LinkedIn, ou nom et entreprise)'
  return item.apolloId||item.company||item.domain?'':'nom d’entreprise ou domaine manquant'
 }
 const fullName=r=>[r.firstName,r.lastName].filter(Boolean).join(' ')
@@ -80,12 +81,13 @@ const fuzzyKey=(kind,r)=>kind==='contacts'?(fullName(r)&&r.company?normText(full
 
 // ---------- Index et fusion ----------
 export function buildIndex(kind,list){
- const ix={byId:new Map(),apollo:new Map(),email:new Map(),linkedin:new Map(),domain:new Map(),fuzzy:new Map()}
+ const ix={byId:new Map(),person:new Map(),apollo:new Map(),email:new Map(),linkedin:new Map(),domain:new Map(),fuzzy:new Map()}
  for(const r of list)addToIndex(kind,ix,r)
  return ix
 }
 function addToIndex(kind,ix,r){
  ix.byId.set(r.id,r)
+ if(r.personId)ix.person.set(r.personId,r)
  for(const a of [r.apolloId,...(r.alias||[])])if(a&&!ix.apollo.has(a))ix.apollo.set(a,r)
  if(kind==='contacts'){
   if(r.email&&!ix.email.has(r.email))ix.email.set(r.email,r)
@@ -98,6 +100,7 @@ function addToIndex(kind,ix,r){
 export function strongMatches(kind,ix,item){
  const out=[]
  const push=(r,via)=>{if(r&&!out.some(x=>x.r===r))out.push({r,via})}
+ if(item.personId)push(ix.person.get(item.personId),'person')
  if(item.apolloId)push(ix.apollo.get(item.apolloId),'apollo')
  if(kind==='contacts'){
   if(item.email)push(ix.email.get(item.email),'email')
@@ -123,6 +126,7 @@ function applyIncoming(kind,rec,item){
   const v=item[f]
   if(v&&!rec.edited?.[f]&&rec[f]!==v){rec[f]=v;changed=true}
  }
+ if(item.personId&&!rec.personId){rec.personId=item.personId;changed=true}
  if(item.apolloId&&!rec.apolloId){rec.apolloId=item.apolloId;changed=true}
  else if(item.apolloId&&rec.apolloId!==item.apolloId&&!(rec.alias||[]).includes(item.apolloId)){rec.alias=[...(rec.alias||[]),item.apolloId].slice(0,10);changed=true}
  if(item.notes&&!rec.notes){rec.notes=item.notes;changed=true}
@@ -141,7 +145,7 @@ export function mergeBatch(kind,list,raws,{source,now,strict=false,firstLine=1,t
   const strong=strongMatches(kind,ix,item)
   let target=strong[0]
   // Deux identifiants Apollo différents pour une même clé secondaire : validation manuelle.
-  if(target&&target.via!=='apollo'&&item.apolloId&&target.r.apolloId&&target.r.apolloId!==item.apolloId&&!(target.r.alias||[]).includes(item.apolloId))target=null
+  if(target&&target.via!=='person'&&target.via!=='apollo'&&item.apolloId&&target.r.apolloId&&target.r.apolloId!==item.apolloId&&!(target.r.alias||[]).includes(item.apolloId))target=null
   if(target){
    const rec=target.r
    if(seen.has(rec.id)||target.via!=='apollo'||source!==(rec.source||source))c.duplicates++
@@ -207,6 +211,36 @@ const ok=(x,status=200)=>[x,status]
 const no=(error,status=400,extra={})=>[{error,...extra},status]
 export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads,apolloReady=false}){
  const kind=a.kind
+ if(a.action==='prDiscover'){
+  if(!apolloReady)return no('Apollo non configuré.',503)
+  const keywords=str(a.keywords,120),title=str(a.title,100),location=str(a.location,100),page=a.page??1
+  if(!(keywords||title||location)||!Number.isInteger(page)||page<1||page>100)return no('Précise un critère de recherche.')
+  try{
+   const people=await discover({keywords,title,location,page})
+   return ok({people:people.map(p=>cleanItem('contacts',p)).filter(p=>p.personId)})
+  }catch(e){return no(e instanceof ApolloError?e.message:'Recherche Apollo indisponible.',e.status===429?429:502)}
+ }
+ if(a.action==='prCreate'){
+  if(!KINDS.includes(kind)||!a.fields||typeof a.fields!=='object')return no('Fiche invalide.')
+  const item=cleanItem(kind,{...a.fields,apolloId:null,personId:a.fromApollo===true?a.fields.personId:null})
+  const why=invalid(kind,a.fields,item,true)
+  if(why)return no('Fiche incomplète : '+why+'.')
+  const result=await mutate(pdb,kind,list=>{
+   const ix=buildIndex(kind,list)
+   const strong=strongMatches(kind,ix,item)
+   const possible=fuzzyMatches(kind,ix,item).filter(r=>kind==='accounts'?!(r.domain&&item.domain&&r.domain!==item.domain):!(r.email&&item.email&&r.email!==item.email))
+   if(strong.length>1||(!strong.length&&possible.length>1))return {skipWrite:true,error:'Plusieurs identifiants en conflit. Vérifie les doublons.'}
+   const existing=strong[0]?.r||possible[0]
+   if(existing)return {skipWrite:true,id:existing.deleted?null:existing.id,existing:true,error:existing.deleted?'Fiche présente dans la corbeille. Restaure-la avant de continuer.':null}
+   const source=item.personId?'Apollo':'Saisie manuelle'
+   const c=mergeBatch(kind,list,[item],{source,now,strict:true})
+   if(!c.created)return {skipWrite:true,error:c.messages[0]||'Création impossible.'}
+   const rec=list.at(-1)
+   if(!item.personId)rec.edited=Object.fromEntries(FIELDS[kind].filter(k=>item[k]).map(k=>[k,true]))
+   return {id:rec.id}
+  })
+  return result.error?no(result.error,409):ok({id:result.id,existing:!!result.existing})
+ }
  if(a.action==='prospects'){
   const [c,acc,h]=await Promise.all([read(pdb,'contacts'),read(pdb,'accounts'),runs(pdb)])
   const history=h.list.map(r=>r.state==='En cours'&&now-r.updatedAt>STALE?{...r,state:'Interrompue'}:r)
@@ -337,15 +371,16 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
   if(a.revision!==(p.rev||0))return no('Fiche modifiée entre-temps. Actualise avant de convertir.',409)
   if(p.leadId)return no('Prospect déjà converti.',409,{leadId:p.leadId})
   const name=str(fullName(p)),email=normEmail(p.email)
-  if(!name||!email)return no('Le CRM exige un nom et une adresse e-mail valide. Complète la fiche avant de convertir.')
+  if(a.mode!=='link'&&(!name||!email))return no('Le CRM exige un nom et une adresse e-mail valide. Complète la fiche avant de convertir.')
   let leadId
   if(a.mode==='link'){
    const target=leadKey.test(a.leadId)?await sales.get('lead/'+a.leadId,{type:'json'}):null
-   if(!target||target.deleted)return no('Dossier introuvable ou dans la corbeille.',404)
+   if(!target||target.deleted||target.stage==='Test')return no('Dossier introuvable ou dans la corbeille.',404)
    leadId=a.leadId
   }else{
    const existing=(await leads()).filter(r=>r.stage!=='Test'&&!r.deleted&&normEmail(r.email)===email)
-   if(existing.length&&a.allowDuplicate!==true)return no('Un dossier existe déjà avec cette adresse e-mail.',409,{duplicate:true,leadId:existing[0].id,leadName:existing[0].name||existing[0].email})
+   if(existing.length>1)return no('Plusieurs dossiers correspondent. Sélectionne celui à associer.',409,{duplicate:true})
+   if(existing.length)return no('Un dossier existe déjà avec cette adresse e-mail.',409,{duplicate:true,leadId:existing[0].id,leadName:existing[0].name||existing[0].email})
    // Identifiant déterministe : un double clic ou une nouvelle tentative ne crée pas de second dossier.
    leadId=createHash('sha256').update('cdb-prospect:'+p.id).digest('hex')
    const answers=[['Fonction',p.title],['Secteur',p.industry],['Taille de l’entreprise',p.size],['Site internet',p.website],['LinkedIn',p.linkedin],['Ville',p.city],['Pays',p.country]].filter(([,v])=>v)
@@ -360,9 +395,11 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
   const out=await mutate(pdb,'contacts',l=>{
    const r=l.find(x=>x.id===p.id)
    if(!r)return {missing:true,skipWrite:true}
+   if(r.deleted||r.leadId||(r.rev||0)!==a.revision||l.some(other=>!other.deleted&&other.leadId===leadId))return {conflict:true,skipWrite:true}
    r.leadId=leadId;r.status='Converti';r.convertedAt=now;r.rev=(r.rev||0)+1;r.updatedAt=now
    return {rev:r.rev}
   })
+  if(out.conflict)return no('Dossier déjà associé ou fiche modifiée. Actualise les contacts.',409)
   if(out.missing)return no('Prospect supprimé pendant la conversion. Le dossier CRM a été créé.',409,{leadId})
   return ok({leadId,revision:out.rev})
  }

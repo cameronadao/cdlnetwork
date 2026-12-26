@@ -1,6 +1,5 @@
 // Lecture seule des contacts et comptes enregistrés dans Apollo.
-// Seuls POST /api/v1/contacts/search et POST /api/v1/accounts/search sont utilisés :
-// mixed_people/api_search et mixed_companies/search répondent 403 avec la clé actuelle.
+// La recherche de personnes est distincte des contacts enregistrés.
 // Aucune réponse brute n'est renvoyée ni journalisée : seuls les champs utiles sont extraits.
 export const APOLLO_BASE='https://api.apollo.io/api/v1'
 export const PER_PAGE=100
@@ -30,6 +29,7 @@ export function mapContact(x){
  const org=x.organization||x.account||{}
  const email=s(x.email)
  return {
+  personId:s(x.person_id||x.person?.id),
   apolloId:s(x.id),
   firstName:s(x.first_name),
   lastName:s(x.last_name),
@@ -86,4 +86,17 @@ export async function apolloSearch(kind,page,{key=process.env.APOLLO_API_KEY,fet
  const totalPages=Number.isInteger(p.total_pages)?p.total_pages:(items.length<PER_PAGE?page:page+1)
  const totalEntries=Number.isInteger(p.total_entries)?p.total_entries:null
  return {items,page,totalPages,totalEntries}
+}
+
+export async function discover({keywords,title,location,page=1},{key=process.env.APOLLO_API_KEY,fetchImpl=fetch}={}){
+ const params={page,per_page:15}
+ if(keywords)params.q_keywords=keywords
+ if(title)params.person_titles=[title]
+ if(location)params.person_locations=[location]
+ const res=await fetchImpl(APOLLO_BASE+'/mixed_people/api_search',{method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),
+  headers:{'Content-Type':'application/json','X-Api-Key':key},body:JSON.stringify(params)})
+ if(!res.ok)throw new ApolloError(res.status,apolloMessage(res.status))
+ const data=await res.json()
+ if(!Array.isArray(data.people))throw new ApolloError(502,apolloMessage(502))
+ return data.people.slice(0,15).map(x=>({...mapContact(x),apolloId:'',personId:x.id}))
 }
