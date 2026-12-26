@@ -36,8 +36,14 @@ export function fillArticleGrid(html, links) {
   return fill(html,/(<div\b[^>]*id="articles-grid"[^>]*>)(<\/div>)/,list);
 }
 export function fillCatalogGrid(html, entries, products, lang) {
-  const list = entries.filter(e=>e.kind==='product' && e.routes[lang]).map(e=>
-    '<a href="'+e.routes[lang]+'">'+escape(local(products.find(p=>p.id===e.id).title,lang) || e.id)+'</a>').join('');
+  // Same card as catalog.js, without price: the shop can wait several seconds for Etsy.
+  const list = entries.filter(e=>e.kind==='product' && e.routes[lang]).map(e=>{
+    const product = products.find(p=>p.id===e.id), cover = product.covers?.[lang] || product.cover;
+    const title = product.translations?.[lang]?.title || local(product.title,lang) || e.id;
+    return '<article class="catalog-card"><a class="catalog-card-early" href="'+e.routes[lang]+'">'+
+      (cover ? '<img class="catalog-card-cover" src="'+escape(cover)+'" alt="" loading="lazy">' : '<div class="catalog-card-placeholder" aria-hidden="true">CDB</div>')+
+      '<div class="catalog-card-body"><h2>'+escape(title)+'</h2></div></a></article>';
+  }).join('');
   return fill(html,/(<div\b[^>]*data-catalog-grid[^>]*>)(<\/div>)/,list);
 }
 function fill(html, pattern, list) {
