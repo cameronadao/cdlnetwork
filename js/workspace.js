@@ -129,10 +129,10 @@ function qualify(box,row,report=false){
  return {fields,reset(x){r=x||{};for(const k in fields)fields[k].value=r[k]||'';preview()},patch(){return Object.fromEntries(Object.entries(formValues(fields)).filter(([k,v])=>v!==(r[k]||'')))}}
 }
 
-const tabs=['Ma journée','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures','Corbeille','Finance','Abonnements','Analyse commerciale']
+const tabs=['Ma journée','Opportunités','Contacts','Dossiers','Relances','Documents','Formulaires','Comptes rendus','Projets','Calendrier','Prospection','Signatures','Corbeille','Finance','Abonnements','Analyse commerciale','Mes prompts']
 let view=selected?3:0
 // Navigation regroupée par logique métier (barre latérale sur grand écran, menu « Plus » sur mobile).
-const navGroups=[['Pilotage',[0,4,9,15]],['Commercial',[1,2,3,10]],['Suivi client',[7,8,14]],['Documents',[5,11,13]],['Administration',[6,12]]]
+const navGroups=[['Pilotage',[0,4,9,15]],['Commercial',[1,2,3,10]],['Suivi client',[7,8,14]],['Documents',[5,11,13]],['Studio',[16]],['Administration',[6,12]]]
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
 const total=rs=>money(rs.reduce((s,r)=>s+(r.amount||0),0))
 const company=r=>r.company??r.answers.find(([k])=>/^(entreprise|company|société)/i.test(k))?.[1]??''
@@ -425,6 +425,9 @@ function render(){
  if(!arr.length)add(g,'small',empty)
  arr.forEach(r=>card(g,r));return g
  }
+ if(view===16)promptBrowser(p)
+ if(view===6)filloutPanel(p,studioForms)
+ if(view===0){studioLinks(p);add(p,'button','Mes prompts','alt').onclick=()=>go(16)}
  if(view===9)calendarPanel(p,rs)
  if(view===10)prospectionPanel(p)
  if(view===11)signaturesPanel(p)
@@ -569,21 +572,23 @@ async function incoming(){
  if(!batch.length)return
  data.unshift(...batch)
  if(view===3)list()
- else if(![2,7,10].includes(view)&&!document.querySelector('dialog[open]'))render()
+ else if(![2,7,10,16].includes(view)&&!document.querySelector('dialog[open]'))render()
  say(batch.length===1?'Nouveau dossier reçu · '+batch[0].form:batch.length+' nouveaux dossiers reçus')
  }catch{}finally{checking=false}
 }
-setInterval(incoming,60000)
+setInterval(incoming,30000)
 document.addEventListener('visibilitychange',incoming)
+let studioForms=[]
 let apolloReady=false
 async function load(){
  let result=await api('list');testKeyReady=!!result.billingReady;zoConfigured=result.zoReady;connections=result.services||{};apolloReady=!!result.apolloReady;data=result.rows.filter(r=>!r.deleted);for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
  $('auth').hidden=true;$('board').hidden=false;$('exit').hidden=false
  $('summary').textContent=data.filter(active).length+' en cours · '+data.filter(late).length+' à relancer · '+data.length+' au total'
  $('links').replaceChildren()
+ studioForms=result.forms
  result.forms.forEach(({name,slug},i)=>{
  let p=add($('links'),'p',''),a=add(p,'a',name+' ↗');a.href='/'+slug;a.target='_blank';a.rel='noopener'
- bind(add(p,'button','Copier le webhook','alt'),async()=>{const {url}=await api('hook',{i});await navigator.clipboard.writeText(url);say('Adresse confidentielle copiée · '+name)})
+
  })
  render();let row=data.find(r=>r.id===selected);if(row)detail(row)
 }
@@ -1651,3 +1656,88 @@ bind($('disableAlerts'),async()=>{
 
 load().catch(e=>{if(e.message!=='Connexion requise')say(e.message)})
 
+
+// Outils privés du Workspace
+function studioLinks(parent){
+ const links=add(parent,'nav','','studioLinks')
+ links.setAttribute('aria-label','Accès rapides')
+ for(const [name,url] of [
+  ['Instagram','https://www.instagram.com/'],['Facebook','https://www.facebook.com/'],
+  ['Pinterest','https://www.pinterest.fr/'],['TikTok','https://www.tiktok.com/'],
+  ['Apple Books','https://itunesconnect.apple.com/'],['Etsy','https://www.etsy.com/your/shops/me/dashboard'],
+  ['X / Twitter','https://x.com/home'],['Cal.com','https://app.cal.com/bookings'],
+  ['Notion','https://www.notion.so/'],['Claude','https://claude.ai/new'],
+  ['ChatGPT','https://chatgpt.com/'],['Gemini','https://gemini.google.com/app']
+ ]){
+  const link=add(links,'a',name+' ↗')
+  link.href=url;link.target='_blank';link.rel='noopener noreferrer'
+  link.title=name+' · Nouvel onglet'
+ }
+}
+function filloutPanel(parent,forms){
+ const section=add(parent,'section','','studioForms')
+ add(section,'h2','Réponses Fillout')
+ add(section,'p','Chaque réponse reçue crée un dossier. Vérifie le webhook dans Fillout si aucune réponse ne remonte.')
+ for(const [i,{name}] of forms.entries()){
+  const records=data.filter(r=>r.form===name&&r.source==='Fillout'&&r.stage!=='Test').sort((a,b)=>b.created-a.created)
+  const row=add(section,'div','','studioRow')
+  const title=add(row,'div')
+  add(title,'strong',name)
+  add(title,'small',records.length?records.length+' · Dernière réception le '+new Date(records[0].created).toLocaleString('fr-FR'):'Aucune réponse hors tests')
+  if(records.length)add(row,'button','Voir le dernier','alt').onclick=()=>show(records[0])
+  bind(add(row,'button','Copier le webhook','alt'),async()=>{
+   const result=api('hook',{i})
+   if(window.ClipboardItem&&navigator.clipboard?.write){
+    await navigator.clipboard.write([new ClipboardItem({'text/plain':result.then(({url})=>new Blob([url],{type:'text/plain'}))})])
+   }else await navigator.clipboard.writeText((await result).url)
+   say('Adresse confidentielle copiée · '+name)
+  })
+ }
+}
+function promptBrowser(parent){
+ const box=add(parent,'section','','studioLibrary')
+ const header=add(box,'div','','studioRow')
+ const search=add(header,'input')
+ search.type='search';search.placeholder='Rechercher un titre ou une catégorie';search.setAttribute('aria-label',search.placeholder)
+ const refresh=add(header,'button','Actualiser Notion','alt')
+ const status=add(box,'p');status.setAttribute('role','status')
+ const result=add(box,'div','','studioResults')
+ let pages=[],version=0
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ function list(){
+  version++;result.replaceChildren()
+  const matches=pages.filter(x=>norm(x.category+' '+x.title).includes(norm(search.value.trim())))
+  status.textContent=matches.length+' / '+pages.length+' prompts'
+  let category
+  for(const item of matches){
+   if(category!==item.category)add(result,'h3',category=item.category)
+   add(result,'button',item.title,'alt').onclick=()=>openPrompt(item)
+  }
+ }
+ async function openPrompt(item){
+  const run=++version
+  result.replaceChildren();status.textContent='Lecture dans Notion…'
+  add(result,'button','← Résultats','alt').onclick=list
+  add(result,'h2',item.title)
+  box.scrollIntoView({block:'start'})
+  try{
+   const {text}=await api('promptLibrary',{page:item.page,key:item.key})
+   if(run!==version||!box.isConnected)return
+   status.textContent=item.category
+   if(!text){add(result,'p','Cette page ne contient aucun texte lisible.');return}
+   const copy=add(result,'button','Copier le prompt')
+   const content=add(result,'pre',text)
+   copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(text);copy.textContent='Copié ✓'}
+    catch{window.getSelection().selectAllChildren(content);status.textContent='Texte sélectionné. Choisis Copier.'}
+   }
+  }catch{if(run===version)status.textContent='Lecture impossible. Actualise la bibliothèque et réessaie.'}
+ }
+ async function sync(){
+  version++;result.replaceChildren();search.disabled=refresh.disabled=true;status.textContent='Chargement depuis Notion…'
+  try{pages=(await api('promptLibrary')).pages;list();search.disabled=false}
+  catch{status.textContent='Notion inaccessible. Vérifie le partage de la page Prompts avec la connexion du CRM, puis réessaie.'}
+  finally{refresh.disabled=false}
+ }
+ search.oninput=list;refresh.onclick=sync;sync()
+}
