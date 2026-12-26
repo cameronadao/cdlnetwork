@@ -675,6 +675,13 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "the-first-revenue-stream",
+    "The First Revenue Stream (EPUB ebook, English)",
+    449,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "theyd-rather-not-say",
     "They'd Rather Not Say (EPUB ebook, English)",
     799,

@@ -115,6 +115,9 @@ const stripeDeliveryProducts = {
   "un-pied-de-plus-sous-la-table": {
     "title": "Un pied de plus sous la table"
   },
+  "the-first-revenue-stream": {
+    "title": "The First Revenue Stream"
+  },
   "theyd-rather-not-say": {
     "title": "They'd Rather Not Say"
   },
