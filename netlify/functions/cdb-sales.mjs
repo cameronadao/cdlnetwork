@@ -154,6 +154,10 @@ export default async function(req,context){
  }
  const session='session/'+hash((req.headers.get('cookie')||'').match(/(?:^|; *)__Host-cdbsales=([a-f0-9]{64})/)?.[1]||'')
  if(!((await get(db,session))?.until>now))return fail('Connexion requise',401)
+ if(a.action==='promptLibrary'){
+  const {library}=await import('./_shared/prompt-library.mjs')
+  try{return reply(await library(a))}catch{return fail('Bibliothèque Notion inaccessible',502)}
+ }
  if(a.action==='superpdpCheck'){
   const {checkSuperPdp}=await import('./_shared/superpdp-production.mjs')
   return reply({status:await checkSuperPdp(context)})
@@ -229,8 +233,13 @@ export default async function(req,context){
  if(!Array.isArray(a.known))return fail()
  const known=new Set(a.known)
  const {blobs}=await db.list({prefix:'lead/'})
- const fresh=blobs.filter(b=>!known.has(b.key.slice(5))).slice(0,30)
- return reply({rows:(await Promise.all(fresh.map(b=>get(db,b.key)))).filter(r=>r&&!r.deleted)})
+ const fresh=blobs.filter(b=>!known.has(b.key.slice(5)))
+ const batch=[]
+ for(let i=0;i<fresh.length&&batch.length<30;i+=30){
+  const found=await Promise.all(fresh.slice(i,i+30).map(b=>get(db,b.key)))
+  batch.push(...found.filter(r=>r&&!r.deleted))
+ }
+ return reply({rows:batch.slice(0,30)})
  }
  if(prospectActions.has(a.action)){
  const [body,status]=await handleProspecting(a,{sales:db,pdb:prospectStore(),now,apolloReady:!!env.APOLLO_API_KEY,search:(kind,page)=>apolloSearch(kind,page),leads:()=>rows(db)})
