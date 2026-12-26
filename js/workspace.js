@@ -1672,7 +1672,7 @@ function studioLinks(parent){
   ['X / Twitter','https://x.com/CDBProjects'],['Cal.com','https://app.cal.com/bookings'],
   ['Notion','https://www.notion.so/'],['Claude','https://claude.ai/new'],
   ['ChatGPT','https://chatgpt.com/'],['Gemini','https://gemini.google.com/app']
- ]){
+ ].sort(([a],[b])=>a.localeCompare(b,'fr'))){
   const link=add(links,'a',name+' ↗')
   link.href=url;link.target='_blank';link.rel='noopener noreferrer'
   link.title=name+' · Nouvel onglet'
