@@ -1,0 +1,80 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {register} from 'node:module'
+import {readFile} from 'node:fs/promises'
+import vm from 'node:vm'
+import {FakeStore,getStore} from './helpers/fake-blobs.mjs'
+register('./helpers/stub-hooks.mjs',import.meta.url)
+const {handleProspecting,read}=await import('../netlify/functions/_shared/prospecting.mjs')
+const {discover}=await import('../netlify/functions/_shared/apollo.mjs')
+const {syncSaved}=await import('../netlify/functions/apollo-sync.mjs')
+const {default:handler}=await import('../netlify/functions/cdb-sales.mjs')
+const {hash}=await import('../netlify/functions/_shared/pipeline.mjs')
+const js=await readFile(new URL('../js/prospection.js',import.meta.url),'utf8')
+const ctx={}
+vm.runInNewContext(js,ctx)
+const env=()=>{const pdb=new FakeStore(),sales=new FakeStore()
+ return {pdb,sales,call:a=>handleProspecting(a,{pdb,sales,leads:async()=>[]})}}
+const create=(fields,kind='contacts')=>({action:'prCreate',kind,fields})
+test('Espace privé : création refusée sans session et autorisée avec session',async()=>{
+ const token='c'.repeat(64),origin='https://cdbprojects.com'
+ const run=(action,cookie='')=>handler(new Request(origin+'/api',{method:'POST',headers:{origin,'x-cdb':'workspace',cookie},body:JSON.stringify(action)}),{deploy:{context:'production',published:true}})
+ const payload=create({email:'contact@example.org'})
+ assert.equal((await run(payload)).status,401)
+ assert.equal((await run({action:'prDiscover',title:'CEO'})).status,401)
+ await getStore({name:'cdb-sales-v1'}).setJSON('session/'+hash(token),{until:Date.now()+60000})
+ assert.equal((await run(payload,'__Host-cdbsales='+token)).status,200)
+})
+test('Création simultanée sans doublon et sans écraser une fiche',async()=>{
+ const {pdb,call}=env()
+ const a=create({email:'Cam@example.org',firstName:'Cam'})
+ const [[one],[two]]=await Promise.all([call(a),call(a)])
+ assert.equal(one.id,two.id)
+ assert.equal((await call(create({email:'cam@example.org',firstName:'Autre'})))[0].existing,true)
+ const {list}=await read(pdb,'contacts')
+ assert.equal(list.length,1);assert.equal(list[0].firstName,'Cam')
+ assert.equal((await call(create({email:'invalide'})))[1],400)
+ const acc=create({company:'Studio CDB'},'accounts')
+ assert.equal((await call(acc))[0].id,(await call(acc))[0].id)
+})
+test('Fillout : deux demandes du même e-mail, tests et archives écartés, rapprochement à la volée',()=>{
+ const x={id:'1',source:'Fillout',email:'one@example.org',stage:'Nouveau'}
+ const leads=[x,{...x,id:'2',email:'ONE@example.org'},{...x,stage:'Test'},{...x,deleted:true},{...x,archived:true}]
+ const result=ctx.prosInbound([],leads)
+ assert.equal(result.count,2);assert.equal(result.unique,1);assert.equal(result.contacts.length,1)
+ const p={email:x.email,source:'Apollo'}
+ assert.equal(ctx.prosInbound([p],leads).contacts.length,1)
+ assert.equal(p.sources,undefined)
+})
+test('Association sans création : dossier choisi, déjà lié, test ou supprimé',async()=>{
+ const {call,sales}=env(),leadId='d'.repeat(64)
+ const [p]=await call(create({company:'Studio',firstName:'Alice'}))
+ const [q]=await call(create({company:'Studio',firstName:'Claire'}))
+ const action={action:'prConvert',id:p.id,revision:1,confirm:true,mode:'link',leadId}
+ for(const x of [{stage:'Test'},{deleted:true}]){
+  await sales.setJSON('lead/'+leadId,x);assert.equal((await call(action))[1],404)
+ }
+ await sales.setJSON('lead/'+leadId,{stage:'Nouveau'})
+ assert.equal((await call(action))[1],200)
+ assert.equal((await call({...action,id:q.id}))[1],409)
+ assert.equal(sales.map.size,1)
+})
+test('Recherche Apollo filtrée, sans enrichissement, et refus du forfait',async()=>{
+ const people=await discover({keywords:'studio',title:'CEO',location:'Paris',page:2},{key:'test',fetchImpl:async(url,init)=>{
+  assert.ok(url.endsWith('/mixed_people/api_search'))
+  assert.deepEqual(JSON.parse(init.body),{page:2,per_page:15,q_keywords:'studio',person_titles:['CEO'],person_locations:['Paris']})
+  return Response.json({people:[{id:'person_01',first_name:'Cam',organization:{name:'Studio'}}]})
+ }})
+ assert.equal(people[0].personId,'person_01')
+ await assert.rejects(discover({keywords:'Paris'},{key:'test',fetchImpl:async()=>new Response(null,{status:403})}),/403/)
+})
+test('Synchronisation planifiée, pagination, déduplication et préservation de la saisie',async()=>{
+ const {pdb,call}=env()
+ await call(create({firstName:'Manuel',email:'user@example.org'}))
+ await call({...create({firstName:'A',company:'Studio',personId:'person_02'}),fromApollo:true})
+ const search=async(kind,page)=>({items:kind==='contacts'?[{firstName:'Auto',email:page===1?'user@example.org':'two@example.org',personId:'person_0'+page,apolloId:'contact_0'+page}]:[{company:'Studio',domain:'example.org'}],totalPages:kind==='contacts'?2:1})
+ for(let i=0;i<2;i++)assert.equal(await syncSaved(pdb,search),true)
+ const {list}=await read(pdb,'contacts')
+ assert.equal(list.length,2);assert.equal(list[0].firstName,'Manuel')
+ assert.equal((await read(pdb,'accounts')).list.length,1)
+})
