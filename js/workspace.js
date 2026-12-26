@@ -929,6 +929,7 @@ function enrichPanel(root,r){
  const d=add(p,'div','','firm')
  add(d,'strong',x.name||x.employer||'Profil')
  add(d,'p',[x.title,x.employer,x.industry,x.domain,x.headcount&&x.headcount+' salariés estimés',x.city,x.country,x.address,x.siren&&'SIREN '+x.siren,x.siret&&'SIRET '+x.siret,x.activity&&'APE '+x.activity].filter(Boolean).join(' · '))
+ if(source==='registry')prosRegistryBadge(d,x,r.company)
  if(x.siren)link(d,'Annuaire des entreprises ↗','https://annuaire-entreprises.data.gouv.fr/entreprise/'+encodeURIComponent(x.siren))
  if(/^https:\/\/([a-z]+\.)?linkedin\.com\/in\//i.test(x.linkedin))link(d,'Profil LinkedIn ↗',x.linkedin)
  add(d,'small',(source==='registry'?'Annuaire':'Apollo')+' · '+date(x.at))
@@ -942,10 +943,10 @@ function enrichPanel(root,r){
  bind(add(bar,'button','Rechercher en France'),async()=>show((await api('lookupCompany',{q:q.value.trim(),id:r.id})).items,'registry'))
  const li=add(bar,'a','Recherche LinkedIn ↗');li.target='_blank';li.rel='noopener noreferrer'
  q.oninput=()=>{li.href='https://www.linkedin.com/search/results/people/?keywords='+encodeURIComponent([r.name,q.value].filter(Boolean).join(' '))};q.oninput()
- if(apolloReady&&r.email&&r.stage!=='Test')bind(add(bar,'button','Consulter Apollo','alt'),async()=>{
+ if(apolloReady&&r.email&&r.stage!=='Test'&&prosRegistryState(r.registry,r.company)!=='blocked')bind(add(bar,'button','Consulter Apollo','alt'),async()=>{
  if(confirm('Transmettre '+r.email+' à Apollo pour cette recherche ? Des crédits peuvent être débités selon ton forfait.'))show((await api('apolloPreview',{id:r.id,revision:r.revision||0,confirm:true})).items,'apollo')
  })
- else add(box,'small',apolloReady?'Apollo nécessite un dossier réel avec e-mail.':'Apollo non configuré sur le serveur.')
+ else add(box,'small',prosRegistryState(r.registry,r.company)==='blocked'?'Apollo désactivé : ne pas contacter.':apolloReady?'Apollo nécessite un dossier réel avec e-mail.':'Apollo non configuré sur le serveur.')
  if(r.suggestions?.length&&!r.registry)show(r.suggestions,'registry')
  for(const k of ['registry','apollo'])if(r[k])card(saved,r[k],k,true)
 }
