@@ -4,6 +4,7 @@ import { makeMatrix, origin } from './locale-routes.mjs';
 import { applySeo, seoFor, WRITTEN_IN } from './seo.mjs';
 import { renderArticle, articleSchema, breadcrumbSchema } from './article-html.mjs';
 import { serviceSchemas } from './service-schema.mjs';
+import { articleLinks, addRelated, fillArticleGrid, fillCatalogGrid } from './internal-links.mjs';
 import { renderProductSeo } from '../netlify/_shared/product-seo.mjs';
 
 const root = process.cwd();
@@ -30,7 +31,10 @@ const translations = JSON.parse(await readFile('data/translations.json','utf8'))
 const products = JSON.parse(await readFile('data/products.json','utf8'));
 const articles = JSON.parse(await readFile('data/articles.json','utf8'));
 const seo = JSON.parse(await readFile('data/seo.json','utf8'));
+const related = JSON.parse(await readFile('data/related-articles.json','utf8'));
 const { entries, client } = await makeMatrix();
+const links = Object.fromEntries(['fr','en'].map(l=>[l,articleLinks(articles,entries,l)]));
+const articleAt = Object.fromEntries(['fr','en'].map(l=>[l,new Map([...links[l].values()].map(a=>[a.route,a.id]))]));
 const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const decode = s => s.replace(/&(?:amp|quot|apos|nbsp|lt|gt|#39);/g,x=>({
   '&amp;':'&','&quot;':'"','&apos;':"'",'&nbsp;':' ','&lt;':'<','&gt;':'>','&#39;':"'"
@@ -133,6 +137,11 @@ for (const entry of entries) {
       (entry.kind==='article' ? articles.find(a=>Object.values(typeof a.url==='string' ? {a:a.url} : a.url||{}).some(u=>new URL(u,origin).pathname==='/'+entry.files[lang])) : null);
     if (article) html = renderArticle(html,article,lang);
     html = localizeLinks(translateHtml(keepLanguage(html,lang),lang,translations),lang,client);
+    // Added after translation: these texts are already in the right language.
+    const articleId = articleAt[lang].get(entry.main?.[lang] || route);
+    if (articleId) html = addRelated(html,articleId,lang,links[lang],related);
+    if (entry.files[lang]==='articles.html') html = fillArticleGrid(html,links[lang]);
+    if (entry.files[lang]==='shop.html') html = fillCatalogGrid(html,entries,products,lang);
     html = html.replace(/<html\b[^>]*>/i, tag => {
       tag = tag.replace(/\s(?:lang|data-cdb-route-fr|data-cdb-route-en)="[^"]*"/g,'');
       return tag.slice(0,-1)+' lang="'+lang+'" '+Object.entries(entry.routes)
