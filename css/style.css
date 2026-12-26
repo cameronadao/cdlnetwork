@@ -4996,6 +4996,12 @@ html[lang="fr"] .testimonial-quote-fr {
     background: #101010;
 }
 
+.catalog-card-early {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
 .catalog-card-cover,
 .catalog-card-placeholder {
     display: grid;
