@@ -14,6 +14,9 @@
   function = "product-seo"
   path = "/product.html"
 
+[functions."apollo-sync"]
+  schedule = "17 * * * *"
+
 [functions."cdb-reminders"]
   schedule = "7,37 * * * *"
 
