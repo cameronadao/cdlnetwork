@@ -1,0 +1,46 @@
+// Links written into the HTML at build time, so they exist without JavaScript.
+import { slug } from './locale-routes.mjs';
+
+export const RELATED_MAX = 3;
+const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const local = (value,lang) => typeof value === 'string' ? value : value?.[lang];
+const anchor = (article,lang) => (article.seoTitle?.[lang] || article.title[lang]).replace(/\s*\|\s*CDB Projects$/,'');
+
+// Address of each published article that exists in this language.
+export function articleLinks(articles, entries, lang) {
+  const routes = new Set(entries.filter(e=>e.kind==='article').map(e=>e.routes[lang]));
+  return new Map(articles.filter(a=>a.status==='published' && a.title?.[lang]).flatMap(a=>{
+    const route = '/'+lang+'/articles/'+slug(lang==='fr' ? a.id : a.title.en)+'/';
+    return routes.has(route) ? [[a.id,{id:a.id,route,anchor:anchor(a,lang),title:a.title[lang],date:a.publishedAt || ''}]] : [];
+  }));
+}
+
+// related: id -> [ids], or {fr:[ids], en:[ids]} when the two versions cover different topics.
+export const relatedIds = (related,id,lang) => (Array.isArray(related[id]) ? related[id] : related[id]?.[lang]) || [];
+
+export function addRelated(html, id, lang, links, related) {
+  const chosen = relatedIds(related,id,lang).map(x=>links.get(x)).filter(Boolean).slice(0,RELATED_MAX);
+  if (!chosen.length) return html;
+  const block = '<aside class="article-detail-related article-detail-more" aria-labelledby="articles-lies"><h2 id="articles-lies">'+
+    (lang==='fr' ? 'À lire aussi' : 'Read next')+'</h2><ul>'+
+    chosen.map(l=>'<li><a href="'+l.route+'">'+escape(l.anchor)+'</a></li>').join('')+'</ul></aside>';
+  const at = html.search(/<\/article>\s*<\/main>/i);
+  if (at < 0) throw Error('No place for related articles: '+id);
+  return html.slice(0,at)+block+html.slice(at);
+}
+
+// articles.js and catalog.js replace these lists as soon as they load.
+export function fillArticleGrid(html, links) {
+  const list = [...links.values()].sort((a,b)=>b.date.localeCompare(a.date)).map(l=>
+    '<article class="article-card"><a class="article-card-link" href="'+l.route+'"><div class="article-card-body"><h3>'+escape(l.title)+'</h3></div></a></article>').join('');
+  return fill(html,/(<div\b[^>]*id="articles-grid"[^>]*>)(<\/div>)/,list);
+}
+export function fillCatalogGrid(html, entries, products, lang) {
+  const list = entries.filter(e=>e.kind==='product' && e.routes[lang]).map(e=>
+    '<a href="'+e.routes[lang]+'">'+escape(local(products.find(p=>p.id===e.id).title,lang) || e.id)+'</a>').join('');
+  return fill(html,/(<div\b[^>]*data-catalog-grid[^>]*>)(<\/div>)/,list);
+}
+function fill(html, pattern, list) {
+  if (!pattern.test(html)) throw Error('List container not found: '+pattern);
+  return html.replace(pattern,(_,open,close)=>open+list+close);
+}
