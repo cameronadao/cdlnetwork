@@ -11,13 +11,13 @@ import { renderArticle } from '../scripts/article-html.mjs';
 const products = JSON.parse(readFileSync(new URL('../data/products.json', import.meta.url)));
 const articles = JSON.parse(readFileSync(new URL('../data/articles.json', import.meta.url)));
 
-// Fake Stripe, Supabase and Resend. Nothing leaves the test.
+// Fake Stripe, R2, Supabase and Resend. Nothing leaves the test.
 function world(t, { orders = new Map(), mailFails = false, storageFails = false, session } = {}) {
   const saved = { ...process.env }, realFetch = globalThis.fetch, realError = console.error;
   t.after(() => { process.env = saved; globalThis.fetch = realFetch; console.error = realError; });
   console.error = () => {};
   Object.assign(process.env, { CONTEXT: 'production', STRIPE_SECRET_KEY: 'x', STRIPE_WEBHOOK_SECRET: 'whsec_test', SUPABASE_URL: 'https://db.example.test',
-    SUPABASE_BUCKET: 'files', SUPABASE_SECRET_KEY: 'test', RESEND_API_KEY: 'test', RESEND_FROM_EMAIL: 'a@example.test' });
+    R2_ENDPOINT: 'https://00000000000000000000000000000000.eu.r2.cloudflarestorage.com', R2_BUCKET: 'cdb-digital-products', R2_ACCESS_KEY_ID: 'id', R2_SECRET_ACCESS_KEY: 'hidden-secret', SUPABASE_SECRET_KEY: 'test', RESEND_API_KEY: 'test', RESEND_FROM_EMAIL: 'a@example.test' });
   delete process.env.GA4_API_SECRET;
   const state = { orders, mails: [], signed: [], mailFails, storageFails };
   globalThis.fetch = async (input, options = {}) => {
@@ -29,10 +29,10 @@ function world(t, { orders = new Map(), mailFails = false, storageFails = false,
       state.mails.push({ ...mail, key: options.headers['idempotency-key'] });
       return Response.json({ id: 'x' });
     }
-    if (url.pathname.includes('/object/sign/')) {
+    if (url.origin === process.env.R2_ENDPOINT) {
       if (state.storageFails) return Response.json({ code: 'NoSuchKey' }, { status: 404 });
       state.signed.push(decodeURIComponent(url.pathname));
-      return Response.json({ signedURL: '/object/sign/files/a?token=t' });
+      return new Response(null, { status: 200 });
     }
     if (url.host === 'db.example.test') {
       const id = url.searchParams.get('stripe_session_id')?.slice(3);

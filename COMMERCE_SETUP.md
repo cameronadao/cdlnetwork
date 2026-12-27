@@ -1,6 +1,6 @@
 # CDB Projects direct digital sales
 
-The site now has a Netlify Functions + Stripe Managed Payments Checkout flow with private Supabase Storage delivery. It is intentionally dormant until its provider accounts and a product's private files are configured. Products without `"checkoutProvider": "stripe"` keep their current purchase link.
+The site now has a Netlify Functions + Stripe Managed Payments Checkout flow with private Cloudflare R2 delivery. It is intentionally dormant until its provider accounts and a product's private files are configured. Products without `"checkoutProvider": "stripe"` keep their current purchase link.
 
 ## Required account configuration
 
@@ -12,8 +12,7 @@ Add these values in Netlify Project configuration → Environment variables. Kee
 - `STRIPE_MANAGED_PAYMENTS` is not a switch: the integration explicitly requests Managed Payments for each enabled product, and Stripe must have activated it on your account.
 - `SUPABASE_URL` — Supabase project URL (for this project: `https://jmxivoovpzhxcodnvgnp.supabase.co`).
 - `SUPABASE_SECRET_KEY` — server-only Supabase secret key (`sb_secret_...`). The code also accepts the legacy `SUPABASE_SERVICE_ROLE_KEY` temporarily. Secret keys bypass RLS and must stay only in Netlify, never in browser code or Git.
-- `SUPABASE_BUCKET` — name of a **private** Storage bucket for digital products.
-- `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` — private Cloudflare R2 bucket for the paid files. The endpoint has the form `https://<account>.eu.r2.cloudflarestorage.com` for an EU bucket; the key only needs **Object Read** on that bucket. When all four exist, files come from R2, and Supabase Storage takes over for any file R2 cannot serve while `SUPABASE_BUCKET` is set. Remove one of them to go back to Supabase. Supabase still stores the orders, so its URL and secret key stay required.
+- `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` — private Cloudflare R2 bucket for the paid files. The endpoint has the form `https://<account>.eu.r2.cloudflarestorage.com` for an EU bucket; the key only needs **Object Read** on that bucket. Use only the EU bucket `cdb-digital-products`. Delivery stops if R2 is missing, unavailable or misconfigured. Supabase still stores order records.
 - `RESEND_API_KEY` — Resend API key for delivery email.
 - `RESEND_FROM_EMAIL` — verified sender address, for example `CDB Projects <downloads@your-domain>`.
 - `SITE_URL` — canonical site origin, for example `https://cdbprojects.com`.
@@ -23,7 +22,7 @@ After adding or changing Netlify variables, redeploy the site.
 ## Configure the services
 
 1. Run [`supabase/orders.sql`](supabase/orders.sql) in the Supabase SQL editor.
-2. Create a private Supabase Storage bucket and upload product deliverables into it. Do not put paid files in the website's public `assets` folder.
+2. Upload deliverables to the private EU R2 bucket using the exact paths in the delivery manifest. Do not put paid files in the website's public `assets` folder.
 3. In Stripe Dashboard → Settings → Managed Payments, review the terms and pricing and activate the product if Stripe offers it to your account. Eligibility is determined by Stripe.
 4. Verify the sender domain in Resend.
 5. In Stripe, create a webhook destination at `https://cdbprojects.com/api/stripe-webhook` (or the configured production domain) for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Store its signing secret in `STRIPE_WEBHOOK_SECRET`.

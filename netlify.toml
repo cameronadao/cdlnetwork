@@ -26,3 +26,6 @@
 [context."feature/crm-finance"]
   command = "node scripts/pdp-preview.mjs"
   publish = "sandbox-result"
+
+[context.deploy-preview]
+  command = "node verify-r2.mjs && node scripts/build-localized-routes.mjs"
