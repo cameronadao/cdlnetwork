@@ -7,9 +7,9 @@ const page = (status, fr, en) => new Response(`<!doctype html><html lang="fr"><h
 { status, headers: { ...headers, 'content-type': 'text/html; charset=utf-8' } });
 
 export default async function fileDownload(request) {
-  if (isNonProduction(request)) return page(503, 'Le téléchargement est désactivé ici.', 'Downloads are disabled here.');
-  const file = readDownloadToken(new URL(request.url).searchParams.get('t'));
-  if (!file) return page(400, 'Ce lien est incomplet. Copiez-le en entier depuis votre e-mail, ou écrivez-nous.', 'This link is incomplete. Copy all of it from your email, or write to us.');
+  if (!/^deploy-preview-\d+--cdbprojects\.netlify\.app$/.test(new URL(request.url).hostname) || process.env.CONTEXT === 'production') return page(503, 'Le téléchargement est désactivé ici.', 'Downloads are disabled here.');
+  const file = readDownloadToken(new URL(request.url).searchParams.get('t'), {secret:process.env.STRIPE_WEBHOOK_SECRET_PREVIEW});
+  if (!file || file.productId !== "the-bible-explained-a-complete-guide-to-the-66-books") return page(400, 'Ce lien est incomplet. Copiez-le en entier depuis votre e-mail, ou écrivez-nous.', 'This link is incomplete. Copy all of it from your email, or write to us.');
   if (file.expired) return page(410, 'Ce lien a expiré. Répondez à votre e-mail de livraison : nous vous en enverrons un nouveau.', 'This link has expired. Reply to your delivery email and we will send you a new one.');
   try {
     const link = (await createSignedDownloads(file.productId))[file.index];

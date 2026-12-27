@@ -1,4 +1,5 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { getStore } from '@netlify/blobs';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { measurePurchase } from './_shared/purchase-measurement.mjs';
 import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders, isNonProduction, isSettled, resolveCatalogId } from './_shared/commerce.mjs';
 import { ownDownloadUrl } from './_shared/download-links.mjs';
@@ -343,14 +344,13 @@ function isValidSignature(rawBody, header, secret) {
 }
 
 async function supabaseRequest(path, options = {}) {
-  const base = process.env.SUPABASE_URL.replace(/\/$/, '');
-  const response = await fetch(`${base}/rest/v1/${path}`, {
-    ...options,
-    headers: supabaseAuthHeaders({ 'content-type': 'application/json', ...(options.headers || {}) })
-  });
-  if (!response.ok) throw new Error(`Order database request failed (${response.status}).`);
-  const body = await response.text();
-  return body ? JSON.parse(body) : null;
+  const store = getStore({name:'cdb-test-checkout',consistency:'strong'});
+  const key = 'cdb-test-95ae2507-ef62-4ee9-afc3-a807c9ce2404';
+  const record = await store.get(key, {type:'json'});
+  if (!options.method) return record ? [record] : [];
+  const {stripe_session_id,product_id,payment_status,delivered_at} = JSON.parse(options.body);
+  if (options.method==='POST') await store.setJSON(key,{stripe_session_id,product_id,payment_status});
+  else await store.setJSON(key,{...record,delivered_at});
 }
 
 // The sending subdomain has no mailbox: customer replies must go to the real one.
@@ -493,7 +493,7 @@ async function alertOwner(session, productId, reason) {
 }
 
 export default async function stripeWebhook(request) {
-  if (isNonProduction(request)) return jsonResponse({ error: 'Preview fulfillment is disabled.' }, 503);
+  if (!/^deploy-preview-\d+--cdbprojects\.netlify\.app$/.test(new URL(request.url).hostname) || process.env.CONTEXT === 'production') return jsonResponse({ error: 'Preview fulfillment is disabled.' }, 503);
   if (request.method !== 'POST') return jsonResponse({ error: 'Method not allowed.' }, 405);
   const hostname = new URL(request.url).hostname;
   const preview = process.env.CONTEXT === 'deploy-preview' || /^[a-z0-9-]+--cdbprojects\.netlify\.app$/i.test(hostname);
@@ -511,6 +511,13 @@ export default async function stripeWebhook(request) {
       return jsonResponse({ received: true });
     }
     const session = event.data?.object;
+    if (!preview || event.livemode !== false || session?.livemode !== false ||
+        session?.client_reference_id !== 'cdb-test-95ae2507-ef62-4ee9-afc3-a807c9ce2404' ||
+        session?.payment_link !== 'plink_1Uk60hE2U8puF4rUY5DtedxL' ||
+        session?.metadata?.cdb_catalog_id !== 'the-bible-explained-a-complete-guide-to-the-66-books' ||
+        createHash('sha256').update((session?.customer_details?.email || '').trim().toLowerCase()).digest('hex') !== '1e0372b0d781dd3b379d8753cbf4d491472a16ad9b97b0f635f2853afa01f6f9') {
+      return jsonResponse({received:false},503);
+    }
     if (!isSettled(session)) return jsonResponse({ received: true });
     const soldId = session.metadata?.cdb_catalog_id;
     const classicLink = Boolean(session.payment_link && soldId);
@@ -519,7 +526,7 @@ export default async function stripeWebhook(request) {
       ? resolveCatalogId(soldId, await getProducts()) : soldId;
     if (!preview && classicLink && event.livemode !== true) return jsonResponse({ received: true });
     if (preview && !classicLink) return jsonResponse({ received: true });
-    if (classicLink) await measurePurchase(session);
+    // Test order excluded from analytics.
     const stripeDeliveryProduct = classicLink && Object.hasOwn(stripeDeliveryProducts, catalogId)
       ? stripeDeliveryProducts[catalogId]
       : null;
@@ -551,9 +558,9 @@ export default async function stripeWebhook(request) {
     const product = products.find((item) => item.id === productId) || stripeDeliveryProduct;
     if (!product) throw new Error(`Product ${productId} was not found.`);
     const message = classicLink
-      ? brandedDeliveryEmail(product, links.map((link, index) => ({ ...link, url: ownDownloadUrl(productId, index, { secret }) })), session, deliveryLocale(session))
+      ? brandedDeliveryEmail(product, links.map((link, index) => ({ ...link, url: ownDownloadUrl(productId, index, { secret }).replace('https://cdbprojects.com', new URL(request.url).origin) })), session, deliveryLocale(session))
       : emailMarkup(product, links, deliveryLocale(session), !classicLink, session);
-    const sender = classicLink && !preview
+    const sender = classicLink
       ? 'CDB Projects <downloads@transactional.cdbprojects.com>'
       : process.env.RESEND_FROM_EMAIL;
     if (!process.env.RESEND_API_KEY || !sender) {
@@ -568,7 +575,7 @@ export default async function stripeWebhook(request) {
       },
       body: JSON.stringify({
         from: sender,
-        to: [email], reply_to: REPLY_TO, subject: message.subject, html: message.html, text: plainText(message.html)
+        to: [email], reply_to: REPLY_TO, subject: '[TEST R2] ' + message.subject, html: message.html, text: plainText(message.html)
       })
     });
     if (!response.ok) {
@@ -587,7 +594,7 @@ export default async function stripeWebhook(request) {
     return jsonResponse({ received: true, delivered: true });
   } catch (error) {
     console.error('Stripe webhook fulfillment failed:', error);
-    if (paid) await alertOwner(paid.session, paid.productId, 'delivery-error');
+    
     return jsonResponse({ error: 'Order fulfillment will be retried.' }, 500);
   }
 }
