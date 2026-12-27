@@ -12,7 +12,7 @@ export const FIELDS={
  contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country'],
  accounts:['company','industry','size','website','domain','linkedin','phone','city','country']
 }
-export const actions=new Set(['prCreate','prDiscover','prospects','prSync','prImport','prUpdate','prResolve','prConvert','prRegistryLookup','prRegistrySave'])
+export const actions=new Set(['prCreate','prDiscover','prospects','prSync','prImport','prUpdate','prResolve','prConvert','prRegistryLookup','prRegistrySave','prFollowup','prLinkAccount'])
 const KINDS=['contacts','accounts']
 const STALE=15*60000
 const leadKey=/^[a-f0-9]{64}$/,localKey=/^[a-f0-9]{24}$/
@@ -207,6 +207,22 @@ async function findRun(pdb,id){return typeof id==='string'&&localKey.test(id)?(a
 const totals=(run,c)=>{for(const k of ['fetched','created','updated','unchanged','duplicates','errors','ignored'])run[k]=(run[k]||0)+(c[k]||0);run.messages=[...(run.messages||[]),...(c.messages||[])].slice(0,20)}
 const label={contacts:'contacts',accounts:'entreprises'}
 
+// Suivi pré-commercial : aucun envoi externe, aucune création de dossier implicite.
+export const FOLLOW_CHANNELS=['E-mail','Appel','LinkedIn','Facebook','Instagram','TikTok','WhatsApp','Rendez-vous','Visio','Note','Autre']
+export const FOLLOW_TYPES=['Premier contact','Relance','Réponse reçue','Plaquette envoyée','Rendez-vous','Note','Autre','Action effectuée']
+const MAX_ACTIVITIES=200
+const validAt=n=>Number.isSafeInteger(n)&&n>=946684800000&&n<4102444800000
+const validText=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max
+export const followActive=(r,lead=null)=>!r.deleted&&!r.archived&&r.status!=='Non intéressé'&&!registryBlocked(r)&&(!r.leadId||(lead&&!lead.deleted&&!lead.archived&&!['Test','Perdu','Terminé'].includes(lead.stage)&&lead.interest!=='Aucun'&&!registryBlocked(lead)))
+export function mergeFollowups(dst,src){
+ const a=dst.followup,b=src.followup
+ if(!a&&!b)return true
+ if(a?.next&&b?.next&&JSON.stringify(a.next)!==JSON.stringify(b.next))return false
+ const entries=[...(a?.entries||[]),...(b?.entries||[])].filter((x,i,arr)=>arr.findIndex(y=>y.id===x.id)===i).sort((x,y)=>y.at-x.at)
+ if(entries.length>MAX_ACTIVITIES)return false
+ dst.followup={entries,next:a?.next||b?.next||null}
+ return true
+}
 // ---------- Actions ----------
 const ok=(x,status=200)=>[x,status]
 const no=(error,status=400,extra={})=>[{error,...extra},status]
@@ -235,6 +251,52 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    return {registry:r.registry,revision:r.rev}
   })
   return out.conflict?no('Fiche modifiée entre-temps. Actualise avant de continuer.',409):ok(out)
+ }
+ if(a.action==='prFollowup'){
+  if(!KINDS.includes(kind)||typeof a.id!=='string'||!localKey.test(a.id)||!['log','plan','done','cancel'].includes(a.op))return no('Action de suivi invalide.')
+  if(a.op==='log'&&(!FOLLOW_CHANNELS.includes(a.channel)||!FOLLOW_TYPES.includes(a.type)||!validText(a.text,1200)||!validAt(a.at)||a.at>now+5*60000))return no('Renseigne le canal, la date passée et le détail de l’activité (1 à 1200 caractères).')
+  if(a.op==='plan'&&(!FOLLOW_CHANNELS.includes(a.channel)||!validText(a.title,180)||!validAt(a.due)))return no('Renseigne une action, un canal et une échéance valides.')
+  const found=(await read(pdb,kind)).list.find(r=>r.id===a.id&&!r.deleted)
+  if(!found)return no('Fiche introuvable.',404)
+  const linked=found.leadId?await sales.get('lead/'+found.leadId,{type:'json'}):null
+  const out=await mutate(pdb,kind,list=>{
+   const r=list.find(x=>x.id===a.id&&!x.deleted)
+   if(!r||a.revision!==(r.rev||0)||found.leadId!==r.leadId)return {conflict:true,skipWrite:true}
+   if(r.archived)return {archived:true,skipWrite:true}
+   // Les anciennes activités restent consultables/enregistrables ; aucune nouvelle relance si bloquée.
+   if(a.op==='plan'&&!followActive(r,linked))return {blocked:true,skipWrite:true}
+   const f=r.followup??{entries:[],next:null}
+   f.entries??=[]
+   if((a.op==='log'||a.op==='done')&&f.entries.length>=MAX_ACTIVITIES)return {full:true,skipWrite:true}
+   if(a.op==='log')f.entries.unshift({id:newId(),at:a.at,channel:a.channel,type:a.type,text:a.text.trim(),recordedAt:now})
+   if(a.op==='plan')f.next={title:str(a.title,180),channel:a.channel,due:a.due}
+   if(a.op==='done'||a.op==='cancel'){
+    if(!f.next)return {missing:true,skipWrite:true}
+    if(a.op==='done')f.entries.unshift({id:newId(),at:now,channel:f.next.channel,type:'Action effectuée',text:f.next.title,recordedAt:now})
+    f.next=null
+   }
+   f.entries.sort((x,y)=>y.at-x.at||y.recordedAt-x.recordedAt)
+   r.followup=f;r.rev=(r.rev||0)+1;r.updatedAt=now
+   return {revision:r.rev,followup:f}
+  })
+  if(out.conflict)return no('Fiche modifiée entre-temps. Actualise avant de continuer.',409)
+  if(out.archived)return no('Fiche archivée : désarchive-la avant de modifier le suivi.',409)
+  if(out.blocked)return no('Suivi suspendu : opposition, fermeture, refus ou dossier clôturé.',409)
+  if(out.full)return no('Journal plein (200 activités). Aucune entrée supprimée.',409)
+  if(out.missing)return no('Aucune action planifiée.',409)
+  return ok(out)
+ }
+ if(a.action==='prLinkAccount'){
+  if(kind!=='accounts'||a.confirm!==true||typeof a.id!=='string'||!localKey.test(a.id)||typeof a.leadId!=='string'||!leadKey.test(a.leadId))return no('Confirme le dossier à associer.')
+  const target=await sales.get('lead/'+a.leadId,{type:'json'})
+  if(!target||target.deleted||target.archived||target.stage==='Test')return no('Dossier introuvable ou inactif.',404)
+  const out=await mutate(pdb,kind,list=>{
+   const r=list.find(x=>x.id===a.id&&!x.deleted)
+   if(!r||r.archived||r.leadId||a.revision!==(r.rev||0)||list.some(x=>x!==r&&!x.deleted&&x.leadId===a.leadId))return {conflict:true,skipWrite:true}
+   r.leadId=a.leadId;r.status='Converti';r.convertedAt=now;r.rev=(r.rev||0)+1;r.updatedAt=now
+   return {leadId:r.leadId,revision:r.rev}
+  })
+  return out.conflict?no('Entreprise ou dossier déjà associé, fiche modifiée ou indisponible.',409):ok(out)
  }
  if(a.action==='prDiscover'){
   if(!apolloReady)return no('Apollo non configuré.',503)
@@ -370,6 +432,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    }
    if(src.leadId&&dst.leadId&&src.leadId!==dst.leadId)return {linked:true,skipWrite:true}
    if(src.registry?.siren&&dst.registry?.siren&&src.registry.siren!==dst.registry.siren)return {registryConflict:true,skipWrite:true}
+   if(!mergeFollowups(dst,src))return {followConflict:true,skipWrite:true}
    if(src.registry&&(!dst.registry||registryBlocked(src)&&!registryBlocked(dst)||(!registryBlocked(dst)&&src.registry.at>dst.registry.at)))dst.registry=src.registry
    // Fusion manuelle : la fiche cible garde ses valeurs, seuls ses champs vides sont complétés.
    for(const f of FIELDS[kind])if(!dst[f]&&src[f]){dst[f]=src[f];if(src.edited?.[f])dst.edited={...(dst.edited||{}),[f]:true}}
@@ -390,6 +453,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
   if(out.conflict)return no('Fiches modifiées entre-temps. Actualise avant de décider.',409)
   if(out.linked)return no('Les deux fiches sont liées à des dossiers différents. Fusion refusée.',409)
   if(out.registryConflict)return no('Les fiches ont des SIREN vérifiés différents. Fusion refusée.',409)
+  if(out.followConflict)return no('Deux actions distinctes sont planifiées ou le journal est plein. Fusion refusée pour conserver le suivi.',409)
   return ok(out)
  }
  if(a.action==='prConvert'){

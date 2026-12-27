@@ -218,9 +218,19 @@ function draftEditor(r,initial,at){
 function messageKind(r){
  return ({'Nouveau':'first','Devis envoyé':'quote','Contrat envoyé':'contract','Terminé':'delivery'})[r.stage]||'follow'
 }
+// Après conversion, l'activité de prospection existe toujours : ne pas suggérer un
+// second premier contact ou une seconde relance automatique lorsque le suivi est déjà planifié.
+function crmDayTask(r,now){
+ const t=CDBDay.task(r,now)
+ if(!t||t.kind==='manual'||t.kind==='delivery')return t
+ const linked=['contacts','accounts'].flatMap(kind=>prosState[kind].filter(x=>x.leadId===r.id))
+ if(linked.some(x=>x.followup?.next&&prosFollowActive(x,data)))return null
+ if(t.kind==='first'&&linked.some(x=>(x.followup?.entries||[]).some(e=>['Premier contact','Relance','Réponse reçue','Plaquette envoyée','Rendez-vous','Action effectuée'].includes(e.type))))return null
+ return t
+}
 function dayTasks(p,rs,all=false){
  const now=Date.now(),today=CDBDay.day(now)
- const tasks=rs.map(r=>CDBDay.task(r,now)).filter(t=>t&&(all?t.kind!=='manual':t.due<=today))
+ const tasks=rs.map(r=>crmDayTask(r,now)).filter(t=>t&&(all?t.kind!=='manual':t.due<=today))
  tasks.sort((a,b)=>a.due.localeCompare(b.due)||(a.r.due||0)-(b.r.due||0))
  const root=add(p,'section','','dayList')
  add(root,'h2',all?'Suggestions de suivi':'Actions du jour')
@@ -293,7 +303,7 @@ function dayHome(p,rs){
 
 function focusStrip(p,rs,deals,due){
  const end=new Date();end.setHours(23,59,59,999)
- const overdue=due.filter(late),today=due.filter(r=>!late(r)&&r.due<=end),unpriced=deals.filter(r=>r.amount==null),fresh=rs.filter(r=>active(r)&&r.stage==='Nouveau')
+ const prospectDue=prosFollowItems(),overdue=[...due.filter(late),...prospectDue.filter(x=>x.due<=Date.now())],today=[...due.filter(r=>!late(r)&&r.due<=end),...prospectDue.filter(x=>x.due>Date.now()&&x.due<=+end)],unpriced=deals.filter(r=>r.amount==null),fresh=rs.filter(r=>active(r)&&r.stage==='Nouveau')
  const box=add(p,'section','','focus');add(box,'h2','À traiter')
  const row=add(box,'div','','focusRow')
  for(const [n,label,tone,go_] of [[overdue.length,'relance'+(overdue.length>1?'s':'')+' en retard','danger',()=>go(4)],[today.length,'à faire aujourd’hui','info',()=>go(4)],[fresh.length,'nouveau'+(fresh.length>1?'x':'')+' dossier'+(fresh.length>1?'s':'')+' à qualifier','',()=>{$('filter').value='En cours';$('search').value='';go(3)}],[unpriced.length,'opportunité'+(unpriced.length>1?'s':'')+' à chiffrer','',()=>go(1)]]){
@@ -307,7 +317,7 @@ function relancesPanel(p,due,deals){
  const groups=[['En retard',due.filter(late)],['Aujourd’hui',due.filter(r=>!late(r)&&r.due<=end)],['7 prochains jours',due.filter(r=>r.due>end&&r.due<=week)],['Plus tard',due.filter(r=>r.due>week)],['Sans échéance',deals.filter(r=>!r.due)]]
  const host=add(p,'div','','relances')
  if(!due.length&&!deals.some(r=>!r.due)){
-  const e=add(host,'div','','gEmpty');add(e,'strong','Aucune relance manuelle prévue');add(e,'p','Programme la prochaine action depuis la fiche d’un dossier : elle apparaîtra ici et dans le calendrier.')
+  const e=add(host,'div','','gEmpty');add(e,'strong','Aucune relance manuelle prévue');add(e,'p','Programme la prochaine action depuis la fiche d’un dossier. Les relances de prospection sont affichées séparément ci-dessus.')
   add(e,'button','Voir les dossiers','alt').onclick=()=>go(3);return
  }
  add(host,'small','Glisser vers la droite pour marquer comme faite, vers la gauche pour reporter. Menu ⋯ ou clic droit pour toutes les actions.','gHint')
@@ -345,8 +355,9 @@ function calendarPanel(p,rs){
  const hour=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})
  const label=d=>fmt(d,{weekday:'long',day:'numeric',month:'long'})
  const items=rs.filter(r=>active(r)&&r.due).map(r=>({at:Number(r.due),title:r.next||'Relance commerciale',r}))
+ for(const x of prosFollowItems())items.push({at:x.due,title:'Prospection · '+x.title+' / '+x.channel,prospect:x})
  for(const r of rs){
-  const t=CDBDay.task(r,Date.now())
+  const t=crmDayTask(r,Date.now())
   if(t&&t.kind!=='manual')items.push({at:Date.parse(t.due+'T12:00:00'),title:'Suggestion · '+t.label,r,internal:true})
  }
  for(const x of CDBProjects.projects(rs,CDBDay.day(Date.now()))){
@@ -375,7 +386,7 @@ function calendarPanel(p,rs){
  const b=add(grid,'button',String(n),agendaOnlyDay&&n===agendaDate.getDate()?'current':'alt')
  if(d.toDateString()===new Date().toDateString())b.setAttribute('aria-current','date')
  b.setAttribute('aria-label',label(d)+' · '+daily.length+' événements')
- add(b,'span',(daily.some(x=>!x.r)?'●':'')+(daily.some(x=>x.r)?'◆':''))
+ add(b,'span',(daily.some(x=>!x.r&&!x.prospect)?'●':'')+(daily.some(x=>x.r||x.prospect)?'◆':''))
  b.onclick=()=>{agendaDate=d;agendaOnlyDay=true;draw()}
  }
  const sub=add(list,'div','','spread')
@@ -385,11 +396,12 @@ function calendarPanel(p,rs){
  if(!visible.length)add(list,'p','Aucun événement à afficher.')
  let next
  for(const x of visible){
- const contacts=x.r?[x.r]:rs.filter(r=>r.email&&x.emails.some(e=>e?.toLowerCase()===r.email.toLowerCase()))
+ const contacts=x.prospect?[]:x.r?[x.r]:rs.filter(r=>r.email&&x.emails.some(e=>e?.toLowerCase()===r.email.toLowerCase()))
  const row=add(list,'div','','calRow')
  if(!next&&x.at>=Date.now())next=row
- add(row,'small',(x.r?'◆ ':'● ')+label(x.at)+(x.r?((x.projectDate?x.projectDate<CDBDay.day(Date.now()):x.at<Date.now())?' · En retard':''):' · '+hour(x.at)+(x.end?' – '+hour(x.end):''))+(x.pending?' · À confirmer':''))
+ add(row,'small',(x.r||x.prospect?'◆ ':'● ')+label(x.at)+(x.prospect?' · '+hour(x.at)+(x.at<Date.now()?' · En retard':''):x.r?((x.projectDate?x.projectDate<CDBDay.day(Date.now()):x.at<Date.now())?' · En retard':''):' · '+hour(x.at)+(x.end?' – '+hour(x.end):''))+(x.pending?' · À confirmer':''))
  add(row,'strong',x.title||'Rendez-vous')
+ if(x.prospect)add(row,'button',prosName(x.prospect.kind,x.prospect.r),'alt').onclick=()=>prosOpen(x.prospect.kind,x.prospect.r.id)
  for(const r of contacts)add(row,'button',r.name||r.email||'Ouvrir le dossier','alt').onclick=()=>show(r)
  }
  if(next&&!agendaOnlyDay)list.scrollTop=Math.max(0,next.offsetTop-48)
@@ -398,7 +410,7 @@ function calendarPanel(p,rs){
  if(!connections.Cal){status.textContent='Cal.com à connecter · Relances uniquement';return}
  api('calendar',{start:+first,end:+end}).then(v=>{
  if(!root.isConnected)return
- items.push(...v.items);status.textContent=v.partial?'Liste Cal.com partielle':v.items.length+' rendez-vous Cal.com · '+items.filter(x=>x.r&&x.at>=+first&&x.at<+end).length+' relance(s)'
+ items.push(...v.items);status.textContent=v.partial?'Liste Cal.com partielle':v.items.length+' rendez-vous Cal.com · '+items.filter(x=>(x.r||x.prospect)&&x.at>=+first&&x.at<+end).length+' relance(s)'
  draw()
  }).catch(e=>status.textContent=e.message)
 }
@@ -406,7 +418,7 @@ function render(){
  $('mobileAlerts').hidden=view!==0
  dock()
  let p=$('panel');p.replaceChildren();$('tabs').replaceChildren()
- const overdue=data.filter(late).length
+ const overdue=data.filter(late).length+prosFollowItems().filter(x=>x.due<=Date.now()).length
  for(const [name,ids] of navGroups){
   const grp=add($('tabs'),'div','','navGroup');add(grp,'p',name,'navLabel')
   for(const i of ids){
@@ -443,13 +455,14 @@ function render(){
  }
  if(view===0){
  focusStrip(p,rs,deals,due)
+ prosFollowDashboard(p)
  dayHome(p,rs)
  projectDay(p,rs)
  const subscriptions=CDBRecurring.summary(rs,CDBDay.day(Date.now()))
  for(const {r,label} of subscriptions.alerts)add(p,'button',[company(r)||r.name||r.email,label].join(' · '),'card').onclick=()=>go(14)
  outlook(p,rs,deals)
  let tiles=add(p,'div','','tiles')
- for(let [name,num,i] of [['Potentiel estimé',total(deals),1],['Signé ou terminé',total(rs.filter(won)),3],['Contacts',new Set(rs.map(identity)).size,2],['Relances dues',rs.filter(late).length,4]]){
+ for(let [name,num,i] of [['Potentiel estimé',total(deals),1],['Signé ou terminé',total(rs.filter(won)),3],['Contacts',new Set(rs.map(identity)).size,2],['Relances dues',rs.filter(late).length+prosFollowItems().filter(x=>x.due<=Date.now()).length,4]]){
  let b=add(tiles,'button',name);add(b,'strong',num);b.onclick=()=>{if(i===3){$('filter').value='Toutes';$('search').value=''}go(i)}
  }
  add(p,'small','Montants saisis par dossier, hors tests. Les montants signés ne représentent pas les encaissements.')
@@ -477,7 +490,7 @@ function render(){
  }if(!list.children.length)add(list,'p','Aucun contact à afficher.')}
  search.oninput()
  }else if(view===3)list()
- else if(view===4){dayTasks(p,rs,true);relancesPanel(p,due,deals.filter(r=>!CDBDay.task(r,Date.now())||r.due))}
+ else if(view===4){prosFollowDashboard(p,true);dayTasks(p,rs,true);relancesPanel(p,due,deals.filter(r=>!crmDayTask(r,Date.now())||r.due))}
  else if(view===5){
  let g=add(p,'div','','pair');group(g,'Devis à préparer',deals.filter(r=>stages.indexOf(r.stage)<2));group(g,'Contrats à préparer',deals.filter(r=>r.stage==='Devis accepté'))
  group(p,'Versions enregistrées',rs.filter(r=>r.docs?.length));if(data.some(r=>r.quoteBin?.length))group(p,'Corbeille des documents',data.filter(r=>r.quoteBin?.length))
@@ -590,6 +603,7 @@ async function load(){
  let p=add($('links'),'p',''),a=add(p,'a',name+' ↗');a.href='/'+slug;a.target='_blank';a.rel='noopener'
 
  })
+ try{await prosLoad()}catch(e){prosState.loaded=false;prosState.error='Suivi de prospection indisponible : '+e.message;prosState.contacts=[];prosState.accounts=[]}
  render();let row=data.find(r=>r.id===selected);if(row)detail(row)
 }
 const leadSel=new Set()
@@ -998,6 +1012,7 @@ function detail(r){
  if(r.archived)add(root,'p','Dossier archivé le '+date(r.archived.at)+' · consultable, exclu des vues actives, des prévisions et des relances automatiques.','dmWarn')
  add(root,'h2',r.name||r.form);add(root,'p',r.email);add(root,'small',r.form+' · '+date(r.created))
  cycleBox(root,r)
+ prosFollowInDossier(root,r)
  if(CDBDay.allowed(r)&&(CDBDay.prospect(r)||won(r)))add(root,'button','Préparer un message','alt').onclick=()=>draftEditor(r,messageKind(r))
  enrichPanel(root,r)
  signatureSection(root,r)
