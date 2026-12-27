@@ -90,7 +90,7 @@ const restoreDue=(r,prev,now)=>{
 // ---------- Dossiers commerciaux ----------
 async function leadInfo(c,r){
  const envs=(await c.envs()).filter(x=>x.lead===r.id)
- const linked=(await c.prospects('contacts')).filter(p=>p.leadId===r.id)
+ const linked=(await Promise.all(['contacts','accounts'].map(kind=>c.prospects(kind)))).flat().filter(p=>p.leadId===r.id)
  const legacy=(await c.db.list({prefix:'signature/'+r.id+'/'})).blobs.length
  const others=(await c.leads()).filter(x=>x.id!==r.id&&!x.deleted&&r.email&&String(x.email||'').trim().toLowerCase()===String(r.email).trim().toLowerCase())
  const protect=[],relations=[]
@@ -107,12 +107,12 @@ async function leadInfo(c,r){
  if(r.reports?.length)relations.push(r.reports.length+' compte(s) rendu(s) conservé(s)')
  if(r.tasks?.length)relations.push(r.tasks.length+' livrable(s) conservé(s)')
  if(r.due)relations.push('Relance du '+paris(r.due)+' suspendue (non réactivée si dépassée à la restauration)')
- for(const p of linked)relations.push('Prospect lié '+prospectRef('contacts',p.id)+' : conservé')
+ for(const p of linked)relations.push('Fiche liée '+prospectRef(p.kind||'contacts',p.id)+' : conservé')
  if(local.length)relations.push(local.length+' demande(s) de signature locale(s) non transmise(s) : bloquée(s) tant que le dossier est dans la corbeille')
  const purgeBlock=[...protect]
  if(local.length)purgeBlock.push('supprime d’abord la ou les demandes de signature locales liées')
  return {protect,purgeBlock,relations,linked,purgeRelations:[
-  ...linked.map(p=>'Prospect '+prospectRef('contacts',p.id)+' dissocié (statut « Qualifié »)'),
+  ...linked.map(p=>'Fiche '+prospectRef(p.kind||'contacts',p.id)+' dissocié (statut « Qualifié »)'),
   (r.docs?.length||r.quoteBin?.length)?'Documents PDF du dossier supprimés définitivement':'',
   others.length?'Les '+others.length+' autre(s) dossier(s) du même contact restent intacts':''].filter(Boolean)}
 }
@@ -184,7 +184,7 @@ async function purgeLead(c,i,dry){
  const info=await leadInfo(c,r)
  if(info.purgeBlock.length)throw new DmError('Suppression définitive bloquée : '+info.purgeBlock.join(', ')+'.',409)
  if(dry)return {label,ref:leadRef(r.id),relations:info.purgeRelations}
- if(info.linked.length)await mutateProspects(c.pdb,'contacts',list=>{
+ if(info.linked.length)for(const kind of ['contacts','accounts'])await mutateProspects(c.pdb,kind,list=>{
   for(const p of list)if(p.leadId===r.id){delete p.leadId;delete p.convertedAt;p.status='Qualifié';p.rev=(p.rev||0)+1;p.updatedAt=c.now}
  })
  const again=await c.db.getWithMetadata('lead/'+r.id,{type:'json'})

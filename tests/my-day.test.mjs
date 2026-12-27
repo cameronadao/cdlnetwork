@@ -69,7 +69,7 @@ test('accueil simulé · rendez-vous, suivi, devis et échéances test distincts
  const src=readFileSync(new URL('../js/workspace.js',import.meta.url),'utf8')
  const nodes=[],now=Date.now()
  const add=(_,tag,text)=>{const node={tag,textContent:text,isConnected:true};nodes.push(node);return node}
- const context={CDBDay:globalThis.CDBDay,add,bind:()=>{},card:()=>{},company:r=>r.company,service:r=>r.service,
+ const context={CDBDay:globalThis.CDBDay,prosState:{contacts:[],accounts:[]},add,bind:()=>{},card:()=>{},company:r=>r.company,service:r=>r.service,
   connections:{Cal:true},billingStages:['Signé'],api:async action=>{
    assert.equal(action,'calendar')
    return {items:[{title:'Audit de démonstration',at:now,emails:[]}]}
