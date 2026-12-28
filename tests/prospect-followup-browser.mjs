@@ -21,7 +21,8 @@ const lead=await call({action:'create',name:'Dossier Fictif',email:'dossier@exam
 const browser=await chromium.launch({executablePath:process.env.CDB_CHROMIUM||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})
 const page=await browser.newPage({viewport:{width:1280,height:900},timezoneId:'Europe/Paris',serviceWorkers:'block'})
 const errors=[];page.on('pageerror',e=>errors.push(String(e)))
-page.on('dialog',d=>d.accept())
+let rejectDiscard=false,discardPrompts=0
+page.on('dialog',d=>{if(d.message().includes('Fermer sans enregistrer')){discardPrompts++;return rejectDiscard?d.dismiss():d.accept()}return d.accept()})
 const root=process.cwd()
 await page.context().route('**/*',async route=>{
  const u=new URL(route.request().url())
@@ -48,11 +49,35 @@ const noteValue=loc=>richText(loc).evaluate(el=>Quill.find(el.parentElement).get
 try{
  await page.goto(origin+'/workspace');await page.locator('#board').waitFor({state:'visible'})
  await nav('Prospection')
+ await page.emulateMedia({colorScheme:'dark'});assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(18, 19, 18)');await page.emulateMedia({colorScheme:'light'})
  await page.getByRole('tab',{name:/Entreprises/}).click()
  await waitText('Atelier Fictif')
  // Ensure the list row actually opens via its native label.
  await page.getByText('Atelier Fictif',{exact:true}).first().click()
  await modal.waitFor({state:'visible'})
+ const checkSticky=async()=>{
+  for(const fraction of [0,.5,1]){
+   const result=await modal.evaluate((d,f)=>{
+    d.scrollTop=(d.scrollHeight-d.clientHeight)*f
+    const dr=d.getBoundingClientRect()
+    const close=d.querySelector('.prStickyHead>button'),save=d.querySelector('.prSaveBar>button')
+    const visible=e=>{const r=e.getBoundingClientRect();return r.top>=dr.top-2&&r.bottom<=dr.bottom+2&&r.left>=dr.left&&r.right<=dr.right&&r.height>0&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}
+    return {f,close:visible(close),save:visible(save),scroll:d.scrollTop}
+   },fraction)
+   assert.ok(result.close&&result.save,JSON.stringify(result))
+  }
+ }
+ await checkSticky()
+ await modal.getByLabel('Instagram',{exact:true}).fill('@unsaved')
+ rejectDiscard=true
+ await modal.getByRole('button',{name:'Fermer',exact:true}).click()
+ assert.ok(await modal.isVisible());assert.equal(discardPrompts,1)
+ await page.keyboard.press('Escape');assert.ok(await modal.isVisible());assert.equal(discardPrompts,2)
+ rejectDiscard=false
+ await modal.getByRole('button',{name:'Fermer',exact:true}).click()
+ assert.equal(await modal.isVisible(),false);assert.equal(discardPrompts,3)
+ assert.equal((await call({action:'prospects'})).accounts.find(x=>x.id===account.id).instagram,undefined)
+ await page.getByText('Atelier Fictif',{exact:true}).first().click()
  const multiline='Contexte\n\n• Premier point\n  - Sous-point\n- Relancer mardi'
  await richText(modal).fill(multiline)
  await richText(modal).evaluate(el=>Quill.find(el.parentElement).setSelection(0,8))
@@ -103,6 +128,7 @@ try{
  await waitText('contact@atelier.example.org')
  await page.getByRole('searchbox',{name:'Rechercher'}).fill('')
  await page.getByRole('button',{name:/Nouvelle entreprise/}).click()
+ await checkSticky()
  await modal.getByLabel('Entreprise',{exact:true}).fill('Nouvelle entreprise fictive')
  await modal.getByLabel('E-mail',{exact:true}).fill('info@nouvelle.example.org')
  await modal.getByLabel('YouTube',{exact:true}).fill('@nouvelle.test')
@@ -202,6 +228,24 @@ try{
  await page.getByText('Atelier Fictif',{exact:true}).first().click()
  await modal.waitFor({state:'visible'})
  await assertQuick(modal)
+ await checkSticky()
+ // Live system theme change while a fiche is open, including inputs and rich-text editor.
+ const before=await modal.evaluate(d=>getComputedStyle(d).backgroundColor)
+ await page.emulateMedia({colorScheme:'dark'})
+ const dark=await modal.evaluate(d=>({
+  body:getComputedStyle(document.body).backgroundColor,dialog:getComputedStyle(d).backgroundColor,
+  fg:getComputedStyle(d).color,close:getComputedStyle(d.querySelector('.prStickyHead')).backgroundColor,
+  input:getComputedStyle(d.querySelector('input')).backgroundColor,
+  rich:getComputedStyle(d.querySelector('.ql-container')).backgroundColor,
+  scheme:getComputedStyle(document.documentElement).colorScheme
+ }))
+ assert.equal(dark.body,'rgb(18, 19, 18)');assert.equal(dark.dialog,'rgb(28, 30, 28)');assert.equal(dark.close,dark.dialog)
+ assert.equal(dark.input,'rgb(36, 39, 36)');assert.equal(dark.rich,dark.dialog);assert.equal(dark.fg,'rgb(242, 241, 233)');assert.equal(dark.scheme,'dark')
+ await checkSticky()
+ await modal.evaluate(d=>d.scrollTop=d.scrollHeight/2);await page.waitForTimeout(250)
+ await page.screenshot({path:'/tmp/cdb-sticky-dark-mobile.png'})
+ await page.emulateMedia({colorScheme:'light'})
+ assert.equal(await modal.evaluate(d=>getComputedStyle(d).backgroundColor),before)
  assert.equal(await noteValue(modal),multiline)
  const toolbar=modal.getByRole('toolbar',{name:'Mise en forme des notes'})
  await toolbar.scrollIntoViewIfNeeded()
@@ -212,5 +256,6 @@ try{
  assert.ok(overflow.scroll<=overflow.client+2,JSON.stringify(overflow))
  await modal.getByRole('button',{name:'Suivi commercial ↓'}).click();await page.waitForTimeout(500)
  await page.screenshot({path:'/tmp/cdb-prospection-mobile-qa.png'})
- console.log('BROWSER PASS: mobile, fiche accessible sans débordement horizontal.')
+ assert.equal(discardPrompts,3,'Aucune alerte lors des fermetures sans modification')
+ console.log('BROWSER PASS: mobile, fiche accessible sans débordement horizontal, boutons permanents, protection des modifications, thème système réactif.')
 }finally{await browser.close()}
