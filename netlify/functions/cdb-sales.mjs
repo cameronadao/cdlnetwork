@@ -286,6 +286,14 @@ export default async function(req,context){
  log='Informations validées'
  }
  log+=fr?' · Annuaire des entreprises':' · Apollo'
+ }else if(a.action==='saveNotes'){
+ // Modification isolée des notes d'un dossier (notamment contact Fillout sans fiche prospect).
+ if(a.revision!==(r.revision||0))return fail('Fiche modifiée. Actualise avant de continuer.',409)
+ if(typeof a.notes!=='string'||a.notes.length>6000)return fail('Notes invalides ou trop longues.',400)
+ try{setNotesRich(r,a.notes,a.notesRich,6000)}catch(e){return fail(e.message,400)}
+ r.revision=(r.revision||0)+1
+ if(!(await db.setJSON(key,r,{onlyIfMatch:entry.etag})).modified)return fail('Fiche modifiée en parallèle. Actualise avant de continuer.',409)
+ return reply({revision:r.revision})
  }else if(a.action==='quickEdit'){
  const fields=Object.entries(a.patch||{})
  if(a.revision!==(r.revision||0)||!fields.length||fields.some(([k,v])=>(!Object.hasOwn(criteria,k)&&!['company','service','source','phone','next'].includes(k))||typeof v!=='string'||v.length>180))return fail('Champs invalides.',400)

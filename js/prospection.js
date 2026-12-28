@@ -601,7 +601,7 @@ function prosMatches(kind,r,f,crm){
  return true
 }
 // Raccourcis en dehors du bouton d'ouverture de la fiche : accessibles au clavier, au clic et au toucher.
-function prosQuickLinks(parent,r,{blocked=false}={}){
+function prosQuickLinks(parent,r,{blocked=false,notes=null}={}){
  const links=[]
  const email=CDBProspect.normEmail(r.email)
  // Un numéro complet unique seulement ; ne pas concaténer deux numéros séparés par '/ '.
@@ -618,8 +618,13 @@ function prosQuickLinks(parent,r,{blocked=false}={}){
   if(f==='whatsapp'&&blocked)continue
   const u=CDBProspect.socialUrl(f,r[f]);if(u)links.push([CDBProspect.LABELS[f],u,u])
  }
- if(!links.length)return
+ if(!links.length&&!notes)return
  const box=add(parent,'div','','prQuickLinks');box.setAttribute('role','group');box.setAttribute('aria-label','Accès rapides')
+ if(notes){
+  const btn=add(box,'button',notes.has?'Notes internes':'Ajouter une note','prNotesShortcut'+(notes.has?' hasNotes':''))
+  btn.type='button';btn.dataset.prNotes=notes.key;btn.setAttribute('aria-label',(notes.has?'Notes internes':'Ajouter une note')+' · '+notes.name)
+  btn.onclick=notes.open
+ }
  for(const [label,url,tip] of links){
   const a=add(box,'a',label);a.href=url;a.title=tip
   if(url.startsWith('https:')||url.startsWith('http:')){a.target='_blank';a.rel='noopener noreferrer'}
@@ -707,7 +712,7 @@ function prosList(p,kind,crm,records=prosState[kind]){
     const entry=add(results,'button',prosName(kind,r),'card')
     add(entry,'small',[r.company,r.email,'Fillout · Ouvrir le dossier'].filter(Boolean).join(' · '))
     entry.onclick=()=>show(r.inbound)
-    prosQuickLinks(results,r,{blocked:prosRegistryState(r.inbound.registry,r.inbound.company)==='blocked'})
+    prosQuickLinks(results,r,{blocked:prosRegistryState(r.inbound.registry,r.inbound.company)==='blocked',notes:{has:!!r.inbound.notes,key:r.id,name:prosName(kind,r),open:()=>prosOpenNotes(kind,r.id,r.inbound.id)}})
     continue
    }
    const info=ctl.row(results,r.id,prosName(kind,r))
@@ -719,11 +724,10 @@ function prosList(p,kind,crm,records=prosState[kind]){
    if(lead)add(flags,'span',r.leadId?'Associé':'Déjà dans le CRM','warn')
    if(r.review?.length)add(flags,'span','Doublon possible','warn')
    prosRegistryBadge(flags,r.registry,r.company)
-   if(r.notes)add(flags,'span','Notes')
    if(r.followup?.next)add(info,'small',r.followup.next.title+' · '+date(r.followup.next.due)+(prosFollowActive(r,data)?'':' · Suspendu'),prosFollowActive(r,data)&&r.followup.next.due<=Date.now()?'late':'')
    if(r.followup?.entries?.length)add(flags,'span',r.followup.entries.length+' activité(s)')
    if(r.archived)add(flags,'span','Archivé')
-   if(prosQuickLinks(info.parentElement,r))info.parentElement.classList.add('prWithQuickLinks')
+   if(prosQuickLinks(info.parentElement,r,{notes:{has:!!r.notes,key:r.id,name:prosName(kind,r),open:()=>prosOpenNotes(kind,r.id)}}))info.parentElement.classList.add('prWithQuickLinks')
   }
   ctl.done()
   if(rows.length>prosState.limit)add(results,'button','Afficher plus ('+(rows.length-prosState.limit)+' restants)','alt').onclick=()=>{prosState.limit+=100;draw()}
@@ -732,6 +736,7 @@ function prosList(p,kind,crm,records=prosState[kind]){
 }
 // La fermeture par bouton ou Échap ne doit pas abandonner une saisie sans avertissement.
 function prosResetClose(d){
+ d.setAttribute('aria-label','Fiche prospect')
  d._prDirty=()=>false
  d._prSaving=false
  d.oncancel=e=>{if(!prosMayClose(d))e.preventDefault()}
@@ -745,6 +750,45 @@ function prosMayClose(d){
 function prosClose(d){if(prosMayClose(d))d.close()}
 function prosSaveBar(){
  const bar=document.createElement('div');bar.className='prSaveBar';return bar
+}
+// Accès isolé : un seul éditeur, aucune modification des coordonnées ni du suivi.
+function prosOpenNotes(kind,id,leadId=null){
+ const r=leadId?data.find(x=>x.id===leadId&&!x.deleted):prosState[kind].find(x=>x.id===id&&!x.deleted)
+ if(!r)return say('Fiche introuvable. Actualise la liste.','error')
+ const name=leadId?[r.name,r.company].filter(Boolean).join(' · '):prosName(kind,r)
+ const d=prosDialog('Notes internes · '+name)
+ d.setAttribute('aria-label','Notes internes · '+name)
+ add(d,'small',leadId?'Notes du dossier Fillout.':'Notes de la fiche de prospection.')
+ const max=leadId?6000:4000,notes=CDBNotes.editor(d,r.notes||'',r.notesRich,max)
+ const initial={value:notes.value,rich:JSON.stringify(notes.rich)}
+ const dirty=()=>notes.value!==initial.value||JSON.stringify(notes.rich)!==initial.rich
+ d._prDirty=dirty
+ const msg=add(d,'p','','prNotesMessage');msg.setAttribute('role','status')
+ const bar=prosSaveBar(),save=add(bar,'button','Enregistrer');d.append(bar)
+ d.scrollTop=0
+ save.onclick=async()=>{
+  msg.textContent=''
+  if(d._prSaving)return
+  d._prSaving=true;save.disabled=true
+  try{
+   if(!dirty()){msg.textContent='Aucune modification.';return}
+   const value=notes.value,rich=notes.rich
+   const result=leadId?await api('saveNotes',{id:leadId,revision:r.revision||0,notes:value,notesRich:rich})
+     :await api('prUpdate',{kind,items:[{id:r.id,revision:r.rev||0}],notes:value,notesRich:rich})
+   // La sauvegarde est confirmée avant la fermeture. Même si la lecture suivante
+   // échoue, ne pas réexécuter la mutation ni perdre la version déjà enregistrée.
+   r.notes=value;if(rich)r.notesRich=rich;else delete r.notesRich
+   if(leadId)r.revision=result.revision;else r.rev=result.revisions[r.id]
+   d._prDirty=()=>false;d.close()
+   try{
+    if(leadId)await load();else{await prosLoad();prosRedraw()}
+    say('Notes enregistrées.')
+   }catch{prosRedraw();say('Notes enregistrées. Actualise la liste pour la synchroniser.','warn')}
+   const shortcut=[...document.querySelectorAll('[data-pr-notes]')].find(b=>b.dataset.prNotes===id)
+   shortcut?.focus({preventScroll:true})
+  }catch(e){msg.textContent=e.message}
+  finally{d._prSaving=false;save.disabled=false}
+ }
 }
 function prosOpen(kind,id){
  const r=prosState[kind].find(x=>x.id===id)
@@ -1014,7 +1058,7 @@ function prosInbound(records,leads){
    seen.add(i)
   }else{
    const index=contacts.length
-   contacts.push({id:'in-'+x.id,leadId:x.id,inbound:x,firstName:x.name,company:x.company,email,phone:x.phone,importedAt:x.created,status:x.stage==='Nouveau'?'Nouveau':'Converti',source:'Fillout'})
+   contacts.push({id:'in-'+x.id,leadId:x.id,inbound:x,firstName:x.name,company:x.company,email,phone:x.phone,notes:x.notes,importedAt:x.created,status:x.stage==='Nouveau'?'Nouveau':'Converti',source:'Fillout'})
    if(email)byEmail.set(email,index)
    seen.add(index)
   }
