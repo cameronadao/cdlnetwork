@@ -19,6 +19,10 @@ const leadKey=/^[a-f0-9]{64}$/,localKey=/^[a-f0-9]{24}$/
 
 // ---------- Normalisation (même logique que js/prospection.js côté navigateur) ----------
 export const str=(v,n=180)=>String(v??'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)
+export function noteText(v,n=4000){
+ const s=String(v??'').replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,' ').slice(0,n)
+ return s.trim()?s:''
+}
 export function normEmail(v){
  const s=str(v,254).toLowerCase()
  return /^[^\s@,;<>"()]+@[^\s@,;<>"()]+\.[a-z]{2,63}$/.test(s)&&!/not_unlocked|@domain\.com$/.test(s)?s:''
@@ -66,7 +70,7 @@ export function cleanItem(kind,raw){
  const id=apolloOf(raw?.apolloId)
  if(id)o.apolloId=id
  if(kind==='contacts'&&apolloOf(raw.personId))o.personId=apolloOf(raw.personId)
- const notes=str(raw?.notes,LIMITS.notes)
+ const notes=noteText(raw?.notes,LIMITS.notes)
  if(notes)o.notes=notes
  return o
 }
@@ -397,7 +401,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
     if(!r||r.deleted||revision!==(r.rev||0)){res.conflicts++;continue}
     if(a.status==='À contacter'&&registryBlocked(r)){res.blocked=(res.blocked||0)+1;continue}
     if(a.status!=null&&r.status!=='Converti')r.status=a.status
-    if(a.notes!=null)r.notes=str(a.notes,LIMITS.notes)
+    if(a.notes!=null)r.notes=noteText(a.notes,LIMITS.notes)
     if(fields.length){
      const clean=cleanItem(kind,Object.fromEntries(fields))
      for(const [k,v] of fields){
@@ -439,7 +443,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    const ids=[src.apolloId,...(src.alias||[])].filter(x=>x&&x!==dst.apolloId)
    if(!dst.apolloId&&ids.length)dst.apolloId=ids.shift()
    dst.alias=[...new Set([...(dst.alias||[]),...ids])].slice(0,10)
-   if(src.notes)dst.notes=str([dst.notes,src.notes].filter(Boolean).join('\n— Fusion —\n'),LIMITS.notes)
+   if(src.notes)dst.notes=noteText([dst.notes,src.notes].filter(Boolean).join('\n— Fusion —\n'),LIMITS.notes)
    if(!dst.leadId&&src.leadId){dst.leadId=src.leadId;dst.status='Converti'}
    else if((dst.status==='Nouveau'||!dst.status)&&src.status)dst.status=src.status
    dst.sources=[...new Set([...(dst.sources||[dst.source]),...(src.sources||[src.source])])]
@@ -480,7 +484,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    leadId=createHash('sha256').update('cdb-prospect:'+p.id).digest('hex')
    const answers=[['Fonction',p.title],['Secteur',p.industry],['Taille de l’entreprise',p.size],['Site internet',p.website],['LinkedIn',p.linkedin],['Ville',p.city],['Pays',p.country]].filter(([,v])=>v)
    const origin=(p.sources||[p.source]).join(' + ')
-   const lead={id:leadId,name,email,form:'Saisie manuelle',company:str(p.company),phone:str(p.phone,50),service:'',source:'Prospection directe',initialPriority:'À qualifier',qualification:'',priority:'À qualifier',answers,score:null,created:now,stage:'Nouveau',due:null,notes:str(p.notes,6000),sent:[],revision:1,prospect:{id:p.id,source:origin,apolloId:p.apolloId||null},history:[{at:now,text:'Créé depuis Prospection · '+origin}]}
+   const lead={id:leadId,name,email,form:'Saisie manuelle',company:str(p.company),phone:str(p.phone,50),service:'',source:'Prospection directe',initialPriority:'À qualifier',qualification:'',priority:'À qualifier',answers,score:null,created:now,stage:'Nouveau',due:null,notes:noteText(p.notes,6000),sent:[],revision:1,prospect:{id:p.id,source:origin,apolloId:p.apolloId||null},history:[{at:now,text:'Créé depuis Prospection · '+origin}]}
    if(p.registry)lead.registry=p.registry
    const saved=await sales.setJSON('lead/'+leadId,lead,{onlyIfNew:true})
    if(!saved?.modified){

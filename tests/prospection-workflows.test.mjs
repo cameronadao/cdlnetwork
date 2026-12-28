@@ -117,3 +117,43 @@ test('Entreprise : import CSV E-mail, aperçu et serveur cohérents ; adresse pa
  assert.equal(list.length,2)
  assert.ok(list.every(r=>r.email==='contact@example.org'))
 })
+
+test('Notes internes : paragraphes, puces et indentation restent intacts en création, modification et import',async()=>{
+ const {pdb,call}=env(),cli=ctx.CDBProspect
+ const multiline='Contexte\n\n• Premier point\n  - Sous-point\n\t- Autre sous-point\nDeuxième paragraphe'
+ const windows=multiline.replaceAll('\n','\r\n')
+ assert.equal(cli.noteText(windows),multiline)
+ for(const kind of ['contacts','accounts']){
+  const fields=kind==='accounts'?{company:'Atelier notes',domain:'notes.example.org'}:{company:'Atelier notes',firstName:'Test',email:'test@notes.example.org'}
+  const [created]=await call(create({...fields,notes:windows},kind))
+  const get=async()=>(await read(pdb,kind)).list.find(x=>x.id===created.id)
+  assert.equal((await get()).notes,multiline)
+  const updated=multiline+'\n\n- Relancer mardi'
+  assert.equal((await call({action:'prUpdate',kind,items:[{id:created.id,revision:(await get()).rev}],notes:updated}))[1],200)
+  assert.equal((await get()).notes,updated)
+  const {rows}=cli.parseCSV('Entreprise;Notes internes\n"Import notes";"'+windows+'"')
+  const payload=cli.buildRows(rows.slice(1),cli.guessMapping(rows[0],kind))
+  if(kind==='contacts')payload[0].email='import@notes.example.org'
+  const preview=cli.classify(kind,[],payload)
+  assert.equal(preview[0].item.notes,multiline)
+  await call({action:'prImport',kind,rows:payload,final:true})
+  const imported=(await read(pdb,kind)).list.find(x=>x.company==='Import notes')
+  assert.equal(imported.notes,multiline)
+  assert.equal((await get()).notes,updated)
+ }
+ assert.equal(cli.noteText('  \n\t '),'')
+ assert.equal(cli.noteText('A\u0000B\nC'),'A B\nC')
+})
+test('Notes internes : fusion et conversion conservent les retours à la ligne',async()=>{
+ const {pdb,sales,call}=env()
+ const a='Contexte\n• Première note',b='Autre contexte\n- Deuxième note'
+ const [target]=await call(create({firstName:'Test',email:'test@example.org',notes:a}))
+ const [source]=await call(create({firstName:'Autre',email:'autre@example.org',notes:b}))
+ assert.equal((await call({action:'prResolve',kind:'contacts',id:source.id,target:target.id,revision:1,decision:'merge'}))[1],200)
+ const record=(await read(pdb,'contacts')).list.find(x=>x.id===target.id)
+ const expected=a+'\n— Fusion —\n'+b
+ assert.equal(record.notes,expected)
+ const [converted,status]=await call({action:'prConvert',id:target.id,revision:record.rev,confirm:true})
+ assert.equal(status,200)
+ assert.equal((await sales.get('lead/'+converted.leadId)).notes,expected)
+})
