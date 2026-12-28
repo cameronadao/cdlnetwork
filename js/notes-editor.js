@@ -6,6 +6,40 @@
  const formats=['bold','italic','underline','strike','blockquote','code-block','code','link','header','list','indent','align','direction','script','font','size','color','background']
  const palette=['#000000','#444444','#666666','#999999','#cccccc','#ffffff','#e60000','#ff9900','#ffff00','#008a00','#0066cc','#9933ff','#facccc','#ffebcc','#ffffcc','#cce8cc','#cce0f5','#ebd6ff','#cdb78c']
  const node=(p,tag,text='',cls='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;p.append(el);return el}
+ // La sélection native reste prioritaire. Certains moteurs peuvent laisser un caret
+ // vide après un double-clic dans un contenteditable ; on rétablit alors le mot sous le pointeur.
+ function wordRange(text,index){
+  if(!Number.isInteger(index)||index<0||index>text.length)return null
+  const words=typeof Intl.Segmenter==='function'
+   ?Array.from(new Intl.Segmenter('fr',{granularity:'word'}).segment(text)).filter(s=>s.isWordLike).map(s=>({index:s.index,length:s.segment.length}))
+   :Array.from(text.matchAll(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}\p{N}]+)*/gu),m=>({index:m.index,length:m[0].length}))
+  return words.find(w=>w.index<=index&&index<w.index+w.length)||words.find(w=>w.index+w.length===index)||null
+ }
+ function preserveDoubleClick(quill){
+  const el=quill.root
+  el.addEventListener('dblclick',e=>{
+   if(e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!el.isContentEditable)return
+   const x=e.clientX,y=e.clientY
+   // Laisser le navigateur terminer le traitement natif avant de vérifier la sélection.
+   requestAnimationFrame(()=>{
+    if(!el.isConnected||!el.contains(document.activeElement))return
+    const sel=getSelection()
+    if(!sel||!sel.isCollapsed)return
+    const pos=document.caretPositionFromPoint?.(x,y)
+    const range=pos?null:document.caretRangeFromPoint?.(x,y)
+    const node=pos?.offsetNode||range?.startContainer,offset=pos?.offset??range?.startOffset
+    if(!node||node.nodeType!==3||!el.contains(node)||!Number.isInteger(offset))return
+    const leaf=root.Quill.find(node)
+    if(!leaf)return
+    const hit=wordRange(quill.getText(),quill.getIndex(leaf)+offset)
+    if(!hit)return
+    // Le clic doit tomber sur le texte, et non dans la marge vide de l’éditeur.
+    const bounds=quill.getBounds(hit.index,hit.length),box=quill.container.getBoundingClientRect()
+    if(!bounds||x<box.left+bounds.left-1||x>box.left+bounds.right+1||y<box.top+bounds.top-1||y>box.top+bounds.bottom+1)return
+    quill.setSelection(hit.index,hit.length,'user')
+   })
+  })
+ }
  function editor(parent,initial='',saved=null,max=4000){
   const plain=String(initial??''),shell=node(parent,'div','','noteEditor')
   node(shell,'label','Notes internes','noteEditorLabel')
@@ -56,6 +90,7 @@
    quill.history.clear()
   }catch{return fallback()}
   quill.root.setAttribute('aria-label','Notes internes');quill.root.setAttribute('role','textbox');quill.root.setAttribute('aria-multiline','true')
+  preserveDoubleClick(quill)
   // Quill crée des listes déroulantes visuelles ; leur libellé demeure accessible en français.
   for(const sel of toolbar.querySelectorAll('select')){const picker=sel.previousElementSibling;if(picker?.classList.contains('ql-picker')){const trigger=picker.querySelector('.ql-picker-label');if(trigger){trigger.setAttribute('aria-label',sel.getAttribute('aria-label'));trigger.title=sel.title}}}
   undo.onclick=()=>quill.history.undo();redo.onclick=()=>quill.history.redo()
@@ -67,5 +102,5 @@
    get rich(){if(!value())return null;const ops=quill.getContents().ops;return ops.some(x=>x.attributes&&Object.keys(x.attributes).length)?ops:null}
   }
  }
- root.CDBNotes={editor}
+ root.CDBNotes={editor,wordRange}
 })(globalThis)

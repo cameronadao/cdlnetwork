@@ -270,6 +270,8 @@ h2 .navCount{background:var(--c-surface-3);color:var(--c-text-2);vertical-align:
 .noteEditor .ql-toolbar .noteUndo,.noteEditor .ql-toolbar .noteRedo{font-size:20px;line-height:1}
 .noteEditor .ql-container{border-color:var(--c-border,#ccc);border-radius:0 0 8px 8px;font:inherit;background:#fff}
 .noteEditor .ql-editor{min-height:145px;max-height:420px;overflow:auto;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+.noteEditor .ql-editor,.noteEditor .ql-editor *{-webkit-user-select:text;user-select:text}
+.noteEditor .ql-editor::selection,.noteEditor .ql-editor *::selection{background:#b8d5ff;color:#10243f}
 .noteEditor .ql-editor:focus{outline:2px solid #8a9c92;outline-offset:-2px}
 .noteEditor .ql-snow .ql-tooltip{max-width:100%;z-index:5}
 .noteEditor .ql-snow .ql-tooltip[data-mode=link]::before{content:'Lien :'}

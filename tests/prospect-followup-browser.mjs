@@ -7,7 +7,7 @@ import path from 'node:path'
 import assert from 'node:assert/strict'
 import {getStore} from './helpers/fake-blobs.mjs'
 register('./helpers/stub-hooks.mjs',import.meta.url)
-const require=createRequire(import.meta.url),{chromium}=require('playwright')
+const require=createRequire(import.meta.url),{chromium,webkit}=require('playwright')
 const {default:handler}=await import('../netlify/functions/cdb-sales.mjs')
 const {hash}=await import('../netlify/functions/_shared/pipeline.mjs')
 const token='9'.repeat(64),origin='https://cdbprojects.com',cookie='__Host-cdbsales='+token
@@ -18,7 +18,7 @@ const call=async body=>{const r=await handler(req(body),context);const x=await r
 const account=await call({action:'prCreate',kind:'accounts',fields:{company:'Atelier Fictif',domain:'atelier.example.org',country:'United Kingdom'}})
 const contact=await call({action:'prCreate',kind:'contacts',fields:{firstName:'Test',lastName:'Client',company:'Atelier Fictif',email:'test@example.org',country:'France'}})
 const lead=await call({action:'create',name:'Dossier Fictif',email:'dossier@example.org'})
-const browser=await chromium.launch({executablePath:process.env.CDB_CHROMIUM||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})
+const browser=process.env.CDB_WEBKIT?await webkit.launch({executablePath:process.env.CDB_WEBKIT,headless:true}):await chromium.launch({executablePath:process.env.CDB_CHROMIUM||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})
 const page=await browser.newPage({viewport:{width:1280,height:900},timezoneId:'Europe/Paris',serviceWorkers:'block'})
 const errors=[];page.on('pageerror',e=>errors.push(String(e)))
 let rejectDiscard=false,discardPrompts=0
@@ -84,7 +84,24 @@ try{
  await page.getByText('Atelier Fictif',{exact:true}).first().click()
  const multiline='Contexte\n\n• Premier point\n  - Sous-point\n- Relancer mardi'
  await richText(modal).fill(multiline)
- await richText(modal).evaluate(el=>Quill.find(el.parentElement).setSelection(0,8))
+ // Sélection réelle du mot dans l'éditeur, sans API de sélection Quill.
+ const doubleClickWord=async()=>{
+  const text=richText(modal);await text.scrollIntoViewIfNeeded()
+  const p=await text.evaluate(el=>{
+   const range=document.createRange(),node=el.querySelector('p').firstChild
+   range.setStart(node,0);range.setEnd(node,8);const r=range.getBoundingClientRect()
+   return {x:r.x+r.width/2,y:r.y+r.height/2}
+  })
+  await page.mouse.dblclick(p.x,p.y)
+  await page.waitForFunction(()=>{const el=document.querySelector('#prospectDialog .ql-editor'),r=Quill.find(el.parentElement).getSelection();return getSelection()?.toString()==='Contexte'&&r?.index===0&&r.length===8})
+  assert.deepEqual(await text.evaluate(el=>{const r=Quill.find(el.parentElement).getSelection();return {index:r.index,length:r.length}}),{index:0,length:8})
+ }
+ await doubleClickWord()
+ // Reproduit un moteur qui ramène la sélection à un simple curseur au double-clic.
+ await richText(modal).evaluate(el=>el.addEventListener('dblclick',()=>getSelection().collapse(el.querySelector('p').firstChild,3),{capture:true,once:true}))
+ await doubleClickWord()
+ assert.equal(await noteValue(modal),multiline)
+ console.log('BROWSER PASS: double-clic natif et secours après sélection effondrée.')
  await modal.getByRole('button',{name:'Gras',exact:true}).click()
  assert.equal(await richText(modal).locator('strong').innerText(),'Contexte')
  const editor=richText(modal)
