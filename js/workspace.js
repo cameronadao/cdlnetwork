@@ -594,7 +594,7 @@ document.addEventListener('visibilitychange',incoming)
 let studioForms=[]
 let apolloReady=false
 async function load(){
- let result=await api('list');testKeyReady=!!result.billingReady;zoConfigured=result.zoReady;connections=result.services||{};apolloReady=!!result.apolloReady;data=result.rows.filter(r=>!r.deleted);for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
+ let result=await api('list');testKeyReady=!!result.billingReady;connections=Object.fromEntries(connectionKeys.map(key=>[key,!!result.services?.[key]]));apolloReady=!!result.apolloReady;data=result.rows.filter(r=>!r.deleted);for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
  $('auth').hidden=true;$('board').hidden=false;$('exit').hidden=false
  $('summary').textContent=data.filter(active).length+' en cours · '+data.filter(late).length+' à relancer · '+data.length+' au total'
  $('links').replaceChildren()
@@ -652,7 +652,8 @@ function list(){
 function stageTone(r){return r.archived?'muted':won(r)?'ok':r.stage==='Perdu'?'danger':['Devis envoyé','Devis accepté','Contrat envoyé'].includes(r.stage)?'info':r.stage==='Test'?'muted':''}
 $('qualFilter').onchange=list;criteria.qualification[1].forEach(v=>opt($('qualFilter'),v,v))
 $('filter').onchange=list;$('search').oninput=list;$('scope').onchange=list
-let zoConfigured=false,connections={},autoBrief=false
+const connectionKeys=['Cal','Apollo','SignWell','OpenAI']
+let connections={},autoBrief=false
 const briefed=new Set()
 function strategyGoalsPanel(p,today){
  const box=add(p,'section','','memo');add(box,'h2','Objectifs stratégiques · business plan')
@@ -863,24 +864,12 @@ function outlook(p,rs,deals){
  }
  add(d,'strong',closed.length?'Taux de gain sur dossiers clos · '+Math.round(100*signed.length/closed.length)+' % ('+signed.length+'/'+closed.length+')':'Aucun dossier clos')
  add(d,'p','Signé ou terminé · '+total(signed)+' HT. Les encaissements sont suivis séparément.')
- const box=add(p,'details','','enrich');add(box,'summary','Connexions · '+Object.values(connections).filter(Boolean).length+' sur 5 configurées')
- const setup={Zoho:'ZOHO_DC, ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET',Cal:'CAL_API_KEY · lecture des réservations',SignWell:'SIGNWELL_API_KEY',OpenAI:'OPENAI_API_KEY',Apollo:'APOLLO_API_KEY'}
- if(zoConfigured&&!connections.Zoho){
- add(box,'h3','Connecter Zoho Mail')
- add(box,'p','Accès en lecture seule à contact@cdbprojects.com. Le jeton de renouvellement sera conservé chiffré sur le serveur du CRM.')
- add(box,'small','ZohoMail.messages.READ,ZohoMail.accounts.READ')
- const code=ctrl(box,'Code temporaire Zoho')
- code.type='password';code.autocomplete='off';code.spellcheck=false
- bind(add(box,'button','Connecter Zoho Mail'),async()=>{
- const value=code.value.trim();code.value=''
- if(!value)throw Error('Colle le code temporaire généré dans Zoho.')
- await api('zoConnect',{code:value});await load();say('Connexion Zoho Mail vérifiée.')
- })
- }
+ const box=add(p,'details','','enrich');add(box,'summary','Connexions · '+connectionKeys.filter(key=>connections[key]).length+' sur '+connectionKeys.length+' configurées')
+ const setup={Cal:'CAL_API_KEY · lecture des réservations',SignWell:'SIGNWELL_API_KEY',OpenAI:'OPENAI_API_KEY',Apollo:'APOLLO_API_KEY'}
  // Cartes d'intégration : « Configuré » = accès renseignés sur le serveur, sans prétendre à une connexion vérifiée.
- const about={Zoho:'Lecture seule des échanges de la boîte de contact.',Cal:'Lecture des rendez-vous réservés.',SignWell:'Signature électronique des devis et contrats.',OpenAI:'Préparation des rendez-vous, uniquement sur demande (facturable).',Apollo:'Synchronisation en lecture seule des prospects et entreprises.'}
+ const about={Cal:'Lecture des rendez-vous réservés.',SignWell:'Signature électronique des devis et contrats.',OpenAI:'Préparation des rendez-vous, uniquement sur demande (facturable).',Apollo:'Synchronisation en lecture seule des prospects et entreprises.'}
  const grid=add(box,'div','','integrations')
- for(let key of Object.keys(connections).sort())if(key!=='Zoho'||connections.Zoho||!zoConfigured){
+ for(const key of [...connectionKeys].sort()){
   const card=add(grid,'div','','integration'),head=add(card,'span','','gLine');add(head,'b',key);add(head,'span',connections[key]?'Configuré':'À configurer','badge '+(connections[key]?'ok':'muted'))
   add(card,'small',about[key]||'')
   if(!connections[key]){const t=add(card,'details','');add(t,'summary','Configuration technique');add(t,'small','Variables d’environnement Netlify : '+setup[key])}
@@ -899,21 +888,24 @@ function meeting(root,r){
  const ok=r.stage!=='Test'&&r.email
  let prepare=null
 
- for(const key of ['Cal','Zoho']){
  const section=add(box,'div','','firm')
- add(section,'strong',key==='Cal'?'Cal.com · rendez-vous à venir, passés et annulés':'Zoho Mail · échanges récents')
- if(!connections[key]||!ok){add(section,'p',!connections[key]?'Connexion à configurer':'Dossier réel avec e-mail requis');continue}
- const button=add(section,'button','Actualiser','alt'),output=add(section,'div')
- bind(button,async()=>{
- const {items}=await ask('channel',{channel:key})
- output.replaceChildren()
- const next=key==='Cal'&&items.filter(x=>x.status==='À venir'&&x.at>Date.now()).sort((a,b)=>a.at-b.at)[0]
- if(next&&prepare&&autoBrief&&box.isConnected&&!briefed.has(r.id+next.at)){briefed.add(r.id+next.at);await prepare()}
- add(output,'small',date(Date.now())+' · '+items.length+' résultat(s) pour cet e-mail')
- for(const x of items){const line=add(output,'details');add(line,'summary',date(x.at)+' · '+x.status+' · '+x.subject);if(x.summary)add(line,'p',x.summary)}
- })
- box.addEventListener('toggle',()=>{if(box.open)button.click()},{once:true})
+ add(section,'strong','Cal.com · rendez-vous à venir, passés et annulés')
+ if(!connections.Cal||!ok){
+  add(section,'p',!connections.Cal?'Connexion à configurer':'Dossier réel avec e-mail requis')
+ }else{
+  const button=add(section,'button','Actualiser','alt'),output=add(section,'div')
+  bind(button,async()=>{
+   const {items}=await ask('channel',{channel:'Cal'})
+   output.replaceChildren()
+   const next=items.filter(x=>x.status==='À venir'&&x.at>Date.now()).sort((a,b)=>a.at-b.at)[0]
+   if(next&&prepare&&autoBrief&&box.isConnected&&!briefed.has(r.id+next.at)){briefed.add(r.id+next.at);await prepare()}
+   add(output,'small',date(Date.now())+' · '+items.length+' résultat(s) pour cet e-mail')
+   for(const x of items){const line=add(output,'details');add(line,'summary',date(x.at)+' · '+x.status+' · '+x.subject);if(x.summary)add(line,'p',x.summary)}
+  })
+  box.addEventListener('toggle',()=>{if(box.open)button.click()},{once:true})
  }
+ add(box,'h3','E-mails · suivi manuel')
+ add(box,'p','La messagerie professionnelle est gérée dans Apple Mail (iCloud+), sans accès à la boîte personnelle depuis le CRM. Pour consigner un échange, choisis E-mail dans Type d’activité, ajoute le résumé au journal et enregistre le suivi.')
  add(box,'h3','Préparation du rendez-vous')
  add(box,'p',[service(r)||r.form,r.stage,r.amount!=null?money(r.amount)+' HT':'Budget à préciser'].join(' · '))
  const last=r.reports?.[0]
