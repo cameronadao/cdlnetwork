@@ -1,7 +1,7 @@
 // Gestion centralisée du cycle de vie des données du CRM : archivage, corbeille (suppression logique),
 // restauration, suppression définitive, duplication et modification des comptes rendus.
 // Règles :
-//  - tout reste LOCAL : aucun appel à Apollo, SignWell, Stripe, Cal.com, Zoho, Fillout ni Kit ;
+//  - tout reste LOCAL : aucun appel à Apollo, SignWell, Stripe, Cal.com, iCloud Mail, Fillout ni Kit ;
 //  - aucune suppression en cascade : chaque dépendance est listée avant confirmation et revérifiée à l'exécution ;
 //  - les documents envoyés, signés, payés ou transmis à SignWell sont protégés (archivage uniquement) ;
 //  - la purge automatique est désactivée par défaut (dm/settings.autoPurge=false).
