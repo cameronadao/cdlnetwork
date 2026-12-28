@@ -13,6 +13,10 @@
  const LIMITS={bytes:5*1024*1024,rows:5000,columns:200,batch:250}
  // ---- Normalisation : identique à netlify/functions/_shared/prospecting.mjs (vérifié par les tests) ----
  const str=(v,n=180)=>String(v??'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)
+ function noteText(v,n=4000){
+  const s=String(v??'').replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,' ').slice(0,n)
+  return s.trim()?s:''
+ }
  function normEmail(v){
   const s=str(v,254).toLowerCase()
   return /^[^\s@,;<>"()]+@[^\s@,;<>"()]+\.[a-z]{2,63}$/.test(s)&&!/not_unlocked|@domain\.com$/.test(s)?s:''
@@ -56,7 +60,7 @@
   if(!o.domain&&o.website)o.domain=normDomain(o.website)
   const id=apolloOf(raw?.apolloId)
   if(id)o.apolloId=id
-  const notes=str(raw?.notes,4000)
+  const notes=noteText(raw?.notes,4000)
   if(notes)o.notes=notes
   return o
  }
@@ -201,7 +205,7 @@
   }
   return out
  }
- root.CDBProspect={STATUSES,FIELDS,LABELS,fieldLabel,LIMITS,str,normEmail,normDomain,normLinkedin,normText,cleanItem,invalid,fullName,buildIndex,strongMatches,fuzzyMatches,decode,detectSeparator,parseCSV,guessMapping,buildRows,classify,mappable}
+ root.CDBProspect={STATUSES,FIELDS,LABELS,fieldLabel,LIMITS,str,noteText,normEmail,normDomain,normLinkedin,normText,cleanItem,invalid,fullName,buildIndex,strongMatches,fuzzyMatches,decode,detectSeparator,parseCSV,guessMapping,buildRows,classify,mappable}
 })(globalThis)
 
 // ======================= Interface =======================
@@ -634,6 +638,7 @@ function prosOpen(kind,id){
   inputs[f].type=f==='email'?'email':f==='phone'?'tel':['website','linkedin'].includes(f)?'url':'text'
  }
  const notes=ctrl(d,'Notes internes','textarea',r.notes||'');notes.maxLength=4000
+ notes.rows=6;notes.placeholder='Une idée par ligne, avec des puces (• ou -) si besoin.'
  if(kind==='accounts')add(d,'small','L’e-mail de l’entreprise est facultatif et indépendant des contacts.')
  add(d,'small','Les champs modifiés ici ne seront plus remplacés par Apollo. Les statuts et les notes ne sont jamais modifiés par une synchronisation.')
  const actions=add(d,'div','','flex')
@@ -890,6 +895,7 @@ function prosNew(kind,person=null){
   if(f==='phone')el.type='tel'
  }
  inputs.notes=ctrl(d,'Notes internes','textarea');inputs.notes.maxLength=4000
+ inputs.notes.rows=6;inputs.notes.placeholder='Une idée par ligne, avec des puces (• ou -) si besoin.'
  const msg=add(d,'p');msg.setAttribute('role','status')
  const save=add(d,'button','Enregistrer')
  save.onclick=async()=>{
