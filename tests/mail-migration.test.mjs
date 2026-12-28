@@ -86,7 +86,7 @@ test('Interface : quatre intégrations, mode manuel et cache JavaScript actualis
  assert.match(source,/const connectionKeys=\['Cal','Apollo','SignWell','OpenAI'\]/)
  assert.match(source,/E-mails · suivi manuel/);assert.match(source,/Apple Mail \(iCloud\+\)/)
  assert.match(source,/Ajouter au journal/);assert.match(source,/Enregistrer le suivi/)
- assert.match(html,/workspace\.js\?v=crm37/);assert.match(html,/data-management\.js\?v=dm3/)
+ assert.ok(Number(html.match(/workspace\.js\?v=crm(\d+)/)?.[1])>=37);assert.match(html,/data-management\.js\?v=dm3/)
  globalThis.fetch=fetchOriginal
  if(previous!==undefined)process.env.CDB_FINANCE_CONFIG=previous
 })

@@ -1035,12 +1035,12 @@ function detail(r){
  let due=field('input','Prochaine relance interne');due.type='datetime-local'
  if(r.due)due.value=new Date(r.due-new Date(r.due).getTimezoneOffset()*60000).toISOString().slice(0,16)
  quickDates(root,due)
- let notes=field('textarea','Notes internes');notes.value=r.notes
+ let notes=CDBNotes.editor(root,r.notes||'',r.notesRich,6000)
  let channel=field('select','Type d’activité');for(let c of ['Note','Appel','E-mail','Rendez-vous','Visio','LinkedIn','WhatsApp'])opt(channel,c,c)
- let log=field('textarea','Ajouter au journal');log.maxLength=1200;notes.maxLength=6000
+ let log=field('textarea','Ajouter au journal');log.maxLength=1200
  bind(add(root,'button','Enregistrer le suivi'),async()=>{
  if(!amount.checkValidity())throw Error('Vérifie le montant.')
- await api('save',{id:r.id,revision:r.revision||0,lossReason:reason.value,expectedClose:expected.value,amount:amount.value===''?null:Number(amount.value),channel:channel.value,log:log.value,...Object.fromEntries(Object.entries(extra).map(([k,e])=>[k,e.value])),stage:stage.value,due:due.value?Date.parse(due.value):null,notes:notes.value});await load();say('Suivi enregistré.')})
+ await api('save',{id:r.id,revision:r.revision||0,lossReason:reason.value,expectedClose:expected.value,amount:amount.value===''?null:Number(amount.value),channel:channel.value,log:log.value,...Object.fromEntries(Object.entries(extra).map(([k,e])=>[k,e.value])),stage:stage.value,due:due.value?Date.parse(due.value):null,notes:notes.value,notesRich:notes.rich});await load();say('Suivi enregistré.')})
  projectEdit(root,r)
  let journal=add(root,'details','');add(journal,'summary','Journal du dossier')
  for(let x of r.history||[]){add(journal,'small',date(x.at));add(journal,'pre',x.text)}

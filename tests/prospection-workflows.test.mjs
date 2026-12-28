@@ -157,3 +157,34 @@ test('Notes internes : fusion et conversion conservent les retours à la ligne',
  assert.equal(status,200)
  assert.equal((await sales.get('lead/'+converted.leadId)).notes,expected)
 })
+
+test('Notes riches : texte brut, formats validés, protection de la mise en forme et suppression explicite',async()=>{
+ const {pdb,call}=env(),kind='accounts',notes='Note importante\nDeuxième ligne'
+ const rich=[{insert:'Note importante',attributes:{bold:true,color:'#e60000'}},{insert:'\n',attributes:{header:2}},{insert:'Deuxième ligne',attributes:{italic:true,underline:true,link:'https://example.org'}},{insert:'\n',attributes:{list:'bullet'}}]
+ const [rec,status]=await call({...create({company:'Entreprise riche',notes},kind),notesRich:rich})
+ assert.equal(status,200)
+ const get=async()=>(await read(pdb,kind)).list.find(x=>x.id===rec.id)
+ assert.equal((await get()).notes,notes);assert.deepEqual((await get()).notesRich,rich)
+ const update=async props=>call({action:'prUpdate',kind,items:[{id:rec.id,revision:(await get()).rev}],...props})
+ for(const bad of [[{insert:{image:'https://example.org'}}],[{insert:notes+'\n',attributes:{link:'javascript:alert(1)'}}],[{insert:notes+'\n',attributes:{onerror:'alert(1)'}}],[{insert:'wrong\n',attributes:{bold:true}}]]){
+  assert.equal((await update({notes,notesRich:bad}))[1],400)
+  assert.deepEqual((await get()).notesRich,rich)
+ }
+ await update({notes});assert.deepEqual((await get()).notesRich,rich)
+ await update({notes,notesRich:null});assert.equal((await get()).notesRich,undefined)
+ await update({notes,notesRich:rich});assert.deepEqual((await get()).notesRich,rich)
+ await update({notes:'nouveau texte'});assert.equal((await get()).notesRich,undefined)
+})
+test('Notes riches : fusion et conversion en dossier conservent les styles et le texte',async()=>{
+ const {pdb,sales,call}=env(),kind='contacts'
+ const [target]=await call({...create({firstName:'Test',email:'test@example.org',notes:'Important'}),notesRich:[{insert:'Important',attributes:{bold:true}},{insert:'\n'}]})
+ const [source]=await call({...create({firstName:'Autre',email:'autre@example.org',notes:'Relancer'}),notesRich:[{insert:'Relancer',attributes:{italic:true}},{insert:'\n',attributes:{list:'ordered'}}]})
+ assert.equal((await call({action:'prResolve',kind,id:source.id,target:target.id,revision:1,decision:'merge'}))[1],200)
+ const record=(await read(pdb,kind)).list.find(x=>x.id===target.id)
+ assert.equal(record.notes,'Important\n— Fusion —\nRelancer')
+ assert.equal(record.notesRich[0].attributes.bold,true)
+ assert.equal(record.notesRich.at(-1).attributes.list,'ordered')
+ const [converted,status]=await call({action:'prConvert',id:target.id,revision:record.rev,confirm:true})
+ assert.equal(status,200)
+ assert.deepEqual((await sales.get('lead/'+converted.leadId)).notesRich,record.notesRich)
+})
