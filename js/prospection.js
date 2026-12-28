@@ -6,9 +6,10 @@
  const STATUSES=['Nouveau','À qualifier','Qualifié','À contacter','Contacté','En discussion','Non intéressé','Converti']
  const FIELDS={
   contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country'],
-  accounts:['company','industry','size','website','domain','linkedin','phone','city','country']
+  accounts:['company','email','industry','size','website','domain','linkedin','phone','city','country']
  }
  const LABELS={firstName:'Prénom',lastName:'Nom',email:'E-mail professionnel',phone:'Téléphone professionnel',title:'Fonction',company:'Entreprise',industry:'Secteur',size:'Taille de l’entreprise',website:'Site internet',domain:'Domaine',linkedin:'LinkedIn',city:'Ville',country:'Pays',apolloId:'Identifiant Apollo',notes:'Notes internes'}
+ const fieldLabel=(kind,f)=>kind==='accounts'&&f==='email'?'E-mail':LABELS[f]
  const LIMITS={bytes:5*1024*1024,rows:5000,columns:200,batch:250}
  // ---- Normalisation : identique à netlify/functions/_shared/prospecting.mjs (vérifié par les tests) ----
  const str=(v,n=180)=>String(v??'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)
@@ -149,6 +150,7 @@
   },
   accounts:{
    company:['company','company name','account name','name','entreprise','societe','raison sociale','organisation','organization','nom'],
+   email:['email','e mail','email address','company email','account email','corporate email','adresse e mail','adresse email','courriel','email generique','e mail generique','email entreprise','e mail entreprise','email professionnel','e mail professionnel'],
    industry:['industry','secteur','secteur d activite','industrie'],
    size:['employees','number of employees','nombre d employes','effectif','taille','taille de l entreprise','company size','headcount'],
    website:['website','company website','site internet','site web','site','url'],
@@ -199,7 +201,7 @@
   }
   return out
  }
- root.CDBProspect={STATUSES,FIELDS,LABELS,LIMITS,str,normEmail,normDomain,normLinkedin,normText,cleanItem,invalid,fullName,buildIndex,strongMatches,fuzzyMatches,decode,detectSeparator,parseCSV,guessMapping,buildRows,classify,mappable}
+ root.CDBProspect={STATUSES,FIELDS,LABELS,fieldLabel,LIMITS,str,normEmail,normDomain,normLinkedin,normText,cleanItem,invalid,fullName,buildIndex,strongMatches,fuzzyMatches,decode,detectSeparator,parseCSV,guessMapping,buildRows,classify,mappable}
 })(globalThis)
 
 // ======================= Interface =======================
@@ -524,7 +526,7 @@ function prosMatches(kind,r,f,crm){
 function prosList(p,kind,crm,records=prosState[kind]){
  const f=prosState.filters[kind],sel=prosState.selected[kind]
  const filters=add(p,'div','','prFilters')
- const q=add(filters,'input','');q.type='search';q.placeholder=kind==='contacts'?'Nom, e-mail, entreprise, fonction, ville…':'Entreprise, domaine, secteur, ville…';q.value=f.q;q.setAttribute('aria-label','Rechercher')
+ const q=add(filters,'input','');q.type='search';q.placeholder=kind==='contacts'?'Nom, e-mail, entreprise, fonction, ville…':'Entreprise, e-mail, domaine, secteur, ville…';q.value=f.q;q.setAttribute('aria-label','Rechercher')
  const mk=(label,choices,key)=>{const s=add(filters,'select','');s.setAttribute('aria-label',label);for(const [t,v] of choices){const o=add(s,'option',t);o.value=v}s.value=f[key];s.onchange=()=>{f[key]=s.value;prosState.limit=60;draw()};return s}
  mk('Statut',[['Tous les statuts',''],...CDBProspect.STATUSES.map(x=>[x,x])],'status')
  mk('Source',[['Toutes les sources',''],['Apollo','Apollo'],['Import CSV','CSV'],['Saisie manuelle','Saisie manuelle'],...(kind==='contacts'?[['Fillout','Fillout']]:[])],'source')
@@ -580,7 +582,7 @@ function prosList(p,kind,crm,records=prosState[kind]){
    }
    const info=ctl.row(results,r.id,prosName(kind,r))
    const line=add(info,'span','','gLine');add(line,'b',prosName(kind,r));add(line,'span',r.status||'Nouveau','badge')
-   add(info,'small',(kind==='contacts'?[r.title,r.company,r.email,r.city]:[r.domain,r.industry,r.size&&r.size+' salariés',r.city]).filter(Boolean).join(' · ')||'Informations non renseignées')
+   add(info,'small',(kind==='contacts'?[r.title,r.company,r.email,r.city]:[r.email,r.domain,r.industry,r.size&&r.size+' salariés',r.city]).filter(Boolean).join(' · ')||'Informations non renseignées')
    const flags=add(info,'span','','prFlags')
    add(flags,'span',(r.sources||[r.source]).map(x=>x==='CSV'?'CSV':x).join(' + '))
    const lead=crm.match(kind,r)
@@ -626,11 +628,13 @@ function prosOpen(kind,id){
  status.value=r.status||'Nouveau';status.disabled=!!r.leadId
  const grid=add(d,'div','','pair'),inputs={}
  for(const f of CDBProspect.FIELDS[kind]){
-  inputs[f]=ctrl(grid,CDBProspect.LABELS[f]+(r.edited?.[f]?' · modifié à la main':''),'input',r[f]||'')
-  inputs[f].maxLength=300
+  inputs[f]=ctrl(grid,CDBProspect.fieldLabel(kind,f)+(r.edited?.[f]&&!(kind==='accounts'&&f==='email')?' · modifié à la main':''),'input',r[f]||'')
+  inputs[f].maxLength=f==='email'?254:300
+  if(kind==='accounts'&&f==='email'&&r.edited?.[f])inputs[f].title='Modifié à la main'
   inputs[f].type=f==='email'?'email':f==='phone'?'tel':['website','linkedin'].includes(f)?'url':'text'
  }
  const notes=ctrl(d,'Notes internes','textarea',r.notes||'');notes.maxLength=4000
+ if(kind==='accounts')add(d,'small','L’e-mail de l’entreprise est facultatif et indépendant des contacts.')
  add(d,'small','Les champs modifiés ici ne seront plus remplacés par Apollo. Les statuts et les notes ne sont jamais modifiés par une synchronisation.')
  const actions=add(d,'div','','flex')
  bind(add(actions,'button','Enregistrer'),async()=>{
@@ -762,7 +766,7 @@ function prosImport(p,crm){
   add(mapBox,'h3','Correspondance des colonnes')
   const grid=add(mapBox,'div','','prMap')
   for(const f of CDBProspect.mappable(st.kind)){
-   const sel=ctrl(grid,CDBProspect.LABELS[f],'select')
+   const sel=ctrl(grid,CDBProspect.fieldLabel(st.kind,f),'select')
    const none=add(sel,'option','— Ignorer —');none.value=''
    st.headers.forEach((h,i)=>{const o=add(sel,'option',h);o.value=String(i)})
    sel.value=Number.isInteger(st.mapping[f])?String(st.mapping[f]):''
@@ -778,13 +782,14 @@ function prosImport(p,crm){
   add(preview,'h3','Aperçu et validation')
   add(preview,'p',[n('new')+' nouveau(x)',n('update')+' déjà présent(s) (mise à jour des champs non modifiés)',n('duplicate')+' doublon(s) dans le fichier',n('review')+' doublon(s) possible(s) à vérifier',out.filter(x=>x.crm).length+' déjà dans le CRM',n('invalid')+' ligne(s) invalide(s)'].join(' · '))
   const wrap=add(preview,'div','','prTable'),table=add(wrap,'table'),hr=add(add(table,'thead'),'tr'),tb=add(table,'tbody')
-  for(const h of ['N°',st.kind==='contacts'?'Nom':'Entreprise',st.kind==='contacts'?'E-mail':'Domaine',st.kind==='contacts'?'Entreprise':'Secteur','Résultat'])add(hr,'th',h)
+  for(const h of ['N°',st.kind==='contacts'?'Nom':'Entreprise','E-mail',...(st.kind==='accounts'?['Domaine']:[]),st.kind==='contacts'?'Entreprise':'Secteur','Résultat'])add(hr,'th',h)
   const shown=[...out.filter(x=>x.state==='invalid').slice(0,10),...out.filter(x=>x.state!=='invalid')].slice(0,25).sort((a,b)=>a.line-b.line)
   for(const x of shown){
    const tr=add(tb,'tr')
    add(tr,'td',String(x.line))
    add(tr,'td',st.kind==='contacts'?CDBProspect.fullName(x.item)||'—':x.item.company||'—')
-   add(tr,'td',(st.kind==='contacts'?x.item.email:x.item.domain)||'—')
+   add(tr,'td',x.item.email||'—')
+   if(st.kind==='accounts')add(tr,'td',x.item.domain||'—')
    add(tr,'td',(st.kind==='contacts'?x.item.company:x.item.industry)||'—')
    add(tr,'td',x.text,x.state==='invalid'||x.state==='review'?'late':'')
   }
@@ -879,8 +884,8 @@ function prosNew(kind,person=null){
  add(d,'p',contact?'E-mail, profil LinkedIn ou nom et entreprise. Un profil Apollo peut aussi être enregistré avec son identifiant.':'Renseigne le nom de l’entreprise ou son domaine.')
  const grid=add(d,'div','','pair'),inputs={}
  for(const f of CDBProspect.FIELDS[kind]){
-  const el=inputs[f]=ctrl(grid,CDBProspect.LABELS[f],'input',person?.[f]||'')
-  el.maxLength=180
+  const el=inputs[f]=ctrl(grid,CDBProspect.fieldLabel(kind,f),'input',person?.[f]||'')
+  el.maxLength=f==='email'?254:180
   if(f==='email')el.type='email'
   if(f==='phone')el.type='tel'
  }
