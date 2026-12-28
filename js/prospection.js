@@ -39,6 +39,42 @@
    return 'https://'+u.hostname+p+(id?'?id='+id:'')
   }catch{return ''}
  }
+ // Pays et territoires ISO 3166-1, noms français (CLDR), France en accès rapide.
+ const COUNTRIES=Object.freeze(["France",
+  "Afghanistan","Afrique du Sud","Albanie","Algérie","Allemagne","Andorre","Angola","Anguilla",
+  "Antarctique","Antigua-et-Barbuda","Arabie saoudite","Argentine","Arménie","Aruba","Australie","Autriche",
+  "Azerbaïdjan","Bahamas","Bahreïn","Bangladesh","Barbade","Belgique","Belize","Bénin",
+  "Bermudes","Bhoutan","Biélorussie","Bolivie","Bosnie-Herzégovine","Botswana","Brésil","Brunei",
+  "Bulgarie","Burkina Faso","Burundi","Cambodge","Cameroun","Canada","Cap-Vert","Chili",
+  "Chine","Chypre","Colombie","Comores","Congo-Brazzaville","Congo-Kinshasa","Corée du Nord","Corée du Sud",
+  "Costa Rica","Côte d’Ivoire","Croatie","Cuba","Curaçao","Danemark","Djibouti","Dominique",
+  "Égypte","Émirats arabes unis","Équateur","Érythrée","Espagne","Estonie","Eswatini","État de la Cité du Vatican",
+  "États-Unis","Éthiopie","Fidji","Finlande","Gabon","Gambie","Géorgie","Géorgie du Sud-et-les Îles Sandwich du Sud",
+  "Ghana","Gibraltar","Grèce","Grenade","Groenland","Guadeloupe","Guam","Guatemala",
+  "Guernesey","Guinée","Guinée équatoriale","Guinée-Bissau","Guyana","Guyane française","Haïti","Honduras",
+  "Hongrie","Île Bouvet","Île Christmas","Île de Man","Île Norfolk","Îles Åland","Îles Caïmans","Îles Cocos",
+  "Îles Cook","Îles Féroé","Îles Heard-et-MacDonald","Îles Malouines","Îles Mariannes du Nord","Îles Marshall","Îles mineures éloignées des États-Unis","Îles Pitcairn",
+  "Îles Salomon","Îles Turques-et-Caïques","Îles Vierges britanniques","Îles Vierges des États-Unis","Inde","Indonésie","Irak","Iran",
+  "Irlande","Islande","Israël","Italie","Jamaïque","Japon","Jersey","Jordanie",
+  "Kazakhstan","Kenya","Kirghizstan","Kiribati","Koweït","La Réunion","Laos","Lesotho",
+  "Lettonie","Liban","Liberia","Libye","Liechtenstein","Lituanie","Luxembourg","Macédoine du Nord",
+  "Madagascar","Malaisie","Malawi","Maldives","Mali","Malte","Maroc","Martinique",
+  "Maurice","Mauritanie","Mayotte","Mexique","Micronésie","Moldavie","Monaco","Mongolie",
+  "Monténégro","Montserrat","Mozambique","Myanmar (Birmanie)","Namibie","Nauru","Népal","Nicaragua",
+  "Niger","Nigeria","Niue","Norvège","Nouvelle-Calédonie","Nouvelle-Zélande","Oman","Ouganda",
+  "Ouzbékistan","Pakistan","Palaos","Panama","Papouasie-Nouvelle-Guinée","Paraguay","Pays-Bas","Pays-Bas caribéens",
+  "Pérou","Philippines","Pologne","Polynésie française","Porto Rico","Portugal","Qatar","R.A.S. chinoise de Hong Kong",
+  "R.A.S. chinoise de Macao","République centrafricaine","République dominicaine","Roumanie","Royaume-Uni","Russie","Rwanda","Sahara occidental",
+  "Saint-Barthélemy","Saint-Christophe-et-Niévès","Saint-Marin","Saint-Martin","Saint-Martin (partie néerlandaise)","Saint-Pierre-et-Miquelon","Saint-Vincent-et-les Grenadines","Sainte-Hélène",
+  "Sainte-Lucie","Salvador","Samoa","Samoa américaines","Sao Tomé-et-Principe","Sénégal","Serbie","Seychelles",
+  "Sierra Leone","Singapour","Slovaquie","Slovénie","Somalie","Soudan","Soudan du Sud","Sri Lanka",
+  "Suède","Suisse","Suriname","Svalbard et Jan Mayen","Syrie","Tadjikistan","Taïwan","Tanzanie",
+  "Tchad","Tchéquie","Terres australes françaises","Territoire britannique de l’océan Indien","Territoires palestiniens","Thaïlande","Timor oriental","Togo",
+  "Tokelau","Tonga","Trinité-et-Tobago","Tunisie","Turkménistan","Turquie","Tuvalu","Ukraine",
+  "Uruguay","Vanuatu","Venezuela","Viêt Nam","Wallis-et-Futuna","Yémen","Zambie","Zimbabwe"
+ ])
+ // Les valeurs historiques/importées (y compris les noms anglais) restent sélectionnables sans aucune réécriture automatique.
+ const countryOptions=current=>[["","Non renseigné"],...(current&&!COUNTRIES.includes(current)?[[current,current+" (valeur existante)"]]:[]),...COUNTRIES.map(name=>[name,name])]
  const FIELDS={
   contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country',...SOCIAL_FIELDS],
   accounts:['company','email','industry','size','website','domain','linkedin','phone','city','country',...SOCIAL_FIELDS]
@@ -241,7 +277,7 @@
   }
   return out
  }
- root.CDBProspect={STATUSES,FIELDS,SOCIAL_FIELDS, socialUrl,webUrl,linkedinUrl,phoneOf,LABELS,fieldLabel,LIMITS,str,noteText,normEmail,normDomain,normLinkedin,normText,cleanItem,invalid,fullName,buildIndex,strongMatches,fuzzyMatches,decode,detectSeparator,parseCSV,guessMapping,buildRows,classify,mappable}
+ root.CDBProspect={STATUSES,COUNTRIES,countryOptions,FIELDS,SOCIAL_FIELDS, socialUrl,webUrl,linkedinUrl,phoneOf,LABELS,fieldLabel,LIMITS,str,noteText,normEmail,normDomain,normLinkedin,normText,cleanItem,invalid,fullName,buildIndex,strongMatches,fuzzyMatches,decode,detectSeparator,parseCSV,guessMapping,buildRows,classify,mappable}
 })(globalThis)
 
 // ======================= Interface =======================
@@ -595,6 +631,13 @@ function prosCoordinateFields(parent,kind,r,editing=false){
  const grid=add(parent,'div','','pair')
  const field=(where,f)=>{
   const label=CDBProspect.fieldLabel(kind,f)+(editing&&r.edited?.[f]&&!socials.includes(f)&&!(kind==='accounts'&&f==='email')?' · modifié à la main':'')
+  if(f==='country'){
+   const el=inputs[f]=ctrl(where,label,'select')
+   for(const [value,name] of CDBProspect.countryOptions(r[f]||'')){const o=add(el,'option',name);o.value=value}
+   el.value=r[f]||'';el.autocomplete='country-name'
+   if(r.edited?.[f])el.title='Modifié à la main'
+   return
+  }
   const el=inputs[f]=ctrl(where,label,'input',r[f]||'')
   el.maxLength=f==='email'?254:300
   if(r.edited?.[f])el.title='Modifié à la main'
