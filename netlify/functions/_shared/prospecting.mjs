@@ -9,9 +9,44 @@ import {validateNotesRich,setNotesRich,mergeRichNotes} from './notes.mjs'
 
 export const STATUSES=['Nouveau','À qualifier','Qualifié','À contacter','Contacté','En discussion','Non intéressé','Converti']
 export const LIMITS={contacts:5000,accounts:3000,batch:250,pages:50,history:100,notes:4000,bulk:500}
+const SOCIAL_FIELDS=['instagram','facebook','tiktok','youtube','x','threads','pinterest','whatsapp']
+const SOCIAL_PLATFORMS={
+ instagram:['instagram.com','https://www.instagram.com/'],
+ facebook:['facebook.com','https://www.facebook.com/'],
+ tiktok:['tiktok.com','https://www.tiktok.com/@'],
+ youtube:['youtube.com','https://www.youtube.com/@'],
+ x:['x.com','https://x.com/'],
+ threads:['threads.net','https://www.threads.net/@'],
+ pinterest:['pinterest.com','https://www.pinterest.com/']
+}
+function socialUrl(field,v){
+ const s=String(v??'').trim()
+ if(!s||s.length>300||/[\u0000-\u001f\u007f]/.test(s))return ''
+ if(field==='whatsapp'){
+  const n=(s.startsWith('+')?s.replace(/[ .()-]/g,''):s).replace(/^https:\/\/wa\.me\//i,'').replace(/^\+/,'').replace(/\/$/,'')
+  return /^[1-9]\d{6,14}$/.test(n)?'https://wa.me/'+n:''
+ }
+ const platform=SOCIAL_PLATFORMS[field];if(!platform||/\s/.test(s)||s.includes('\\'))return ''
+ const [host,prefix]=platform
+ if(s.startsWith('@')&&/^@[A-Za-z0-9._-]{1,100}$/.test(s))return prefix+s.slice(1)
+ try{
+  const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s)
+  const h=u.hostname.toLowerCase().replace(/^www\./,'')
+  const allowed=h===host||(field==='x'&&h==='twitter.com')||(field==='threads'&&h==='threads.com')||(field==='facebook'&&h==='m.facebook.com')
+  if(!allowed||u.username||u.password||u.port||!['https:','http:'].includes(u.protocol)||u.pathname==='/')return ''
+  const p=u.pathname.replace(/\/+$/,'')
+  if(!p||p.includes('\\'))return ''
+  // Facebook utilise parfois une URL de profil avec un identifiant numérique.
+  const id=field==='facebook'&&p==='/profile.php'?u.searchParams.get('id'):null
+  if(field==='facebook'&&p==='/profile.php'&&!/^\d+$/.test(id||''))return ''
+  // Un lien d'application / de redirection n'est pas un profil.
+  if(/^\/(?:l\.php|flx\/warn|login|redirect|share|sharer|intent|oauth|account|settings)(?:[/.]|$)/i.test(p))return ''
+  return 'https://'+u.hostname+p+(id?'?id='+id:'')
+ }catch{return ''}
+}
 export const FIELDS={
- contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country'],
- accounts:['company','email','industry','size','website','domain','linkedin','phone','city','country']
+ contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country',...SOCIAL_FIELDS],
+ accounts:['company','email','industry','size','website','domain','linkedin','phone','city','country',...SOCIAL_FIELDS]
 }
 export const actions=new Set(['prCreate','prDiscover','prospects','prSync','prImport','prUpdate','prResolve','prConvert','prRegistryLookup','prRegistrySave','prFollowup','prLinkAccount'])
 const KINDS=['contacts','accounts']
@@ -64,7 +99,7 @@ export function cleanItem(kind,raw){
  const o={}
  for(const f of FIELDS[kind]){
   const v=raw?.[f]
-  const c=f==='email'?normEmail(v):f==='domain'?normDomain(v):f==='linkedin'?linkedinUrl(v):f==='website'?webUrl(v):f==='phone'?phoneOf(v):f==='size'?str(v,40):str(v)
+  const c=f==='email'?normEmail(v):f==='domain'?normDomain(v):f==='linkedin'?linkedinUrl(v):f==='website'?webUrl(v):f==='phone'?phoneOf(v):SOCIAL_FIELDS.includes(f)?socialUrl(f,v):f==='size'?str(v,40):str(v)
   if(c)o[f]=c
  }
  if(!o.domain&&o.website)o.domain=normDomain(o.website)
@@ -79,6 +114,7 @@ export function cleanItem(kind,raw){
 export function invalid(kind,raw,item,strict){
  if(strict&&str(raw?.email)&&!item.email)return 'e-mail invalide'
  if(strict&&str(raw?.linkedin)&&!item.linkedin)return 'URL LinkedIn invalide'
+ for(const f of SOCIAL_FIELDS)if(strict&&String(raw?.[f]??'').trim()&&!item[f])return 'Lien invalide : '+f
  if(kind==='contacts')return item.apolloId||item.personId||item.email||item.linkedin||((item.firstName||item.lastName)&&item.company)?'':'identifiant manquant (e-mail, LinkedIn, ou nom et entreprise)'
  return item.apolloId||item.company||item.domain?'':'nom d’entreprise ou domaine manquant'
 }
@@ -489,7 +525,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    if(existing.length)return no('Un dossier existe déjà avec cette adresse e-mail.',409,{duplicate:true,leadId:existing[0].id,leadName:existing[0].name||existing[0].email})
    // Identifiant déterministe : un double clic ou une nouvelle tentative ne crée pas de second dossier.
    leadId=createHash('sha256').update('cdb-prospect:'+p.id).digest('hex')
-   const answers=[['Fonction',p.title],['Secteur',p.industry],['Taille de l’entreprise',p.size],['Site internet',p.website],['LinkedIn',p.linkedin],['Ville',p.city],['Pays',p.country]].filter(([,v])=>v)
+   const answers=[...SOCIAL_FIELDS.map(f=>[{instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',x:'X (Twitter)',threads:'Threads',pinterest:'Pinterest',whatsapp:'WhatsApp'}[f],p[f]]),['Fonction',p.title],['Secteur',p.industry],['Taille de l’entreprise',p.size],['Site internet',p.website],['LinkedIn',p.linkedin],['Ville',p.city],['Pays',p.country]].filter(([,v])=>v)
    const origin=(p.sources||[p.source]).join(' + ')
    const lead={id:leadId,name,email,form:'Saisie manuelle',company:str(p.company),phone:str(p.phone,50),service:'',source:'Prospection directe',initialPriority:'À qualifier',qualification:'',priority:'À qualifier',answers,score:null,created:now,stage:'Nouveau',due:null,notes:noteText(p.notes,6000),sent:[],revision:1,prospect:{id:p.id,source:origin,apolloId:p.apolloId||null},history:[{at:now,text:'Créé depuis Prospection · '+origin}]}
    if(p.notesRich){try{const rich=validateNotesRich(p.notesRich,lead.notes,6000);if(rich)lead.notesRich=rich}catch{}}
