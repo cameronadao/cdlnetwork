@@ -10,7 +10,7 @@ export const STATUSES=['Nouveau','À qualifier','Qualifié','À contacter','Cont
 export const LIMITS={contacts:5000,accounts:3000,batch:250,pages:50,history:100,notes:4000,bulk:500}
 export const FIELDS={
  contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country'],
- accounts:['company','industry','size','website','domain','linkedin','phone','city','country']
+ accounts:['company','email','industry','size','website','domain','linkedin','phone','city','country']
 }
 export const actions=new Set(['prCreate','prDiscover','prospects','prSync','prImport','prUpdate','prResolve','prConvert','prRegistryLookup','prRegistrySave','prFollowup','prLinkAccount'])
 const KINDS=['contacts','accounts']
