@@ -690,6 +690,7 @@
       categories = categoryTree;
       const knownListingIds = new Set(sourceProducts.flatMap((product) => [
         ...asValues(product?.etsyListingId).map(String),
+        ...asValues(product?.id).map(id => String(id).match(/^etsy-(\d+)$/)?.[1]).filter(Boolean),
         ...asValues(product?.aliasIds).map((id) => String(id).match(/^etsy-(\d+)$/)?.[1]).filter(Boolean)
       ]).filter(Boolean));
       const importedProducts = (Array.isArray(etsyPayload.products) ? etsyPayload.products : [])
