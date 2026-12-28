@@ -259,3 +259,22 @@ h2 .navCount{background:var(--c-surface-3);color:var(--c-text-2);vertical-align:
  .financeMetrics .memo h2{font-size:clamp(15px,4.4vw,20px)}
  .analytics details>summary{min-height:44px;align-content:center}
 }
+
+/* Éditeur Notes internes (Quill local). Barres d'outils repliables sur petit écran. */
+.noteEditor{min-width:0;margin:var(--s-3) 0}
+.noteEditorLabel{display:block;margin:0 0 6px;font-weight:650}
+.noteEditor .ql-toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:var(--c-surface-2,#f7f7f7);border-color:var(--c-border,#ccc);border-radius:8px 8px 0 0}
+.noteEditor .ql-toolbar .ql-formats{margin:0 7px 0 0;display:inline-flex;align-items:center;gap:2px}
+.noteEditor .ql-toolbar button{min-width:28px;min-height:28px;padding:3px 5px;border-radius:4px;background:transparent;color:inherit;box-shadow:none}
+.noteEditor .ql-toolbar button:hover,.noteEditor .ql-toolbar button.ql-active{background:#e2e8e4;color:#1c523a}
+.noteEditor .ql-toolbar .noteUndo,.noteEditor .ql-toolbar .noteRedo{font-size:20px;line-height:1}
+.noteEditor .ql-container{border-color:var(--c-border,#ccc);border-radius:0 0 8px 8px;font:inherit;background:#fff}
+.noteEditor .ql-editor{min-height:145px;max-height:420px;overflow:auto;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+.noteEditor .ql-editor:focus{outline:2px solid #8a9c92;outline-offset:-2px}
+.noteEditor .ql-snow .ql-tooltip{max-width:100%;z-index:5}
+.noteEditor .ql-snow .ql-tooltip[data-mode=link]::before{content:'Lien :'}
+.noteEditor .ql-snow .ql-tooltip a.ql-action::after{content:'Modifier'}
+.noteEditor .ql-snow .ql-tooltip.ql-editing a.ql-action::after{content:'Enregistrer'}
+.noteEditor .ql-snow .ql-tooltip a.ql-remove::before{content:'Retirer'}
+.noteEditor .noteCount{display:block;margin-top:4px;text-align:right}
+@media(max-width:600px){.noteEditor .ql-toolbar .ql-formats{margin:0;gap:1px}.noteEditor .ql-toolbar button{min-width:34px;min-height:34px}.noteEditor .ql-toolbar .ql-picker{max-width:110px}.noteEditor .ql-editor{min-height:135px}}

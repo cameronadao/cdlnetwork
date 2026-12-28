@@ -10,6 +10,7 @@ import {device,alertLead} from './_shared/crm-push.mjs'
 import {forms,store,prospectStore,hash,random,get,normalize,owner,base,mail,notify,rows} from './_shared/pipeline.mjs'
 import {apolloSearch} from './_shared/apollo.mjs'
 import {validFirm,firms,exactFirm,registryBlocked} from './_shared/registry.mjs'
+import {setNotesRich} from './_shared/notes.mjs'
 import {actions as prospectActions,handleProspecting} from './_shared/prospecting.mjs'
 import {actions as signActions,handleSignatures} from './_shared/signatures.mjs'
 import {actions as dataActions,handleData} from './_shared/data-management.mjs'
@@ -410,7 +411,8 @@ export default async function(req,context){
  try{Object.assign(r,analytics.fields(r,a,now))}catch(e){return fail(e.message,400)}
  if(a.stage!==r.stage&&a.stage==='Contacté')r.dayPlan={start:now}
  if(a.stage!==r.stage&&a.stage==='Terminé'&&r.project!=='Livré')r.dayPlan={delivery:now}
- r.stage=a.stage;r.notes=String(a.notes||'').slice(0,6000);r.due=Number.isFinite(a.due)&&a.due>0?a.due:null
+ try{setNotesRich(r,String(a.notes||'').slice(0,6000),a.notesRich,6000)}catch(e){return fail(e.message,400)}
+ r.stage=a.stage;r.due=Number.isFinite(a.due)&&a.due>0?a.due:null
  }else if(a.action==='approve'){
  if(!['Devis','Contrat'].includes(a.kind)||a.confirm!==true||a.to!==r.email||!/^\S+@[^\s,;]+\.[^\s,;]+$/.test(r.email)||/[,;<>]/.test(r.email)||!a.pdf?.startsWith('JVBERi0')||a.pdf.length>4200000||!a.text?.trim()||a.text.length>6000)return fail('Document ou destinataire invalide')
  if(a.kind==='Contrat'&&r.stage!=='Devis accepté')return fail('Confirme d’abord l’acceptation du devis.')

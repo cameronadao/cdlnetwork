@@ -637,8 +637,7 @@ function prosOpen(kind,id){
   if(kind==='accounts'&&f==='email'&&r.edited?.[f])inputs[f].title='Modifié à la main'
   inputs[f].type=f==='email'?'email':f==='phone'?'tel':['website','linkedin'].includes(f)?'url':'text'
  }
- const notes=ctrl(d,'Notes internes','textarea',r.notes||'');notes.maxLength=4000
- notes.rows=6;notes.placeholder='Une idée par ligne, avec des puces (• ou -) si besoin.'
+ const notes=CDBNotes.editor(d,r.notes||'',r.notesRich,4000)
  if(kind==='accounts')add(d,'small','L’e-mail de l’entreprise est facultatif et indépendant des contacts.')
  add(d,'small','Les champs modifiés ici ne seront plus remplacés par Apollo. Les statuts et les notes ne sont jamais modifiés par une synchronisation.')
  const actions=add(d,'div','','flex')
@@ -646,7 +645,7 @@ function prosOpen(kind,id){
   const fields=Object.fromEntries(Object.entries(inputs).filter(([k,e])=>e.value.trim()!==(r[k]||'')).map(([k,e])=>[k,e.value.trim()]))
   const params={kind,items:[{id:r.id,revision:r.rev||0}]}
   if(Object.keys(fields).length)params.fields=fields
-  if(notes.value!==(r.notes||''))params.notes=notes.value
+  if(notes.value!==(r.notes||'')||JSON.stringify(notes.rich)!==JSON.stringify(r.notesRich||null)){params.notes=notes.value;params.notesRich=notes.rich}
   if(!r.leadId&&status.value!==(r.status||'Nouveau'))params.status=status.value
   if(Object.keys(params).length===2)throw Error('Aucune modification.')
   await api('prUpdate',params)
@@ -894,8 +893,7 @@ function prosNew(kind,person=null){
   if(f==='email')el.type='email'
   if(f==='phone')el.type='tel'
  }
- inputs.notes=ctrl(d,'Notes internes','textarea');inputs.notes.maxLength=4000
- inputs.notes.rows=6;inputs.notes.placeholder='Une idée par ligne, avec des puces (• ou -) si besoin.'
+ const notes=CDBNotes.editor(d,'',null,4000)
  const msg=add(d,'p');msg.setAttribute('role','status')
  const save=add(d,'button','Enregistrer')
  save.onclick=async()=>{
@@ -903,7 +901,8 @@ function prosNew(kind,person=null){
   try{
    const fields=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]))
    if(person)fields.personId=person.personId
-   const result=await api('prCreate',{kind,fields,fromApollo:!!person})
+   fields.notes=notes.value
+   const result=await api('prCreate',{kind,fields,notesRich:notes.rich,fromApollo:!!person})
    await prosLoad();prosRedraw()
    if(!save.isConnected)return
    if(result.existing){

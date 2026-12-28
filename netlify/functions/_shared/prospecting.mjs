@@ -5,6 +5,7 @@
 import {createHash,randomBytes} from 'node:crypto'
 import {ApolloError,discover} from './apollo.mjs'
 import {validFirm,firms,exactFirm,registryBlocked} from './registry.mjs'
+import {validateNotesRich,setNotesRich,mergeRichNotes} from './notes.mjs'
 
 export const STATUSES=['Nouveau','À qualifier','Qualifié','À contacter','Contacté','En discussion','Non intéressé','Converti']
 export const LIMITS={contacts:5000,accounts:3000,batch:250,pages:50,history:100,notes:4000,bulk:500}
@@ -314,6 +315,8 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
  if(a.action==='prCreate'){
   if(!KINDS.includes(kind)||!a.fields||typeof a.fields!=='object')return no('Fiche invalide.')
   const item=cleanItem(kind,{...a.fields,apolloId:null,personId:a.fromApollo===true?a.fields.personId:null})
+  let rich
+  try{if(a.notesRich!==undefined)rich=validateNotesRich(a.notesRich,item.notes||'',LIMITS.notes)}catch(e){return no(e.message)}
   const why=invalid(kind,a.fields,item,true)
   if(why)return no('Fiche incomplète : '+why+'.')
   const result=await mutate(pdb,kind,list=>{
@@ -327,6 +330,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    const c=mergeBatch(kind,list,[item],{source,now,strict:true})
    if(!c.created)return {skipWrite:true,error:c.messages[0]||'Création impossible.'}
    const rec=list.at(-1)
+   if(rich)rec.notesRich=rich
    if(!item.personId)rec.edited=Object.fromEntries(FIELDS[kind].filter(k=>item[k]).map(k=>[k,true]))
    return {id:rec.id}
   })
@@ -389,10 +393,13 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
   if(!KINDS.includes(kind)||!Array.isArray(a.items)||!a.items.length||a.items.length>LIMITS.bulk)return no('Sélection invalide.')
   if(a.status!=null&&(!STATUSES.includes(a.status)||a.status==='Converti'))return no('Statut invalide. « Converti » est réservé à la conversion en dossier.')
   const single=a.items.length===1
-  if(!single&&(a.fields!=null||a.notes!=null))return no('Modification groupée limitée au statut.')
+  if(!single&&(a.fields!=null||a.notes!=null||a.notesRich!==undefined))return no('Modification groupée limitée au statut.')
   const fields=a.fields&&typeof a.fields==='object'&&!Array.isArray(a.fields)?Object.entries(a.fields):[]
   if(fields.some(([k,v])=>!FIELDS[kind].includes(k)||typeof v!=='string'||v.length>300))return no('Champs invalides.')
   if(a.notes!=null&&(typeof a.notes!=='string'||a.notes.length>LIMITS.notes))return no('Notes trop longues ('+LIMITS.notes+' caractères maximum).')
+  if(a.notesRich!==undefined&&typeof a.notes!=='string')return no('Le texte des notes est requis.')
+  let rich
+  try{if(a.notesRich!==undefined)rich=validateNotesRich(a.notesRich,noteText(a.notes,LIMITS.notes),LIMITS.notes)}catch(e){return no(e.message)}
   if(a.status==null&&!fields.length&&a.notes==null)return no('Aucune modification.')
   const out=await mutate(pdb,kind,list=>{
    const byId=new Map(list.map(r=>[r.id,r])),res={updated:0,conflicts:0,revisions:{}}
@@ -401,7 +408,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
     if(!r||r.deleted||revision!==(r.rev||0)){res.conflicts++;continue}
     if(a.status==='À contacter'&&registryBlocked(r)){res.blocked=(res.blocked||0)+1;continue}
     if(a.status!=null&&r.status!=='Converti')r.status=a.status
-    if(a.notes!=null)r.notes=noteText(a.notes,LIMITS.notes)
+    if(a.notes!=null)setNotesRich(r,noteText(a.notes,LIMITS.notes),rich,LIMITS.notes)
     if(fields.length){
      const clean=cleanItem(kind,Object.fromEntries(fields))
      for(const [k,v] of fields){
@@ -443,7 +450,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    const ids=[src.apolloId,...(src.alias||[])].filter(x=>x&&x!==dst.apolloId)
    if(!dst.apolloId&&ids.length)dst.apolloId=ids.shift()
    dst.alias=[...new Set([...(dst.alias||[]),...ids])].slice(0,10)
-   if(src.notes)dst.notes=noteText([dst.notes,src.notes].filter(Boolean).join('\n— Fusion —\n'),LIMITS.notes)
+   if(src.notes){const plain=noteText([dst.notes,src.notes].filter(Boolean).join('\n— Fusion —\n'),LIMITS.notes);setNotesRich(dst,plain,mergeRichNotes(dst,src,plain,LIMITS.notes),LIMITS.notes)}
    if(!dst.leadId&&src.leadId){dst.leadId=src.leadId;dst.status='Converti'}
    else if((dst.status==='Nouveau'||!dst.status)&&src.status)dst.status=src.status
    dst.sources=[...new Set([...(dst.sources||[dst.source]),...(src.sources||[src.source])])]
@@ -485,6 +492,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    const answers=[['Fonction',p.title],['Secteur',p.industry],['Taille de l’entreprise',p.size],['Site internet',p.website],['LinkedIn',p.linkedin],['Ville',p.city],['Pays',p.country]].filter(([,v])=>v)
    const origin=(p.sources||[p.source]).join(' + ')
    const lead={id:leadId,name,email,form:'Saisie manuelle',company:str(p.company),phone:str(p.phone,50),service:'',source:'Prospection directe',initialPriority:'À qualifier',qualification:'',priority:'À qualifier',answers,score:null,created:now,stage:'Nouveau',due:null,notes:noteText(p.notes,6000),sent:[],revision:1,prospect:{id:p.id,source:origin,apolloId:p.apolloId||null},history:[{at:now,text:'Créé depuis Prospection · '+origin}]}
+   if(p.notesRich){try{const rich=validateNotesRich(p.notesRich,lead.notes,6000);if(rich)lead.notesRich=rich}catch{}}
    if(p.registry)lead.registry=p.registry
    const saved=await sales.setJSON('lead/'+leadId,lead,{onlyIfNew:true})
    if(!saved?.modified){
