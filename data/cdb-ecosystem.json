@@ -1,0 +1,294 @@
+{
+  "modules": [
+    {
+      "title": {
+        "fr": "Entrepreneuriat digital",
+        "en": "Digital entrepreneurship"
+      },
+      "outcome": {
+        "fr": "Choisir un modèle viable et définir une proposition de valeur.",
+        "en": "Choose a viable model and define a value proposition."
+      },
+      "deliverable": {
+        "fr": "Une fiche activité et objectifs.",
+        "en": "A business and goals canvas."
+      }
+    },
+    {
+      "title": {
+        "fr": "Étude de marché et recherche de niche",
+        "en": "Market research and niche selection"
+      },
+      "outcome": {
+        "fr": "Identifier une demande, interroger des clients et tester une offre.",
+        "en": "Identify demand, interview customers and test an offer."
+      },
+      "deliverable": {
+        "fr": "Un brief de validation.",
+        "en": "A validation brief."
+      }
+    },
+    {
+      "title": {
+        "fr": "Création de produits digitaux",
+        "en": "Digital product creation"
+      },
+      "outcome": {
+        "fr": "Transformer un problème client en ebook, kit, template ou formation.",
+        "en": "Turn a customer problem into an ebook, kit, template or course."
+      },
+      "deliverable": {
+        "fr": "Un prototype de produit.",
+        "en": "A product prototype."
+      }
+    },
+    {
+      "title": {
+        "fr": "Intelligence artificielle et prompts",
+        "en": "AI and prompts"
+      },
+      "outcome": {
+        "fr": "Créer des contenus avec l'IA et organiser une vérification humaine.",
+        "en": "Create AI-assisted content with human review."
+      },
+      "deliverable": {
+        "fr": "Un pack de prompts documentés.",
+        "en": "A documented prompt pack."
+      }
+    },
+    {
+      "title": {
+        "fr": "Branding et identité visuelle",
+        "en": "Branding and visual identity"
+      },
+      "outcome": {
+        "fr": "Définir un positionnement et une identité cohérente.",
+        "en": "Build consistent positioning and visual identity."
+      },
+      "deliverable": {
+        "fr": "Une mini-charte graphique.",
+        "en": "A brand style guide."
+      }
+    },
+    {
+      "title": {
+        "fr": "Création de sites et boutiques",
+        "en": "Websites and online stores"
+      },
+      "outcome": {
+        "fr": "Construire les pages essentielles d'un parcours d'achat.",
+        "en": "Build the core pages of a purchasing journey."
+      },
+      "deliverable": {
+        "fr": "Une page de vente testée.",
+        "en": "A tested sales page."
+      }
+    },
+    {
+      "title": {
+        "fr": "Marketing digital",
+        "en": "Digital marketing"
+      },
+      "outcome": {
+        "fr": "Sélectionner des canaux et définir un plan d'acquisition mesurable.",
+        "en": "Select channels and design a measurable acquisition plan."
+      },
+      "deliverable": {
+        "fr": "Un plan marketing sur 30 jours.",
+        "en": "A 30-day marketing plan."
+      }
+    },
+    {
+      "title": {
+        "fr": "Faceless Marketing",
+        "en": "Faceless marketing"
+      },
+      "outcome": {
+        "fr": "Produire des contenus sans visage sans faux témoignage ni promesse.",
+        "en": "Produce faceless content without fake testimonials or promises."
+      },
+      "deliverable": {
+        "fr": "Trois scripts de publication.",
+        "en": "Three content scripts."
+      }
+    },
+    {
+      "title": {
+        "fr": "Création de contenus",
+        "en": "Content creation"
+      },
+      "outcome": {
+        "fr": "Construire un calendrier multi-format et réutiliser les actifs.",
+        "en": "Build a multi-format calendar and repurpose assets."
+      },
+      "deliverable": {
+        "fr": "Un calendrier éditorial.",
+        "en": "An editorial calendar."
+      }
+    },
+    {
+      "title": {
+        "fr": "Email marketing",
+        "en": "Email marketing"
+      },
+      "outcome": {
+        "fr": "Concevoir un lead magnet, une collecte consentie et une séquence.",
+        "en": "Design a lead magnet, permission-based opt-in and sequence."
+      },
+      "deliverable": {
+        "fr": "Une séquence de bienvenue.",
+        "en": "A welcome sequence."
+      }
+    },
+    {
+      "title": {
+        "fr": "SEO et acquisition organique",
+        "en": "SEO and organic acquisition"
+      },
+      "outcome": {
+        "fr": "Structurer la recherche, les pages et les indicateurs organiques.",
+        "en": "Organise keyword research, pages and organic metrics."
+      },
+      "deliverable": {
+        "fr": "Un plan SEO initial.",
+        "en": "An initial SEO plan."
+      }
+    },
+    {
+      "title": {
+        "fr": "Prospection et techniques de vente",
+        "en": "Prospecting and sales"
+      },
+      "outcome": {
+        "fr": "Qualifier des prospects et construire des messages utiles.",
+        "en": "Qualify prospects and craft useful outreach."
+      },
+      "deliverable": {
+        "fr": "Un mini-pipeline de vente.",
+        "en": "A small sales pipeline."
+      }
+    },
+    {
+      "title": {
+        "fr": "Automatisation",
+        "en": "Automation"
+      },
+      "outcome": {
+        "fr": "Relier formulaire, paiement, livraison et mesure sans exposer de secrets.",
+        "en": "Connect forms, payments, delivery and measurement without exposing secrets."
+      },
+      "deliverable": {
+        "fr": "Une carte des automatisations.",
+        "en": "An automation map."
+      }
+    },
+    {
+      "title": {
+        "fr": "Affiliation, PLR et MRR",
+        "en": "Affiliate marketing, PLR and MRR"
+      },
+      "outcome": {
+        "fr": "Distinguer commissions, licences et autorisations de redistribution.",
+        "en": "Distinguish commissions, licenses and redistribution rights."
+      },
+      "deliverable": {
+        "fr": "Une grille de droits.",
+        "en": "A rights matrix."
+      }
+    },
+    {
+      "title": {
+        "fr": "Gestion financière et développement",
+        "en": "Financial management and growth"
+      },
+      "outcome": {
+        "fr": "Suivre marge, coûts, trésorerie et indicateurs sans projections garanties.",
+        "en": "Track margin, costs, cash flow and metrics without guaranteed projections."
+      },
+      "deliverable": {
+        "fr": "Un tableau de pilotage.",
+        "en": "A performance dashboard."
+      }
+    }
+  ],
+  "licenses": [
+    {
+      "id": "personal",
+      "indicativePriceCents": 999,
+      "rights": {
+        "personal": true,
+        "professional": false,
+        "resell": false,
+        "transfer": false,
+        "edit": false,
+        "rebrand": false
+      }
+    },
+    {
+      "id": "commercial",
+      "indicativePriceCents": 1999,
+      "rights": {
+        "personal": true,
+        "professional": true,
+        "resell": false,
+        "transfer": false,
+        "edit": false,
+        "rebrand": false
+      }
+    },
+    {
+      "id": "rr",
+      "indicativePriceCents": 3999,
+      "rights": {
+        "personal": true,
+        "professional": true,
+        "resell": true,
+        "transfer": false,
+        "edit": false,
+        "rebrand": false
+      }
+    },
+    {
+      "id": "mrr",
+      "indicativePriceCents": 5999,
+      "rights": {
+        "personal": true,
+        "professional": true,
+        "resell": true,
+        "transfer": true,
+        "edit": false,
+        "rebrand": false
+      }
+    },
+    {
+      "id": "plr",
+      "indicativePriceCents": 9999,
+      "rights": {
+        "personal": true,
+        "professional": true,
+        "resell": true,
+        "transfer": "per-license",
+        "edit": true,
+        "rebrand": true
+      }
+    }
+  ],
+  "partnerTiers": [
+    {
+      "name": "Partner",
+      "min": 1,
+      "rate": 20
+    },
+    {
+      "name": "Advanced Partner",
+      "min": 10,
+      "rate": 30
+    },
+    {
+      "name": "Premium Partner",
+      "min": 30,
+      "rate": 40
+    }
+  ],
+  "status": "prelaunch"
+}
