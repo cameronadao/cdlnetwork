@@ -687,14 +687,30 @@ function prosList(p,kind,crm,records=prosState[kind]){
  }
  draw()
 }
+// La fermeture par bouton ou Échap ne doit pas abandonner une saisie sans avertissement.
+function prosResetClose(d){
+ d._prDirty=()=>false
+ d._prSaving=false
+ d.oncancel=e=>{if(!prosMayClose(d))e.preventDefault()}
+}
+function prosMayClose(d){
+ if(d._prSaving)return false
+ let dirty=true
+ try{dirty=d._prDirty?.()||false}catch{}
+ return !dirty||confirm('Des modifications ne sont pas enregistrées. Fermer sans enregistrer ?')
+}
+function prosClose(d){if(prosMayClose(d))d.close()}
+function prosSaveBar(){
+ const bar=document.createElement('div');bar.className='prSaveBar';return bar
+}
 function prosOpen(kind,id){
  const r=prosState[kind].find(x=>x.id===id)
  if(!r)return say('Fiche introuvable. Actualise la liste.')
  const d=$('prospectDialog'),crm=prosCRMIndex(),lead=crm.match(kind,r)
- d.replaceChildren()
- const head=add(d,'div','','spread');add(head,'h2',prosName(kind,r))
+ d.replaceChildren();prosResetClose(d)
+ const head=add(d,'div','','spread prStickyHead');const title=add(head,'h2',prosName(kind,r));title.title=title.textContent
  prosMenu(head,kind,r,true)
- add(head,'button','Fermer','alt').onclick=()=>d.close()
+ add(head,'button','Fermer','alt').onclick=()=>prosClose(d)
  const flags=add(d,'div','','prFlags')
  add(flags,'span',r.status||'Nouveau','badge');add(flags,'span',(r.sources||[r.source]).join(' + '))
  if(lead)add(flags,'span',r.leadId?'Converti en dossier':'Déjà dans le CRM','warn')
@@ -718,15 +734,26 @@ function prosOpen(kind,id){
  if(kind==='accounts')add(d,'small','L’e-mail de l’entreprise est facultatif et indépendant des contacts.')
  add(d,'small','Les champs modifiés ici ne seront plus remplacés par Apollo. Les statuts et les notes ne sont jamais modifiés par une synchronisation.')
  const actions=add(d,'div','','flex')
- bind(add(actions,'button','Enregistrer'),async()=>{
-  const fields=Object.fromEntries(Object.entries(inputs).filter(([k,e])=>e.value.trim()!==(r[k]||'')).map(([k,e])=>[k,e.value.trim()]))
+ const saveBar=prosSaveBar()
+ const initialFields=Object.fromEntries(Object.entries(inputs).map(([k,e])=>[k,e.value.trim()]))
+ const initialNotes={value:notes.value,rich:JSON.stringify(notes.rich)}
+ const changes=()=>{
+  const fields=Object.fromEntries(Object.entries(inputs).filter(([k,e])=>e.value.trim()!==initialFields[k]).map(([k,e])=>[k,e.value.trim()]))
   const params={kind,items:[{id:r.id,revision:r.rev||0}]}
   if(Object.keys(fields).length)params.fields=fields
-  if(notes.value!==(r.notes||'')||JSON.stringify(notes.rich)!==JSON.stringify(r.notesRich||null)){params.notes=notes.value;params.notesRich=notes.rich}
+  if(notes.value!==initialNotes.value||JSON.stringify(notes.rich)!==initialNotes.rich){params.notes=notes.value;params.notesRich=notes.rich}
   if(!r.leadId&&status.value!==(r.status||'Nouveau'))params.status=status.value
+  return params
+ }
+ d._prDirty=()=>Object.keys(changes()).length>2
+ bind(add(saveBar,'button','Enregistrer'),async()=>{
+  const params=changes()
   if(Object.keys(params).length===2)throw Error('Aucune modification.')
-  await api('prUpdate',params)
-  await prosLoad();prosRedraw();prosOpen(kind,r.id);say('Fiche enregistrée.')
+  d._prSaving=true
+  try{
+   await api('prUpdate',params)
+   await prosLoad();prosRedraw();prosOpen(kind,r.id);say('Fiche enregistrée.')
+  }finally{d._prSaving=false}
  })
  if(kind==='contacts'&&!r.leadId){
   const conv=add(actions,'button','Convertir en dossier commercial','alt')
@@ -790,6 +817,7 @@ function prosOpen(kind,id){
    resolve('distinct',r,o,['Fiches distinctes','Confirmer qu’il s’agit de deux '+(kind==='contacts'?'personnes':'entreprises')+' différentes ?'])
   }
  }
+ d.append(saveBar)
  if(!d.open)d.showModal()
 }
 // Menu « ⋯ » d'une fiche : suppressions locales uniquement, jamais dans Apollo.
@@ -952,10 +980,10 @@ function prosInbound(records,leads){
 }
 function prosDialog(title){
  const d=$('prospectDialog')
- d.replaceChildren()
- const head=add(d,'div','','spread')
- add(head,'h2',title)
- add(head,'button','Fermer','alt').onclick=()=>d.close()
+ d.replaceChildren();prosResetClose(d)
+ const head=add(d,'div','','spread prStickyHead')
+ add(head,'h2',title).title=title
+ add(head,'button','Fermer','alt').onclick=()=>prosClose(d)
  if(!d.open)d.showModal()
  return d
 }
@@ -966,9 +994,12 @@ function prosNew(kind,person=null){
  const inputs=prosCoordinateFields(d,kind,person||{})
  const notes=CDBNotes.editor(d,'',null,4000)
  const msg=add(d,'p');msg.setAttribute('role','status')
- const save=add(d,'button','Enregistrer')
+ const saveBar=prosSaveBar();d.append(saveBar)
+ const save=add(saveBar,'button','Enregistrer')
+ const initial=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]))
+ d._prDirty=()=>Object.entries(inputs).some(([k,v])=>v.value.trim()!==initial[k])||!!notes.value||!!notes.rich
  save.onclick=async()=>{
-  save.disabled=true
+  save.disabled=true;d._prSaving=true
   try{
    const fields=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]))
    if(person)fields.personId=person.personId
@@ -978,10 +1009,10 @@ function prosNew(kind,person=null){
    if(!save.isConnected)return
    if(result.existing){
     msg.textContent='Une fiche correspond déjà. Aucune donnée remplacée.'
-    if(!d.querySelector('[data-existing]'))add(d,'button','Voir la fiche existante','alt').dataset.existing='yes'
+    if(!d.querySelector('[data-existing]')){add(d,'button','Voir la fiche existante','alt').dataset.existing='yes';d.append(saveBar)}
     d.querySelector('[data-existing]').onclick=()=>prosOpen(kind,result.id)
    }else{prosOpen(kind,result.id);say('Fiche créée.')}
-  }catch(e){msg.textContent=e.message}finally{save.disabled=false}
+  }catch(e){msg.textContent=e.message}finally{save.disabled=false;d._prSaving=false}
  }
 }
 function prosDiscover(){
