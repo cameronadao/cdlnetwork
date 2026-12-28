@@ -1003,6 +1003,13 @@ function detail(r){
  dmLeadMenu(top,r,{onEdit:()=>$('dmEditAnchor')?.scrollIntoView({behavior:'smooth',block:'start'})})
  if(r.archived)add(root,'p','Dossier archivé le '+date(r.archived.at)+' · consultable, exclu des vues actives, des prévisions et des relances automatiques.','dmWarn')
  add(root,'h2',r.name||r.form);add(root,'p',r.email);add(root,'small',r.form+' · '+date(r.created))
+ const contactLinks={...r,phone:phone(r),website:r.answers.find(([k])=>k==='Site internet')?.[1]||r.apollo?.website,linkedin:r.answers.find(([k])=>k==='LinkedIn')?.[1]||r.apollo?.linkedin}
+ for(const f of CDBProspect.SOCIAL_FIELDS)contactLinks[f]=r.answers.find(([k])=>k===CDBProspect.LABELS[f])?.[1]
+ // Les profils liés restent la source de vérité si le prospect a été modifié après conversion.
+ const linkedContact=prosState.contacts.find(p=>p.leadId===r.id)
+ if(linkedContact)for(const f of ['website','linkedin',...CDBProspect.SOCIAL_FIELDS])contactLinks[f]=linkedContact[f]
+ prosQuickLinks(root,contactLinks,{blocked:r.stage==='Test'||r.interest==='Aucun'||prosRegistryState(linkedContact?.registry,linkedContact?.company)==='blocked'})
+
  cycleBox(root,r)
  prosFollowInDossier(root,r)
  if(CDBDay.allowed(r)&&(CDBDay.prospect(r)||won(r)))add(root,'button','Préparer un message','alt').onclick=()=>draftEditor(r,messageKind(r))

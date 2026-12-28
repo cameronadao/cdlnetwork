@@ -4,11 +4,46 @@
 // uniquement au moment de l'appel. Le cœur (CDBProspect) n'utilise pas le DOM et est testé sous Node.
 (function(root){
  const STATUSES=['Nouveau','À qualifier','Qualifié','À contacter','Contacté','En discussion','Non intéressé','Converti']
- const FIELDS={
-  contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country'],
-  accounts:['company','email','industry','size','website','domain','linkedin','phone','city','country']
+ const SOCIAL_FIELDS=['instagram','facebook','tiktok','youtube','x','threads','pinterest','whatsapp']
+ const SOCIAL_PLATFORMS={
+  instagram:['instagram.com','https://www.instagram.com/'],
+  facebook:['facebook.com','https://www.facebook.com/'],
+  tiktok:['tiktok.com','https://www.tiktok.com/@'],
+  youtube:['youtube.com','https://www.youtube.com/@'],
+  x:['x.com','https://x.com/'],
+  threads:['threads.net','https://www.threads.net/@'],
+  pinterest:['pinterest.com','https://www.pinterest.com/']
  }
- const LABELS={firstName:'Prénom',lastName:'Nom',email:'E-mail professionnel',phone:'Téléphone professionnel',title:'Fonction',company:'Entreprise',industry:'Secteur',size:'Taille de l’entreprise',website:'Site internet',domain:'Domaine',linkedin:'LinkedIn',city:'Ville',country:'Pays',apolloId:'Identifiant Apollo',notes:'Notes internes'}
+ function socialUrl(field,v){
+  const s=String(v??'').trim()
+  if(!s||s.length>300||/[\u0000-\u001f\u007f]/.test(s))return ''
+  if(field==='whatsapp'){
+   const n=(s.startsWith('+')?s.replace(/[ .()-]/g,''):s).replace(/^https:\/\/wa\.me\//i,'').replace(/^\+/,'').replace(/\/$/,'')
+   return /^[1-9]\d{6,14}$/.test(n)?'https://wa.me/'+n:''
+  }
+  const platform=SOCIAL_PLATFORMS[field];if(!platform||/\s/.test(s)||s.includes('\\'))return ''
+  const [host,prefix]=platform
+  if(s.startsWith('@')&&/^@[A-Za-z0-9._-]{1,100}$/.test(s))return prefix+s.slice(1)
+  try{
+   const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s)
+   const h=u.hostname.toLowerCase().replace(/^www\./,'')
+   const allowed=h===host||(field==='x'&&h==='twitter.com')||(field==='threads'&&h==='threads.com')||(field==='facebook'&&h==='m.facebook.com')
+   if(!allowed||u.username||u.password||u.port||!['https:','http:'].includes(u.protocol)||u.pathname==='/')return ''
+   const p=u.pathname.replace(/\/+$/,'')
+   if(!p||p.includes('\\'))return ''
+   // Facebook utilise parfois une URL de profil avec un identifiant numérique.
+   const id=field==='facebook'&&p==='/profile.php'?u.searchParams.get('id'):null
+   if(field==='facebook'&&p==='/profile.php'&&!/^\d+$/.test(id||''))return ''
+   // Un lien d'application / de redirection n'est pas un profil.
+   if(/^\/(?:l\.php|flx\/warn|login|redirect|share|sharer|intent|oauth|account|settings)(?:[/.]|$)/i.test(p))return ''
+   return 'https://'+u.hostname+p+(id?'?id='+id:'')
+  }catch{return ''}
+ }
+ const FIELDS={
+  contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country',...SOCIAL_FIELDS],
+  accounts:['company','email','industry','size','website','domain','linkedin','phone','city','country',...SOCIAL_FIELDS]
+ }
+ const LABELS={firstName:'Prénom',lastName:'Nom',email:'E-mail professionnel',phone:'Téléphone professionnel',title:'Fonction',company:'Entreprise',industry:'Secteur',size:'Taille de l’entreprise',website:'Site internet',domain:'Domaine',linkedin:'LinkedIn',city:'Ville',country:'Pays',apolloId:'Identifiant Apollo',notes:'Notes internes',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',x:'X (Twitter)',threads:'Threads',pinterest:'Pinterest',whatsapp:'WhatsApp'}
  const fieldLabel=(kind,f)=>kind==='accounts'&&f==='email'?'E-mail':LABELS[f]
  const LIMITS={bytes:5*1024*1024,rows:5000,columns:200,batch:250}
  // ---- Normalisation : identique à netlify/functions/_shared/prospecting.mjs (vérifié par les tests) ----
@@ -54,7 +89,7 @@
   const o={}
   for(const f of FIELDS[kind]){
    const v=raw?.[f]
-   const c=f==='email'?normEmail(v):f==='domain'?normDomain(v):f==='linkedin'?linkedinUrl(v):f==='website'?webUrl(v):f==='phone'?phoneOf(v):f==='size'?str(v,40):str(v)
+   const c=f==='email'?normEmail(v):f==='domain'?normDomain(v):f==='linkedin'?linkedinUrl(v):f==='website'?webUrl(v):f==='phone'?phoneOf(v):SOCIAL_FIELDS.includes(f)?socialUrl(f,v):f==='size'?str(v,40):str(v)
    if(c)o[f]=c
   }
   if(!o.domain&&o.website)o.domain=normDomain(o.website)
@@ -67,6 +102,7 @@
  function invalid(kind,raw,item,strict){
   if(strict&&str(raw?.email)&&!item.email)return 'e-mail invalide'
   if(strict&&str(raw?.linkedin)&&!item.linkedin)return 'URL LinkedIn invalide'
+  for(const f of SOCIAL_FIELDS)if(strict&&String(raw?.[f]??'').trim()&&!item[f])return 'Lien invalide : '+f
   if(kind==='contacts')return item.apolloId||item.email||item.linkedin||((item.firstName||item.lastName)&&item.company)?'':'identifiant manquant (e-mail, LinkedIn, ou nom et entreprise)'
   return item.apolloId||item.company||item.domain?'':'nom d’entreprise ou domaine manquant'
  }
@@ -171,7 +207,7 @@
  function guessMapping(headers,kind){
   const norm=headers.map(header),used=new Set(),map={}
   for(const f of mappable(kind)){
-   for(const s of SYNONYMS[kind][f]){
+   for(const s of (SYNONYMS[kind][f]||[f,f+' url','url '+f,'lien '+f,'profil '+f,'page '+f,...(f==='x'?['twitter','twitter url','x twitter']:[])])){
     const i=norm.findIndex((h,j)=>h===s&&!used.has(j))
     if(i>=0){map[f]=i;used.add(i);break}
    }
@@ -205,7 +241,7 @@
   }
   return out
  }
- root.CDBProspect={STATUSES,FIELDS,LABELS,fieldLabel,LIMITS,str,noteText,normEmail,normDomain,normLinkedin,normText,cleanItem,invalid,fullName,buildIndex,strongMatches,fuzzyMatches,decode,detectSeparator,parseCSV,guessMapping,buildRows,classify,mappable}
+ root.CDBProspect={STATUSES,FIELDS,SOCIAL_FIELDS, socialUrl,webUrl,linkedinUrl,phoneOf,LABELS,fieldLabel,LIMITS,str,noteText,normEmail,normDomain,normLinkedin,normText,cleanItem,invalid,fullName,buildIndex,strongMatches,fuzzyMatches,decode,detectSeparator,parseCSV,guessMapping,buildRows,classify,mappable}
 })(globalThis)
 
 // ======================= Interface =======================
@@ -317,6 +353,7 @@ function prosFollowInDossier(parent,lead){
  const box=add(parent,'section','','memo');add(box,'h3','Historique de prospection associé')
  for(const {kind,r} of linked){
   add(box,'strong',prosName(kind,r))
+  prosQuickLinks(box,r,{blocked:prosRegistryState(lead.registry,lead.company)==='blocked'})
   if(r.followup?.next)add(box,'p',r.followup.next.title+' · '+r.followup.next.channel+' · '+date(r.followup.next.due)+(prosFollowActive(r,data)?'':' · Suspendu'))
   add(box,'button','Ouvrir le suivi de prospection','alt').onclick=()=>prosOpen(kind,r.id)
   prosFollowHistory(box,r)
@@ -527,6 +564,51 @@ function prosMatches(kind,r,f,crm){
  }
  return true
 }
+// Raccourcis en dehors du bouton d'ouverture de la fiche : accessibles au clavier, au clic et au toucher.
+function prosQuickLinks(parent,r,{blocked=false}={}){
+ const links=[]
+ const email=CDBProspect.normEmail(r.email)
+ // Un numéro complet unique seulement ; ne pas concaténer deux numéros séparés par '/ '.
+ const tel=CDBProspect.phoneOf(r.phone)
+ const normalizedTel=tel.replace(/(\+\d{1,3})[ .-]*\(0\)/,'$1').replace(/[ .()-]/g,'')
+ blocked=blocked||r.archived||r.status==='Non intéressé'||prosRegistryState(r.registry,r.company)==='blocked'
+ if(!blocked&&/^\+?\d{6,15}$/.test(normalizedTel))links.push(['Appeler','tel:'+normalizedTel,tel])
+ if(!blocked&&email)links.push(['E-mail','mailto:'+encodeURIComponent(email).replace(/%40/g,'@'),email])
+ const website=CDBProspect.webUrl(r.website)
+ if(website)links.push(['Site internet',website,website])
+ const li=CDBProspect.linkedinUrl(r.linkedin)
+ if(li)links.push(['LinkedIn',li,li])
+ for(const f of CDBProspect.SOCIAL_FIELDS){
+  if(f==='whatsapp'&&blocked)continue
+  const u=CDBProspect.socialUrl(f,r[f]);if(u)links.push([CDBProspect.LABELS[f],u,u])
+ }
+ if(!links.length)return
+ const box=add(parent,'div','','prQuickLinks');box.setAttribute('role','group');box.setAttribute('aria-label','Accès rapides')
+ for(const [label,url,tip] of links){
+  const a=add(box,'a',label);a.href=url;a.title=tip
+  if(url.startsWith('https:')||url.startsWith('http:')){a.target='_blank';a.rel='noopener noreferrer'}
+ }
+ return box
+}
+function prosCoordinateFields(parent,kind,r,editing=false){
+ const inputs={},socials=['linkedin',...CDBProspect.SOCIAL_FIELDS]
+ const grid=add(parent,'div','','pair')
+ const field=(where,f)=>{
+  const label=CDBProspect.fieldLabel(kind,f)+(editing&&r.edited?.[f]&&!socials.includes(f)&&!(kind==='accounts'&&f==='email')?' · modifié à la main':'')
+  const el=inputs[f]=ctrl(where,label,'input',r[f]||'')
+  el.maxLength=f==='email'?254:300
+  if(r.edited?.[f])el.title='Modifié à la main'
+  el.type=f==='email'?'email':f==='phone'?'tel':['website','linkedin'].includes(f)?'url':'text'
+  if(f==='whatsapp'){el.placeholder='https://wa.me/… ou +336…';el.inputMode='text'}
+  else if(CDBProspect.SOCIAL_FIELDS.includes(f))el.placeholder='https://… ou @identifiant'
+ }
+ for(const f of CDBProspect.FIELDS[kind])if(!socials.includes(f))field(grid,f)
+ const social=add(parent,'section','','memo prSocialFields');add(social,'h3','Réseaux sociaux')
+ add(social,'small','Renseigne uniquement les profils utilisés par cette fiche. Les liens apparaissent dans la liste et en haut de la fiche après enregistrement.')
+ const socialGrid=add(social,'div','','pair')
+ for(const f of socials)field(socialGrid,f)
+ return inputs
+}
 function prosList(p,kind,crm,records=prosState[kind]){
  const f=prosState.filters[kind],sel=prosState.selected[kind]
  const filters=add(p,'div','','prFilters')
@@ -582,6 +664,7 @@ function prosList(p,kind,crm,records=prosState[kind]){
     const entry=add(results,'button',prosName(kind,r),'card')
     add(entry,'small',[r.company,r.email,'Fillout · Ouvrir le dossier'].filter(Boolean).join(' · '))
     entry.onclick=()=>show(r.inbound)
+    prosQuickLinks(results,r,{blocked:prosRegistryState(r.inbound.registry,r.inbound.company)==='blocked'})
     continue
    }
    const info=ctl.row(results,r.id,prosName(kind,r))
@@ -597,6 +680,7 @@ function prosList(p,kind,crm,records=prosState[kind]){
    if(r.followup?.next)add(info,'small',r.followup.next.title+' · '+date(r.followup.next.due)+(prosFollowActive(r,data)?'':' · Suspendu'),prosFollowActive(r,data)&&r.followup.next.due<=Date.now()?'late':'')
    if(r.followup?.entries?.length)add(flags,'span',r.followup.entries.length+' activité(s)')
    if(r.archived)add(flags,'span','Archivé')
+   if(prosQuickLinks(info.parentElement,r))info.parentElement.classList.add('prWithQuickLinks')
   }
   ctl.done()
   if(rows.length>prosState.limit)add(results,'button','Afficher plus ('+(rows.length-prosState.limit)+' restants)','alt').onclick=()=>{prosState.limit+=100;draw()}
@@ -617,10 +701,9 @@ function prosOpen(kind,id){
  if(r.review?.length)add(flags,'span',r.review.length+' doublon(s) possible(s)','warn')
  prosRegistryBadge(flags,r.registry,r.company)
  add(d,'small',['Importé le '+date(r.importedAt),r.syncedAt?'Synchronisé le '+date(r.syncedAt):'',r.apolloId?'Identifiant Apollo '+r.apolloId:''].filter(Boolean).join(' · '))
+ prosQuickLinks(d,r)
  const links=add(d,'p','','flex')
  const link=(t,u)=>{const a=add(links,'a',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer'}
- if(/^https:\/\/www\.linkedin\.com\//.test(r.linkedin))link('LinkedIn ↗',r.linkedin)
- if(/^https?:\/\//.test(r.website))link('Site internet ↗',r.website)
  add(links,'button','Suivi commercial ↓','alt').onclick=()=>$('prosFollowAnchor')?.scrollIntoView({block:'start',behavior:'smooth'})
  if(r.personId)link('Profil Apollo ↗','https://app.apollo.io/#/people/'+encodeURIComponent(r.personId))
  if(r.apolloId)link('Voir dans Apollo ↗','https://app.apollo.io/#/'+(kind==='contacts'?'contacts/':'accounts/')+encodeURIComponent(r.apolloId))
@@ -630,13 +713,7 @@ function prosOpen(kind,id){
  const status=ctrl(d,'Statut','select')
  for(const s of CDBProspect.STATUSES){const o=add(status,'option',s);o.value=s;if(s==='Converti'&&!r.leadId||s==='À contacter'&&prosRegistryState(r.registry,r.company)==='blocked')o.disabled=true}
  status.value=r.status||'Nouveau';status.disabled=!!r.leadId
- const grid=add(d,'div','','pair'),inputs={}
- for(const f of CDBProspect.FIELDS[kind]){
-  inputs[f]=ctrl(grid,CDBProspect.fieldLabel(kind,f)+(r.edited?.[f]&&!(kind==='accounts'&&f==='email')?' · modifié à la main':''),'input',r[f]||'')
-  inputs[f].maxLength=f==='email'?254:300
-  if(kind==='accounts'&&f==='email'&&r.edited?.[f])inputs[f].title='Modifié à la main'
-  inputs[f].type=f==='email'?'email':f==='phone'?'tel':['website','linkedin'].includes(f)?'url':'text'
- }
+ const inputs=prosCoordinateFields(d,kind,r,true)
  const notes=CDBNotes.editor(d,r.notes||'',r.notesRich,4000)
  if(kind==='accounts')add(d,'small','L’e-mail de l’entreprise est facultatif et indépendant des contacts.')
  add(d,'small','Les champs modifiés ici ne seront plus remplacés par Apollo. Les statuts et les notes ne sont jamais modifiés par une synchronisation.')
@@ -886,13 +963,7 @@ function prosNew(kind,person=null){
  const contact=kind==='contacts'
  const d=prosDialog(contact?'Nouveau prospect':'Nouvelle entreprise')
  add(d,'p',contact?'E-mail, profil LinkedIn ou nom et entreprise. Un profil Apollo peut aussi être enregistré avec son identifiant.':'Renseigne le nom de l’entreprise ou son domaine.')
- const grid=add(d,'div','','pair'),inputs={}
- for(const f of CDBProspect.FIELDS[kind]){
-  const el=inputs[f]=ctrl(grid,CDBProspect.fieldLabel(kind,f),'input',person?.[f]||'')
-  el.maxLength=f==='email'?254:180
-  if(f==='email')el.type='email'
-  if(f==='phone')el.type='tel'
- }
+ const inputs=prosCoordinateFields(d,kind,person||{})
  const notes=CDBNotes.editor(d,'',null,4000)
  const msg=add(d,'p');msg.setAttribute('role','status')
  const save=add(d,'button','Enregistrer')

@@ -11,7 +11,7 @@ const {syncSaved}=await import('../netlify/functions/apollo-sync.mjs')
 const {default:handler}=await import('../netlify/functions/cdb-sales.mjs')
 const {hash}=await import('../netlify/functions/_shared/pipeline.mjs')
 const js=await readFile(new URL('../js/prospection.js',import.meta.url),'utf8')
-const ctx={}
+const ctx={URL}
 vm.runInNewContext(js,ctx)
 const env=()=>{const pdb=new FakeStore(),sales=new FakeStore()
  return {pdb,sales,call:a=>handleProspecting(a,{pdb,sales,leads:async()=>[]})}}
@@ -187,4 +187,31 @@ test('Notes riches : fusion et conversion en dossier conservent les styles et le
  const [converted,status]=await call({action:'prConvert',id:target.id,revision:record.rev,confirm:true})
  assert.equal(status,200)
  assert.deepEqual((await sales.get('lead/'+converted.leadId)).notesRich,record.notesRich)
+})
+
+test('Réseaux sociaux : création, validation, import, modification et protection des valeurs manuelles',async()=>{
+ const {pdb,call}=env()
+ const fields={company:'Studio social',domain:'social.example.org',instagram:'@studio.test',facebook:'https://facebook.com/profile.php?id=123456&ref=abc',tiktok:'@studio.test',youtube:'https://www.youtube.com/@StudioTest',x:'https://twitter.com/studio_test',threads:'@studio.test',pinterest:'@studio_test',whatsapp:'+33 6 00 00 00 00'}
+ const [rec,status]=await call(create(fields,'accounts'));assert.equal(status,200)
+ let r=(await read(pdb,'accounts')).list.find(x=>x.id===rec.id)
+ const expected={instagram:'https://www.instagram.com/studio.test',facebook:'https://facebook.com/profile.php?id=123456',tiktok:'https://www.tiktok.com/@studio.test',youtube:'https://www.youtube.com/@StudioTest',x:'https://twitter.com/studio_test',threads:'https://www.threads.net/@studio.test',pinterest:'https://www.pinterest.com/studio_test',whatsapp:'https://wa.me/33600000000'}
+ for(const [key,value] of Object.entries(expected)){
+  assert.equal(r[key],value);assert.equal(r.edited[key],true)
+  assert.equal(ctx.CDBProspect.cleanItem('accounts',fields)[key],value)
+ }
+ for(const invalid of ['https://evil.example/instagram.com/studio','https://instagram.com.evil.example/studio','javascript:alert(1)','https://instagram.com@evil.example/studio','https://evil.example@instagram.com/studio','https://instagram.com/','https://instagram.com/redirect?u=foo']){
+  assert.equal((await call(create({company:'Invalide',instagram:invalid},'accounts')))[1],400)
+  assert.equal(ctx.CDBProspect.socialUrl('instagram',invalid),'')
+ }
+ const update=fields=>call({action:'prUpdate',kind:'accounts',items:[{id:r.id,revision:r.rev}],fields})
+ assert.equal((await update({tiktok:'https://facebook.com/incorrect'}))[1],400)
+ assert.equal((await update({instagram:'@nouveau',whatsapp:''}))[1],200)
+ await call({action:'prImport',kind:'accounts',rows:[{company:'Studio social',domain:'social.example.org',instagram:'@autre',whatsapp:'+33600000000'}],final:true})
+ r=(await read(pdb,'accounts')).list.find(x=>x.id===rec.id)
+ assert.equal(r.instagram,'https://www.instagram.com/nouveau');assert.equal(r.whatsapp,undefined)
+ const mapping=ctx.CDBProspect.guessMapping(['Entreprise','Instagram','TikTok','Facebook','Twitter','WhatsApp'],'accounts')
+ assert.equal(mapping.instagram,1);assert.equal(mapping.tiktok,2);assert.equal(mapping.facebook,3);assert.equal(mapping.x,4);assert.equal(mapping.whatsapp,5)
+ const [contact,code]=await call(create({email:'contact@example.org',instagram:'@personne'}))
+ assert.equal(code,200)
+ assert.equal((await read(pdb,'contacts')).list.find(r=>r.id===contact.id).instagram,'https://www.instagram.com/personne')
 })
