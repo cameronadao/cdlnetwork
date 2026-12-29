@@ -60,6 +60,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | `/fr/articles/prestataire-mariage-annule-que-recuperer/` | — | `article-prestataire-mariage-annule-que-recuperer.html` |
 | article | — | `/en/articles/can-a-small-business-hold-a-raffle-try-a-free-drawing-instead/` | `article-small-business-raffle-free-drawing.html` |
 | article | `/fr/articles/tirage-au-sort-stand-garder-adresses/` | — | `article-tirage-au-sort-stand-garder-adresses.html` |
 | article | `/fr/articles/client-demande-exclusivite-que-repondre/` | `/en/articles/your-biggest-customer-wants-60-days-to-pay-what-should-you-say/` | `article-client-demande-exclusivite-que-repondre.html, article-biggest-customer-wants-60-days-to-pay.html` |
@@ -118,6 +119,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/beauty-brand-identity-consistent-touchpoints/` | `/en/articles/beauty-salon-brand-identity-keep-every-touchpoint-consistent/` | `identite-visuelle-institut-beaute-coherence-supports.html` |
 | article | `/fr/articles/campagne-noel-librairie-precommandes-retrait/` | `/en/articles/how-to-plan-a-christmas-bookshop-campaign-from-preorders-to-collection/` | `article-campagne-noel-librairie.html` |
 | article | `/fr/articles/promotion-noel-coffret-ou-remise/` | `/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/` | `article-promotion-noel-coffret-ou-remise.html` |
+| product | `/fr/produits/the-wedding-one-decision-at-a-time/` | `/en/products/the-wedding-one-decision-at-a-time/` | `/product.html?id=the-wedding-one-decision-at-a-time` |
 | product | `/fr/produits/is-that-one-of-yours/` | `/en/products/is-that-one-of-yours/` | `/product.html?id=is-that-one-of-yours` |
 | product | `/fr/produits/we-met-on-saturday/` | `/en/products/we-met-on-saturday/` | `/product.html?id=we-met-on-saturday` |
 | product | `/fr/produits/the-first-revenue-stream/` | `/en/products/the-first-revenue-stream/` | `/product.html?id=the-first-revenue-stream` |

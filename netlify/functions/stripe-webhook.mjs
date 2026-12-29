@@ -118,6 +118,12 @@ const stripeDeliveryProducts = {
   "the-first-revenue-stream": {
     "title": "The First Revenue Stream"
   },
+  "the-wedding-one-decision-at-a-time": {
+    "title": "The Wedding, One Decision at a Time"
+  },
+  "le-mariage-decision-par-decision": {
+    "title": "Le Mariage, décision par décision"
+  },
   "is-that-one-of-yours": {
     "title": "Is That One of Yours?"
   },

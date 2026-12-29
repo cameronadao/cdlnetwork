@@ -675,6 +675,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "the-wedding-one-decision-at-a-time",
+    "The Wedding, One Decision at a Time (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "le-mariage-decision-par-decision",
+    "Le Mariage, décision par décision (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "is-that-one-of-yours",
     "Is That One of Yours? (EPUB ebook, English)",
     699,
