@@ -1,5 +1,277 @@
 [
   {
+    "id": "prestataire-mariage-annule-que-recuperer",
+    "audience": "family-niches-market",
+    "title": {
+      "fr": "Votre prestataire de mariage annule : que pouvez-vous récupérer ?"
+    },
+    "seoTitle": {
+      "fr": "Prestataire mariage qui annule : que récupérer ? | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Votre photographe ou votre traiteur annule ? Arrhes, acompte, ce qu’il vous doit, un message à adapter et la marche à suivre s’il ne répond pas."
+    },
+    "summary": {
+      "fr": "Onze semaines avant la date, la photographe renonce. Arrhes ou acompte, ce qu’elle vous doit, le message à envoyer et la suite sans réponse."
+    },
+    "category": {
+      "fr": "Mariage · Méthode",
+      "en": "Weddings · How-to"
+    },
+    "publishedAt": "2026-12-29",
+    "image": "/assets/images/editorial/prestataire-mariage-annule-photo.webp",
+    "imageAlt": {
+      "fr": "Des chaises pliantes en bois rangées contre le mur d’une pièce vide",
+      "en": "Folded wooden chairs stacked against the wall of an empty room"
+    },
+    "url": {
+      "fr": "/article-prestataire-mariage-annule-que-recuperer.html?lang=fr",
+      "en": "/article-prestataire-mariage-annule-que-recuperer.html?lang=fr"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=the-wedding-one-decision-at-a-time&lang=fr"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Le Mariage, décision par décision »"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Un e-mail, un mardi, onze semaines avant la date. « Je suis vraiment navrée, je ne pourrai pas assurer votre mariage. » Vous avez versé 540 euros à l’automne."
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte tient dans un mot du contrat. Si la somme versée était des arrhes, le professionnel qui renonce vous doit le double. Si c’était un acompte, il vous le rembourse et vous pouvez demander en plus des dommages et intérêts. Si le contrat ne dit rien, la somme est présumée être des arrhes (Justice.fr, fiche du 5 août 2025)."
+        },
+        {
+          "type": "p",
+          "text": "Avant de réclamer quoi que ce soit, il y a pourtant une chose plus urgente : trouver quelqu’un d’autre."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : Maud, Yanis et la photographe"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif. Maud et Yanis se marient en juin près de Nantes. Leur photographe demandait 1 800 euros. Ils en ont versé 540. Elle annule parce qu’on lui propose un contrat plus long, la même semaine."
+        },
+        {
+          "type": "p",
+          "text": "Leur devis porte une ligne : « 30 % à la réservation ». Le mot « acompte » n’y est pas. Le mot « arrhes » non plus."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que chaque mot change"
+        },
+        {
+          "type": "table",
+          "label": "Ce que chaque mot change",
+          "headers": {
+            "fr": [
+              "Ce que dit le contrat",
+              "Le professionnel renonce",
+              "Pour Maud et Yanis"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Arrhes",
+                "Il rend le double",
+                "1 080 €"
+              ],
+              [
+                "Acompte",
+                "Il rembourse, et vous pouvez demander des dommages et intérêts",
+                "540 €, plus ce qu’ils arrivent à justifier"
+              ],
+              [
+                "Avance",
+                "Même règle que les arrhes",
+                "1 080 €"
+              ],
+              [
+                "Rien de précis",
+                "Présumé être des arrhes",
+                "1 080 €"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Le double comprend votre versement. Sur 1 080 euros, 540 sont à vous depuis le début."
+        },
+        {
+          "type": "p",
+          "text": "Les dommages et intérêts ne sont pas automatiques. Il faut montrer ce que l’annulation vous coûte : si la remplaçante prend 2 100 euros pour le même travail, les 300 euros d’écart se prouvent avec deux devis."
+        },
+        {
+          "type": "p",
+          "text": "Deux limites. Ces règles ne s’appliquent pas aux produits que vous avez fait fabriquer sur mesure : une robe à vos mesures, par exemple. Et votre contrat peut prévoir sa propre clause d’annulation. Lisez-la avant d’écrire."
+        },
+        {
+          "type": "h2",
+          "text": "Le premier jour : gardez les preuves, cherchez un remplaçant"
+        },
+        {
+          "type": "p",
+          "text": "Ne répondez pas à chaud. Faites trois choses, dans cet ordre."
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Enregistrez tout. L’e-mail d’annulation, le devis signé, la preuve du virement. Si l’annonce s’est faite par téléphone, écrivez : « Pour être sûre d’avoir bien compris, vous me confirmez que vous ne viendrez pas le 12 juin ? »",
+              "Demandez un nom. Un professionnel qui annule connaît souvent des confrères. Vous pouvez accepter son contact sans renoncer à votre argent.",
+              "Envoyez votre recherche à quatre ou cinq personnes, avec la date, la ville, les heures et le budget."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Attention à une phrase : « On s’arrange, je vous rends vos 540 euros et on n’en parle plus. » Vous avez le droit d’accepter. Sachez seulement ce que vous laissez avant de dire oui."
+        },
+        {
+          "type": "h2",
+          "text": "Et si la personne est malade ?"
+        },
+        {
+          "type": "p",
+          "text": "Une hospitalisation n’est pas un meilleur contrat ailleurs. Quand un événement grave et imprévisible empêche vraiment quelqu’un de travailler, la loi peut le libérer de son engagement : c’est la force majeure. Cela dépend des faits et de ce que dit le contrat, et un article ne peut pas trancher à votre place."
+        },
+        {
+          "type": "p",
+          "text": "Dans ce cas, demandez d’abord le remboursement de ce que vous avez versé, et le nom d’un remplaçant. Pour une grosse somme, montrez le contrat à une association de consommateurs ou à un juriste avant de réclamer davantage."
+        },
+        {
+          "type": "h2",
+          "text": "Le message à envoyer"
+        },
+        {
+          "type": "p",
+          "text": "Celui de Maud et Yanis, le lendemain soir :"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour, Vous nous avez annoncé le 23 mars que vous n’assurerez pas les photos de notre mariage du 12 juin."
+        },
+        {
+          "type": "p",
+          "text": "Nous vous avions versé 540 € le 8 octobre, d’après le devis n° … signé le même jour. Ce devis ne précise pas la nature de cette somme. Elle est donc présumée constituer des arrhes, et le professionnel qui renonce en doit le double, soit 1 080 €."
+        },
+        {
+          "type": "p",
+          "text": "Merci de nous les verser avant le 10 avril, sur le compte dont voici les coordonnées : …"
+        },
+        {
+          "type": "p",
+          "text": "Nous acceptons volontiers le nom d’un confrère disponible. Bien à vous, »"
+        },
+        {
+          "type": "p",
+          "text": "Si votre contrat parle d’acompte, remplacez le deuxième paragraphe :"
+        },
+        {
+          "type": "p",
+          "text": "« Vous nous devez le remboursement de cet acompte, soit 540 €. La remplaçante nous coûte 300 € de plus pour la même prestation ; vous trouverez les deux devis joints. Nous vous demandons de prendre cette différence en charge. »"
+        },
+        {
+          "type": "p",
+          "text": "Des dates, des sommes, une échéance. Aucun adjectif. Un message froid se relit mieux six mois plus tard, y compris par un médiateur."
+        },
+        {
+          "type": "h2",
+          "text": "Sans réponse, la suite"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Une lettre recommandée, qui reprend le message et demande formellement le paiement. Gardez une copie.",
+              "Le médiateur de la consommation. Chaque professionnel doit en avoir un et vous donner ses coordonnées. Vous pouvez le saisir si vous avez d’abord réclamé par écrit, et dans l’année qui suit cette réclamation (Justice.fr, médiation de la consommation). Il propose une solution ; il ne condamne personne.",
+              "Le juge, en dernier. Pour une demande de 5 000 euros ou moins, il faut d’abord avoir tenté une conciliation, une médiation ou une procédure participative, sauf exceptions ; sinon la demande est irrecevable (Justice.fr, accord amiable). Un conciliateur de justice est bénévole. Gardez la preuve de cette démarche."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Un détail que peu de gens connaissent : trois mois après le versement, la somme produit des intérêts, quel que soit le nom qu’on lui donne. Pour 540 euros, ce sera peu. Mais cela se demande."
+        },
+        {
+          "type": "h2",
+          "text": "Ce qui s’est passé pour Maud et Yanis"
+        },
+        {
+          "type": "p",
+          "text": "Suite de l’exemple fictif. La photographe a répondu qu’elle « ne savait pas, pour le double ». Elle a proposé de payer en deux fois. Ils ont dit oui, par écrit, avec les deux dates."
+        },
+        {
+          "type": "p",
+          "text": "Elle a aussi donné un nom. La remplaçante est arrivée en avance et a passé dix minutes à photographier le chien."
+        },
+        {
+          "type": "h2",
+          "text": "Avant d’envoyer votre message"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "J’ai cherché « arrhes », « acompte » et « annulation » dans le contrat signé",
+              "J’ai la preuve de l’annulation par écrit",
+              "J’ai la preuve du versement, avec sa date",
+              "Je demande une somme précise et j’explique le calcul",
+              "J’ai fixé une date limite",
+              "Je n’ai pas accepté « on n’en parle plus » par SMS"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Ouvrez vos contrats ce soir, même si tout va bien. Surlignez le mot « arrhes » ou « acompte » dans chacun. S’il n’y est pas, demandez par e-mail ce qui se passe si l’un de vous annule. C’est plus facile à écrire quand tout le monde est encore content."
+        },
+        {
+          "type": "p",
+          "text": "Si votre seul souci est une annulation, cet article vous suffit. Pour les contrats que vous n’avez pas encore signés, « Le Mariage, décision par décision » contient une grille de relecture en dix points, à remplir devant chaque devis. C’est l’un de ses 12 outils ; les autres vont du budget à la feuille du jour J. Le livre ne promet pas d’économies. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle et ses exemples sont fictifs. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Le prochain contrat, relisez-le avant de signer. L’ebook vous donne dix points à vérifier devant chaque devis.",
+          "button": "Voir Le Mariage, décision par décision"
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "Justice.fr, Acompte, avance, arrhes et avoir : quelles différences ?, mise à jour du 5 août 2025, consulté le 26 décembre 2026",
+              "url": "https://www.justice.fr/fiche/acompte-avance-arrhes-avoir-differences"
+            },
+            {
+              "label": "Justice.fr, Accord amiable pour éviter un procès civil, mise à jour du 1er septembre 2025, consulté le 26 décembre 2026",
+              "url": "https://www.justice.fr/fiche/accord-amiable-eviter-proces-civil-0"
+            },
+            {
+              "label": "Justice.fr, Médiation des litiges de la consommation, mise à jour du 27 octobre 2023, consulté le 26 décembre 2026",
+              "url": "https://www.justice.fr/fiche/mediation-litiges-consommation"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale sur les règles françaises, sans valeur de conseil juridique."
+        }
+      ]
+    }
+  },
+  {
     "id": "small-business-raffle-free-drawing",
     "audience": "business-builder",
     "title": {

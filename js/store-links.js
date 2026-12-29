@@ -78,6 +78,7 @@
     "the-page-missing-from-the-box": {fr:"https://buy.stripe.com/00wfZh2jq0vsbDG5Rh4Vy1R",en:"https://buy.stripe.com/7sYdR9e28dieePS2F54Vy1Q"},
     "one-more-leg-to-stand-on": {fr:"https://buy.stripe.com/28E7sLf6c0vs0Z2a7x4Vy1T",en:"https://buy.stripe.com/eVqcN50bi4LI4bebbB4Vy1S"},
     "the-first-revenue-stream": "https://buy.stripe.com/00waEX9LS0vsdLOdjJ4Vy1X",
+    "the-wedding-one-decision-at-a-time": {fr:"https://buy.stripe.com/dRm3cv9LS7XUcHK1B14Vy22",en:"https://buy.stripe.com/dRm7sL8HO3HE4be0wX4Vy23"},
     "is-that-one-of-yours": {fr:"https://buy.stripe.com/aFa9ATf6c3HEcHK2F54Vy21",en:"https://buy.stripe.com/00w4gz3nu7XUazCgvV4Vy20"},
     "we-met-on-saturday": {fr:"https://buy.stripe.com/5kQfZhf6ca62fTWenN4Vy1Z",en:"https://buy.stripe.com/eVq14n6zG6TQ37aa7x4Vy1Y"},
     "theyd-rather-not-say": {fr:"https://buy.stripe.com/9B67sL0bi5PMazC1B14Vy1V",en:"https://buy.stripe.com/8x228r2jqa62fTW3J94Vy1U"},
