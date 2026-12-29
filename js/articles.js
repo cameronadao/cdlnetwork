@@ -72,6 +72,8 @@
     const language = window.CDL_I18N?.language || 'en';
     const published = allArticles
       .filter((article) => article?.status === 'published' && localized(article.title, language))
+      // An article written only in English stays off the French list.
+      .filter((article) => language !== 'fr' || typeof article.title === 'string' || article.title.fr)
       .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
     const visible = published.filter(articleMatchesAudience);
 

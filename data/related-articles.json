@@ -44,16 +44,17 @@
   "super-idee-savoir-si-quelqu-un-paierait": ["valider-idee-entreprise-methode-fondations", "tester-guide-avant-vente", "repondre-demande-recommandation-groupe"],
   "corriger-refaire-supprimer-video-youtube": {"fr": ["tester-guide-avant-vente", "signaler-lien-affilie", "faceless-instagram-proof-before-passive-income"], "en": ["trop-complique-remboursement-que-repondre", "client-raconte-sa-vie-message-que-repondre", "tester-guide-avant-vente"]},
   "de-la-part-d-un-ami-vous-me-faites-un-prix": ["client-demande-exclusivite-que-repondre", "repondre-demande-recommandation-groupe", "organiser-prospection-b2b-relance-devis"],
-  "demande-liste-adresses-email-que-repondre": ["newsletter-a-qui-ecrire", "signaler-lien-affilie", "tirage-au-sort-stand-garder-adresses", "client-raconte-sa-vie-message-que-repondre"],
+  "demande-liste-adresses-email-que-repondre": ["newsletter-a-qui-ecrire", "signaler-lien-affilie", "tirage-au-sort-stand-garder-adresses", "small-business-raffle-free-drawing", "client-raconte-sa-vie-message-que-repondre"],
   "repondre-demande-recommandation-groupe": ["de-la-part-d-un-ami-vous-me-faites-un-prix", "organiser-prospection-b2b-relance-devis", "super-idee-savoir-si-quelqu-un-paierait"],
   "combien-de-t-shirts-commander-association": ["accessoire-inclus-ou-vendu-a-part", "promotion-noel-coffret-ou-remise", "tester-boutique-en-ligne-telephone"],
   "accessoire-inclus-ou-vendu-a-part": ["combien-de-t-shirts-commander-association", "promotion-noel-coffret-ou-remise", "tester-boutique-en-ligne-telephone"],
   "tester-guide-avant-vente": ["super-idee-savoir-si-quelqu-un-paierait", "trop-complique-remboursement-que-repondre", "creer-vendre-premier-produit-digital", "licence-plr-dix-questions"],
   "signaler-lien-affilie": ["demande-liste-adresses-email-que-repondre", "newsletter-a-qui-ecrire", "licence-plr-dix-questions"],
-  "newsletter-a-qui-ecrire": ["demande-liste-adresses-email-que-repondre", "signaler-lien-affilie", "tirage-au-sort-stand-garder-adresses", "adapter-strategie-marketing-ere-ia"],
+  "newsletter-a-qui-ecrire": ["demande-liste-adresses-email-que-repondre", "signaler-lien-affilie", "tirage-au-sort-stand-garder-adresses", "small-business-raffle-free-drawing", "adapter-strategie-marketing-ere-ia"],
   "licence-plr-dix-questions": ["sell-plr-products-personalization-proof", "signaler-lien-affilie", "tester-guide-avant-vente"],
   "tester-boutique-en-ligne-telephone": ["site-vitrine-landing-page-ou-boutique", "accessoire-inclus-ou-vendu-a-part", "combien-de-t-shirts-commander-association"],
   "site-vitrine-landing-page-ou-boutique": ["tester-boutique-en-ligne-telephone", "prix-site-internet-professionnel-2027", "choisir-prestataire-creation-site", "super-idee-savoir-si-quelqu-un-paierait", "organiser-prospection-b2b-relance-devis"],
   "organiser-prospection-b2b-relance-devis": ["de-la-part-d-un-ami-vous-me-faites-un-prix", "repondre-demande-recommandation-groupe", "client-demande-exclusivite-que-repondre"],
-  "tirage-au-sort-stand-garder-adresses": ["newsletter-a-qui-ecrire", "demande-liste-adresses-email-que-repondre", "client-raconte-sa-vie-message-que-repondre"]
+  "tirage-au-sort-stand-garder-adresses": ["newsletter-a-qui-ecrire", "demande-liste-adresses-email-que-repondre", "client-raconte-sa-vie-message-que-repondre"],
+  "small-business-raffle-free-drawing": ["newsletter-a-qui-ecrire", "demande-liste-adresses-email-que-repondre", "client-raconte-sa-vie-message-que-repondre"]
 }
