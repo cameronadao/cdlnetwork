@@ -1117,4 +1117,28 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=where-were-we&amp;lang=fr" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=where-were-we&amp;lang=en" />
   </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=the-valentines-day-blueprint&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=the-valentines-day-blueprint&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=the-valentines-day-blueprint&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=the-valentines-day-blueprint&amp;lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=the-valentines-day-blueprint&amp;lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=the-valentines-day-blueprint&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=the-valentines-day-blueprint&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=the-valentines-day-blueprint&amp;lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/article-what-does-your-partner-want-for-valentines-day.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/article-what-does-your-partner-want-for-valentines-day.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/article-saint-valentin-savoir-ce-que-veut-son-partenaire.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/article-what-does-your-partner-want-for-valentines-day.html" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/article-saint-valentin-savoir-ce-que-veut-son-partenaire.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/article-what-does-your-partner-want-for-valentines-day.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/article-saint-valentin-savoir-ce-que-veut-son-partenaire.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/article-what-does-your-partner-want-for-valentines-day.html" />
+  </url>
 </urlset>

@@ -32,8 +32,8 @@
   "campagne-noel-librairie-precommandes-retrait": ["promotion-noel-coffret-ou-remise", "etiquette-bougie-noel-impression", "noel-sans-stress-methode-organisation"],
   "promotion-noel-coffret-ou-remise": ["campagne-noel-librairie-precommandes-retrait", "etiquette-bougie-noel-impression", "valider-idee-entreprise-methode-fondations"],
   "noel-sans-stress-methode-organisation": ["organiser-grand-repas-famille-sans-epuisement", "travel-budget-separate-commitments-estimates", "routine-developpement-personnel-durable"],
-  "organiser-grand-repas-famille-sans-epuisement": ["arreter-dependre-recettes-cuisiner-methode", "plus-plus-catering-quote", "prestataire-mariage-annule-que-recuperer", "noel-sans-stress-methode-organisation", "initier-enfants-science-experiences-maison"],
-  "arreter-dependre-recettes-cuisiner-methode": ["organiser-grand-repas-famille-sans-epuisement", "initier-enfants-science-experiences-maison", "analyser-discographie-nourrir-creativite"],
+  "organiser-grand-repas-famille-sans-epuisement": ["arreter-dependre-recettes-cuisiner-methode", "saint-valentin-savoir-ce-que-veut-son-partenaire", "plus-plus-catering-quote", "prestataire-mariage-annule-que-recuperer", "noel-sans-stress-methode-organisation", "initier-enfants-science-experiences-maison"],
+  "arreter-dependre-recettes-cuisiner-methode": ["organiser-grand-repas-famille-sans-epuisement", "saint-valentin-savoir-ce-que-veut-son-partenaire", "initier-enfants-science-experiences-maison", "analyser-discographie-nourrir-creativite"],
   "initier-enfants-science-experiences-maison": ["arreter-dependre-recettes-cuisiner-methode", "organiser-grand-repas-famille-sans-epuisement", "travel-budget-separate-commitments-estimates"],
   "travel-budget-separate-commitments-estimates": ["noel-sans-stress-methode-organisation", "plus-plus-catering-quote", "organiser-grand-repas-famille-sans-epuisement", "routine-developpement-personnel-durable"],
   "routine-developpement-personnel-durable": ["analyser-discographie-nourrir-creativite", "teach-your-spouse-english", "travel-budget-separate-commitments-estimates", "arreter-dependre-recettes-cuisiner-methode"],
@@ -60,5 +60,6 @@
   "prestataire-mariage-annule-que-recuperer": ["organiser-grand-repas-famille-sans-epuisement", "combien-de-t-shirts-commander-association", "trop-complique-remboursement-que-repondre"],
   "plus-plus-catering-quote": ["organiser-grand-repas-famille-sans-epuisement", "travel-budget-separate-commitments-estimates", "accessoire-inclus-ou-vendu-a-part"],
   "cours-particulier-annule-faire-payer": ["trop-complique-remboursement-que-repondre", "client-raconte-sa-vie-message-que-repondre", "client-demande-exclusivite-que-repondre"],
-  "teach-your-spouse-english": ["routine-developpement-personnel-durable", "tester-guide-avant-vente", "organiser-grand-repas-famille-sans-epuisement"]
+  "teach-your-spouse-english": ["routine-developpement-personnel-durable", "tester-guide-avant-vente", "organiser-grand-repas-famille-sans-epuisement"],
+  "saint-valentin-savoir-ce-que-veut-son-partenaire": ["organiser-grand-repas-famille-sans-epuisement", "arreter-dependre-recettes-cuisiner-methode", "routine-developpement-personnel-durable"]
 }

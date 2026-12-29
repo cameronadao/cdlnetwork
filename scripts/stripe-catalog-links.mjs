@@ -703,6 +703,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "the-valentines-day-blueprint",
+    "The Valentine's Day Blueprint (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "saint-valentin-mode-demploi",
+    "Saint-Valentin, mode d'emploi (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "where-were-we",
     "Teaching a Language One-to-One: Where Were We? (EPUB ebook, English)",
     699,
