@@ -24,7 +24,7 @@ for (const name of await readdir(root)) {
     || /^[0-9a-f]{32,64}\.txt$/.test(name)) // IndexNow key, read by Bing
     await cp(join(root,name),join(output,name));
 }
-for (const dir of ['assets','css','js','data','pricing','en','newsletter']) {
+for (const dir of ['assets','css','js','data','pricing','en','newsletter','offres','offers']) {
   if (await exists(join(root,dir))) await cp(join(root,dir),join(output,dir),{recursive:true});
 }
 const translations = JSON.parse(await readFile('data/translations.json','utf8'));
