@@ -1,5 +1,386 @@
 [
   {
+    "id": "small-business-raffle-free-drawing",
+    "audience": "business-builder",
+    "title": {
+      "en": "Can a Small Business Hold a Raffle? Try a Free Drawing Instead"
+    },
+    "seoTitle": {
+      "en": "Can a Small Business Hold a Raffle? | CDB Projects"
+    },
+    "metaDescription": {
+      "en": "Selling raffle tickets is usually off-limits for a business. How a free drawing works instead, with a table sign and an entry slip you can copy."
+    },
+    "summary": {
+      "en": "Two dollars a ticket sounds harmless. Here’s why it usually isn’t, plus a sign and an entry slip you can copy for a drawing that costs nothing to enter."
+    },
+    "category": {
+      "fr": "Vente sur les marchés · Méthode",
+      "en": "Selling at markets · How-to"
+    },
+    "publishedAt": "2026-12-29",
+    "image": "/assets/images/editorial/small-business-raffle-free-drawing-photo.webp",
+    "imageAlt": {
+      "en": "A pile of green paper raffle tickets in a bowl",
+      "fr": "Un bol rempli de tickets de tombola en papier vert"
+    },
+    "url": {
+      "en": "/article-small-business-raffle-free-drawing.html?lang=en"
+    },
+    "productUrl": {
+      "en": "/product.html?id=we-met-on-saturday&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "en": "See “We Met on Saturday”"
+    },
+    "sections": {
+      "en": [
+        {
+          "type": "lead",
+          "text": "You have a gift crate, a folding table, and a roll of tickets from the party store. Two dollars a chance. By noon you’d have the crate paid for and a jar full of names."
+        },
+        {
+          "type": "p",
+          "text": "Leave the roll in the bag. In many states, selling chances to win is reserved for charities and other nonprofits, and a business that does it can be running an illegal lottery. What a business can often do is give the prize away: free to enter, rules on the table, winner picked at random. The details depend on your state. And a name in the jar isn’t a yes to your newsletter."
+        },
+        {
+          "type": "h2",
+          "text": "The Example: Odell and the Hot Sauce Crate"
+        },
+        {
+          "type": "p",
+          "text": "Odell is made up, and so are his numbers. He makes hot sauce in Yakima, Washington, and sells it on Saturdays. The crate holds six bottles and would sell for $48. He wants people to stop at the table, and he’d like some of them to hear from him again."
+        },
+        {
+          "type": "p",
+          "text": "He had planned to sell tickets. Then his neighbor at the market, who runs the 4-H bake sale, asked which charity it was for."
+        },
+        {
+          "type": "h2",
+          "text": "Raffle or Free Drawing: What Changes"
+        },
+        {
+          "type": "p",
+          "text": "The usual test has three parts: a prize, a winner picked by chance, and something paid to get in. Put all three together and you generally have a lottery, whatever the sign calls it. Take away the payment, for everyone, and you have a giveaway."
+        },
+        {
+          "type": "table",
+          "label": "Raffle or Free Drawing: What Changes",
+          "headers": {
+            "en": [
+              "At your table",
+              "What it is",
+              "For a business"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "“$2 a ticket, drawing at noon”",
+                "A raffle",
+                "Don’t. Usually nonprofits only, often with registration"
+              ],
+              [
+                "“Buy a bottle to enter”",
+                "A purchase required to play",
+                "Don’t. Changing the name to “giveaway” doesn’t fix it"
+              ],
+              [
+                "“Fill out a slip, it’s free”",
+                "A free drawing",
+                "Often allowed. Check your state’s rules first"
+              ],
+              [
+                "“Best recipe wins,” with a judge",
+                "A contest of skill",
+                "A different set of rules. Look them up before you charge a fee"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Two shortcuts don’t work well. A “donation” that people have to make is a payment. And handing out one free ticket while selling the rest may not save you: California’s Attorney General looked at that setup in 1999, for a charity, and called it a lottery."
+        },
+        {
+          "type": "h2",
+          "text": "Three States, Three Sets of Rules"
+        },
+        {
+          "type": "p",
+          "text": "These are examples to show how much things move at a state line. They were read on December 29, 2026."
+        },
+        {
+          "type": "h3",
+          "text": "California"
+        },
+        {
+          "type": "p",
+          "text": "Only eligible tax-exempt nonprofits may hold raffles, and most must register with the Attorney General first. Calling it an “opportunity drawing” changes nothing if people have to buy a ticket."
+        },
+        {
+          "type": "h3",
+          "text": "Washington"
+        },
+        {
+          "type": "p",
+          "text": "A commercial business can run a free-entry promotion without a license or registration. There must always be a free way in, even if a purchase earns extra entries, and the rules must be posted. The state gambling commission even gives the familiar example: business cards in a jar, free lunch for the winner. Individuals can’t offer these promotions. Businesses can."
+        },
+        {
+          "type": "h3",
+          "text": "Florida"
+        },
+        {
+          "type": "p",
+          "text": "A business can’t require a fee, a payment, or proof of purchase to enter. If the announced prizes total more than $5,000, the rules and prize list go to the state at least seven days ahead, among other duties."
+        },
+        {
+          "type": "p",
+          "text": "For your own state, search for its name plus “promotional drawing rules” and read the page from the attorney general, the gambling regulator, or the consumer agency. If you can’t find a clear answer, call. Then ask the market manager, who may have a rule of their own."
+        },
+        {
+          "type": "h2",
+          "text": "The Sign on the Table"
+        },
+        {
+          "type": "p",
+          "text": "Washington publishes a list of what the posted rules must say. It’s a good list to borrow, even if you live somewhere else. Here is Odell’s, on one sheet of paper:"
+        },
+        {
+          "type": "table",
+          "label": "The Sign on the Table",
+          "headers": {
+            "en": [
+              "On the sign",
+              "What it says"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "At the top",
+                "FREE DRAWING. No purchase required."
+              ],
+              [
+                "Prize",
+                "One crate of six hot sauces, retail value $48. One winner. No cash instead."
+              ],
+              [
+                "Who can enter",
+                "Anyone 18 or older, in person at this table. One free slip each. Not offered by mail, online, or anywhere else."
+              ],
+              [
+                "Entries close",
+                "Saturday, June 12, at 11:45 a.m."
+              ],
+              [
+                "Drawing",
+                "Saturday, June 12, at noon, here. One slip pulled from the jar by the market manager. Your odds depend on how many people enter."
+              ],
+              [
+                "You don’t have to be here.",
+                "We’ll call or email the winner the same day. No answer by June 19, and we draw again."
+              ],
+              [
+                "Your name",
+                "We won’t post it or use it in ads. We’ll give the winner’s first name to anyone who writes to ask."
+              ],
+              [
+                "Taxes",
+                "If any are due on the prize, they’re the winner’s to pay, directly to the government."
+              ],
+              [
+                "Run by",
+                "[business name, street address]. Write to us there with any question."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Change the prize, the dates, and anything your state adds. Then do what the sign says, even if only four people enter."
+        },
+        {
+          "type": "h2",
+          "text": "The Slip"
+        },
+        {
+          "type": "p",
+          "text": "A slip of paper needs less than you think."
+        },
+        {
+          "type": "table",
+          "label": "The Slip",
+          "headers": {
+            "en": [
+              "On the slip",
+              "What it says"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "To enter",
+                "First name: … Phone or email: …"
+              ],
+              [
+                "Just below",
+                "“We’ll use this to reach you if you win. Slips are shredded June 30, unless you check the box.”"
+              ],
+              [
+                "The box, empty",
+                "☐ “Also send me the hot sauce letter, once a month, at this email: …”"
+              ],
+              [
+                "Under the box",
+                "“Checking the box doesn’t change your odds. You can stop the letter anytime.”"
+              ],
+              [
+                "Date",
+                "Written by the person"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Two questions, two answers. Someone may want the crate and not the letter. That’s a perfectly good entry."
+        },
+        {
+          "type": "p",
+          "text": "Do you legally need that box? The Federal Trade Commission’s guide to commercial email is mostly about what your message must contain and how people get out: a real postal address, a clear way to opt out, and opt-out requests honored within ten business days. A box goes further than that. Use one anyway. You’ll know who asked for the letter, and so will they."
+        },
+        {
+          "type": "p",
+          "text": "A phone number is another matter. Use it to tell someone they won. Don’t add it to a text list: marketing texts have rules of their own."
+        },
+        {
+          "type": "h2",
+          "text": "After the Drawing"
+        },
+        {
+          "type": "table",
+          "label": "After the Drawing",
+          "headers": {
+            "en": [
+              "What’s in the jar",
+              "What Odell does with it"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "The winning slip",
+                "Calls, hands over the crate, writes down the date"
+              ],
+              [
+                "Box checked",
+                "Adds that email to the letter and keeps the slip as a record"
+              ],
+              [
+                "Box empty",
+                "Doesn’t copy it anywhere. Shreds it June 30"
+              ],
+              [
+                "Can’t read the email",
+                "Doesn’t guess"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Keep a lid on the jar, too. The next person in line shouldn’t be able to read everyone’s phone number."
+        },
+        {
+          "type": "h2",
+          "text": "If You Already Sold Tickets"
+        },
+        {
+          "type": "p",
+          "text": "Stop selling. Don’t draw a winner to get it over with, and don’t throw away the stubs. Write down how many you sold and what you took in, then call your state’s gambling regulator or a local attorney and ask how to close it out. Refunds will probably come up, so set the money aside."
+        },
+        {
+          "type": "h2",
+          "text": "What Odell Got"
+        },
+        {
+          "type": "p",
+          "text": "Still made up: fifty-three slips, fourteen checked boxes. One of the fourteen had drawn a small flame next to the box and written “not the mild one.”"
+        },
+        {
+          "type": "p",
+          "text": "The winner hadn’t checked hers. She picked up the crate the next Saturday and asked if he’d take the bottles back when they were empty. He’d never thought about it. There’s a bin under the table now."
+        },
+        {
+          "type": "h2",
+          "text": "Before You Set Out the Jar"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "I’ve read my state’s rules, on an official page",
+              "Nobody has to pay or buy anything to enter",
+              "The rules are on the table, with my name and address",
+              "The slip asks only for what I need to reach the winner",
+              "The newsletter box is separate and empty",
+              "The market manager knows"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Read your state’s page before you buy the crate. It takes less time than wrapping one."
+        },
+        {
+          "type": "p",
+          "text": "And if all you want is for people to remember you, you may not need a prize. A free drawing mostly tells you who likes free things. “We Met on Saturday” is about the other people, the ones who say “I’ll be back” and then lose your name. It has 18 chapters and 12 tools, including a card for asking permission to write with nothing to win, in one EPUB file in English. It doesn’t promise sales or income. It was written with the help of an artificial intelligence tool, and its examples are fictional. It’s our product: we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "They said they’d be back. The ebook helps them find you again, no gift crate required.",
+          "button": "See We Met on Saturday"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "California Attorney General, Nonprofit Raffles, read December 29, 2026",
+              "url": "https://oag.ca.gov/charities/raffles"
+            },
+            {
+              "label": "California Attorney General, Opinion No. 98-1101 (PDF), February 4, 1999, read December 29, 2026",
+              "url": "https://oag.ca.gov/system/files/opinions/pdfs/98-1101.pdf"
+            },
+            {
+              "label": "Washington State Gambling Commission, Promotional contests of chance, read December 29, 2026",
+              "url": "https://wsgc.wa.gov/node/107"
+            },
+            {
+              "label": "Florida Statutes, section 849.094, read December 29, 2026",
+              "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0800-0899/0849/Sections/0849.094.html"
+            },
+            {
+              "label": "Federal Trade Commission, CAN-SPAM Act: A Compliance Guide for Business, read December 29, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information about the United States, not legal advice."
+        }
+      ]
+    }
+  },
+  {
     "id": "tirage-au-sort-stand-garder-adresses",
     "audience": "business-builder",
     "title": {
