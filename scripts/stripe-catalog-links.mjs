@@ -585,91 +585,91 @@ const catalogue = [
   ],
   [
     "one-answer-at-a-time",
-    "One Answer at a Time (EPUB ebook, English)",
+    "Finding Clients in Online Communities: One Answer at a Time (EPUB ebook, English)",
     699,
     "eur",
     "txcd_10302000"
   ],
   [
     "une-reponse-a-la-fois",
-    "Une réponse à la fois (ebook EPUB, français)",
+    "Trouver des clients dans les groupes en ligne : Une réponse à la fois (ebook EPUB, français)",
     699,
     "eur",
     "txcd_10302000"
   ],
   [
     "the-shirt-they-wear-again",
-    "The Shirt They Wear Again (EPUB ebook, English)",
+    "Selling a Print-on-Demand Shirt: The Shirt They Wear Again (EPUB ebook, English)",
     699,
     "eur",
     "txcd_10302000"
   ],
   [
     "le-t-shirt-quon-remet",
-    "Le t-shirt qu'on remet (ebook EPUB, français)",
+    "Vendre un t-shirt imprimé à la demande : Le t-shirt qu'on remet (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "here-let-me-show-you",
-    "Here, Let Me Show You (EPUB ebook, English)",
+    "A YouTube Channel for Your Small Business: Here, Let Me Show You (EPUB ebook, English)",
     699,
     "eur",
     "txcd_10302000"
   ],
   [
     "attendez-je-vous-montre",
-    "Attendez, je vous montre (ebook EPUB, français)",
+    "Une chaîne YouTube pour votre petite activité : Attendez, je vous montre (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "three-customers-first",
-    "Three Customers First (EPUB ebook, English)",
+    "Testing an Online Business Idea: Three Customers First (EPUB ebook, English)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "trois-clients-dabord",
-    "Trois clients d'abord (ebook EPUB, français)",
+    "Tester une idée d'activité en ligne : Trois clients d'abord (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "the-page-missing-from-the-box",
-    "The Page Missing from the Box (EPUB ebook, English)",
+    "Helping Customers Use What They Bought: The Page Missing from the Box (EPUB ebook, English)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "la-page-qui-manquait-dans-la-boite",
-    "La page qui manquait dans la boîte (ebook EPUB, français)",
+    "Aider vos clients à utiliser leur achat : La page qui manquait dans la boîte (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "one-more-leg-to-stand-on",
-    "One More Leg to Stand On (EPUB ebook, English)",
+    "Adding a Second Source of Income: One More Leg to Stand On (EPUB ebook, English)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "un-pied-de-plus-sous-la-table",
-    "Un pied de plus sous la table (ebook EPUB, français)",
+    "Ajouter une deuxième source de revenus : Un pied de plus sous la table (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "the-first-revenue-stream",
-    "The First Revenue Stream (EPUB ebook, English)",
+    "Your First Digital Product, Sold by Email: The First Revenue Stream (EPUB ebook, English)",
     449,
     "eur",
     "txcd_10302000"
@@ -690,168 +690,168 @@ const catalogue = [
   ],
   [
     "is-that-one-of-yours",
-    "Is That One of Yours? (EPUB ebook, English)",
+    "Licensing Your Photos: Is That One of Yours? (EPUB ebook, English)",
     699,
     "eur",
     "txcd_10302000"
   ],
   [
     "elle-est-de-vous-cette-photo",
-    "Elle est de vous, cette photo ? (ebook EPUB, français)",
+    "Vendre les droits de vos photos : Elle est de vous, cette photo ? (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "where-were-we",
-    "Where Were We? (EPUB ebook, English)",
+    "Teaching a Language One-to-One: Where Were We? (EPUB ebook, English)",
     699,
     "eur",
     "txcd_10302000"
   ],
   [
     "on-en-etait-ou",
-    "On en était où ? (ebook EPUB, français)",
+    "Donner des cours particuliers de langue : On en était où ? (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "we-met-on-saturday",
-    "We Met on Saturday (EPUB ebook, English)",
+    "Staying in Touch After the Market: We Met on Saturday (EPUB ebook, English)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "on-sest-croises-samedi",
-    "On s'est croisés samedi (ebook EPUB, français)",
+    "Garder le contact après le marché : On s'est croisés samedi (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "theyd-rather-not-say",
-    "They'd Rather Not Say (EPUB ebook, English)",
+    "Serving Embarrassed Customers: They'd Rather Not Say (EPUB ebook, English)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "sans-avoir-a-le-dire",
-    "Sans avoir à le dire (ebook EPUB, français)",
+    "Bien recevoir un client gêné : Sans avoir à le dire (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "a-friend-sent-me",
-    "A Friend Sent Me (EPUB ebook, English)",
+    "Getting Referrals from Your Clients: A Friend Sent Me (EPUB ebook, English)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "de-la-part-dune-amie",
-    "De la part d'une amie (ebook EPUB, français)",
+    "Se faire recommander par ses clients : De la part d'une amie (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "who-gets-this-one",
-    "Who Gets This One? (EPUB ebook, English)",
+    "Sorting a Small Email List: Who Gets This One? (EPUB ebook, English)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "chacun-son-courrier",
-    "Chacun son courrier (ebook EPUB, français)",
+    "Trier sa liste e-mail : Chacun son courrier (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "anything-else",
-    "Anything Else? (EPUB ebook, English)",
+    "Offering a Second Purchase Without Pushing: Anything Else? (EPUB ebook, English)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "et-avec-ceci",
-    "Et avec ceci ? (ebook EPUB, français)",
+    "Proposer un deuxième achat sans insister : Et avec ceci ? (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "small-useful-finished",
-    "Small, Useful, Finished (EPUB ebook, English)",
+    "Making Your First Digital Product: Small, Useful, Finished (EPUB ebook, English)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "petit-utile-fini",
-    "Petit, utile, fini (ebook EPUB, français)",
+    "Créer son premier produit numérique : Petit, utile, fini (ebook EPUB, français)",
     699,
     "eur",
     "txcd_10302000"
   ],
   [
     "worth-recommending",
-    "Worth Recommending (EPUB ebook, English)",
+    "Honest Affiliate Marketing: Worth Recommending (EPUB ebook, English)",
     699,
     "eur",
     "txcd_10302000"
   ],
   [
     "ce-qui-merite-detre-recommande",
-    "Ce qui mérite d'être recommandé (ebook EPUB, français)",
+    "Débuter dans l'affiliation honnêtement : Ce qui mérite d'être recommandé (ebook EPUB, français)",
     599,
     "eur",
     "txcd_10302000"
   ],
   [
     "write-to-the-people-who-said-yes",
-    "Write to the People Who Said Yes (EPUB ebook, English)",
+    "Starting Your First Newsletter: Write to the People Who Said Yes (EPUB ebook, English)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "ecrire-a-ceux-qui-ont-dit-oui",
-    "Écrire à ceux qui ont dit oui (ebook EPUB, français)",
+    "Créer sa première newsletter : Écrire à ceux qui ont dit oui (ebook EPUB, français)",
     799,
     "eur",
     "txcd_10302000"
   ],
   [
     "before-you-put-your-name-on-it",
-    "Before You Put Your Name on It (EPUB ebook, English)",
+    "Buying and Reworking PLR Content: Before You Put Your Name on It (EPUB ebook, English)",
     699,
     "eur",
     "txcd_10302000"
   ],
   [
     "avant-dy-mettre-votre-nom",
-    "Avant d'y mettre votre nom (ebook EPUB, français)",
+    "Acheter et retravailler un contenu PLR : Avant d'y mettre votre nom (ebook EPUB, français)",
     699,
     "eur",
     "txcd_10302000"
   ],
   [
     "the-shop-in-their-pocket",
-    "The Shop in Their Pocket (EPUB ebook, English)",
+    "Building an Online Store for Phones: The Shop in Their Pocket (EPUB ebook, English)",
     899,
     "eur",
     "txcd_10302000"
   ],
   [
     "la-boutique-dans-leur-poche",
-    "La boutique dans leur poche (ebook EPUB, français)",
+    "Créer une boutique en ligne pour téléphone : La boutique dans leur poche (ebook EPUB, français)",
     899,
     "eur",
     "txcd_10302000"

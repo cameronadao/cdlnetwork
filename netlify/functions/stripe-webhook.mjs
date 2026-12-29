@@ -80,43 +80,43 @@ const stripeDeliveryProducts = {
     "title": "De la bibliothèque au catalogue"
   },
   "one-answer-at-a-time": {
-    "title": "One Answer at a Time"
+    "title": "Finding Clients in Online Communities: One Answer at a Time"
   },
   "une-reponse-a-la-fois": {
-    "title": "Une réponse à la fois"
+    "title": "Trouver des clients dans les groupes en ligne : Une réponse à la fois"
   },
   "the-shirt-they-wear-again": {
-    "title": "The Shirt They Wear Again"
+    "title": "Selling a Print-on-Demand Shirt: The Shirt They Wear Again"
   },
   "le-t-shirt-quon-remet": {
-    "title": "Le t-shirt qu'on remet"
+    "title": "Vendre un t-shirt imprimé à la demande : Le t-shirt qu'on remet"
   },
   "here-let-me-show-you": {
-    "title": "Here, Let Me Show You"
+    "title": "A YouTube Channel for Your Small Business: Here, Let Me Show You"
   },
   "attendez-je-vous-montre": {
-    "title": "Attendez, je vous montre"
+    "title": "Une chaîne YouTube pour votre petite activité : Attendez, je vous montre"
   },
   "three-customers-first": {
-    "title": "Three Customers First"
+    "title": "Testing an Online Business Idea: Three Customers First"
   },
   "trois-clients-dabord": {
-    "title": "Trois clients d'abord"
+    "title": "Tester une idée d'activité en ligne : Trois clients d'abord"
   },
   "the-page-missing-from-the-box": {
-    "title": "The Page Missing from the Box"
+    "title": "Helping Customers Use What They Bought: The Page Missing from the Box"
   },
   "la-page-qui-manquait-dans-la-boite": {
-    "title": "La page qui manquait dans la boîte"
+    "title": "Aider vos clients à utiliser leur achat : La page qui manquait dans la boîte"
   },
   "one-more-leg-to-stand-on": {
-    "title": "One More Leg to Stand On"
+    "title": "Adding a Second Source of Income: One More Leg to Stand On"
   },
   "un-pied-de-plus-sous-la-table": {
-    "title": "Un pied de plus sous la table"
+    "title": "Ajouter une deuxième source de revenus : Un pied de plus sous la table"
   },
   "the-first-revenue-stream": {
-    "title": "The First Revenue Stream"
+    "title": "Your First Digital Product, Sold by Email: The First Revenue Stream"
   },
   "the-wedding-one-decision-at-a-time": {
     "title": "The Wedding, One Decision at a Time"
@@ -125,76 +125,76 @@ const stripeDeliveryProducts = {
     "title": "Le Mariage, décision par décision"
   },
   "is-that-one-of-yours": {
-    "title": "Is That One of Yours?"
+    "title": "Licensing Your Photos: Is That One of Yours?"
   },
   "elle-est-de-vous-cette-photo": {
-    "title": "Elle est de vous, cette photo ?"
+    "title": "Vendre les droits de vos photos : Elle est de vous, cette photo ?"
   },
   "where-were-we": {
-    "title": "Where Were We?"
+    "title": "Teaching a Language One-to-One: Where Were We?"
   },
   "on-en-etait-ou": {
-    "title": "On en était où ?"
+    "title": "Donner des cours particuliers de langue : On en était où ?"
   },
   "we-met-on-saturday": {
-    "title": "We Met on Saturday"
+    "title": "Staying in Touch After the Market: We Met on Saturday"
   },
   "on-sest-croises-samedi": {
-    "title": "On s'est croisés samedi"
+    "title": "Garder le contact après le marché : On s'est croisés samedi"
   },
   "theyd-rather-not-say": {
-    "title": "They'd Rather Not Say"
+    "title": "Serving Embarrassed Customers: They'd Rather Not Say"
   },
   "sans-avoir-a-le-dire": {
-    "title": "Sans avoir à le dire"
+    "title": "Bien recevoir un client gêné : Sans avoir à le dire"
   },
   "a-friend-sent-me": {
-    "title": "A Friend Sent Me"
+    "title": "Getting Referrals from Your Clients: A Friend Sent Me"
   },
   "de-la-part-dune-amie": {
-    "title": "De la part d'une amie"
+    "title": "Se faire recommander par ses clients : De la part d'une amie"
   },
   "who-gets-this-one": {
-    "title": "Who Gets This One?"
+    "title": "Sorting a Small Email List: Who Gets This One?"
   },
   "chacun-son-courrier": {
-    "title": "Chacun son courrier"
+    "title": "Trier sa liste e-mail : Chacun son courrier"
   },
   "anything-else": {
-    "title": "Anything Else?"
+    "title": "Offering a Second Purchase Without Pushing: Anything Else?"
   },
   "et-avec-ceci": {
-    "title": "Et avec ceci ?"
+    "title": "Proposer un deuxième achat sans insister : Et avec ceci ?"
   },
   "small-useful-finished": {
-    "title": "Small, Useful, Finished"
+    "title": "Making Your First Digital Product: Small, Useful, Finished"
   },
   "petit-utile-fini": {
-    "title": "Petit, utile, fini"
+    "title": "Créer son premier produit numérique : Petit, utile, fini"
   },
   "worth-recommending": {
-    "title": "Worth Recommending"
+    "title": "Honest Affiliate Marketing: Worth Recommending"
   },
   "ce-qui-merite-detre-recommande": {
-    "title": "Ce qui mérite d'être recommandé"
+    "title": "Débuter dans l'affiliation honnêtement : Ce qui mérite d'être recommandé"
   },
   "write-to-the-people-who-said-yes": {
-    "title": "Write to the People Who Said Yes"
+    "title": "Starting Your First Newsletter: Write to the People Who Said Yes"
   },
   "ecrire-a-ceux-qui-ont-dit-oui": {
-    "title": "Écrire à ceux qui ont dit oui"
+    "title": "Créer sa première newsletter : Écrire à ceux qui ont dit oui"
   },
   "before-you-put-your-name-on-it": {
-    "title": "Before You Put Your Name on It"
+    "title": "Buying and Reworking PLR Content: Before You Put Your Name on It"
   },
   "avant-dy-mettre-votre-nom": {
-    "title": "Avant d’y mettre votre nom"
+    "title": "Acheter et retravailler un contenu PLR : Avant d’y mettre votre nom"
   },
   "the-shop-in-their-pocket": {
-    "title": "The Shop in Their Pocket"
+    "title": "Building an Online Store for Phones: The Shop in Their Pocket"
   },
   "la-boutique-dans-leur-poche": {
-    "title": "La boutique dans leur poche"
+    "title": "Créer une boutique en ligne pour téléphone : La boutique dans leur poche"
   },
   "apple-books-6843301285": {
     "title": "Follow Through"
