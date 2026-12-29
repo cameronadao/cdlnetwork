@@ -122,6 +122,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/promotion-noel-coffret-ou-remise/` | `/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/` | `article-promotion-noel-coffret-ou-remise.html` |
 | product | `/fr/produits/the-wedding-one-decision-at-a-time/` | `/en/products/the-wedding-one-decision-at-a-time/` | `/product.html?id=the-wedding-one-decision-at-a-time` |
 | product | `/fr/produits/is-that-one-of-yours/` | `/en/products/is-that-one-of-yours/` | `/product.html?id=is-that-one-of-yours` |
+| product | `/fr/produits/where-were-we/` | `/en/products/where-were-we/` | `/product.html?id=where-were-we` |
 | product | `/fr/produits/we-met-on-saturday/` | `/en/products/we-met-on-saturday/` | `/product.html?id=we-met-on-saturday` |
 | product | `/fr/produits/the-first-revenue-stream/` | `/en/products/the-first-revenue-stream/` | `/product.html?id=the-first-revenue-stream` |
 | product | `/fr/produits/theyd-rather-not-say/` | `/en/products/theyd-rather-not-say/` | `/product.html?id=theyd-rather-not-say` |

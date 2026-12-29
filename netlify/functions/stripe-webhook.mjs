@@ -130,6 +130,12 @@ const stripeDeliveryProducts = {
   "elle-est-de-vous-cette-photo": {
     "title": "Elle est de vous, cette photo ?"
   },
+  "where-were-we": {
+    "title": "Where Were We?"
+  },
+  "on-en-etait-ou": {
+    "title": "On en était où ?"
+  },
   "we-met-on-saturday": {
     "title": "We Met on Saturday"
   },
