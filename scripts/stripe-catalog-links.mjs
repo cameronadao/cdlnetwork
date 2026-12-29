@@ -486,13 +486,6 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
-    "etsy-4573859880",
-    "Yoruba Language Learning Guide | Digital Book for Self-Study | Tone Mastery & Conversation Practice | Printable Educational Resource",
-    1583,
-    "eur",
-    "txcd_10302000"
-  ],
-  [
     "etsy-4554772054",
     "The Scripture Compass: 66-Book Bible Workbook & Guided Journey for Spiritual Seekers",
     600,
