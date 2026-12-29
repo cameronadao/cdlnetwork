@@ -120,6 +120,16 @@ test('a retired listing stays hidden, even in the saved copy', async () => {
   assert.notEqual((await run(memory(saved), '?listing_id=' + retired)).count, 1);
 });
 
+test('Speaking Yoruba is no longer sold, but past buyers keep their file', async () => {
+  const id = '4573859880', read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  etsy({ids: ['1000', id]});
+  assert.deepEqual((await run(memory())).products.map(p => p.etsyListingId), ['1000']);
+  assert.equal((await run(memory(), '?listing_id=' + id)).count, 0);
+  for (const file of ['js/store-links.js', 'data/categories.json', 'scripts/stripe-catalog-links.mjs']) assert(!read(file).includes(id), file);
+  assert(JSON.parse(read('netlify/functions/_shared/delivery-assets.json'))['etsy-' + id]?.length);
+  assert(read('netlify/functions/stripe-webhook.mjs').includes('etsy-' + id));
+});
+
 test('listings sold through Stripe show the amount Stripe charges, even if the Etsy price changes', async () => {
   const source = readFileSync(new URL('../js/store-links.js', import.meta.url), 'utf8');
   const linked = [...source.matchAll(/^    "etsy-(\d+)": "https/gm)].map(match => match[1]);
