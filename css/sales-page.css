@@ -106,6 +106,14 @@ body:has(.bar.on) .cdl-cookie-manage{bottom:5.4rem}
  .hero picture img{top:0;height:100%;aspect-ratio:auto;object-position:100% 60%;-webkit-mask:none;mask:none}
  .hero-text{margin-block:auto;padding-block:2rem 5rem}
 }
+/* Small laptops: keep the text clear of the flower. */
+@media (min-width:64rem) and (max-width:79.99rem){
+ .hero h1{font-size:4vw}
+ .hero-text p{max-width:36vw}
+}
+@media (min-width:100rem){
+ .hero .wrap{width:min(100% - 8rem,84rem)}
+}
 @media (min-width:48rem){
  .letter .wrap{grid-template-columns:1fr 1fr;gap:4rem}
  .pages{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}
