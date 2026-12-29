@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { makeMatrix } from '../scripts/locale-routes.mjs';
+import { applySeo, seoFor } from '../scripts/seo.mjs';
+import handle, { renderProductSeo } from '../netlify/_shared/product-seo.mjs';
+
+const id='the-bible-explained-a-complete-guide-to-the-66-books';
+const json=async path=>JSON.parse(await readFile(path,'utf8'));
+const [products,seo,articles]=await Promise.all(['data/products.json','data/seo.json','data/articles.json'].map(json));
+const product=products.find(x=>x.id===id);
+const {entries}=await makeMatrix();
+const entry=entries.find(x=>x.kind==='product' && x.id===id);
+const base=await readFile('product.html','utf8');
+for (const lang of ['fr','en']) test('Bible guide SEO: '+lang,async ()=>{
+  const html=applySeo(renderProductSeo(base,product,lang),lang,seoFor(entry,lang,{seo,articles}));
+  const route=entry.routes[lang], other=lang==='fr'?'en':'fr';
+  const content=lang==='fr'?product.translations.fr:product;
+  assert.ok(html.includes('rel="canonical" href="https://cdbprojects.com'+route+'"'));
+  assert.ok(html.includes('hreflang="'+other+'" href="https://cdbprojects.com'+entry.routes[other]+'"'));
+  assert.ok(html.includes('<h1>'+content.title+'</h1>'));
+  assert.ok(html.includes('name="description" content="'+content.shortDescription+'"'));
+  assert.match(html,lang==='fr'?/Questions fréquentes/:/Frequently asked questions/);
+  const schema=JSON.parse(html.match(/id="product-structured-data">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(schema.sku,id);
+  assert.equal(schema.description,content.shortDescription);
+  assert.equal(schema.offers.price,6.99);
+  assert.equal(schema.offers.priceCurrency,'EUR');
+  assert.equal(schema.offers.url,'https://cdbprojects.com'+route);
+  const old=await handle(new Request('https://cdbprojects.com/product.html?id='+id+'&lang='+lang+'&utm_source=pinterest'),{next:()=>assert.fail('expected redirect')});
+  assert.equal(old.status,301);
+  assert.equal(old.headers.get('location'),'https://cdbprojects.com'+route+'?utm_source=pinterest');
+});
