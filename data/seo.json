@@ -568,7 +568,12 @@
     },
     "the-bible-explained-a-complete-guide-to-the-66-books": {
       "en": {
-        "title": "The Bible Explained: Guide to the 66 Books"
+        "title": "The Bible Explained: 66-Book Bible Study Guide",
+        "description": "Understand all 66 books of the Bible, from Genesis to Revelation. Explore their context, themes and spiritual lessons in an accessible EPUB study guide."
+      },
+      "fr": {
+        "title": "La Bible expliquée : guide des 66 livres (ebook)",
+        "description": "Comprenez les 66 livres de la Bible, de la Genèse à l’Apocalypse : contexte, thèmes et enseignements spirituels dans un guide d’étude biblique au format EPUB."
       }
     },
     "the-art-of-the-first-date-masterclass-guide": {
@@ -705,6 +710,46 @@
       "fr": {
         "title": "Vendre un premier produit numérique par e-mail",
         "description": "Un guide en anglais pour créer un petit produit numérique et le vendre par e-mail. 13 chapitres, 3 fiches, un plan de 30 jours. EPUB."
+      }
+    },
+    "the-wedding-one-decision-at-a-time": {
+      "en": {
+        "title": "Plan Your Own Wedding: The Guide",
+        "description": "Budget, guest list, venue, and the day itself, in the right order. 18 chapters, 12 tools, a twelve-month plan. EPUB ebook."
+      },
+      "fr": {
+        "title": "Organiser son mariage soi-même : le guide",
+        "description": "Le budget, les invités, le lieu et le jour J, dans le bon ordre. 18 chapitres, 12 outils, un plan de douze mois. Ebook EPUB."
+      }
+    },
+    "is-that-one-of-yours": {
+      "en": {
+        "title": "Sell Your Photos: Price, Rights, Agreement",
+        "description": "Choose thirty photos, check your rights, price each use, and write a one-page agreement. 18 chapters, 12 tools. EPUB ebook, US edition."
+      },
+      "fr": {
+        "title": "Vendre ses photos : prix, droits et accord",
+        "description": "Choisissez trente photos, vérifiez vos droits, calculez un prix par usage et écrivez un accord d'une page. 18 chapitres, 12 outils. EPUB."
+      }
+    },
+    "the-valentines-day-blueprint": {
+      "en": {
+        "title": "Plan Valentine’s Day for Your Partner: Ebook",
+        "description": "Ask what your partner hopes for, keep the surprise, plan it in 21 days. 12 chapters, 11 tools, a dinner menu for two. EPUB ebook."
+      },
+      "fr": {
+        "title": "Préparer la Saint-Valentin en couple : ebook",
+        "description": "Savoir ce que l’autre espère, garder la surprise, tout préparer en 21 jours. 12 chapitres, 11 outils, un menu pour deux. Ebook EPUB."
+      }
+    },
+    "where-were-we": {
+      "en": {
+        "title": "One-to-One Language Lessons: Plan and Correct",
+        "description": "Choose a scene, plan the hour on one page, correct without cutting in. 17 chapters, 12 tools, 6 ready lessons. EPUB ebook, US edition."
+      },
+      "fr": {
+        "title": "Cours particuliers de langue : préparer et corriger",
+        "description": "Choisissez une scène, préparez l'heure sur une page, corrigez sans couper. 17 chapitres, 12 outils, 6 séances prêtes. Ebook EPUB."
       }
     },
     "we-met-on-saturday": {

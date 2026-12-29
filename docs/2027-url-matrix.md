@@ -60,6 +60,12 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | `/fr/articles/saint-valentin-savoir-ce-que-veut-son-partenaire/` | `/en/articles/what-does-your-partner-want-for-valentine-s-day-how-to-ask/` | `article-saint-valentin-savoir-ce-que-veut-son-partenaire.html, article-what-does-your-partner-want-for-valentines-day.html` |
+| article | — | `/en/articles/how-to-teach-your-spouse-english-without-turning-dinner-into-a-class/` | `article-teach-your-spouse-english.html` |
+| article | `/fr/articles/cours-particulier-annule-faire-payer/` | — | `article-cours-particulier-annule-faire-payer.html` |
+| article | — | `/en/articles/what-does-plus-plus-mean-on-a-catering-quote/` | `article-plus-plus-catering-quote.html` |
+| article | `/fr/articles/prestataire-mariage-annule-que-recuperer/` | — | `article-prestataire-mariage-annule-que-recuperer.html` |
+| article | — | `/en/articles/can-a-small-business-hold-a-raffle-try-a-free-drawing-instead/` | `article-small-business-raffle-free-drawing.html` |
 | article | `/fr/articles/tirage-au-sort-stand-garder-adresses/` | — | `article-tirage-au-sort-stand-garder-adresses.html` |
 | article | `/fr/articles/client-demande-exclusivite-que-repondre/` | `/en/articles/your-biggest-customer-wants-60-days-to-pay-what-should-you-say/` | `article-client-demande-exclusivite-que-repondre.html, article-biggest-customer-wants-60-days-to-pay.html` |
 | article | `/fr/articles/client-raconte-sa-vie-message-que-repondre/` | `/en/articles/what-did-my-wife-buy-what-to-say-when-someone-asks-about-a-customer-s-order/` | `article-client-raconte-sa-vie-message-que-repondre.html, article-someone-asks-about-a-customers-order.html` |
@@ -117,6 +123,10 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/beauty-brand-identity-consistent-touchpoints/` | `/en/articles/beauty-salon-brand-identity-keep-every-touchpoint-consistent/` | `identite-visuelle-institut-beaute-coherence-supports.html` |
 | article | `/fr/articles/campagne-noel-librairie-precommandes-retrait/` | `/en/articles/how-to-plan-a-christmas-bookshop-campaign-from-preorders-to-collection/` | `article-campagne-noel-librairie.html` |
 | article | `/fr/articles/promotion-noel-coffret-ou-remise/` | `/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/` | `article-promotion-noel-coffret-ou-remise.html` |
+| product | `/fr/produits/the-valentines-day-blueprint/` | `/en/products/the-valentines-day-blueprint/` | `/product.html?id=the-valentines-day-blueprint` |
+| product | `/fr/produits/where-were-we/` | `/en/products/where-were-we/` | `/product.html?id=where-were-we` |
+| product | `/fr/produits/the-wedding-one-decision-at-a-time/` | `/en/products/the-wedding-one-decision-at-a-time/` | `/product.html?id=the-wedding-one-decision-at-a-time` |
+| product | `/fr/produits/is-that-one-of-yours/` | `/en/products/is-that-one-of-yours/` | `/product.html?id=is-that-one-of-yours` |
 | product | `/fr/produits/we-met-on-saturday/` | `/en/products/we-met-on-saturday/` | `/product.html?id=we-met-on-saturday` |
 | product | `/fr/produits/the-first-revenue-stream/` | `/en/products/the-first-revenue-stream/` | `/product.html?id=the-first-revenue-stream` |
 | product | `/fr/produits/theyd-rather-not-say/` | `/en/products/theyd-rather-not-say/` | `/product.html?id=theyd-rather-not-say` |
@@ -161,3 +171,39 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | product | `/fr/produits/beauty-business-templates-bundle-150/` | `/en/products/beauty-business-templates-bundle-150/` | `/product.html?id=beauty-business-templates-bundle-150` |
 | product | — | `/en/products/apple-books-6843301285/` | `/product.html?id=apple-books-6843301285` |
 | product | `/fr/produits/apple-books-6843052713/` | `/en/products/apple-books-6843052713/` | `/product.html?id=apple-books-6843052713` |
+| product | `/fr/produits/etsy-4556937409/` | `/en/products/etsy-4556937409/` | `/product.html?id=etsy-4556937409` |
+| product | `/fr/produits/etsy-4556199127/` | `/en/products/etsy-4556199127/` | `/product.html?id=etsy-4556199127` |
+| product | `/fr/produits/etsy-4555854693/` | `/en/products/etsy-4555854693/` | `/product.html?id=etsy-4555854693` |
+| product | `/fr/produits/etsy-4555850648/` | `/en/products/etsy-4555850648/` | `/product.html?id=etsy-4555850648` |
+| product | `/fr/produits/etsy-4554772054/` | `/en/products/etsy-4554772054/` | `/product.html?id=etsy-4554772054` |
+| product | `/fr/produits/etsy-4535762176/` | `/en/products/etsy-4535762176/` | `/product.html?id=etsy-4535762176` |
+| product | `/fr/produits/etsy-4556004965/` | `/en/products/etsy-4556004965/` | `/product.html?id=etsy-4556004965` |
+| product | `/fr/produits/etsy-4561127334/` | `/en/products/etsy-4561127334/` | `/product.html?id=etsy-4561127334` |
+| product | `/fr/produits/etsy-4556203420/` | `/en/products/etsy-4556203420/` | `/product.html?id=etsy-4556203420` |
+| product | `/fr/produits/etsy-4556210697/` | `/en/products/etsy-4556210697/` | `/product.html?id=etsy-4556210697` |
+| product | `/fr/produits/etsy-4569411589/` | `/en/products/etsy-4569411589/` | `/product.html?id=etsy-4569411589` |
+| product | `/fr/produits/etsy-4561074930/` | `/en/products/etsy-4561074930/` | `/product.html?id=etsy-4561074930` |
+| product | `/fr/produits/etsy-4561057643/` | `/en/products/etsy-4561057643/` | `/product.html?id=etsy-4561057643` |
+| product | `/fr/produits/etsy-4561064631/` | `/en/products/etsy-4561064631/` | `/product.html?id=etsy-4561064631` |
+| product | `/fr/produits/etsy-4561070649/` | `/en/products/etsy-4561070649/` | `/product.html?id=etsy-4561070649` |
+| product | `/fr/produits/etsy-4561108822/` | `/en/products/etsy-4561108822/` | `/product.html?id=etsy-4561108822` |
+| product | `/fr/produits/etsy-4561114970/` | `/en/products/etsy-4561114970/` | `/product.html?id=etsy-4561114970` |
+| product | `/fr/produits/etsy-4567219720/` | `/en/products/etsy-4567219720/` | `/product.html?id=etsy-4567219720` |
+| product | `/fr/produits/etsy-4568038770/` | `/en/products/etsy-4568038770/` | `/product.html?id=etsy-4568038770` |
+| product | `/fr/produits/etsy-4555858270/` | `/en/products/etsy-4555858270/` | `/product.html?id=etsy-4555858270` |
+| product | `/fr/produits/etsy-4555870638/` | `/en/products/etsy-4555870638/` | `/product.html?id=etsy-4555870638` |
+| product | `/fr/produits/etsy-4555877747/` | `/en/products/etsy-4555877747/` | `/product.html?id=etsy-4555877747` |
+| product | `/fr/produits/etsy-4555903023/` | `/en/products/etsy-4555903023/` | `/product.html?id=etsy-4555903023` |
+| product | `/fr/produits/etsy-4555999487/` | `/en/products/etsy-4555999487/` | `/product.html?id=etsy-4555999487` |
+| product | `/fr/produits/etsy-4556013869/` | `/en/products/etsy-4556013869/` | `/product.html?id=etsy-4556013869` |
+| product | `/fr/produits/etsy-4556205590/` | `/en/products/etsy-4556205590/` | `/product.html?id=etsy-4556205590` |
+| product | `/fr/produits/etsy-4556209108/` | `/en/products/etsy-4556209108/` | `/product.html?id=etsy-4556209108` |
+| product | `/fr/produits/etsy-4556217542/` | `/en/products/etsy-4556217542/` | `/product.html?id=etsy-4556217542` |
+| product | `/fr/produits/etsy-4556212319/` | `/en/products/etsy-4556212319/` | `/product.html?id=etsy-4556212319` |
+| product | `/fr/produits/etsy-4556772568/` | `/en/products/etsy-4556772568/` | `/product.html?id=etsy-4556772568` |
+| product | `/fr/produits/etsy-4556776979/` | `/en/products/etsy-4556776979/` | `/product.html?id=etsy-4556776979` |
+| product | `/fr/produits/etsy-4573812695/` | `/en/products/etsy-4573812695/` | `/product.html?id=etsy-4573812695` |
+| product | `/fr/produits/etsy-4512199632/` | `/en/products/etsy-4512199632/` | `/product.html?id=etsy-4512199632` |
+| product | `/fr/produits/etsy-4517829497/` | `/en/products/etsy-4517829497/` | `/product.html?id=etsy-4517829497` |
+| product | `/fr/produits/etsy-4542956167/` | `/en/products/etsy-4542956167/` | `/product.html?id=etsy-4542956167` |
+| product | `/fr/produits/etsy-4479266755/` | `/en/products/etsy-4479266755/` | `/product.html?id=etsy-4479266755` |
