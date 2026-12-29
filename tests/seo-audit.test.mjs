@@ -66,3 +66,9 @@ test('category pages show real products instead of an empty box, and link to eac
     }
   }
 });
+test('no page links to courses while none are sold', async () => {
+  const { readdir } = await import('node:fs/promises');
+  for (const file of (await readdir('.')).filter(f=>f.endsWith('.html') && f!=='courses-learning.html')) {
+    assert.doesNotMatch(await readFile(file,'utf8'),/href="[^"]*(?:group=courses-training|\/courses-learning)/,file);
+  }
+});
