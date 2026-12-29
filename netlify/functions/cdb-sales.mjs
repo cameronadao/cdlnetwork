@@ -6,11 +6,11 @@ import {updateSubscription,stripeSubscription} from './_shared/recurring.mjs'
 import {projectUpdate} from './_shared/projects.mjs'
 import {updatePlan} from './_shared/day-plan.mjs'
 import {invoice,checkout,ready as billingReady} from './_shared/test-billing.mjs'
-import {createHash,createCipheriv,createDecipheriv,randomBytes} from 'node:crypto'
 import {device,alertLead} from './_shared/crm-push.mjs'
 import {forms,store,prospectStore,hash,random,get,normalize,owner,base,mail,notify,rows} from './_shared/pipeline.mjs'
 import {apolloSearch} from './_shared/apollo.mjs'
 import {validFirm,firms,exactFirm,registryBlocked} from './_shared/registry.mjs'
+import {setNotesRich} from './_shared/notes.mjs'
 import {actions as prospectActions,handleProspecting} from './_shared/prospecting.mjs'
 import {actions as signActions,handleSignatures} from './_shared/signatures.mjs'
 import {actions as dataActions,handleData} from './_shared/data-management.mjs'
@@ -40,70 +40,23 @@ function applyLead(r,patch){
  return true
 }
 const env=process.env
-const zoPath='connections/zoho-v1'
-const zoReady=()=>!!(env.ZOHO_CLIENT_SECRET&&env.ZOHO_CLIENT_ID&&['com','eu'].includes(env.ZOHO_DC))
-const zoKey=()=>createHash('sha256').update('cdb-zoho-v1:'+env.ZOHO_DC+':'+env.ZOHO_CLIENT_ID+':'+env.ZOHO_CLIENT_SECRET).digest()
-async function zoCredentials(db){
- if(env.ZOHO_REFRESH_TOKEN&&env.ZOHO_ACCOUNT_ID)return {token:env.ZOHO_REFRESH_TOKEN,id:env.ZOHO_ACCOUNT_ID}
- if(!zoReady())return null
- const saved=await get(db,zoPath)
- if(!saved)return null
- try{
- const decipher=createDecipheriv('aes-256-gcm',zoKey(),Buffer.from(saved.iv,'base64'))
- decipher.setAuthTag(Buffer.from(saved.tag,'base64'))
- return JSON.parse(Buffer.concat([decipher.update(Buffer.from(saved.value,'base64')),decipher.final()]).toString())
- }catch{return null}
-}
-async function zoConnect(db,code){
- if(!zoReady()||typeof code!=='string'||!/^1000\.[a-zA-Z0-9._-]{10,500}$/.test(code)||await zoCredentials(db))return fail('Code incorrect ou connexion déjà configurée.',400)
- const dc=env.ZOHO_DC
- try{
- const auth=await remote('https://accounts.zoho.'+dc+'/oauth/v2/token',{},new URLSearchParams({client_id:env.ZOHO_CLIENT_ID,client_secret:env.ZOHO_CLIENT_SECRET,grant_type:'authorization_code',code}))
- if(!auth.access_token||!auth.refresh_token)return fail('Code refusé ou expiré. Vérifie le client et génère un nouveau code.',400)
- const headers={Authorization:'Zoho-oauthtoken '+auth.access_token}
- const result=await remote('https://mail.zoho.'+dc+'/api/accounts',headers)
- const acc=result.data.find(x=>[x.mailboxAddress,x.primaryEmailAddress,...(x.emailAddress||[]).map(e=>e.mailId||e.address)].some(v=>v?.toLowerCase()===owner.toLowerCase()))
- if(!acc||!/^\d+$/.test(String(acc.accountId)))return fail('Boîte du studio introuvable. Vérifie le compte Zoho.',400)
- const id=String(acc.accountId)
- await remote('https://mail.zoho.'+dc+'/api/accounts/'+id+'/messages/search?limit=1&searchKey='+encodeURIComponent('from:'+owner),headers)
- const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',zoKey(),iv)
- const value=Buffer.concat([cipher.update(JSON.stringify({id,token:auth.refresh_token})),cipher.final()]).toString('base64')
- await db.setJSON(zoPath,{iv:iv.toString('base64'),tag:cipher.getAuthTag().toString('base64'),value})
- return reply({ok:true})
- }catch{return fail('Connexion impossible. Vérifie les deux autorisations de lecture Zoho et l’accès API de la boîte.',502)}
-}
-function services(zo){
+function services(){
  const has=(...keys)=>keys.every(k=>!!env[k])
- return {Zoho:!!zo&&has('ZOHO_CLIENT_ID','ZOHO_CLIENT_SECRET','ZOHO_DC'),Cal:has('CAL_API_KEY'),Apollo:has('APOLLO_API_KEY'),SignWell:has('SIGNWELL_API_KEY'),OpenAI:has('OPENAI_API_KEY')}
+ return {Cal:has('CAL_API_KEY'),Apollo:has('APOLLO_API_KEY'),SignWell:has('SIGNWELL_API_KEY'),OpenAI:has('OPENAI_API_KEY')}
 }
 async function remote(url,headers,body){
  const res=await fetch(url,{headers,redirect:'error',signal:AbortSignal.timeout(14000),...(body?{method:'POST',body:body instanceof URLSearchParams?body:JSON.stringify(body)}:{})})
  if(!res.ok)throw Error()
  return res.json()
 }
-async function readChannel(channel,email,zo){
+async function readCalendarBookings(email){
  const eq=s=>String(s||'').trim().toLowerCase()===email
- if(channel==='Cal'){
  const url='https://api.cal.com/v2/bookings?attendeeEmail='+encodeURIComponent(email)
  const lists=await Promise.all(['upcoming','past','cancelled'].map(async status=>{
  const v=await remote(url+'&status='+status+'&take=10&sortStart='+(status==='upcoming'?'asc':'desc'),{Authorization:'Bearer '+env.CAL_API_KEY,'cal-api-version':'2026-05-01'})
  return v.data.filter(x=>x.attendees?.some(y=>eq(y.email))).map(x=>({at:Date.parse(x.start),subject:x.title,status:status==='cancelled'?'Annulé':status==='past'?'Passé':'À venir'}))
  }))
  return lists.flat().sort((x,y)=>y.at-x.at)
- }
- const dc=env.ZOHO_DC
- if(!['eu','com','in','com.au','jp','ca'].includes(dc))throw Error()
- const token=await remote('https://accounts.zoho.'+dc+'/oauth/v2/token',{},new URLSearchParams({client_id:env.ZOHO_CLIENT_ID,client_secret:env.ZOHO_CLIENT_SECRET,refresh_token:zo.token,grant_type:'refresh_token'}))
- if(!token.access_token)throw Error()
- const out=new Map()
- for(const dir of ['from','to']){
- const v=await remote('https://mail.zoho.'+dc+'/api/accounts/'+encodeURIComponent(zo.id)+'/messages/search?limit=25&searchKey='+encodeURIComponent(dir+':'+email),{Authorization:'Zoho-oauthtoken '+token.access_token})
- for(const m of v.data){
- if(!String(dir==='from'?m.fromAddress:m.toAddress).split(/[<>,;\s]+/).some(eq))continue
- out.set(m.messageId,{at:Number(m.receivedTime||m.sentDateInGMT),subject:m.subject,status:dir==='from'?'Reçu':'Envoyé',summary:String(m.summary||'').slice(0,320)})
- }
- }
- return [...out.values()].sort((x,y)=>y.at-x.at)
 }
 const host='https://cdbprojects.com'
 export default async function(req,context){
@@ -221,7 +174,6 @@ export default async function(req,context){
  return reply({items,partial:true})
  }catch{return fail('Cal.com indisponible. Seules les relances sont affichées.',502)}
  }
- if(a.action==='zoConnect')return zoConnect(db,a.code)
  if(a.action==='sessionCheck')return reply({ok:true})
  if(a.action==='logout'){await db.delete(session);return reply({ok:true},200,'')}
  if(a.action==='incoming'){
@@ -257,7 +209,7 @@ export default async function(req,context){
  const x=body.results?.[0]
  return x?.ok?reply({ok:true}):fail(x?.error||body.error||'Opération refusée.',x?.status||status)
  }
- if(a.action==='list')return reply({billingReady:billingReady(process.env.CDB_STRIPE_TEST_KEY),zoReady:zoReady(),services:services(await zoCredentials(db)),apolloReady:!!process.env.APOLLO_API_KEY,rows:await financeRows(db,await rows(db)),forms:forms.map(([slug,,name])=>({slug,name}))})
+ if(a.action==='list')return reply({billingReady:billingReady(process.env.CDB_STRIPE_TEST_KEY),services:services(),apolloReady:!!process.env.APOLLO_API_KEY,rows:await financeRows(db,await rows(db)),forms:forms.map(([slug,,name])=>({slug,name}))})
  if(a.action==='hook'&&Number.isInteger(a.i)&&forms[a.i]){
  const key='integration/'+a.i
  await db.setJSON(key,{token:random()},{onlyIfNew:true})
@@ -290,11 +242,11 @@ export default async function(req,context){
  let log=''
  if(['channel','briefAI'].includes(a.action)){
  if(r.stage==='Test'||!r.email||a.revision!==(r.revision||0))return fail()
- const zo=await zoCredentials(db),enabled=services(zo)
+ const enabled=services()
  try{
  if(a.action==='channel'){
- if(!['Cal','Zoho'].includes(a.channel)||!enabled[a.channel])return fail()
- return reply({items:await readChannel(a.channel,r.email.trim().toLowerCase(),zo)})
+ if(a.channel!=='Cal'||!enabled.Cal)return fail()
+ return reply({items:await readCalendarBookings(r.email.trim().toLowerCase())})
  }
  if(a.action==='briefAI'){
  if(!enabled.OpenAI||a.confirm!==true)return fail()
@@ -334,6 +286,14 @@ export default async function(req,context){
  log='Informations validées'
  }
  log+=fr?' · Annuaire des entreprises':' · Apollo'
+ }else if(a.action==='saveNotes'){
+ // Modification isolée des notes d'un dossier (notamment contact Fillout sans fiche prospect).
+ if(a.revision!==(r.revision||0))return fail('Fiche modifiée. Actualise avant de continuer.',409)
+ if(typeof a.notes!=='string'||a.notes.length>6000)return fail('Notes invalides ou trop longues.',400)
+ try{setNotesRich(r,a.notes,a.notesRich,6000)}catch(e){return fail(e.message,400)}
+ r.revision=(r.revision||0)+1
+ if(!(await db.setJSON(key,r,{onlyIfMatch:entry.etag})).modified)return fail('Fiche modifiée en parallèle. Actualise avant de continuer.',409)
+ return reply({revision:r.revision})
  }else if(a.action==='quickEdit'){
  const fields=Object.entries(a.patch||{})
  if(a.revision!==(r.revision||0)||!fields.length||fields.some(([k,v])=>(!Object.hasOwn(criteria,k)&&!['company','service','source','phone','next'].includes(k))||typeof v!=='string'||v.length>180))return fail('Champs invalides.',400)
@@ -459,7 +419,8 @@ export default async function(req,context){
  try{Object.assign(r,analytics.fields(r,a,now))}catch(e){return fail(e.message,400)}
  if(a.stage!==r.stage&&a.stage==='Contacté')r.dayPlan={start:now}
  if(a.stage!==r.stage&&a.stage==='Terminé'&&r.project!=='Livré')r.dayPlan={delivery:now}
- r.stage=a.stage;r.notes=String(a.notes||'').slice(0,6000);r.due=Number.isFinite(a.due)&&a.due>0?a.due:null
+ try{setNotesRich(r,String(a.notes||'').slice(0,6000),a.notesRich,6000)}catch(e){return fail(e.message,400)}
+ r.stage=a.stage;r.due=Number.isFinite(a.due)&&a.due>0?a.due:null
  }else if(a.action==='approve'){
  if(!['Devis','Contrat'].includes(a.kind)||a.confirm!==true||a.to!==r.email||!/^\S+@[^\s,;]+\.[^\s,;]+$/.test(r.email)||/[,;<>]/.test(r.email)||!a.pdf?.startsWith('JVBERi0')||a.pdf.length>4200000||!a.text?.trim()||a.text.length>6000)return fail('Document ou destinataire invalide')
  if(a.kind==='Contrat'&&r.stage!=='Devis accepté')return fail('Confirme d’abord l’acceptation du devis.')

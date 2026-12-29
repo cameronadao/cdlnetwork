@@ -5,20 +5,60 @@
 import {createHash,randomBytes} from 'node:crypto'
 import {ApolloError,discover} from './apollo.mjs'
 import {validFirm,firms,exactFirm,registryBlocked} from './registry.mjs'
+import {validateNotesRich,setNotesRich,mergeRichNotes} from './notes.mjs'
 
 export const STATUSES=['Nouveau','À qualifier','Qualifié','À contacter','Contacté','En discussion','Non intéressé','Converti']
 export const LIMITS={contacts:5000,accounts:3000,batch:250,pages:50,history:100,notes:4000,bulk:500}
-export const FIELDS={
- contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country'],
- accounts:['company','industry','size','website','domain','linkedin','phone','city','country']
+const SOCIAL_FIELDS=['instagram','facebook','tiktok','youtube','x','threads','pinterest','whatsapp']
+const SOCIAL_PLATFORMS={
+ instagram:['instagram.com','https://www.instagram.com/'],
+ facebook:['facebook.com','https://www.facebook.com/'],
+ tiktok:['tiktok.com','https://www.tiktok.com/@'],
+ youtube:['youtube.com','https://www.youtube.com/@'],
+ x:['x.com','https://x.com/'],
+ threads:['threads.net','https://www.threads.net/@'],
+ pinterest:['pinterest.com','https://www.pinterest.com/']
 }
-export const actions=new Set(['prCreate','prDiscover','prospects','prSync','prImport','prUpdate','prResolve','prConvert','prRegistryLookup','prRegistrySave'])
+function socialUrl(field,v){
+ const s=String(v??'').trim()
+ if(!s||s.length>300||/[\u0000-\u001f\u007f]/.test(s))return ''
+ if(field==='whatsapp'){
+  const n=(s.startsWith('+')?s.replace(/[ .()-]/g,''):s).replace(/^https:\/\/wa\.me\//i,'').replace(/^\+/,'').replace(/\/$/,'')
+  return /^[1-9]\d{6,14}$/.test(n)?'https://wa.me/'+n:''
+ }
+ const platform=SOCIAL_PLATFORMS[field];if(!platform||/\s/.test(s)||s.includes('\\'))return ''
+ const [host,prefix]=platform
+ if(s.startsWith('@')&&/^@[A-Za-z0-9._-]{1,100}$/.test(s))return prefix+s.slice(1)
+ try{
+  const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s)
+  const h=u.hostname.toLowerCase().replace(/^www\./,'')
+  const allowed=h===host||(field==='x'&&h==='twitter.com')||(field==='threads'&&h==='threads.com')||(field==='facebook'&&h==='m.facebook.com')
+  if(!allowed||u.username||u.password||u.port||!['https:','http:'].includes(u.protocol)||u.pathname==='/')return ''
+  const p=u.pathname.replace(/\/+$/,'')
+  if(!p||p.includes('\\'))return ''
+  // Facebook utilise parfois une URL de profil avec un identifiant numérique.
+  const id=field==='facebook'&&p==='/profile.php'?u.searchParams.get('id'):null
+  if(field==='facebook'&&p==='/profile.php'&&!/^\d+$/.test(id||''))return ''
+  // Un lien d'application / de redirection n'est pas un profil.
+  if(/^\/(?:l\.php|flx\/warn|login|redirect|share|sharer|intent|oauth|account|settings)(?:[/.]|$)/i.test(p))return ''
+  return 'https://'+u.hostname+p+(id?'?id='+id:'')
+ }catch{return ''}
+}
+export const FIELDS={
+ contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country',...SOCIAL_FIELDS],
+ accounts:['company','email','industry','size','website','domain','linkedin','phone','city','country',...SOCIAL_FIELDS]
+}
+export const actions=new Set(['prCreate','prDiscover','prospects','prSync','prImport','prUpdate','prResolve','prConvert','prRegistryLookup','prRegistrySave','prFollowup','prLinkAccount'])
 const KINDS=['contacts','accounts']
 const STALE=15*60000
 const leadKey=/^[a-f0-9]{64}$/,localKey=/^[a-f0-9]{24}$/
 
 // ---------- Normalisation (même logique que js/prospection.js côté navigateur) ----------
 export const str=(v,n=180)=>String(v??'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)
+export function noteText(v,n=4000){
+ const s=String(v??'').replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,' ').slice(0,n)
+ return s.trim()?s:''
+}
 export function normEmail(v){
  const s=str(v,254).toLowerCase()
  return /^[^\s@,;<>"()]+@[^\s@,;<>"()]+\.[a-z]{2,63}$/.test(s)&&!/not_unlocked|@domain\.com$/.test(s)?s:''
@@ -59,14 +99,14 @@ export function cleanItem(kind,raw){
  const o={}
  for(const f of FIELDS[kind]){
   const v=raw?.[f]
-  const c=f==='email'?normEmail(v):f==='domain'?normDomain(v):f==='linkedin'?linkedinUrl(v):f==='website'?webUrl(v):f==='phone'?phoneOf(v):f==='size'?str(v,40):str(v)
+  const c=f==='email'?normEmail(v):f==='domain'?normDomain(v):f==='linkedin'?linkedinUrl(v):f==='website'?webUrl(v):f==='phone'?phoneOf(v):SOCIAL_FIELDS.includes(f)?socialUrl(f,v):f==='size'?str(v,40):str(v)
   if(c)o[f]=c
  }
  if(!o.domain&&o.website)o.domain=normDomain(o.website)
  const id=apolloOf(raw?.apolloId)
  if(id)o.apolloId=id
  if(kind==='contacts'&&apolloOf(raw.personId))o.personId=apolloOf(raw.personId)
- const notes=str(raw?.notes,LIMITS.notes)
+ const notes=noteText(raw?.notes,LIMITS.notes)
  if(notes)o.notes=notes
  return o
 }
@@ -74,6 +114,7 @@ export function cleanItem(kind,raw){
 export function invalid(kind,raw,item,strict){
  if(strict&&str(raw?.email)&&!item.email)return 'e-mail invalide'
  if(strict&&str(raw?.linkedin)&&!item.linkedin)return 'URL LinkedIn invalide'
+ for(const f of SOCIAL_FIELDS)if(strict&&String(raw?.[f]??'').trim()&&!item[f])return 'Lien invalide : '+f
  if(kind==='contacts')return item.apolloId||item.personId||item.email||item.linkedin||((item.firstName||item.lastName)&&item.company)?'':'identifiant manquant (e-mail, LinkedIn, ou nom et entreprise)'
  return item.apolloId||item.company||item.domain?'':'nom d’entreprise ou domaine manquant'
 }
@@ -207,6 +248,22 @@ async function findRun(pdb,id){return typeof id==='string'&&localKey.test(id)?(a
 const totals=(run,c)=>{for(const k of ['fetched','created','updated','unchanged','duplicates','errors','ignored'])run[k]=(run[k]||0)+(c[k]||0);run.messages=[...(run.messages||[]),...(c.messages||[])].slice(0,20)}
 const label={contacts:'contacts',accounts:'entreprises'}
 
+// Suivi pré-commercial : aucun envoi externe, aucune création de dossier implicite.
+export const FOLLOW_CHANNELS=['E-mail','Appel','LinkedIn','Facebook','Instagram','TikTok','WhatsApp','Rendez-vous','Visio','Note','Autre']
+export const FOLLOW_TYPES=['Premier contact','Relance','Réponse reçue','Plaquette envoyée','Rendez-vous','Note','Autre','Action effectuée']
+const MAX_ACTIVITIES=200
+const validAt=n=>Number.isSafeInteger(n)&&n>=946684800000&&n<4102444800000
+const validText=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max
+export const followActive=(r,lead=null)=>!r.deleted&&!r.archived&&r.status!=='Non intéressé'&&!registryBlocked(r)&&(!r.leadId||(lead&&!lead.deleted&&!lead.archived&&!['Test','Perdu','Terminé'].includes(lead.stage)&&lead.interest!=='Aucun'&&!registryBlocked(lead)))
+export function mergeFollowups(dst,src){
+ const a=dst.followup,b=src.followup
+ if(!a&&!b)return true
+ if(a?.next&&b?.next&&JSON.stringify(a.next)!==JSON.stringify(b.next))return false
+ const entries=[...(a?.entries||[]),...(b?.entries||[])].filter((x,i,arr)=>arr.findIndex(y=>y.id===x.id)===i).sort((x,y)=>y.at-x.at)
+ if(entries.length>MAX_ACTIVITIES)return false
+ dst.followup={entries,next:a?.next||b?.next||null}
+ return true
+}
 // ---------- Actions ----------
 const ok=(x,status=200)=>[x,status]
 const no=(error,status=400,extra={})=>[{error,...extra},status]
@@ -236,6 +293,52 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
   })
   return out.conflict?no('Fiche modifiée entre-temps. Actualise avant de continuer.',409):ok(out)
  }
+ if(a.action==='prFollowup'){
+  if(!KINDS.includes(kind)||typeof a.id!=='string'||!localKey.test(a.id)||!['log','plan','done','cancel'].includes(a.op))return no('Action de suivi invalide.')
+  if(a.op==='log'&&(!FOLLOW_CHANNELS.includes(a.channel)||!FOLLOW_TYPES.includes(a.type)||!validText(a.text,1200)||!validAt(a.at)||a.at>now+5*60000))return no('Renseigne le canal, la date passée et le détail de l’activité (1 à 1200 caractères).')
+  if(a.op==='plan'&&(!FOLLOW_CHANNELS.includes(a.channel)||!validText(a.title,180)||!validAt(a.due)))return no('Renseigne une action, un canal et une échéance valides.')
+  const found=(await read(pdb,kind)).list.find(r=>r.id===a.id&&!r.deleted)
+  if(!found)return no('Fiche introuvable.',404)
+  const linked=found.leadId?await sales.get('lead/'+found.leadId,{type:'json'}):null
+  const out=await mutate(pdb,kind,list=>{
+   const r=list.find(x=>x.id===a.id&&!x.deleted)
+   if(!r||a.revision!==(r.rev||0)||found.leadId!==r.leadId)return {conflict:true,skipWrite:true}
+   if(r.archived)return {archived:true,skipWrite:true}
+   // Les anciennes activités restent consultables/enregistrables ; aucune nouvelle relance si bloquée.
+   if(a.op==='plan'&&!followActive(r,linked))return {blocked:true,skipWrite:true}
+   const f=r.followup??{entries:[],next:null}
+   f.entries??=[]
+   if((a.op==='log'||a.op==='done')&&f.entries.length>=MAX_ACTIVITIES)return {full:true,skipWrite:true}
+   if(a.op==='log')f.entries.unshift({id:newId(),at:a.at,channel:a.channel,type:a.type,text:a.text.trim(),recordedAt:now})
+   if(a.op==='plan')f.next={title:str(a.title,180),channel:a.channel,due:a.due}
+   if(a.op==='done'||a.op==='cancel'){
+    if(!f.next)return {missing:true,skipWrite:true}
+    if(a.op==='done')f.entries.unshift({id:newId(),at:now,channel:f.next.channel,type:'Action effectuée',text:f.next.title,recordedAt:now})
+    f.next=null
+   }
+   f.entries.sort((x,y)=>y.at-x.at||y.recordedAt-x.recordedAt)
+   r.followup=f;r.rev=(r.rev||0)+1;r.updatedAt=now
+   return {revision:r.rev,followup:f}
+  })
+  if(out.conflict)return no('Fiche modifiée entre-temps. Actualise avant de continuer.',409)
+  if(out.archived)return no('Fiche archivée : désarchive-la avant de modifier le suivi.',409)
+  if(out.blocked)return no('Suivi suspendu : opposition, fermeture, refus ou dossier clôturé.',409)
+  if(out.full)return no('Journal plein (200 activités). Aucune entrée supprimée.',409)
+  if(out.missing)return no('Aucune action planifiée.',409)
+  return ok(out)
+ }
+ if(a.action==='prLinkAccount'){
+  if(kind!=='accounts'||a.confirm!==true||typeof a.id!=='string'||!localKey.test(a.id)||typeof a.leadId!=='string'||!leadKey.test(a.leadId))return no('Confirme le dossier à associer.')
+  const target=await sales.get('lead/'+a.leadId,{type:'json'})
+  if(!target||target.deleted||target.archived||target.stage==='Test')return no('Dossier introuvable ou inactif.',404)
+  const out=await mutate(pdb,kind,list=>{
+   const r=list.find(x=>x.id===a.id&&!x.deleted)
+   if(!r||r.archived||r.leadId||a.revision!==(r.rev||0)||list.some(x=>x!==r&&!x.deleted&&x.leadId===a.leadId))return {conflict:true,skipWrite:true}
+   r.leadId=a.leadId;r.status='Converti';r.convertedAt=now;r.rev=(r.rev||0)+1;r.updatedAt=now
+   return {leadId:r.leadId,revision:r.rev}
+  })
+  return out.conflict?no('Entreprise ou dossier déjà associé, fiche modifiée ou indisponible.',409):ok(out)
+ }
  if(a.action==='prDiscover'){
   if(!apolloReady)return no('Apollo non configuré.',503)
   const keywords=str(a.keywords,120),title=str(a.title,100),location=str(a.location,100),page=a.page??1
@@ -248,6 +351,8 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
  if(a.action==='prCreate'){
   if(!KINDS.includes(kind)||!a.fields||typeof a.fields!=='object')return no('Fiche invalide.')
   const item=cleanItem(kind,{...a.fields,apolloId:null,personId:a.fromApollo===true?a.fields.personId:null})
+  let rich
+  try{if(a.notesRich!==undefined)rich=validateNotesRich(a.notesRich,item.notes||'',LIMITS.notes)}catch(e){return no(e.message)}
   const why=invalid(kind,a.fields,item,true)
   if(why)return no('Fiche incomplète : '+why+'.')
   const result=await mutate(pdb,kind,list=>{
@@ -261,6 +366,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    const c=mergeBatch(kind,list,[item],{source,now,strict:true})
    if(!c.created)return {skipWrite:true,error:c.messages[0]||'Création impossible.'}
    const rec=list.at(-1)
+   if(rich)rec.notesRich=rich
    if(!item.personId)rec.edited=Object.fromEntries(FIELDS[kind].filter(k=>item[k]).map(k=>[k,true]))
    return {id:rec.id}
   })
@@ -323,10 +429,13 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
   if(!KINDS.includes(kind)||!Array.isArray(a.items)||!a.items.length||a.items.length>LIMITS.bulk)return no('Sélection invalide.')
   if(a.status!=null&&(!STATUSES.includes(a.status)||a.status==='Converti'))return no('Statut invalide. « Converti » est réservé à la conversion en dossier.')
   const single=a.items.length===1
-  if(!single&&(a.fields!=null||a.notes!=null))return no('Modification groupée limitée au statut.')
+  if(!single&&(a.fields!=null||a.notes!=null||a.notesRich!==undefined))return no('Modification groupée limitée au statut.')
   const fields=a.fields&&typeof a.fields==='object'&&!Array.isArray(a.fields)?Object.entries(a.fields):[]
   if(fields.some(([k,v])=>!FIELDS[kind].includes(k)||typeof v!=='string'||v.length>300))return no('Champs invalides.')
   if(a.notes!=null&&(typeof a.notes!=='string'||a.notes.length>LIMITS.notes))return no('Notes trop longues ('+LIMITS.notes+' caractères maximum).')
+  if(a.notesRich!==undefined&&typeof a.notes!=='string')return no('Le texte des notes est requis.')
+  let rich
+  try{if(a.notesRich!==undefined)rich=validateNotesRich(a.notesRich,noteText(a.notes,LIMITS.notes),LIMITS.notes)}catch(e){return no(e.message)}
   if(a.status==null&&!fields.length&&a.notes==null)return no('Aucune modification.')
   const out=await mutate(pdb,kind,list=>{
    const byId=new Map(list.map(r=>[r.id,r])),res={updated:0,conflicts:0,revisions:{}}
@@ -335,7 +444,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
     if(!r||r.deleted||revision!==(r.rev||0)){res.conflicts++;continue}
     if(a.status==='À contacter'&&registryBlocked(r)){res.blocked=(res.blocked||0)+1;continue}
     if(a.status!=null&&r.status!=='Converti')r.status=a.status
-    if(a.notes!=null)r.notes=str(a.notes,LIMITS.notes)
+    if(a.notes!=null)setNotesRich(r,noteText(a.notes,LIMITS.notes),rich,LIMITS.notes)
     if(fields.length){
      const clean=cleanItem(kind,Object.fromEntries(fields))
      for(const [k,v] of fields){
@@ -370,13 +479,14 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    }
    if(src.leadId&&dst.leadId&&src.leadId!==dst.leadId)return {linked:true,skipWrite:true}
    if(src.registry?.siren&&dst.registry?.siren&&src.registry.siren!==dst.registry.siren)return {registryConflict:true,skipWrite:true}
+   if(!mergeFollowups(dst,src))return {followConflict:true,skipWrite:true}
    if(src.registry&&(!dst.registry||registryBlocked(src)&&!registryBlocked(dst)||(!registryBlocked(dst)&&src.registry.at>dst.registry.at)))dst.registry=src.registry
    // Fusion manuelle : la fiche cible garde ses valeurs, seuls ses champs vides sont complétés.
    for(const f of FIELDS[kind])if(!dst[f]&&src[f]){dst[f]=src[f];if(src.edited?.[f])dst.edited={...(dst.edited||{}),[f]:true}}
    const ids=[src.apolloId,...(src.alias||[])].filter(x=>x&&x!==dst.apolloId)
    if(!dst.apolloId&&ids.length)dst.apolloId=ids.shift()
    dst.alias=[...new Set([...(dst.alias||[]),...ids])].slice(0,10)
-   if(src.notes)dst.notes=str([dst.notes,src.notes].filter(Boolean).join('\n— Fusion —\n'),LIMITS.notes)
+   if(src.notes){const plain=noteText([dst.notes,src.notes].filter(Boolean).join('\n— Fusion —\n'),LIMITS.notes);setNotesRich(dst,plain,mergeRichNotes(dst,src,plain,LIMITS.notes),LIMITS.notes)}
    if(!dst.leadId&&src.leadId){dst.leadId=src.leadId;dst.status='Converti'}
    else if((dst.status==='Nouveau'||!dst.status)&&src.status)dst.status=src.status
    dst.sources=[...new Set([...(dst.sources||[dst.source]),...(src.sources||[src.source])])]
@@ -390,6 +500,7 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
   if(out.conflict)return no('Fiches modifiées entre-temps. Actualise avant de décider.',409)
   if(out.linked)return no('Les deux fiches sont liées à des dossiers différents. Fusion refusée.',409)
   if(out.registryConflict)return no('Les fiches ont des SIREN vérifiés différents. Fusion refusée.',409)
+  if(out.followConflict)return no('Deux actions distinctes sont planifiées ou le journal est plein. Fusion refusée pour conserver le suivi.',409)
   return ok(out)
  }
  if(a.action==='prConvert'){
@@ -414,9 +525,10 @@ export async function handleProspecting(a,{sales,pdb,now=Date.now(),search,leads
    if(existing.length)return no('Un dossier existe déjà avec cette adresse e-mail.',409,{duplicate:true,leadId:existing[0].id,leadName:existing[0].name||existing[0].email})
    // Identifiant déterministe : un double clic ou une nouvelle tentative ne crée pas de second dossier.
    leadId=createHash('sha256').update('cdb-prospect:'+p.id).digest('hex')
-   const answers=[['Fonction',p.title],['Secteur',p.industry],['Taille de l’entreprise',p.size],['Site internet',p.website],['LinkedIn',p.linkedin],['Ville',p.city],['Pays',p.country]].filter(([,v])=>v)
+   const answers=[...SOCIAL_FIELDS.map(f=>[{instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',x:'X (Twitter)',threads:'Threads',pinterest:'Pinterest',whatsapp:'WhatsApp'}[f],p[f]]),['Fonction',p.title],['Secteur',p.industry],['Taille de l’entreprise',p.size],['Site internet',p.website],['LinkedIn',p.linkedin],['Ville',p.city],['Pays',p.country]].filter(([,v])=>v)
    const origin=(p.sources||[p.source]).join(' + ')
-   const lead={id:leadId,name,email,form:'Saisie manuelle',company:str(p.company),phone:str(p.phone,50),service:'',source:'Prospection directe',initialPriority:'À qualifier',qualification:'',priority:'À qualifier',answers,score:null,created:now,stage:'Nouveau',due:null,notes:str(p.notes,6000),sent:[],revision:1,prospect:{id:p.id,source:origin,apolloId:p.apolloId||null},history:[{at:now,text:'Créé depuis Prospection · '+origin}]}
+   const lead={id:leadId,name,email,form:'Saisie manuelle',company:str(p.company),phone:str(p.phone,50),service:'',source:'Prospection directe',initialPriority:'À qualifier',qualification:'',priority:'À qualifier',answers,score:null,created:now,stage:'Nouveau',due:null,notes:noteText(p.notes,6000),sent:[],revision:1,prospect:{id:p.id,source:origin,apolloId:p.apolloId||null},history:[{at:now,text:'Créé depuis Prospection · '+origin}]}
+   if(p.notesRich){try{const rich=validateNotesRich(p.notesRich,lead.notes,6000);if(rich)lead.notesRich=rich}catch{}}
    if(p.registry)lead.registry=p.registry
    const saved=await sales.setJSON('lead/'+leadId,lead,{onlyIfNew:true})
    if(!saved?.modified){

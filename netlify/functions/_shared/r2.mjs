@@ -3,10 +3,11 @@ import { createHash, createHmac } from 'node:crypto';
 const hmac = (key, value) => createHmac('sha256', key).update(value).digest();
 const encode = (value) => encodeURIComponent(value).replace(/[!'()*]/g, (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`);
 
-// Cloudflare R2 serves the paid files as soon as its four settings exist. Without them, Supabase does.
+// Paid files must stay in the private EU product bucket.
 export function r2Settings(environment = process.env) {
   const { R2_ENDPOINT, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY } = environment;
-  if (!R2_ENDPOINT || !R2_BUCKET || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY) return null;
+  if (!/^https:\/\/[a-f0-9]{32}\.eu\.r2\.cloudflarestorage\.com\/?$/i.test(R2_ENDPOINT?.trim() || '') ||
+      R2_BUCKET?.trim() !== 'cdb-digital-products' || !R2_ACCESS_KEY_ID?.trim() || !R2_SECRET_ACCESS_KEY?.trim()) return null;
   return { endpoint: R2_ENDPOINT.trim(), bucket: R2_BUCKET.trim(), accessKeyId: R2_ACCESS_KEY_ID.trim(), secretAccessKey: R2_SECRET_ACCESS_KEY.trim() };
 }
 

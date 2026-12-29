@@ -15,14 +15,14 @@ test('only settled orders are delivered: paid, or fully covered by a promotion c
   const saved = { ...process.env }, realFetch = globalThis.fetch;
   t.after(() => { process.env = saved; globalThis.fetch = realFetch; });
   Object.assign(process.env, { CONTEXT: 'production', STRIPE_SECRET_KEY: 'test', STRIPE_WEBHOOK_SECRET: 'whsec_test',
-    SUPABASE_URL: 'https://db.example.test', SUPABASE_BUCKET: 'files', SUPABASE_SECRET_KEY: 'test',
+    SUPABASE_URL: 'https://db.example.test', R2_ENDPOINT: 'https://00000000000000000000000000000000.eu.r2.cloudflarestorage.com', R2_BUCKET: 'cdb-digital-products', R2_ACCESS_KEY_ID: 'id', R2_SECRET_ACCESS_KEY: 'hidden-secret', SUPABASE_SECRET_KEY: 'test',
     RESEND_API_KEY: 'test', RESEND_FROM_EMAIL: 'shop@example.test' });
   delete process.env.GA4_API_SECRET;
   let sent, session;
   globalThis.fetch = async (input) => {
     const url = String(input);
     if (url === 'https://api.resend.com/emails') { sent += 1; return Response.json({ id: 'x' }); }
-    if (url.includes('/object/sign/')) return Response.json({ signedURL: '/object/sign/files/a.pdf?token=abc' });
+    if (new URL(url).origin === process.env.R2_ENDPOINT) return new Response(null, { status: 200 });
     if (url.startsWith('https://db.example.test')) return Response.json([]);
     if (url.startsWith('https://api.stripe.com')) return Response.json(session);
     throw new Error('Unexpected call: ' + url);

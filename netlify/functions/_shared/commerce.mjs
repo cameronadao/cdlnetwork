@@ -60,9 +60,8 @@ export function requiredEnvironment() {
     'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'SUPABASE_URL',
     'RESEND_API_KEY', 'RESEND_FROM_EMAIL'
   ];
-  // Supabase always holds the orders; its bucket is only needed while it may serve the files.
-  if (!r2Settings()) keys.push('SUPABASE_BUCKET');
   const missing = keys.filter((key) => !process.env[key]);
+  if (!r2Settings()) missing.push('R2 configuration');
   if (!process.env.SUPABASE_SECRET_KEY && !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     missing.push('SUPABASE_SECRET_KEY');
   }
@@ -91,41 +90,12 @@ export async function createSignedDownloads(productId) {
   if (!entries.length) throw new Error(`No private delivery files are configured for ${productId}.`);
 
   const r2 = r2Settings();
+  if (!r2) throw new Error('Private R2 EU delivery unavailable.');
   const signEntry = async (entry) => {
     const candidates = entry.name.endsWith('.epub') && !entry.path.endsWith('.epub')
       ? [entry.path, `${entry.path}.epub`]
       : [entry.path];
-    if (r2) {
-      try {
-        return { name: entry.name, url: await signR2Download(candidates, r2) };
-      } catch (error) {
-        if (!process.env.SUPABASE_BUCKET) throw new Error(`Private file signing failed for ${entry.name} (${error.message}).`);
-        console.error(`R2 could not serve ${entry.name}, using Supabase instead:`, error.message);
-      }
-    }
-    const base = process.env.SUPABASE_URL.replace(/\/$/, '');
-    const bucket = encodeURIComponent(process.env.SUPABASE_BUCKET);
-    let response;
-    for (const candidate of candidates) {
-      const objectPath = candidate.split('/').map((segment) => encodeURIComponent(segment).replace(/%3A/gi, ':')).join('/');
-      response = await fetch(`${base}/storage/v1/object/sign/${bucket}/${objectPath}`, {
-        method: 'POST',
-        headers: supabaseAuthHeaders({ 'content-type': 'application/json' }),
-        body: JSON.stringify({ expiresIn: 86400 })
-      });
-      if (response.ok || ![400, 404].includes(response.status)) break;
-    }
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      const code = String(data.code || data.error || '').replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 60);
-      throw new Error(`Private file signing failed for ${entry.name} (${response.status}${code ? ` ${code}` : ''}).`);
-    }
-    const signedUrl = data.signedURL || data.signedUrl;
-    if (!signedUrl) throw new Error('Storage did not return a signed download URL.');
-    const downloadUrl = /^https?:\/\//i.test(signedUrl)
-      ? signedUrl
-      : `${base}/storage/v1${signedUrl.startsWith('/') ? signedUrl : `/${signedUrl}`}`;
-    return { name: entry.name, url: downloadUrl };
+    return { name: entry.name, url: await signR2Download(candidates, r2) };
   };
 
   const links = [];

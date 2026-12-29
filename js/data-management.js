@@ -78,7 +78,7 @@ function dmConfirm(op,allowed,blocked,skipped){
  return new Promise(resolve=>{
   const d=dmDialog()
   const h=add(d,'h2',dmTitles[op]);h.id='dmTitle'
-  if(op==='purge')add(d,'p','Action irréversible. Les données sont effacées du CRM. Aucune donnée n’est supprimée chez Apollo, SignWell, Stripe, Cal.com, Zoho, Fillout ou Kit.','dmWarn')
+  if(op==='purge')add(d,'p','Action irréversible. Les données sont effacées du CRM. Aucune donnée n’est supprimée dans iCloud Mail, ni chez Apollo, SignWell, Stripe, Cal.com, Fillout ou Kit.','dmWarn')
   else if(op==='trash')add(d,'p','Suppression réversible : les éléments restent restaurables depuis la Corbeille. Aucune donnée externe n’est supprimée.')
   const section=(title,arr,render)=>{if(!arr.length)return;const box=add(d,'details','','dmList');box.open=arr.length<=8;add(box,'summary',title+' · '+arr.length);for(const x of arr)render(add(box,'div','','memo'),x)}
   section('Éléments concernés',allowed,(b,x)=>{add(b,'b',x.label);add(b,'small',x.ref);for(const t of x.relations||[])add(b,'small','• '+t)})
