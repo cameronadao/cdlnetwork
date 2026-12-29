@@ -32,10 +32,10 @@
   "campagne-noel-librairie-precommandes-retrait": ["promotion-noel-coffret-ou-remise", "etiquette-bougie-noel-impression", "noel-sans-stress-methode-organisation"],
   "promotion-noel-coffret-ou-remise": ["campagne-noel-librairie-precommandes-retrait", "etiquette-bougie-noel-impression", "valider-idee-entreprise-methode-fondations"],
   "noel-sans-stress-methode-organisation": ["organiser-grand-repas-famille-sans-epuisement", "travel-budget-separate-commitments-estimates", "routine-developpement-personnel-durable"],
-  "organiser-grand-repas-famille-sans-epuisement": ["arreter-dependre-recettes-cuisiner-methode", "prestataire-mariage-annule-que-recuperer", "noel-sans-stress-methode-organisation", "initier-enfants-science-experiences-maison"],
+  "organiser-grand-repas-famille-sans-epuisement": ["arreter-dependre-recettes-cuisiner-methode", "plus-plus-catering-quote", "prestataire-mariage-annule-que-recuperer", "noel-sans-stress-methode-organisation", "initier-enfants-science-experiences-maison"],
   "arreter-dependre-recettes-cuisiner-methode": ["organiser-grand-repas-famille-sans-epuisement", "initier-enfants-science-experiences-maison", "analyser-discographie-nourrir-creativite"],
   "initier-enfants-science-experiences-maison": ["arreter-dependre-recettes-cuisiner-methode", "organiser-grand-repas-famille-sans-epuisement", "travel-budget-separate-commitments-estimates"],
-  "travel-budget-separate-commitments-estimates": ["noel-sans-stress-methode-organisation", "organiser-grand-repas-famille-sans-epuisement", "routine-developpement-personnel-durable"],
+  "travel-budget-separate-commitments-estimates": ["noel-sans-stress-methode-organisation", "plus-plus-catering-quote", "organiser-grand-repas-famille-sans-epuisement", "routine-developpement-personnel-durable"],
   "routine-developpement-personnel-durable": ["analyser-discographie-nourrir-creativite", "travel-budget-separate-commitments-estimates", "arreter-dependre-recettes-cuisiner-methode"],
   "analyser-discographie-nourrir-creativite": ["routine-developpement-personnel-durable", "initier-enfants-science-experiences-maison", "arreter-dependre-recettes-cuisiner-methode"],
   "client-demande-exclusivite-que-repondre": ["de-la-part-d-un-ami-vous-me-faites-un-prix", "client-raconte-sa-vie-message-que-repondre", "organiser-prospection-b2b-relance-devis"],
@@ -57,5 +57,6 @@
   "organiser-prospection-b2b-relance-devis": ["de-la-part-d-un-ami-vous-me-faites-un-prix", "repondre-demande-recommandation-groupe", "client-demande-exclusivite-que-repondre"],
   "tirage-au-sort-stand-garder-adresses": ["newsletter-a-qui-ecrire", "demande-liste-adresses-email-que-repondre", "client-raconte-sa-vie-message-que-repondre"],
   "small-business-raffle-free-drawing": ["newsletter-a-qui-ecrire", "demande-liste-adresses-email-que-repondre", "client-raconte-sa-vie-message-que-repondre"],
-  "prestataire-mariage-annule-que-recuperer": ["organiser-grand-repas-famille-sans-epuisement", "combien-de-t-shirts-commander-association", "trop-complique-remboursement-que-repondre"]
+  "prestataire-mariage-annule-que-recuperer": ["organiser-grand-repas-famille-sans-epuisement", "combien-de-t-shirts-commander-association", "trop-complique-remboursement-que-repondre"],
+  "plus-plus-catering-quote": ["organiser-grand-repas-famille-sans-epuisement", "travel-budget-separate-commitments-estimates", "accessoire-inclus-ou-vendu-a-part"]
 }
