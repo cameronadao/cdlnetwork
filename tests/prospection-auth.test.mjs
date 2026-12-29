@@ -64,3 +64,17 @@ test('Pas de régression : actions CRM existantes et action inconnue',async()=>{
  assert.equal(created.status,200);assert.match(created.body.id,/^[a-f0-9]{64}$/)
  assert.equal((await call({action:'create',name:'',email:'bad'})).status,400)
 })
+
+test('Enregistrement isolé des notes du dossier : authentification, révision, mise en forme et absence de modification du suivi',async()=>{
+ const id='e'.repeat(64),key='lead/'+id
+ const before=await sales.get(key)
+ const action={action:'saveNotes',id,revision:before.revision||0,notes:'Note privée',notesRich:[{insert:'Note privée',attributes:{bold:true}},{insert:'\n'}]}
+ assert.equal((await call(action,{cookie:''})).status,401)
+ assert.equal((await call({...action,revision:undefined})).status,409)
+ assert.equal((await call({...action,notesRich:[{insert:'autre\n'}]})).status,400)
+ assert.equal((await call(action)).status,200)
+ const after=await sales.get(key)
+ assert.deepEqual(after,{...before,notes:action.notes,notesRich:action.notesRich,revision:(before.revision||0)+1})
+ assert.equal((await call(action)).status,409)
+ assert.deepEqual(await sales.get(key),after)
+})

@@ -118,6 +118,12 @@ const stripeDeliveryProducts = {
   "the-first-revenue-stream": {
     "title": "The First Revenue Stream"
   },
+  "we-met-on-saturday": {
+    "title": "We Met on Saturday"
+  },
+  "on-sest-croises-samedi": {
+    "title": "On s'est croisés samedi"
+  },
   "theyd-rather-not-say": {
     "title": "They'd Rather Not Say"
   },

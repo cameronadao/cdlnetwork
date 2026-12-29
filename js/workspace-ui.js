@@ -175,7 +175,7 @@
    return {end:make(a.end,'gEnd'),start:make(a.start,'gStart')}
   }
   root.addEventListener('pointerdown',e=>{
-   const row=rowOf(e.target);if(!row||!root.contains(row)||e.button!==0||e.target.closest('.gMore,.gActs'))return
+   const row=rowOf(e.target);if(!row||!root.contains(row)||e.button!==0||e.target.closest('.gMore,.gActs,.prQuickLinks'))return
    if(e.pointerType!=='mouse')lastTouch=Date.now()
    const face=row.querySelector('.gFace'),base=openRow===row?parseFloat(face.style.transform.slice(11))||0:0
    st={row,face,key:row.dataset.gkey,x:e.clientX,y:e.clientY,id:e.pointerId,type:e.pointerType,mode:'pending',base,w:row.offsetWidth}
@@ -222,7 +222,7 @@
   }
   root.addEventListener('pointerup',finish);root.addEventListener('pointercancel',finish)
   root.addEventListener('click',e=>{
-   const row=rowOf(e.target);if(!row||!root.contains(row)||e.target.closest('.gActs'))return
+   const row=rowOf(e.target);if(!row||!root.contains(row)||e.target.closest('.gActs,.prQuickLinks'))return
    if(Date.now()<mute){e.preventDefault();e.stopPropagation();return}
    const key=row.dataset.gkey
    if(e.target.closest('.gMore')){const r=e.target.getBoundingClientRect();menu(c.menuFor(key),{x:r.right-4,y:r.bottom+4},o.label);return}
@@ -232,7 +232,7 @@
    o.open?.(key)
   },true)
   root.addEventListener('contextmenu',e=>{
-   const row=rowOf(e.target);if(!row||!root.contains(row)||!o.actions)return
+   const row=rowOf(e.target);if(!row||!root.contains(row)||!o.actions||e.target.closest('.prQuickLinks'))return
    e.preventDefault()
    if(Date.now()-lastTouch<1200)return // appui long tactile : géré par la sélection
    const r=row.getBoundingClientRect()

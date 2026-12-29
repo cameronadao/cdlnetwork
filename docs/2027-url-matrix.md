@@ -60,6 +60,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | `/fr/articles/tirage-au-sort-stand-garder-adresses/` | — | `article-tirage-au-sort-stand-garder-adresses.html` |
 | article | `/fr/articles/client-demande-exclusivite-que-repondre/` | `/en/articles/your-biggest-customer-wants-60-days-to-pay-what-should-you-say/` | `article-client-demande-exclusivite-que-repondre.html, article-biggest-customer-wants-60-days-to-pay.html` |
 | article | `/fr/articles/client-raconte-sa-vie-message-que-repondre/` | `/en/articles/what-did-my-wife-buy-what-to-say-when-someone-asks-about-a-customer-s-order/` | `article-client-raconte-sa-vie-message-que-repondre.html, article-someone-asks-about-a-customers-order.html` |
 | article | `/fr/articles/trop-complique-remboursement-que-repondre/` | `/en/articles/it-doesn-t-work-four-questions-to-ask-before-you-refund-replace-or-explain/` | `article-trop-complique-remboursement-que-repondre.html, article-it-doesnt-work-what-to-ask.html` |
@@ -116,6 +117,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/beauty-brand-identity-consistent-touchpoints/` | `/en/articles/beauty-salon-brand-identity-keep-every-touchpoint-consistent/` | `identite-visuelle-institut-beaute-coherence-supports.html` |
 | article | `/fr/articles/campagne-noel-librairie-precommandes-retrait/` | `/en/articles/how-to-plan-a-christmas-bookshop-campaign-from-preorders-to-collection/` | `article-campagne-noel-librairie.html` |
 | article | `/fr/articles/promotion-noel-coffret-ou-remise/` | `/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/` | `article-promotion-noel-coffret-ou-remise.html` |
+| product | `/fr/produits/we-met-on-saturday/` | `/en/products/we-met-on-saturday/` | `/product.html?id=we-met-on-saturday` |
 | product | `/fr/produits/the-first-revenue-stream/` | `/en/products/the-first-revenue-stream/` | `/product.html?id=the-first-revenue-stream` |
 | product | `/fr/produits/theyd-rather-not-say/` | `/en/products/theyd-rather-not-say/` | `/product.html?id=theyd-rather-not-say` |
 | product | `/fr/produits/one-more-leg-to-stand-on/` | `/en/products/one-more-leg-to-stand-on/` | `/product.html?id=one-more-leg-to-stand-on` |

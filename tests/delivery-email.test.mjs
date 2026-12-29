@@ -9,13 +9,13 @@ test('the delivery email can be answered, has a text version and links only to o
   const saved = { ...process.env }, realFetch = globalThis.fetch;
   t.after(() => { process.env = saved; globalThis.fetch = realFetch; });
   Object.assign(process.env, { CONTEXT: 'production', STRIPE_WEBHOOK_SECRET: 'whsec_test', SUPABASE_URL: 'https://db.example.test',
-    SUPABASE_BUCKET: 'files', SUPABASE_SECRET_KEY: 'test', SUPABASE_SERVICE_ROLE_KEY: 'test', RESEND_API_KEY: 'test' });
+    R2_ENDPOINT: 'https://00000000000000000000000000000000.eu.r2.cloudflarestorage.com', R2_BUCKET: 'cdb-digital-products', R2_ACCESS_KEY_ID: 'id', R2_SECRET_ACCESS_KEY: 'hidden-secret', SUPABASE_SECRET_KEY: 'test', SUPABASE_SERVICE_ROLE_KEY: 'test', RESEND_API_KEY: 'test' });
   delete process.env.GA4_API_SECRET;
   let sent;
   globalThis.fetch = async (input, options = {}) => {
     const url = String(input);
     if (url === 'https://api.resend.com/emails') { sent = JSON.parse(options.body); return Response.json({ id: 'x' }); }
-    if (url.includes('/object/sign/')) return Response.json({ signedURL: '/object/sign/files/a.pdf?token=abc&x=1' });
+    if (new URL(url).origin === process.env.R2_ENDPOINT) return new Response(null, { status: 200 });
     if (url.startsWith('https://db.example.test')) return Response.json([]);
     throw new Error('Unexpected call: ' + url);
   };
@@ -34,7 +34,10 @@ test('the delivery email can be answered, has a text version and links only to o
   const [, link] = sent.text.match(/Télécharger[^\n]* : (https:\/\/cdbprojects\.com\/api\/file\?t=\S+)/);
   const file = await fileDownload(new Request(link));
   assert.equal(file.status, 302);
-  assert.equal(file.headers.get('location'), 'https://db.example.test/storage/v1/object/sign/files/a.pdf?token=abc&x=1');
+  const destination = new URL(file.headers.get('location'));
+  assert.equal(destination.origin, process.env.R2_ENDPOINT);
+  assert.ok(destination.pathname.startsWith('/cdb-digital-products/'));
+  assert.equal(destination.searchParams.get('X-Amz-Expires'), '86400');
   const token = new URL(link).searchParams.get('t');
   for (const bad of ['', 'x', token.slice(0, -2), 'A' + token, token + '.x'])
     assert.equal((await fileDownload(new Request('https://cdbprojects.com/api/file?t=' + bad))).status, 400, bad);

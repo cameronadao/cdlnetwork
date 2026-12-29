@@ -682,6 +682,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "we-met-on-saturday",
+    "We Met on Saturday (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "on-sest-croises-samedi",
+    "On s'est croisés samedi (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "theyd-rather-not-say",
     "They'd Rather Not Say (EPUB ebook, English)",
     799,

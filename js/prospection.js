@@ -4,14 +4,90 @@
 // uniquement au moment de l'appel. Le cœur (CDBProspect) n'utilise pas le DOM et est testé sous Node.
 (function(root){
  const STATUSES=['Nouveau','À qualifier','Qualifié','À contacter','Contacté','En discussion','Non intéressé','Converti']
- const FIELDS={
-  contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country'],
-  accounts:['company','industry','size','website','domain','linkedin','phone','city','country']
+ const SOCIAL_FIELDS=['instagram','facebook','tiktok','youtube','x','threads','pinterest','whatsapp']
+ const SOCIAL_PLATFORMS={
+  instagram:['instagram.com','https://www.instagram.com/'],
+  facebook:['facebook.com','https://www.facebook.com/'],
+  tiktok:['tiktok.com','https://www.tiktok.com/@'],
+  youtube:['youtube.com','https://www.youtube.com/@'],
+  x:['x.com','https://x.com/'],
+  threads:['threads.net','https://www.threads.net/@'],
+  pinterest:['pinterest.com','https://www.pinterest.com/']
  }
- const LABELS={firstName:'Prénom',lastName:'Nom',email:'E-mail professionnel',phone:'Téléphone professionnel',title:'Fonction',company:'Entreprise',industry:'Secteur',size:'Taille de l’entreprise',website:'Site internet',domain:'Domaine',linkedin:'LinkedIn',city:'Ville',country:'Pays',apolloId:'Identifiant Apollo',notes:'Notes internes'}
+ function socialUrl(field,v){
+  const s=String(v??'').trim()
+  if(!s||s.length>300||/[\u0000-\u001f\u007f]/.test(s))return ''
+  if(field==='whatsapp'){
+   const n=(s.startsWith('+')?s.replace(/[ .()-]/g,''):s).replace(/^https:\/\/wa\.me\//i,'').replace(/^\+/,'').replace(/\/$/,'')
+   return /^[1-9]\d{6,14}$/.test(n)?'https://wa.me/'+n:''
+  }
+  const platform=SOCIAL_PLATFORMS[field];if(!platform||/\s/.test(s)||s.includes('\\'))return ''
+  const [host,prefix]=platform
+  if(s.startsWith('@')&&/^@[A-Za-z0-9._-]{1,100}$/.test(s))return prefix+s.slice(1)
+  try{
+   const u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s)
+   const h=u.hostname.toLowerCase().replace(/^www\./,'')
+   const allowed=h===host||(field==='x'&&h==='twitter.com')||(field==='threads'&&h==='threads.com')||(field==='facebook'&&h==='m.facebook.com')
+   if(!allowed||u.username||u.password||u.port||!['https:','http:'].includes(u.protocol)||u.pathname==='/')return ''
+   const p=u.pathname.replace(/\/+$/,'')
+   if(!p||p.includes('\\'))return ''
+   // Facebook utilise parfois une URL de profil avec un identifiant numérique.
+   const id=field==='facebook'&&p==='/profile.php'?u.searchParams.get('id'):null
+   if(field==='facebook'&&p==='/profile.php'&&!/^\d+$/.test(id||''))return ''
+   // Un lien d'application / de redirection n'est pas un profil.
+   if(/^\/(?:l\.php|flx\/warn|login|redirect|share|sharer|intent|oauth|account|settings)(?:[/.]|$)/i.test(p))return ''
+   return 'https://'+u.hostname+p+(id?'?id='+id:'')
+  }catch{return ''}
+ }
+ // Pays et territoires ISO 3166-1, noms français (CLDR), France en accès rapide.
+ const COUNTRIES=Object.freeze(["France",
+  "Afghanistan","Afrique du Sud","Albanie","Algérie","Allemagne","Andorre","Angola","Anguilla",
+  "Antarctique","Antigua-et-Barbuda","Arabie saoudite","Argentine","Arménie","Aruba","Australie","Autriche",
+  "Azerbaïdjan","Bahamas","Bahreïn","Bangladesh","Barbade","Belgique","Belize","Bénin",
+  "Bermudes","Bhoutan","Biélorussie","Bolivie","Bosnie-Herzégovine","Botswana","Brésil","Brunei",
+  "Bulgarie","Burkina Faso","Burundi","Cambodge","Cameroun","Canada","Cap-Vert","Chili",
+  "Chine","Chypre","Colombie","Comores","Congo-Brazzaville","Congo-Kinshasa","Corée du Nord","Corée du Sud",
+  "Costa Rica","Côte d’Ivoire","Croatie","Cuba","Curaçao","Danemark","Djibouti","Dominique",
+  "Égypte","Émirats arabes unis","Équateur","Érythrée","Espagne","Estonie","Eswatini","État de la Cité du Vatican",
+  "États-Unis","Éthiopie","Fidji","Finlande","Gabon","Gambie","Géorgie","Géorgie du Sud-et-les Îles Sandwich du Sud",
+  "Ghana","Gibraltar","Grèce","Grenade","Groenland","Guadeloupe","Guam","Guatemala",
+  "Guernesey","Guinée","Guinée équatoriale","Guinée-Bissau","Guyana","Guyane française","Haïti","Honduras",
+  "Hongrie","Île Bouvet","Île Christmas","Île de Man","Île Norfolk","Îles Åland","Îles Caïmans","Îles Cocos",
+  "Îles Cook","Îles Féroé","Îles Heard-et-MacDonald","Îles Malouines","Îles Mariannes du Nord","Îles Marshall","Îles mineures éloignées des États-Unis","Îles Pitcairn",
+  "Îles Salomon","Îles Turques-et-Caïques","Îles Vierges britanniques","Îles Vierges des États-Unis","Inde","Indonésie","Irak","Iran",
+  "Irlande","Islande","Israël","Italie","Jamaïque","Japon","Jersey","Jordanie",
+  "Kazakhstan","Kenya","Kirghizstan","Kiribati","Koweït","La Réunion","Laos","Lesotho",
+  "Lettonie","Liban","Liberia","Libye","Liechtenstein","Lituanie","Luxembourg","Macédoine du Nord",
+  "Madagascar","Malaisie","Malawi","Maldives","Mali","Malte","Maroc","Martinique",
+  "Maurice","Mauritanie","Mayotte","Mexique","Micronésie","Moldavie","Monaco","Mongolie",
+  "Monténégro","Montserrat","Mozambique","Myanmar (Birmanie)","Namibie","Nauru","Népal","Nicaragua",
+  "Niger","Nigeria","Niue","Norvège","Nouvelle-Calédonie","Nouvelle-Zélande","Oman","Ouganda",
+  "Ouzbékistan","Pakistan","Palaos","Panama","Papouasie-Nouvelle-Guinée","Paraguay","Pays-Bas","Pays-Bas caribéens",
+  "Pérou","Philippines","Pologne","Polynésie française","Porto Rico","Portugal","Qatar","R.A.S. chinoise de Hong Kong",
+  "R.A.S. chinoise de Macao","République centrafricaine","République dominicaine","Roumanie","Royaume-Uni","Russie","Rwanda","Sahara occidental",
+  "Saint-Barthélemy","Saint-Christophe-et-Niévès","Saint-Marin","Saint-Martin","Saint-Martin (partie néerlandaise)","Saint-Pierre-et-Miquelon","Saint-Vincent-et-les Grenadines","Sainte-Hélène",
+  "Sainte-Lucie","Salvador","Samoa","Samoa américaines","Sao Tomé-et-Principe","Sénégal","Serbie","Seychelles",
+  "Sierra Leone","Singapour","Slovaquie","Slovénie","Somalie","Soudan","Soudan du Sud","Sri Lanka",
+  "Suède","Suisse","Suriname","Svalbard et Jan Mayen","Syrie","Tadjikistan","Taïwan","Tanzanie",
+  "Tchad","Tchéquie","Terres australes françaises","Territoire britannique de l’océan Indien","Territoires palestiniens","Thaïlande","Timor oriental","Togo",
+  "Tokelau","Tonga","Trinité-et-Tobago","Tunisie","Turkménistan","Turquie","Tuvalu","Ukraine",
+  "Uruguay","Vanuatu","Venezuela","Viêt Nam","Wallis-et-Futuna","Yémen","Zambie","Zimbabwe"
+ ])
+ // Les valeurs historiques/importées (y compris les noms anglais) restent sélectionnables sans aucune réécriture automatique.
+ const countryOptions=current=>[["","Non renseigné"],...(current&&!COUNTRIES.includes(current)?[[current,current+" (valeur existante)"]]:[]),...COUNTRIES.map(name=>[name,name])]
+ const FIELDS={
+  contacts:['firstName','lastName','email','phone','title','company','industry','size','website','domain','linkedin','city','country',...SOCIAL_FIELDS],
+  accounts:['company','email','industry','size','website','domain','linkedin','phone','city','country',...SOCIAL_FIELDS]
+ }
+ const LABELS={firstName:'Prénom',lastName:'Nom',email:'E-mail professionnel',phone:'Téléphone professionnel',title:'Fonction',company:'Entreprise',industry:'Secteur',size:'Taille de l’entreprise',website:'Site internet',domain:'Domaine',linkedin:'LinkedIn',city:'Ville',country:'Pays',apolloId:'Identifiant Apollo',notes:'Notes internes',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',x:'X (Twitter)',threads:'Threads',pinterest:'Pinterest',whatsapp:'WhatsApp'}
+ const fieldLabel=(kind,f)=>kind==='accounts'&&f==='email'?'E-mail':LABELS[f]
  const LIMITS={bytes:5*1024*1024,rows:5000,columns:200,batch:250}
  // ---- Normalisation : identique à netlify/functions/_shared/prospecting.mjs (vérifié par les tests) ----
  const str=(v,n=180)=>String(v??'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)
+ function noteText(v,n=4000){
+  const s=String(v??'').replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,' ').slice(0,n)
+  return s.trim()?s:''
+ }
  function normEmail(v){
   const s=str(v,254).toLowerCase()
   return /^[^\s@,;<>"()]+@[^\s@,;<>"()]+\.[a-z]{2,63}$/.test(s)&&!/not_unlocked|@domain\.com$/.test(s)?s:''
@@ -49,19 +125,20 @@
   const o={}
   for(const f of FIELDS[kind]){
    const v=raw?.[f]
-   const c=f==='email'?normEmail(v):f==='domain'?normDomain(v):f==='linkedin'?linkedinUrl(v):f==='website'?webUrl(v):f==='phone'?phoneOf(v):f==='size'?str(v,40):str(v)
+   const c=f==='email'?normEmail(v):f==='domain'?normDomain(v):f==='linkedin'?linkedinUrl(v):f==='website'?webUrl(v):f==='phone'?phoneOf(v):SOCIAL_FIELDS.includes(f)?socialUrl(f,v):f==='size'?str(v,40):str(v)
    if(c)o[f]=c
   }
   if(!o.domain&&o.website)o.domain=normDomain(o.website)
   const id=apolloOf(raw?.apolloId)
   if(id)o.apolloId=id
-  const notes=str(raw?.notes,4000)
+  const notes=noteText(raw?.notes,4000)
   if(notes)o.notes=notes
   return o
  }
  function invalid(kind,raw,item,strict){
   if(strict&&str(raw?.email)&&!item.email)return 'e-mail invalide'
   if(strict&&str(raw?.linkedin)&&!item.linkedin)return 'URL LinkedIn invalide'
+  for(const f of SOCIAL_FIELDS)if(strict&&String(raw?.[f]??'').trim()&&!item[f])return 'Lien invalide : '+f
   if(kind==='contacts')return item.apolloId||item.email||item.linkedin||((item.firstName||item.lastName)&&item.company)?'':'identifiant manquant (e-mail, LinkedIn, ou nom et entreprise)'
   return item.apolloId||item.company||item.domain?'':'nom d’entreprise ou domaine manquant'
  }
@@ -149,6 +226,7 @@
   },
   accounts:{
    company:['company','company name','account name','name','entreprise','societe','raison sociale','organisation','organization','nom'],
+   email:['email','e mail','email address','company email','account email','corporate email','adresse e mail','adresse email','courriel','email generique','e mail generique','email entreprise','e mail entreprise','email professionnel','e mail professionnel'],
    industry:['industry','secteur','secteur d activite','industrie'],
    size:['employees','number of employees','nombre d employes','effectif','taille','taille de l entreprise','company size','headcount'],
    website:['website','company website','site internet','site web','site','url'],
@@ -165,7 +243,7 @@
  function guessMapping(headers,kind){
   const norm=headers.map(header),used=new Set(),map={}
   for(const f of mappable(kind)){
-   for(const s of SYNONYMS[kind][f]){
+   for(const s of (SYNONYMS[kind][f]||[f,f+' url','url '+f,'lien '+f,'profil '+f,'page '+f,...(f==='x'?['twitter','twitter url','x twitter']:[])])){
     const i=norm.findIndex((h,j)=>h===s&&!used.has(j))
     if(i>=0){map[f]=i;used.add(i);break}
    }
@@ -199,19 +277,123 @@
   }
   return out
  }
- root.CDBProspect={STATUSES,FIELDS,LABELS,LIMITS,str,normEmail,normDomain,normLinkedin,normText,cleanItem,invalid,fullName,buildIndex,strongMatches,fuzzyMatches,decode,detectSeparator,parseCSV,guessMapping,buildRows,classify,mappable}
+ root.CDBProspect={STATUSES,COUNTRIES,countryOptions,FIELDS,SOCIAL_FIELDS, socialUrl,webUrl,linkedinUrl,phoneOf,LABELS,fieldLabel,LIMITS,str,noteText,normEmail,normDomain,normLinkedin,normText,cleanItem,invalid,fullName,buildIndex,strongMatches,fuzzyMatches,decode,detectSeparator,parseCSV,guessMapping,buildRows,classify,mappable}
 })(globalThis)
 
 // ======================= Interface =======================
 const prosTabs=['Vue d’ensemble','Contacts','Entreprises','Import CSV','Historique']
 const prosState={loaded:false,loading:null,contacts:[],accounts:[],history:[],apolloReady:false,tab:0,busy:false,message:'',limit:60,
- filters:{contacts:{q:'',status:'',source:'',flag:''},accounts:{q:'',status:'',source:'',flag:''}},scope:{contacts:'Actifs',accounts:'Actifs'},selected:{contacts:new Set(),accounts:new Set()},csv:null}
+ filters:{contacts:{q:'',status:'',source:'',flag:'',registry:''},accounts:{q:'',status:'',source:'',flag:'',registry:''}},scope:{contacts:'Actifs',accounts:'Actifs'},selected:{contacts:new Set(),accounts:new Set()},csv:null}
 const freeMail=/^(gmail|googlemail|hotmail|outlook|live|msn|yahoo|icloud|me|mac|aol|gmx|proton|protonmail|orange|wanadoo|free|sfr|laposte|bbox|neuf|numericable|yandex|mail)\./
 async function prosLoad(){
  const v=await api('prospects')
  // Fiches dans la corbeille : visibles uniquement dans la Corbeille du CRM.
- Object.assign(prosState,{loaded:true,loadedAt:Date.now(),contacts:(v.contacts||[]).filter(r=>!r.deleted),accounts:(v.accounts||[]).filter(r=>!r.deleted),history:v.history||[],apolloReady:!!v.apolloReady})
+ Object.assign(prosState,{loaded:true,error:'',loadedAt:Date.now(),contacts:(v.contacts||[]).filter(r=>!r.deleted),accounts:(v.accounts||[]).filter(r=>!r.deleted),history:v.history||[],apolloReady:!!v.apolloReady})
  for(const k of ['contacts','accounts']){const ids=new Set(prosState[k].map(r=>r.id));for(const id of [...prosState.selected[k]])if(!ids.has(id))prosState.selected[k].delete(id)}
+}
+// Le journal est conservé sur la fiche. Une association au dossier le rend visible
+// dans le dossier sans recopier les entrées, ni dupliquer les actions planifiées.
+const prosFollowChannels=['E-mail','Appel','LinkedIn','Facebook','Instagram','TikTok','WhatsApp','Rendez-vous','Visio','Note','Autre']
+const prosFollowTypes=['Premier contact','Relance','Réponse reçue','Plaquette envoyée','Rendez-vous','Note','Autre']
+function prosFollowActive(r,leads){
+ if(r.deleted||r.archived||r.status==='Non intéressé'||prosRegistryState(r.registry,r.company)==='blocked')return false
+ if(!r.leadId)return true
+ const lead=leads.find(x=>x.id===r.leadId)
+ return !!lead&&!lead.deleted&&!lead.archived&&!['Test','Perdu','Terminé'].includes(lead.stage)&&lead.interest!=='Aucun'&&prosRegistryState(lead.registry,lead.company)!=='blocked'
+}
+function prosFollowItems(state=prosState,leads=data){
+ return ['contacts','accounts'].flatMap(kind=>state[kind].filter(r=>r.followup?.next&&prosFollowActive(r,leads)).map(r=>({kind,r,...r.followup.next}))).sort((a,b)=>a.due-b.due)
+}
+function prosFollowHistory(parent,r){
+ const entries=r.followup?.entries||[],h=add(parent,'details','','memo')
+ add(h,'summary','Historique commercial · '+entries.length+' activité(s)')
+ if(!entries.length)add(h,'p','Aucune activité enregistrée.')
+ for(const e of entries){
+  add(h,'small',date(e.at)+' · '+e.channel+' · '+e.type)
+  add(h,'pre',e.text)
+ }
+}
+const prosLocalPC=ms=>{const d=new Date(ms);return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+async function prosFollowChange(kind,r,params,{reopen=false}={}){
+ await api('prFollowup',{kind,id:r.id,revision:r.rev||0,...params})
+ await prosLoad()
+ render()
+ if(view===3){const row=data.find(x=>x.id===selected);if(row)detail(row)}
+ if(reopen){prosOpen(kind,r.id);$('prosFollowAnchor')?.scrollIntoView({block:'start'})}
+ say('Suivi commercial enregistré.','success')
+}
+function prosFollowPanel(parent,kind,r){
+ const box=add(parent,'section','','memo'),head=add(box,'div','','spread')
+ box.id='prosFollowAnchor'
+ add(head,'h3','Suivi commercial')
+ add(head,'small','Interne · aucun message envoyé automatiquement')
+ const f=r.followup||{},paused=!prosFollowActive(r,data)
+ if(paused)add(box,'p','Relances suspendues (opposition, refus, archive ou dossier clôturé). L’historique reste consultable.','dmWarn')
+ if(f.next)add(box,'p',f.next.title+' · '+f.next.channel+' · '+date(f.next.due),!paused&&f.next.due<=Date.now()?'late':'')
+ else add(box,'small','Aucune prochaine action planifiée.')
+ if(!r.archived){
+  const plan=add(box,'details','');add(plan,'summary','Programmer la prochaine action')
+  const title=ctrl(plan,'Action à réaliser','input',f.next?.title||'');title.maxLength=180;title.placeholder='Ex. Relancer après envoi de la plaquette'
+  const channel=ctrl(plan,'Canal de la prochaine action','select')
+  for(const x of prosFollowChannels)opt(channel,x,x)
+  channel.value=f.next?.channel||'E-mail'
+  const due=ctrl(plan,'Échéance de prospection','input');due.type='datetime-local';due.value=f.next?prosLocalPC(f.next.due):''
+  quickDates(plan,due)
+  const save=add(plan,'button','Programmer la relance');save.disabled=paused
+  bind(save,async()=>{if(!title.value.trim()||!due.value)throw Error('Indique l’action et son échéance.');await prosFollowChange(kind,r,{op:'plan',title:title.value.trim(),channel:channel.value,due:Date.parse(due.value)},{reopen:true})})
+  save.disabled=paused
+  if(f.next){
+   const bar=add(box,'div','','flex')
+   bind(add(bar,'button','Action effectuée','alt'),()=>prosFollowChange(kind,r,{op:'done'},{reopen:true}))
+   bind(add(bar,'button','Annuler la relance','alt'),()=>prosFollowChange(kind,r,{op:'cancel'},{reopen:true}))
+  }
+  const log=add(box,'details','');add(log,'summary','Enregistrer une activité réalisée')
+  const when=ctrl(log,'Date de l’activité','input');when.type='datetime-local';when.value=prosLocalPC(Date.now())
+  const type=ctrl(log,'Type d’activité','select');for(const x of prosFollowTypes)opt(type,x,x);type.value='Premier contact'
+  const via=ctrl(log,'Canal de l’activité','select');for(const x of prosFollowChannels)opt(via,x,x);via.value='E-mail'
+  const msg=ctrl(log,'Compte rendu / document envoyé','textarea');msg.maxLength=1200;msg.placeholder='Ex. Plaquette CDB_Entreprise.pdf envoyée par e-mail ; réponse attendue.'
+  bind(add(log,'button','Ajouter au journal'),async()=>{if(!when.value||!msg.value.trim())throw Error('Indique la date et le détail de l’activité.');await prosFollowChange(kind,r,{op:'log',type:type.value,channel:via.value,text:msg.value.trim(),at:Date.parse(when.value)},{reopen:true})})
+  add(box,'small','Enregistre les coordonnées et le statut avant de modifier le suivi.')
+ }
+ prosFollowHistory(box,r)
+}
+function prosFollowDashboard(parent,all=false){
+ const box=add(parent,'section','','relances')
+ const h=add(box,'h2','Relances de prospection')
+ if(!prosState.loaded){add(box,'p',prosState.error||'Chargement du suivi de prospection…');return}
+ const items=prosFollowItems(),end=new Date();end.setHours(23,59,59,999)
+ const now=Date.now(),week=end.getTime()+6*864e5
+ const groups=[['En retard',items.filter(x=>x.due<=now)],['Aujourd’hui',items.filter(x=>x.due>now&&x.due<=+end)],['7 prochains jours',items.filter(x=>x.due>+end&&x.due<=week)],['Plus tard',items.filter(x=>x.due>week)]]
+ add(h,'span',String(items.length),'navCount')
+ if(!items.length)add(box,'p','Aucune relance prospect planifiée. Programme une action depuis une fiche Prospect ou Entreprise.')
+ for(const [label,arr] of groups){
+  if(!arr.length||(!all&&label==='Plus tard'))continue
+  const group=add(box,'div','','relGroup'+(label==='En retard'?' late':''))
+  add(group,'h3',label+' · '+arr.length)
+  for(const x of (all?arr:arr.slice(0,5))){
+   const row=add(group,'div','','memo')
+   add(row,'strong',x.title+' · '+x.channel)
+   add(row,'small',prosName(x.kind,x.r)+' · '+(x.kind==='contacts'?'Prospect':'Entreprise')+' · '+date(x.due)+(x.r.leadId?' · Dossier associé':''))
+   const bar=add(row,'div','','flex')
+   add(bar,'button','Ouvrir la fiche','alt').onclick=()=>prosOpen(x.kind,x.r.id)
+   bind(add(bar,'button','Faite','alt'),()=>prosFollowChange(x.kind,x.r,{op:'done'}))
+   const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);tomorrow.setHours(9,0,0,0)
+   bind(add(bar,'button','Reporter à demain','alt'),()=>prosFollowChange(x.kind,x.r,{op:'plan',title:x.title,channel:x.channel,due:+tomorrow}))
+  }
+ }
+ if(!all)add(box,'button','Toutes les relances de prospection','alt').onclick=()=>go(4)
+}
+function prosFollowInDossier(parent,lead){
+ const linked=['contacts','accounts'].flatMap(kind=>prosState[kind].filter(r=>r.leadId===lead.id).map(r=>({kind,r})))
+ if(!linked.length)return
+ const box=add(parent,'section','','memo');add(box,'h3','Historique de prospection associé')
+ for(const {kind,r} of linked){
+  add(box,'strong',prosName(kind,r))
+  prosQuickLinks(box,r,{blocked:prosRegistryState(lead.registry,lead.company)==='blocked'})
+  if(r.followup?.next)add(box,'p',r.followup.next.title+' · '+r.followup.next.channel+' · '+date(r.followup.next.due)+(prosFollowActive(r,data)?'':' · Suspendu'))
+  add(box,'button','Ouvrir le suivi de prospection','alt').onclick=()=>prosOpen(kind,r.id)
+  prosFollowHistory(box,r)
+ }
 }
 function prospectionPanel(p){
  const box=add(p,'div','','prospection')
@@ -333,27 +515,157 @@ function prosOverview(p,crm,inbound){
  for(const x of history.slice(0,4))add(h,'p',date(x.at)+' · '+prosRun(x))
  add(p,'small','Les données Apollo ne sont jamais inventées : seuls les champs renvoyés par Apollo ou présents dans le fichier sont enregistrés. Les e-mails non débloqués dans Apollo restent vides.')
 }
+// Statut de prospection séparé du statut commercial ; ne jamais déduire un accord du retour false.
+function prosRegistryState(reg,company){
+ if(reg?.opposition===true||reg?.administrative==='C')return 'blocked'
+ if(reg&&reg.verifiedFor!==undefined&&reg.verifiedFor!==(company||''))return 'unknown'
+ if(reg?.opposition===false&&reg?.diffusion!=='P'&&reg?.administrative==='A')return 'clear'
+ return 'unknown'
+}
+function prosRegistryLabel(reg,company){
+ if(reg?.opposition===true)return 'Opposition déclarée · Ne pas contacter'
+ if(reg?.administrative==='C')return 'Entreprise cessée · Ne pas contacter'
+ const state=prosRegistryState(reg,company)
+ if(state==='clear')return 'Aucune opposition déclarée'
+ return reg?'Statut à vérifier':'Annuaire non vérifié'
+}
+function prosRegistryBadge(parent,reg,company){
+ const state=prosRegistryState(reg,company)
+ return add(parent,'span',prosRegistryLabel(reg,company),'registryBadge registry-'+state)
+}
+function prosRegistryPanel(d,kind,r){
+ const box=add(d,'details','','enrich')
+ add(box,'summary','Annuaire des entreprises')
+ prosRegistryBadge(box,r.registry,r.company)
+ add(box,'small','Vérifie l’identité juridique et l’opposition à la prospection. L’absence d’opposition ne vaut pas consentement. Enregistre tes modifications de fiche avant de vérifier ou d’associer une entreprise.')
+ const q=ctrl(box,'Entreprise française ou SIREN','input',r.registry?.siren||r.company||'')
+ q.maxLength=100
+ const results=add(box,'div'),feedback=add(box,'p');feedback.setAttribute('role','status')
+ const controls=add(box,'div','','flex')
+ function card(p,x,saved=false){
+  const c=add(p,'div','','firm')
+  add(c,'strong',x.name||'Entreprise')
+  add(c,'p',[x.siren&&'SIREN '+x.siren,x.siret&&'SIRET '+x.siret,x.activity&&'APE '+x.activity,x.address].filter(Boolean).join(' · '))
+  prosRegistryBadge(c,x,saved?r.company:undefined)
+  if(x.diffusion==='P')add(c,'small','Diffusion partielle · ne pas réutiliser les données protégées.')
+  if(x.at)add(c,'small','Vérifié le '+date(x.at))
+  if(/^\d{9}$/.test(x.siren)){
+   const a=add(c,'a','Fiche officielle ↗');a.href='https://annuaire-entreprises.data.gouv.fr/entreprise/'+encodeURIComponent(x.siren);a.target='_blank';a.rel='noopener noreferrer'
+   if(!saved)bind(add(c,'button','Associer et vérifier','alt'),async()=>{
+    if(!confirm('Associer le SIREN '+x.siren+' ('+(x.name||'Entreprise')+') à cette fiche ? Les données commerciales existantes sont conservées.'))return
+    try{
+     await api('prRegistrySave',{kind,id:r.id,revision:r.rev||0,siren:x.siren,confirm:true})
+     await prosLoad();prosRedraw();prosOpen(kind,r.id)
+     const panel=$('prospectDialog').querySelector('.enrich');if(panel)panel.open=true
+     say('Annuaire vérifié et associé.')
+    }catch(e){feedback.textContent=e.message}
+   })
+  }
+ }
+ bind(add(controls,'button','Rechercher en France','alt'),async()=>{
+  feedback.textContent='Recherche en cours…';results.replaceChildren()
+  try{
+   const v=await api('prRegistryLookup',{kind,id:r.id,revision:r.rev||0,q:q.value.trim()})
+   feedback.textContent=(v.items||[]).length?'Choisis la bonne entreprise (nom, adresse, SIREN).':'Aucun résultat. Vérifie le nom ou le SIREN ; le statut reste inconnu.'
+   for(const x of v.items||[])card(results,x)
+  }catch(e){feedback.textContent=e.message}
+ })
+ if(r.registry?.siren){
+  bind(add(controls,'button','Actualiser la vérification','alt'),async()=>{
+   if(r.registry.verifiedFor!==undefined&&r.registry.verifiedFor!==(r.company||'')&&!confirm('Le nom de l’entreprise a changé. Confirmer que le SIREN '+r.registry.siren+' correspond toujours à cette fiche ?'))return
+   feedback.textContent='Vérification en cours…'
+   try{
+    await api('prRegistrySave',{kind,id:r.id,revision:r.rev||0,siren:r.registry.siren,confirm:true})
+    await prosLoad();prosRedraw();prosOpen(kind,r.id)
+    const panel=$('prospectDialog').querySelector('.enrich');if(panel)panel.open=true
+    say('Vérification actualisée.')
+   }catch(e){feedback.textContent=e.message}
+  })
+  card(box,r.registry,true)
+ }
+}
 function prosMatches(kind,r,f,crm){
  if(f.status&&(r.status||'Nouveau')!==f.status)return false
+ if(f.registry&&prosRegistryState(r.registry,r.company)!==f.registry)return false
  if(f.source&&!(r.sources||[r.source]).includes(f.source))return false
  if(f.flag==='dup'&&!(r.review?.length||(!r.leadId&&crm.match(kind,r))))return false
  if(f.flag==='crm'&&!crm.match(kind,r))return false
  if(f.flag==='nocrm'&&crm.match(kind,r))return false
  if(f.flag==='qualify'&&!['Nouveau','À qualifier'].includes(r.status||'Nouveau'))return false
+ if(f.flag==='follow'&&!(r.followup?.next&&prosFollowActive(r,data)))return false
+ if(f.flag==='late'&&!(r.followup?.next&&r.followup.next.due<=Date.now()&&prosFollowActive(r,data)))return false
  if(f.q){
-  const hay=CDBProspect.normText([...CDBProspect.FIELDS[kind].map(k=>r[k]),r.notes,r.status].join(' '))
+  const hay=CDBProspect.normText([...CDBProspect.FIELDS[kind].map(k=>r[k]),r.notes,r.status,r.followup?.next?.title].join(' '))
   if(!CDBProspect.normText(f.q).split(' ').every(w=>hay.includes(w)))return false
  }
  return true
 }
+// Raccourcis en dehors du bouton d'ouverture de la fiche : accessibles au clavier, au clic et au toucher.
+function prosQuickLinks(parent,r,{blocked=false,notes=null}={}){
+ const links=[]
+ const email=CDBProspect.normEmail(r.email)
+ // Un numéro complet unique seulement ; ne pas concaténer deux numéros séparés par '/ '.
+ const tel=CDBProspect.phoneOf(r.phone)
+ const normalizedTel=tel.replace(/(\+\d{1,3})[ .-]*\(0\)/,'$1').replace(/[ .()-]/g,'')
+ blocked=blocked||r.archived||r.status==='Non intéressé'||prosRegistryState(r.registry,r.company)==='blocked'
+ if(!blocked&&/^\+?\d{6,15}$/.test(normalizedTel))links.push(['Appeler','tel:'+normalizedTel,tel])
+ if(!blocked&&email)links.push(['E-mail','mailto:'+encodeURIComponent(email).replace(/%40/g,'@'),email])
+ const website=CDBProspect.webUrl(r.website)
+ if(website)links.push(['Site internet',website,website])
+ const li=CDBProspect.linkedinUrl(r.linkedin)
+ if(li)links.push(['LinkedIn',li,li])
+ for(const f of CDBProspect.SOCIAL_FIELDS){
+  if(f==='whatsapp'&&blocked)continue
+  const u=CDBProspect.socialUrl(f,r[f]);if(u)links.push([CDBProspect.LABELS[f],u,u])
+ }
+ if(!links.length&&!notes)return
+ const box=add(parent,'div','','prQuickLinks');box.setAttribute('role','group');box.setAttribute('aria-label','Accès rapides')
+ if(notes){
+  const btn=add(box,'button',notes.has?'Notes internes':'Ajouter une note','prNotesShortcut'+(notes.has?' hasNotes':''))
+  btn.type='button';btn.dataset.prNotes=notes.key;btn.setAttribute('aria-label',(notes.has?'Notes internes':'Ajouter une note')+' · '+notes.name)
+  btn.onclick=notes.open
+ }
+ for(const [label,url,tip] of links){
+  const a=add(box,'a',label);a.href=url;a.title=tip
+  if(url.startsWith('https:')||url.startsWith('http:')){a.target='_blank';a.rel='noopener noreferrer'}
+ }
+ return box
+}
+function prosCoordinateFields(parent,kind,r,editing=false){
+ const inputs={},socials=['linkedin',...CDBProspect.SOCIAL_FIELDS]
+ const grid=add(parent,'div','','pair')
+ const field=(where,f)=>{
+  const label=CDBProspect.fieldLabel(kind,f)+(editing&&r.edited?.[f]&&!socials.includes(f)&&!(kind==='accounts'&&f==='email')?' · modifié à la main':'')
+  if(f==='country'){
+   const el=inputs[f]=ctrl(where,label,'select')
+   for(const [value,name] of CDBProspect.countryOptions(r[f]||'')){const o=add(el,'option',name);o.value=value}
+   el.value=r[f]||'';el.autocomplete='country-name'
+   if(r.edited?.[f])el.title='Modifié à la main'
+   return
+  }
+  const el=inputs[f]=ctrl(where,label,'input',r[f]||'')
+  el.maxLength=f==='email'?254:300
+  if(r.edited?.[f])el.title='Modifié à la main'
+  el.type=f==='email'?'email':f==='phone'?'tel':['website','linkedin'].includes(f)?'url':'text'
+  if(f==='whatsapp'){el.placeholder='https://wa.me/… ou +336…';el.inputMode='text'}
+  else if(CDBProspect.SOCIAL_FIELDS.includes(f))el.placeholder='https://… ou @identifiant'
+ }
+ for(const f of CDBProspect.FIELDS[kind])if(!socials.includes(f))field(grid,f)
+ const social=add(parent,'section','','memo prSocialFields');add(social,'h3','Réseaux sociaux')
+ add(social,'small','Renseigne uniquement les profils utilisés par cette fiche. Les liens apparaissent dans la liste et en haut de la fiche après enregistrement.')
+ const socialGrid=add(social,'div','','pair')
+ for(const f of socials)field(socialGrid,f)
+ return inputs
+}
 function prosList(p,kind,crm,records=prosState[kind]){
  const f=prosState.filters[kind],sel=prosState.selected[kind]
  const filters=add(p,'div','','prFilters')
- const q=add(filters,'input','');q.type='search';q.placeholder=kind==='contacts'?'Nom, e-mail, entreprise, fonction, ville…':'Entreprise, domaine, secteur, ville…';q.value=f.q;q.setAttribute('aria-label','Rechercher')
+ const q=add(filters,'input','');q.type='search';q.placeholder=kind==='contacts'?'Nom, e-mail, entreprise, fonction, ville…':'Entreprise, e-mail, domaine, secteur, ville…';q.value=f.q;q.setAttribute('aria-label','Rechercher')
  const mk=(label,choices,key)=>{const s=add(filters,'select','');s.setAttribute('aria-label',label);for(const [t,v] of choices){const o=add(s,'option',t);o.value=v}s.value=f[key];s.onchange=()=>{f[key]=s.value;prosState.limit=60;draw()};return s}
  mk('Statut',[['Tous les statuts',''],...CDBProspect.STATUSES.map(x=>[x,x])],'status')
  mk('Source',[['Toutes les sources',''],['Apollo','Apollo'],['Import CSV','CSV'],['Saisie manuelle','Saisie manuelle'],...(kind==='contacts'?[['Fillout','Fillout']]:[])],'source')
- mk('Filtre',[['Tous',''],['Doublons à vérifier','dup'],['Déjà dans le CRM','crm'],['Hors CRM','nocrm'],['À qualifier','qualify']],'flag')
+ mk('Annuaire',[['Tous · Annuaire',''],['Aucune opposition déclarée','clear'],['Ne pas contacter','blocked'],['À vérifier','unknown']],'registry')
+ mk('Filtre',[['Tous',''],['Doublons à vérifier','dup'],['Déjà dans le CRM','crm'],['Hors CRM','nocrm'],['À qualifier','qualify'],['Relance planifiée','follow'],['Relance en retard','late']],'flag')
  dmScope(filters,prosState.scope[kind],v=>{prosState.scope[kind]=v;prosState.limit=60;draw()})
  const bulk=add(p,'div','','prBulk'),results=add(p,'div','','prResults')
  const find=id=>prosState[kind].find(r=>r.id===id),pitem=r=>({type:'prospect',kind,id:r.id,revision:r.rev||0,label:prosName(kind,r)}),after=async()=>{await prosLoad();prosRedraw()}
@@ -376,7 +688,7 @@ function prosList(p,kind,crm,records=prosState[kind]){
     if(!confirm('Passer '+items.length+' fiche(s) au statut « '+status.value+' » ? Les fiches converties gardent leur statut.'))return false
     const v=await api('prUpdate',{kind,items,status:status.value})
     await prosLoad();prosRedraw()
-    say(v.updated+' fiche(s) mise(s) à jour'+(v.conflicts?' · '+v.conflicts+' ignorée(s) car modifiée(s) entre-temps':''),v.conflicts?'warn':'success')
+    say(v.updated+' fiche(s) mise(s) à jour'+(v.blocked?' · '+v.blocked+' exclue(s) de la prospection':'')+(v.conflicts?' · '+v.conflicts+' ignorée(s) car modifiée(s) entre-temps':''),(v.conflicts||v.blocked)?'warn':'success')
     return {remaining:[]}
    })
    if(chosen.some(r=>!r.archived))ui.button('Archiver',()=>dmAct('archive',chosen.map(pitem),after))
@@ -400,68 +712,139 @@ function prosList(p,kind,crm,records=prosState[kind]){
     const entry=add(results,'button',prosName(kind,r),'card')
     add(entry,'small',[r.company,r.email,'Fillout · Ouvrir le dossier'].filter(Boolean).join(' · '))
     entry.onclick=()=>show(r.inbound)
+    prosQuickLinks(results,r,{blocked:prosRegistryState(r.inbound.registry,r.inbound.company)==='blocked',notes:{has:!!r.inbound.notes,key:r.id,name:prosName(kind,r),open:()=>prosOpenNotes(kind,r.id,r.inbound.id)}})
     continue
    }
    const info=ctl.row(results,r.id,prosName(kind,r))
    const line=add(info,'span','','gLine');add(line,'b',prosName(kind,r));add(line,'span',r.status||'Nouveau','badge')
-   add(info,'small',(kind==='contacts'?[r.title,r.company,r.email,r.city]:[r.domain,r.industry,r.size&&r.size+' salariés',r.city]).filter(Boolean).join(' · ')||'Informations non renseignées')
+   add(info,'small',(kind==='contacts'?[r.title,r.company,r.email,r.city]:[r.email,r.domain,r.industry,r.size&&r.size+' salariés',r.city]).filter(Boolean).join(' · ')||'Informations non renseignées')
    const flags=add(info,'span','','prFlags')
    add(flags,'span',(r.sources||[r.source]).map(x=>x==='CSV'?'CSV':x).join(' + '))
    const lead=crm.match(kind,r)
    if(lead)add(flags,'span',r.leadId?'Associé':'Déjà dans le CRM','warn')
    if(r.review?.length)add(flags,'span','Doublon possible','warn')
-   if(r.notes)add(flags,'span','Notes')
+   prosRegistryBadge(flags,r.registry,r.company)
+   if(r.followup?.next)add(info,'small',r.followup.next.title+' · '+date(r.followup.next.due)+(prosFollowActive(r,data)?'':' · Suspendu'),prosFollowActive(r,data)&&r.followup.next.due<=Date.now()?'late':'')
+   if(r.followup?.entries?.length)add(flags,'span',r.followup.entries.length+' activité(s)')
    if(r.archived)add(flags,'span','Archivé')
+   if(prosQuickLinks(info.parentElement,r,{notes:{has:!!r.notes,key:r.id,name:prosName(kind,r),open:()=>prosOpenNotes(kind,r.id)}}))info.parentElement.classList.add('prWithQuickLinks')
   }
   ctl.done()
   if(rows.length>prosState.limit)add(results,'button','Afficher plus ('+(rows.length-prosState.limit)+' restants)','alt').onclick=()=>{prosState.limit+=100;draw()}
  }
  draw()
 }
+// La fermeture par bouton ou Échap ne doit pas abandonner une saisie sans avertissement.
+function prosResetClose(d){
+ d.setAttribute('aria-label','Fiche prospect')
+ d._prDirty=()=>false
+ d._prSaving=false
+ d.oncancel=e=>{if(!prosMayClose(d))e.preventDefault()}
+}
+function prosMayClose(d){
+ if(d._prSaving)return false
+ let dirty=true
+ try{dirty=d._prDirty?.()||false}catch{}
+ return !dirty||confirm('Des modifications ne sont pas enregistrées. Fermer sans enregistrer ?')
+}
+function prosClose(d){if(prosMayClose(d))d.close()}
+function prosSaveBar(){
+ const bar=document.createElement('div');bar.className='prSaveBar';return bar
+}
+// Accès isolé : un seul éditeur, aucune modification des coordonnées ni du suivi.
+function prosOpenNotes(kind,id,leadId=null){
+ const r=leadId?data.find(x=>x.id===leadId&&!x.deleted):prosState[kind].find(x=>x.id===id&&!x.deleted)
+ if(!r)return say('Fiche introuvable. Actualise la liste.','error')
+ const name=leadId?[r.name,r.company].filter(Boolean).join(' · '):prosName(kind,r)
+ const d=prosDialog('Notes internes · '+name)
+ d.setAttribute('aria-label','Notes internes · '+name)
+ add(d,'small',leadId?'Notes du dossier Fillout.':'Notes de la fiche de prospection.')
+ const max=leadId?6000:4000,notes=CDBNotes.editor(d,r.notes||'',r.notesRich,max)
+ const initial={value:notes.value,rich:JSON.stringify(notes.rich)}
+ const dirty=()=>notes.value!==initial.value||JSON.stringify(notes.rich)!==initial.rich
+ d._prDirty=dirty
+ const msg=add(d,'p','','prNotesMessage');msg.setAttribute('role','status')
+ const bar=prosSaveBar(),save=add(bar,'button','Enregistrer');d.append(bar)
+ d.scrollTop=0
+ save.onclick=async()=>{
+  msg.textContent=''
+  if(d._prSaving)return
+  d._prSaving=true;save.disabled=true
+  try{
+   if(!dirty()){msg.textContent='Aucune modification.';return}
+   const value=notes.value,rich=notes.rich
+   const result=leadId?await api('saveNotes',{id:leadId,revision:r.revision||0,notes:value,notesRich:rich})
+     :await api('prUpdate',{kind,items:[{id:r.id,revision:r.rev||0}],notes:value,notesRich:rich})
+   // La sauvegarde est confirmée avant la fermeture. Même si la lecture suivante
+   // échoue, ne pas réexécuter la mutation ni perdre la version déjà enregistrée.
+   r.notes=value;if(rich)r.notesRich=rich;else delete r.notesRich
+   if(leadId)r.revision=result.revision;else r.rev=result.revisions[r.id]
+   d._prDirty=()=>false;d.close()
+   try{
+    if(leadId)await load();else{await prosLoad();prosRedraw()}
+    say('Notes enregistrées.')
+   }catch{prosRedraw();say('Notes enregistrées. Actualise la liste pour la synchroniser.','warn')}
+   const shortcut=[...document.querySelectorAll('[data-pr-notes]')].find(b=>b.dataset.prNotes===id)
+   shortcut?.focus({preventScroll:true})
+  }catch(e){msg.textContent=e.message}
+  finally{d._prSaving=false;save.disabled=false}
+ }
+}
 function prosOpen(kind,id){
  const r=prosState[kind].find(x=>x.id===id)
  if(!r)return say('Fiche introuvable. Actualise la liste.')
  const d=$('prospectDialog'),crm=prosCRMIndex(),lead=crm.match(kind,r)
- d.replaceChildren()
- const head=add(d,'div','','spread');add(head,'h2',prosName(kind,r))
+ d.replaceChildren();prosResetClose(d)
+ const head=add(d,'div','','spread prStickyHead');const title=add(head,'h2',prosName(kind,r));title.title=title.textContent
  prosMenu(head,kind,r,true)
- add(head,'button','Fermer','alt').onclick=()=>d.close()
+ add(head,'button','Fermer','alt').onclick=()=>prosClose(d)
  const flags=add(d,'div','','prFlags')
  add(flags,'span',r.status||'Nouveau','badge');add(flags,'span',(r.sources||[r.source]).join(' + '))
  if(lead)add(flags,'span',r.leadId?'Converti en dossier':'Déjà dans le CRM','warn')
  if(r.review?.length)add(flags,'span',r.review.length+' doublon(s) possible(s)','warn')
+ prosRegistryBadge(flags,r.registry,r.company)
  add(d,'small',['Importé le '+date(r.importedAt),r.syncedAt?'Synchronisé le '+date(r.syncedAt):'',r.apolloId?'Identifiant Apollo '+r.apolloId:''].filter(Boolean).join(' · '))
+ prosQuickLinks(d,r)
  const links=add(d,'p','','flex')
  const link=(t,u)=>{const a=add(links,'a',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer'}
- if(/^https:\/\/www\.linkedin\.com\//.test(r.linkedin))link('LinkedIn ↗',r.linkedin)
- if(/^https?:\/\//.test(r.website))link('Site internet ↗',r.website)
+ add(links,'button','Suivi commercial ↓','alt').onclick=()=>$('prosFollowAnchor')?.scrollIntoView({block:'start',behavior:'smooth'})
  if(r.personId)link('Profil Apollo ↗','https://app.apollo.io/#/people/'+encodeURIComponent(r.personId))
  if(r.apolloId)link('Voir dans Apollo ↗','https://app.apollo.io/#/'+(kind==='contacts'?'contacts/':'accounts/')+encodeURIComponent(r.apolloId))
  if(lead&&data.some(x=>x.id===lead.id))add(links,'button','Ouvrir le dossier CRM','alt').onclick=()=>{d.close();show(data.find(x=>x.id===lead.id))}
+ prosRegistryPanel(d,kind,r)
+ prosFollowPanel(d,kind,r)
  const status=ctrl(d,'Statut','select')
- for(const s of CDBProspect.STATUSES){const o=add(status,'option',s);o.value=s;if(s==='Converti'&&!r.leadId)o.disabled=true}
+ for(const s of CDBProspect.STATUSES){const o=add(status,'option',s);o.value=s;if(s==='Converti'&&!r.leadId||s==='À contacter'&&prosRegistryState(r.registry,r.company)==='blocked')o.disabled=true}
  status.value=r.status||'Nouveau';status.disabled=!!r.leadId
- const grid=add(d,'div','','pair'),inputs={}
- for(const f of CDBProspect.FIELDS[kind]){
-  inputs[f]=ctrl(grid,CDBProspect.LABELS[f]+(r.edited?.[f]?' · modifié à la main':''),'input',r[f]||'')
-  inputs[f].maxLength=300
-  inputs[f].type=f==='email'?'email':f==='phone'?'tel':['website','linkedin'].includes(f)?'url':'text'
- }
- const notes=ctrl(d,'Notes internes','textarea',r.notes||'');notes.maxLength=4000
+ const inputs=prosCoordinateFields(d,kind,r,true)
+ const notes=CDBNotes.editor(d,r.notes||'',r.notesRich,4000)
+ if(kind==='accounts')add(d,'small','L’e-mail de l’entreprise est facultatif et indépendant des contacts.')
  add(d,'small','Les champs modifiés ici ne seront plus remplacés par Apollo. Les statuts et les notes ne sont jamais modifiés par une synchronisation.')
  const actions=add(d,'div','','flex')
- bind(add(actions,'button','Enregistrer'),async()=>{
-  const fields=Object.fromEntries(Object.entries(inputs).filter(([k,e])=>e.value.trim()!==(r[k]||'')).map(([k,e])=>[k,e.value.trim()]))
+ const saveBar=prosSaveBar()
+ const initialFields=Object.fromEntries(Object.entries(inputs).map(([k,e])=>[k,e.value.trim()]))
+ const initialNotes={value:notes.value,rich:JSON.stringify(notes.rich)}
+ const changes=()=>{
+  const fields=Object.fromEntries(Object.entries(inputs).filter(([k,e])=>e.value.trim()!==initialFields[k]).map(([k,e])=>[k,e.value.trim()]))
   const params={kind,items:[{id:r.id,revision:r.rev||0}]}
   if(Object.keys(fields).length)params.fields=fields
-  if(notes.value!==(r.notes||''))params.notes=notes.value
+  if(notes.value!==initialNotes.value||JSON.stringify(notes.rich)!==initialNotes.rich){params.notes=notes.value;params.notesRich=notes.rich}
   if(!r.leadId&&status.value!==(r.status||'Nouveau'))params.status=status.value
+  return params
+ }
+ d._prDirty=()=>Object.keys(changes()).length>2
+ bind(add(saveBar,'button','Enregistrer'),async()=>{
+  const params=changes()
   if(Object.keys(params).length===2)throw Error('Aucune modification.')
-  await api('prUpdate',params)
-  await prosLoad();prosRedraw();prosOpen(kind,r.id);say('Fiche enregistrée.')
+  d._prSaving=true
+  try{
+   await api('prUpdate',params)
+   await prosLoad();prosRedraw();prosOpen(kind,r.id);say('Fiche enregistrée.')
+  }finally{d._prSaving=false}
  })
  if(kind==='contacts'&&!r.leadId){
   const conv=add(actions,'button','Convertir en dossier commercial','alt')
+  if(prosRegistryState(r.registry,r.company)==='blocked'){conv.disabled=true;conv.title='Opposition ou fermeture déclarée : ne pas prospecter.'}
   const choice=add(d,'div','','memo');choice.hidden=true
   const linked=new Set(prosState.contacts.map(other=>other.leadId))
   const targets=data.filter(x=>!x.deleted&&x.stage!=='Test'&&!linked.has(x.id))
@@ -480,6 +863,23 @@ function prosOpen(kind,id){
    if(!confirm('Créer un dossier commercial pour '+CDBProspect.fullName(r)+' ('+r.email+') ? Le dossier démarre à l’étape « Nouveau », sans montant ni opportunité chiffrée.'))return
    await prosConvert(kind,r,{},choice)
   })
+ }
+ if(kind==='accounts'&&!r.leadId&&!r.archived){
+  const linked=new Set(prosState.accounts.map(x=>x.leadId))
+  const targets=data.filter(x=>!x.deleted&&!x.archived&&x.stage!=='Test'&&!linked.has(x.id))
+  if(targets.length){
+   const picker=ctrl(d,'Associer cette entreprise à un dossier existant','select')
+   opt(picker,'Choisir un dossier…','')
+   for(const x of targets)opt(picker,[x.name,x.company,x.email].filter(Boolean).join(' · '),x.id)
+   picker.value=targets.some(x=>x.id===lead?.id)?lead.id:''
+   bind(add(d,'button','Associer le suivi de l’entreprise','alt'),async()=>{
+    if(!picker.value)throw Error('Choisis un dossier.')
+    if(!confirm('Associer le suivi de cette entreprise au dossier sélectionné ? Aucun nouveau dossier ne sera créé.'))return
+    const v=await api('prLinkAccount',{kind,id:r.id,revision:r.rev||0,leadId:picker.value,confirm:true})
+    $('prospectDialog').close();await load();say('Historique de l’entreprise associé au dossier.')
+    const row=data.find(x=>x.id===v.leadId);if(row)show(row)
+   })
+  }
  }
  if(r.review?.length){
   const box=add(d,'div','','memo');add(box,'h3','Doublons possibles à valider')
@@ -504,6 +904,7 @@ function prosOpen(kind,id){
    resolve('distinct',r,o,['Fiches distinctes','Confirmer qu’il s’agit de deux '+(kind==='contacts'?'personnes':'entreprises')+' différentes ?'])
   }
  }
+ d.append(saveBar)
  if(!d.open)d.showModal()
 }
 // Menu « ⋯ » d'une fiche : suppressions locales uniquement, jamais dans Apollo.
@@ -561,7 +962,7 @@ function prosImport(p,crm){
   add(mapBox,'h3','Correspondance des colonnes')
   const grid=add(mapBox,'div','','prMap')
   for(const f of CDBProspect.mappable(st.kind)){
-   const sel=ctrl(grid,CDBProspect.LABELS[f],'select')
+   const sel=ctrl(grid,CDBProspect.fieldLabel(st.kind,f),'select')
    const none=add(sel,'option','— Ignorer —');none.value=''
    st.headers.forEach((h,i)=>{const o=add(sel,'option',h);o.value=String(i)})
    sel.value=Number.isInteger(st.mapping[f])?String(st.mapping[f]):''
@@ -577,13 +978,14 @@ function prosImport(p,crm){
   add(preview,'h3','Aperçu et validation')
   add(preview,'p',[n('new')+' nouveau(x)',n('update')+' déjà présent(s) (mise à jour des champs non modifiés)',n('duplicate')+' doublon(s) dans le fichier',n('review')+' doublon(s) possible(s) à vérifier',out.filter(x=>x.crm).length+' déjà dans le CRM',n('invalid')+' ligne(s) invalide(s)'].join(' · '))
   const wrap=add(preview,'div','','prTable'),table=add(wrap,'table'),hr=add(add(table,'thead'),'tr'),tb=add(table,'tbody')
-  for(const h of ['N°',st.kind==='contacts'?'Nom':'Entreprise',st.kind==='contacts'?'E-mail':'Domaine',st.kind==='contacts'?'Entreprise':'Secteur','Résultat'])add(hr,'th',h)
+  for(const h of ['N°',st.kind==='contacts'?'Nom':'Entreprise','E-mail',...(st.kind==='accounts'?['Domaine']:[]),st.kind==='contacts'?'Entreprise':'Secteur','Résultat'])add(hr,'th',h)
   const shown=[...out.filter(x=>x.state==='invalid').slice(0,10),...out.filter(x=>x.state!=='invalid')].slice(0,25).sort((a,b)=>a.line-b.line)
   for(const x of shown){
    const tr=add(tb,'tr')
    add(tr,'td',String(x.line))
    add(tr,'td',st.kind==='contacts'?CDBProspect.fullName(x.item)||'—':x.item.company||'—')
-   add(tr,'td',(st.kind==='contacts'?x.item.email:x.item.domain)||'—')
+   add(tr,'td',x.item.email||'—')
+   if(st.kind==='accounts')add(tr,'td',x.item.domain||'—')
    add(tr,'td',(st.kind==='contacts'?x.item.company:x.item.industry)||'—')
    add(tr,'td',x.text,x.state==='invalid'||x.state==='review'?'late':'')
   }
@@ -656,7 +1058,7 @@ function prosInbound(records,leads){
    seen.add(i)
   }else{
    const index=contacts.length
-   contacts.push({id:'in-'+x.id,leadId:x.id,inbound:x,firstName:x.name,company:x.company,email,phone:x.phone,importedAt:x.created,status:x.stage==='Nouveau'?'Nouveau':'Converti',source:'Fillout'})
+   contacts.push({id:'in-'+x.id,leadId:x.id,inbound:x,firstName:x.name,company:x.company,email,phone:x.phone,notes:x.notes,importedAt:x.created,status:x.stage==='Nouveau'?'Nouveau':'Converti',source:'Fillout'})
    if(email)byEmail.set(email,index)
    seen.add(index)
   }
@@ -665,10 +1067,10 @@ function prosInbound(records,leads){
 }
 function prosDialog(title){
  const d=$('prospectDialog')
- d.replaceChildren()
- const head=add(d,'div','','spread')
- add(head,'h2',title)
- add(head,'button','Fermer','alt').onclick=()=>d.close()
+ d.replaceChildren();prosResetClose(d)
+ const head=add(d,'div','','spread prStickyHead')
+ add(head,'h2',title).title=title
+ add(head,'button','Fermer','alt').onclick=()=>prosClose(d)
  if(!d.open)d.showModal()
  return d
 }
@@ -676,30 +1078,28 @@ function prosNew(kind,person=null){
  const contact=kind==='contacts'
  const d=prosDialog(contact?'Nouveau prospect':'Nouvelle entreprise')
  add(d,'p',contact?'E-mail, profil LinkedIn ou nom et entreprise. Un profil Apollo peut aussi être enregistré avec son identifiant.':'Renseigne le nom de l’entreprise ou son domaine.')
- const grid=add(d,'div','','pair'),inputs={}
- for(const f of CDBProspect.FIELDS[kind]){
-  const el=inputs[f]=ctrl(grid,CDBProspect.LABELS[f],'input',person?.[f]||'')
-  el.maxLength=180
-  if(f==='email')el.type='email'
-  if(f==='phone')el.type='tel'
- }
- inputs.notes=ctrl(d,'Notes internes','textarea');inputs.notes.maxLength=4000
+ const inputs=prosCoordinateFields(d,kind,person||{})
+ const notes=CDBNotes.editor(d,'',null,4000)
  const msg=add(d,'p');msg.setAttribute('role','status')
- const save=add(d,'button','Enregistrer')
+ const saveBar=prosSaveBar();d.append(saveBar)
+ const save=add(saveBar,'button','Enregistrer')
+ const initial=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]))
+ d._prDirty=()=>Object.entries(inputs).some(([k,v])=>v.value.trim()!==initial[k])||!!notes.value||!!notes.rich
  save.onclick=async()=>{
-  save.disabled=true
+  save.disabled=true;d._prSaving=true
   try{
    const fields=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]))
    if(person)fields.personId=person.personId
-   const result=await api('prCreate',{kind,fields,fromApollo:!!person})
+   fields.notes=notes.value
+   const result=await api('prCreate',{kind,fields,notesRich:notes.rich,fromApollo:!!person})
    await prosLoad();prosRedraw()
    if(!save.isConnected)return
    if(result.existing){
     msg.textContent='Une fiche correspond déjà. Aucune donnée remplacée.'
-    if(!d.querySelector('[data-existing]'))add(d,'button','Voir la fiche existante','alt').dataset.existing='yes'
+    if(!d.querySelector('[data-existing]')){add(d,'button','Voir la fiche existante','alt').dataset.existing='yes';d.append(saveBar)}
     d.querySelector('[data-existing]').onclick=()=>prosOpen(kind,result.id)
    }else{prosOpen(kind,result.id);say('Fiche créée.')}
-  }catch(e){msg.textContent=e.message}finally{save.disabled=false}
+  }catch(e){msg.textContent=e.message}finally{save.disabled=false;d._prSaving=false}
  }
 }
 function prosDiscover(){

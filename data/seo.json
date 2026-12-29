@@ -707,6 +707,16 @@
         "description": "Un guide en anglais pour créer un petit produit numérique et le vendre par e-mail. 13 chapitres, 3 fiches, un plan de 30 jours. EPUB."
       }
     },
+    "we-met-on-saturday": {
+      "en": {
+        "title": "Market Booth Follow-Up: The Guide",
+        "description": "One sentence, a paper people keep, a page, and a first message so people can find you again. 18 chapters, 12 tools. EPUB ebook."
+      },
+      "fr": {
+        "title": "Garder le contact après un marché : le guide",
+        "description": "Une phrase, un papier que l'on garde, une page et un premier message pour que l'on vous retrouve. 18 chapitres, 12 outils. EPUB."
+      }
+    },
     "theyd-rather-not-say": {
       "en": {
         "title": "How to Serve Embarrassed Customers",

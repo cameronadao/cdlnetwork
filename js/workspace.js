@@ -218,9 +218,19 @@ function draftEditor(r,initial,at){
 function messageKind(r){
  return ({'Nouveau':'first','Devis envoyé':'quote','Contrat envoyé':'contract','Terminé':'delivery'})[r.stage]||'follow'
 }
+// Après conversion, l'activité de prospection existe toujours : ne pas suggérer un
+// second premier contact ou une seconde relance automatique lorsque le suivi est déjà planifié.
+function crmDayTask(r,now){
+ const t=CDBDay.task(r,now)
+ if(!t||t.kind==='manual'||t.kind==='delivery')return t
+ const linked=['contacts','accounts'].flatMap(kind=>prosState[kind].filter(x=>x.leadId===r.id))
+ if(linked.some(x=>x.followup?.next&&prosFollowActive(x,data)))return null
+ if(t.kind==='first'&&linked.some(x=>(x.followup?.entries||[]).some(e=>['Premier contact','Relance','Réponse reçue','Plaquette envoyée','Rendez-vous','Action effectuée'].includes(e.type))))return null
+ return t
+}
 function dayTasks(p,rs,all=false){
  const now=Date.now(),today=CDBDay.day(now)
- const tasks=rs.map(r=>CDBDay.task(r,now)).filter(t=>t&&(all?t.kind!=='manual':t.due<=today))
+ const tasks=rs.map(r=>crmDayTask(r,now)).filter(t=>t&&(all?t.kind!=='manual':t.due<=today))
  tasks.sort((a,b)=>a.due.localeCompare(b.due)||(a.r.due||0)-(b.r.due||0))
  const root=add(p,'section','','dayList')
  add(root,'h2',all?'Suggestions de suivi':'Actions du jour')
@@ -293,7 +303,7 @@ function dayHome(p,rs){
 
 function focusStrip(p,rs,deals,due){
  const end=new Date();end.setHours(23,59,59,999)
- const overdue=due.filter(late),today=due.filter(r=>!late(r)&&r.due<=end),unpriced=deals.filter(r=>r.amount==null),fresh=rs.filter(r=>active(r)&&r.stage==='Nouveau')
+ const prospectDue=prosFollowItems(),overdue=[...due.filter(late),...prospectDue.filter(x=>x.due<=Date.now())],today=[...due.filter(r=>!late(r)&&r.due<=end),...prospectDue.filter(x=>x.due>Date.now()&&x.due<=+end)],unpriced=deals.filter(r=>r.amount==null),fresh=rs.filter(r=>active(r)&&r.stage==='Nouveau')
  const box=add(p,'section','','focus');add(box,'h2','À traiter')
  const row=add(box,'div','','focusRow')
  for(const [n,label,tone,go_] of [[overdue.length,'relance'+(overdue.length>1?'s':'')+' en retard','danger',()=>go(4)],[today.length,'à faire aujourd’hui','info',()=>go(4)],[fresh.length,'nouveau'+(fresh.length>1?'x':'')+' dossier'+(fresh.length>1?'s':'')+' à qualifier','',()=>{$('filter').value='En cours';$('search').value='';go(3)}],[unpriced.length,'opportunité'+(unpriced.length>1?'s':'')+' à chiffrer','',()=>go(1)]]){
@@ -307,7 +317,7 @@ function relancesPanel(p,due,deals){
  const groups=[['En retard',due.filter(late)],['Aujourd’hui',due.filter(r=>!late(r)&&r.due<=end)],['7 prochains jours',due.filter(r=>r.due>end&&r.due<=week)],['Plus tard',due.filter(r=>r.due>week)],['Sans échéance',deals.filter(r=>!r.due)]]
  const host=add(p,'div','','relances')
  if(!due.length&&!deals.some(r=>!r.due)){
-  const e=add(host,'div','','gEmpty');add(e,'strong','Aucune relance manuelle prévue');add(e,'p','Programme la prochaine action depuis la fiche d’un dossier : elle apparaîtra ici et dans le calendrier.')
+  const e=add(host,'div','','gEmpty');add(e,'strong','Aucune relance manuelle prévue');add(e,'p','Programme la prochaine action depuis la fiche d’un dossier. Les relances de prospection sont affichées séparément ci-dessus.')
   add(e,'button','Voir les dossiers','alt').onclick=()=>go(3);return
  }
  add(host,'small','Glisser vers la droite pour marquer comme faite, vers la gauche pour reporter. Menu ⋯ ou clic droit pour toutes les actions.','gHint')
@@ -345,8 +355,9 @@ function calendarPanel(p,rs){
  const hour=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})
  const label=d=>fmt(d,{weekday:'long',day:'numeric',month:'long'})
  const items=rs.filter(r=>active(r)&&r.due).map(r=>({at:Number(r.due),title:r.next||'Relance commerciale',r}))
+ for(const x of prosFollowItems())items.push({at:x.due,title:'Prospection · '+x.title+' / '+x.channel,prospect:x})
  for(const r of rs){
-  const t=CDBDay.task(r,Date.now())
+  const t=crmDayTask(r,Date.now())
   if(t&&t.kind!=='manual')items.push({at:Date.parse(t.due+'T12:00:00'),title:'Suggestion · '+t.label,r,internal:true})
  }
  for(const x of CDBProjects.projects(rs,CDBDay.day(Date.now()))){
@@ -375,7 +386,7 @@ function calendarPanel(p,rs){
  const b=add(grid,'button',String(n),agendaOnlyDay&&n===agendaDate.getDate()?'current':'alt')
  if(d.toDateString()===new Date().toDateString())b.setAttribute('aria-current','date')
  b.setAttribute('aria-label',label(d)+' · '+daily.length+' événements')
- add(b,'span',(daily.some(x=>!x.r)?'●':'')+(daily.some(x=>x.r)?'◆':''))
+ add(b,'span',(daily.some(x=>!x.r&&!x.prospect)?'●':'')+(daily.some(x=>x.r||x.prospect)?'◆':''))
  b.onclick=()=>{agendaDate=d;agendaOnlyDay=true;draw()}
  }
  const sub=add(list,'div','','spread')
@@ -385,11 +396,12 @@ function calendarPanel(p,rs){
  if(!visible.length)add(list,'p','Aucun événement à afficher.')
  let next
  for(const x of visible){
- const contacts=x.r?[x.r]:rs.filter(r=>r.email&&x.emails.some(e=>e?.toLowerCase()===r.email.toLowerCase()))
+ const contacts=x.prospect?[]:x.r?[x.r]:rs.filter(r=>r.email&&x.emails.some(e=>e?.toLowerCase()===r.email.toLowerCase()))
  const row=add(list,'div','','calRow')
  if(!next&&x.at>=Date.now())next=row
- add(row,'small',(x.r?'◆ ':'● ')+label(x.at)+(x.r?((x.projectDate?x.projectDate<CDBDay.day(Date.now()):x.at<Date.now())?' · En retard':''):' · '+hour(x.at)+(x.end?' – '+hour(x.end):''))+(x.pending?' · À confirmer':''))
+ add(row,'small',(x.r||x.prospect?'◆ ':'● ')+label(x.at)+(x.prospect?' · '+hour(x.at)+(x.at<Date.now()?' · En retard':''):x.r?((x.projectDate?x.projectDate<CDBDay.day(Date.now()):x.at<Date.now())?' · En retard':''):' · '+hour(x.at)+(x.end?' – '+hour(x.end):''))+(x.pending?' · À confirmer':''))
  add(row,'strong',x.title||'Rendez-vous')
+ if(x.prospect)add(row,'button',prosName(x.prospect.kind,x.prospect.r),'alt').onclick=()=>prosOpen(x.prospect.kind,x.prospect.r.id)
  for(const r of contacts)add(row,'button',r.name||r.email||'Ouvrir le dossier','alt').onclick=()=>show(r)
  }
  if(next&&!agendaOnlyDay)list.scrollTop=Math.max(0,next.offsetTop-48)
@@ -398,7 +410,7 @@ function calendarPanel(p,rs){
  if(!connections.Cal){status.textContent='Cal.com à connecter · Relances uniquement';return}
  api('calendar',{start:+first,end:+end}).then(v=>{
  if(!root.isConnected)return
- items.push(...v.items);status.textContent=v.partial?'Liste Cal.com partielle':v.items.length+' rendez-vous Cal.com · '+items.filter(x=>x.r&&x.at>=+first&&x.at<+end).length+' relance(s)'
+ items.push(...v.items);status.textContent=v.partial?'Liste Cal.com partielle':v.items.length+' rendez-vous Cal.com · '+items.filter(x=>(x.r||x.prospect)&&x.at>=+first&&x.at<+end).length+' relance(s)'
  draw()
  }).catch(e=>status.textContent=e.message)
 }
@@ -406,7 +418,7 @@ function render(){
  $('mobileAlerts').hidden=view!==0
  dock()
  let p=$('panel');p.replaceChildren();$('tabs').replaceChildren()
- const overdue=data.filter(late).length
+ const overdue=data.filter(late).length+prosFollowItems().filter(x=>x.due<=Date.now()).length
  for(const [name,ids] of navGroups){
   const grp=add($('tabs'),'div','','navGroup');add(grp,'p',name,'navLabel')
   for(const i of ids){
@@ -443,13 +455,14 @@ function render(){
  }
  if(view===0){
  focusStrip(p,rs,deals,due)
+ prosFollowDashboard(p)
  dayHome(p,rs)
  projectDay(p,rs)
  const subscriptions=CDBRecurring.summary(rs,CDBDay.day(Date.now()))
  for(const {r,label} of subscriptions.alerts)add(p,'button',[company(r)||r.name||r.email,label].join(' · '),'card').onclick=()=>go(14)
  outlook(p,rs,deals)
  let tiles=add(p,'div','','tiles')
- for(let [name,num,i] of [['Potentiel estimé',total(deals),1],['Signé ou terminé',total(rs.filter(won)),3],['Contacts',new Set(rs.map(identity)).size,2],['Relances dues',rs.filter(late).length,4]]){
+ for(let [name,num,i] of [['Potentiel estimé',total(deals),1],['Signé ou terminé',total(rs.filter(won)),3],['Contacts',new Set(rs.map(identity)).size,2],['Relances dues',rs.filter(late).length+prosFollowItems().filter(x=>x.due<=Date.now()).length,4]]){
  let b=add(tiles,'button',name);add(b,'strong',num);b.onclick=()=>{if(i===3){$('filter').value='Toutes';$('search').value=''}go(i)}
  }
  add(p,'small','Montants saisis par dossier, hors tests. Les montants signés ne représentent pas les encaissements.')
@@ -477,7 +490,7 @@ function render(){
  }if(!list.children.length)add(list,'p','Aucun contact à afficher.')}
  search.oninput()
  }else if(view===3)list()
- else if(view===4){dayTasks(p,rs,true);relancesPanel(p,due,deals.filter(r=>!CDBDay.task(r,Date.now())||r.due))}
+ else if(view===4){prosFollowDashboard(p,true);dayTasks(p,rs,true);relancesPanel(p,due,deals.filter(r=>!crmDayTask(r,Date.now())||r.due))}
  else if(view===5){
  let g=add(p,'div','','pair');group(g,'Devis à préparer',deals.filter(r=>stages.indexOf(r.stage)<2));group(g,'Contrats à préparer',deals.filter(r=>r.stage==='Devis accepté'))
  group(p,'Versions enregistrées',rs.filter(r=>r.docs?.length));if(data.some(r=>r.quoteBin?.length))group(p,'Corbeille des documents',data.filter(r=>r.quoteBin?.length))
@@ -581,7 +594,7 @@ document.addEventListener('visibilitychange',incoming)
 let studioForms=[]
 let apolloReady=false
 async function load(){
- let result=await api('list');testKeyReady=!!result.billingReady;zoConfigured=result.zoReady;connections=result.services||{};apolloReady=!!result.apolloReady;data=result.rows.filter(r=>!r.deleted);for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
+ let result=await api('list');testKeyReady=!!result.billingReady;connections=Object.fromEntries(connectionKeys.map(key=>[key,!!result.services?.[key]]));apolloReady=!!result.apolloReady;data=result.rows.filter(r=>!r.deleted);for(const [id,x] of pending)if(!Object.keys(x.changes).length)pending.delete(id)
  $('auth').hidden=true;$('board').hidden=false;$('exit').hidden=false
  $('summary').textContent=data.filter(active).length+' en cours · '+data.filter(late).length+' à relancer · '+data.length+' au total'
  $('links').replaceChildren()
@@ -590,6 +603,7 @@ async function load(){
  let p=add($('links'),'p',''),a=add(p,'a',name+' ↗');a.href='/'+slug;a.target='_blank';a.rel='noopener'
 
  })
+ try{await prosLoad()}catch(e){prosState.loaded=false;prosState.error='Suivi de prospection indisponible : '+e.message;prosState.contacts=[];prosState.accounts=[]}
  render();let row=data.find(r=>r.id===selected);if(row)detail(row)
 }
 const leadSel=new Set()
@@ -638,7 +652,8 @@ function list(){
 function stageTone(r){return r.archived?'muted':won(r)?'ok':r.stage==='Perdu'?'danger':['Devis envoyé','Devis accepté','Contrat envoyé'].includes(r.stage)?'info':r.stage==='Test'?'muted':''}
 $('qualFilter').onchange=list;criteria.qualification[1].forEach(v=>opt($('qualFilter'),v,v))
 $('filter').onchange=list;$('search').oninput=list;$('scope').onchange=list
-let zoConfigured=false,connections={},autoBrief=false
+const connectionKeys=['Cal','Apollo','SignWell','OpenAI']
+let connections={},autoBrief=false
 const briefed=new Set()
 function strategyGoalsPanel(p,today){
  const box=add(p,'section','','memo');add(box,'h2','Objectifs stratégiques · business plan')
@@ -849,24 +864,12 @@ function outlook(p,rs,deals){
  }
  add(d,'strong',closed.length?'Taux de gain sur dossiers clos · '+Math.round(100*signed.length/closed.length)+' % ('+signed.length+'/'+closed.length+')':'Aucun dossier clos')
  add(d,'p','Signé ou terminé · '+total(signed)+' HT. Les encaissements sont suivis séparément.')
- const box=add(p,'details','','enrich');add(box,'summary','Connexions · '+Object.values(connections).filter(Boolean).length+' sur 5 configurées')
- const setup={Zoho:'ZOHO_DC, ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET',Cal:'CAL_API_KEY · lecture des réservations',SignWell:'SIGNWELL_API_KEY',OpenAI:'OPENAI_API_KEY',Apollo:'APOLLO_API_KEY'}
- if(zoConfigured&&!connections.Zoho){
- add(box,'h3','Connecter Zoho Mail')
- add(box,'p','Accès en lecture seule à contact@cdbprojects.com. Le jeton de renouvellement sera conservé chiffré sur le serveur du CRM.')
- add(box,'small','ZohoMail.messages.READ,ZohoMail.accounts.READ')
- const code=ctrl(box,'Code temporaire Zoho')
- code.type='password';code.autocomplete='off';code.spellcheck=false
- bind(add(box,'button','Connecter Zoho Mail'),async()=>{
- const value=code.value.trim();code.value=''
- if(!value)throw Error('Colle le code temporaire généré dans Zoho.')
- await api('zoConnect',{code:value});await load();say('Connexion Zoho Mail vérifiée.')
- })
- }
+ const box=add(p,'details','','enrich');add(box,'summary','Connexions · '+connectionKeys.filter(key=>connections[key]).length+' sur '+connectionKeys.length+' configurées')
+ const setup={Cal:'CAL_API_KEY · lecture des réservations',SignWell:'SIGNWELL_API_KEY',OpenAI:'OPENAI_API_KEY',Apollo:'APOLLO_API_KEY'}
  // Cartes d'intégration : « Configuré » = accès renseignés sur le serveur, sans prétendre à une connexion vérifiée.
- const about={Zoho:'Lecture seule des échanges de la boîte de contact.',Cal:'Lecture des rendez-vous réservés.',SignWell:'Signature électronique des devis et contrats.',OpenAI:'Préparation des rendez-vous, uniquement sur demande (facturable).',Apollo:'Synchronisation en lecture seule des prospects et entreprises.'}
+ const about={Cal:'Lecture des rendez-vous réservés.',SignWell:'Signature électronique des devis et contrats.',OpenAI:'Préparation des rendez-vous, uniquement sur demande (facturable).',Apollo:'Synchronisation en lecture seule des prospects et entreprises.'}
  const grid=add(box,'div','','integrations')
- for(let key of Object.keys(connections).sort())if(key!=='Zoho'||connections.Zoho||!zoConfigured){
+ for(const key of [...connectionKeys].sort()){
   const card=add(grid,'div','','integration'),head=add(card,'span','','gLine');add(head,'b',key);add(head,'span',connections[key]?'Configuré':'À configurer','badge '+(connections[key]?'ok':'muted'))
   add(card,'small',about[key]||'')
   if(!connections[key]){const t=add(card,'details','');add(t,'summary','Configuration technique');add(t,'small','Variables d’environnement Netlify : '+setup[key])}
@@ -885,21 +888,24 @@ function meeting(root,r){
  const ok=r.stage!=='Test'&&r.email
  let prepare=null
 
- for(const key of ['Cal','Zoho']){
  const section=add(box,'div','','firm')
- add(section,'strong',key==='Cal'?'Cal.com · rendez-vous à venir, passés et annulés':'Zoho Mail · échanges récents')
- if(!connections[key]||!ok){add(section,'p',!connections[key]?'Connexion à configurer':'Dossier réel avec e-mail requis');continue}
- const button=add(section,'button','Actualiser','alt'),output=add(section,'div')
- bind(button,async()=>{
- const {items}=await ask('channel',{channel:key})
- output.replaceChildren()
- const next=key==='Cal'&&items.filter(x=>x.status==='À venir'&&x.at>Date.now()).sort((a,b)=>a.at-b.at)[0]
- if(next&&prepare&&autoBrief&&box.isConnected&&!briefed.has(r.id+next.at)){briefed.add(r.id+next.at);await prepare()}
- add(output,'small',date(Date.now())+' · '+items.length+' résultat(s) pour cet e-mail')
- for(const x of items){const line=add(output,'details');add(line,'summary',date(x.at)+' · '+x.status+' · '+x.subject);if(x.summary)add(line,'p',x.summary)}
- })
- box.addEventListener('toggle',()=>{if(box.open)button.click()},{once:true})
+ add(section,'strong','Cal.com · rendez-vous à venir, passés et annulés')
+ if(!connections.Cal||!ok){
+  add(section,'p',!connections.Cal?'Connexion à configurer':'Dossier réel avec e-mail requis')
+ }else{
+  const button=add(section,'button','Actualiser','alt'),output=add(section,'div')
+  bind(button,async()=>{
+   const {items}=await ask('channel',{channel:'Cal'})
+   output.replaceChildren()
+   const next=items.filter(x=>x.status==='À venir'&&x.at>Date.now()).sort((a,b)=>a.at-b.at)[0]
+   if(next&&prepare&&autoBrief&&box.isConnected&&!briefed.has(r.id+next.at)){briefed.add(r.id+next.at);await prepare()}
+   add(output,'small',date(Date.now())+' · '+items.length+' résultat(s) pour cet e-mail')
+   for(const x of items){const line=add(output,'details');add(line,'summary',date(x.at)+' · '+x.status+' · '+x.subject);if(x.summary)add(line,'p',x.summary)}
+  })
+  box.addEventListener('toggle',()=>{if(box.open)button.click()},{once:true})
  }
+ add(box,'h3','E-mails · suivi manuel')
+ add(box,'p','La messagerie professionnelle est gérée dans Apple Mail (iCloud+), sans accès à la boîte personnelle depuis le CRM. Pour consigner un échange, choisis E-mail dans Type d’activité, ajoute le résumé au journal et enregistre le suivi.')
  add(box,'h3','Préparation du rendez-vous')
  add(box,'p',[service(r)||r.form,r.stage,r.amount!=null?money(r.amount)+' HT':'Budget à préciser'].join(' · '))
  const last=r.reports?.[0]
@@ -929,6 +935,7 @@ function enrichPanel(root,r){
  const d=add(p,'div','','firm')
  add(d,'strong',x.name||x.employer||'Profil')
  add(d,'p',[x.title,x.employer,x.industry,x.domain,x.headcount&&x.headcount+' salariés estimés',x.city,x.country,x.address,x.siren&&'SIREN '+x.siren,x.siret&&'SIRET '+x.siret,x.activity&&'APE '+x.activity].filter(Boolean).join(' · '))
+ if(source==='registry')prosRegistryBadge(d,x,r.company)
  if(x.siren)link(d,'Annuaire des entreprises ↗','https://annuaire-entreprises.data.gouv.fr/entreprise/'+encodeURIComponent(x.siren))
  if(/^https:\/\/([a-z]+\.)?linkedin\.com\/in\//i.test(x.linkedin))link(d,'Profil LinkedIn ↗',x.linkedin)
  add(d,'small',(source==='registry'?'Annuaire':'Apollo')+' · '+date(x.at))
@@ -942,10 +949,10 @@ function enrichPanel(root,r){
  bind(add(bar,'button','Rechercher en France'),async()=>show((await api('lookupCompany',{q:q.value.trim(),id:r.id})).items,'registry'))
  const li=add(bar,'a','Recherche LinkedIn ↗');li.target='_blank';li.rel='noopener noreferrer'
  q.oninput=()=>{li.href='https://www.linkedin.com/search/results/people/?keywords='+encodeURIComponent([r.name,q.value].filter(Boolean).join(' '))};q.oninput()
- if(apolloReady&&r.email&&r.stage!=='Test')bind(add(bar,'button','Consulter Apollo','alt'),async()=>{
+ if(apolloReady&&r.email&&r.stage!=='Test'&&prosRegistryState(r.registry,r.company)!=='blocked')bind(add(bar,'button','Consulter Apollo','alt'),async()=>{
  if(confirm('Transmettre '+r.email+' à Apollo pour cette recherche ? Des crédits peuvent être débités selon ton forfait.'))show((await api('apolloPreview',{id:r.id,revision:r.revision||0,confirm:true})).items,'apollo')
  })
- else add(box,'small',apolloReady?'Apollo nécessite un dossier réel avec e-mail.':'Apollo non configuré sur le serveur.')
+ else add(box,'small',prosRegistryState(r.registry,r.company)==='blocked'?'Apollo désactivé : ne pas contacter.':apolloReady?'Apollo nécessite un dossier réel avec e-mail.':'Apollo non configuré sur le serveur.')
  if(r.suggestions?.length&&!r.registry)show(r.suggestions,'registry')
  for(const k of ['registry','apollo'])if(r[k])card(saved,r[k],k,true)
 }
@@ -996,7 +1003,15 @@ function detail(r){
  dmLeadMenu(top,r,{onEdit:()=>$('dmEditAnchor')?.scrollIntoView({behavior:'smooth',block:'start'})})
  if(r.archived)add(root,'p','Dossier archivé le '+date(r.archived.at)+' · consultable, exclu des vues actives, des prévisions et des relances automatiques.','dmWarn')
  add(root,'h2',r.name||r.form);add(root,'p',r.email);add(root,'small',r.form+' · '+date(r.created))
+ const contactLinks={...r,phone:phone(r),website:r.answers.find(([k])=>k==='Site internet')?.[1]||r.apollo?.website,linkedin:r.answers.find(([k])=>k==='LinkedIn')?.[1]||r.apollo?.linkedin}
+ for(const f of CDBProspect.SOCIAL_FIELDS)contactLinks[f]=r.answers.find(([k])=>k===CDBProspect.LABELS[f])?.[1]
+ // Les profils liés restent la source de vérité si le prospect a été modifié après conversion.
+ const linkedContact=prosState.contacts.find(p=>p.leadId===r.id)
+ if(linkedContact)for(const f of ['website','linkedin',...CDBProspect.SOCIAL_FIELDS])contactLinks[f]=linkedContact[f]
+ prosQuickLinks(root,contactLinks,{blocked:r.stage==='Test'||r.interest==='Aucun'||prosRegistryState(linkedContact?.registry,linkedContact?.company)==='blocked'})
+
  cycleBox(root,r)
+ prosFollowInDossier(root,r)
  if(CDBDay.allowed(r)&&(CDBDay.prospect(r)||won(r)))add(root,'button','Préparer un message','alt').onclick=()=>draftEditor(r,messageKind(r))
  enrichPanel(root,r)
  signatureSection(root,r)
@@ -1027,12 +1042,12 @@ function detail(r){
  let due=field('input','Prochaine relance interne');due.type='datetime-local'
  if(r.due)due.value=new Date(r.due-new Date(r.due).getTimezoneOffset()*60000).toISOString().slice(0,16)
  quickDates(root,due)
- let notes=field('textarea','Notes internes');notes.value=r.notes
+ let notes=CDBNotes.editor(root,r.notes||'',r.notesRich,6000)
  let channel=field('select','Type d’activité');for(let c of ['Note','Appel','E-mail','Rendez-vous','Visio','LinkedIn','WhatsApp'])opt(channel,c,c)
- let log=field('textarea','Ajouter au journal');log.maxLength=1200;notes.maxLength=6000
+ let log=field('textarea','Ajouter au journal');log.maxLength=1200
  bind(add(root,'button','Enregistrer le suivi'),async()=>{
  if(!amount.checkValidity())throw Error('Vérifie le montant.')
- await api('save',{id:r.id,revision:r.revision||0,lossReason:reason.value,expectedClose:expected.value,amount:amount.value===''?null:Number(amount.value),channel:channel.value,log:log.value,...Object.fromEntries(Object.entries(extra).map(([k,e])=>[k,e.value])),stage:stage.value,due:due.value?Date.parse(due.value):null,notes:notes.value});await load();say('Suivi enregistré.')})
+ await api('save',{id:r.id,revision:r.revision||0,lossReason:reason.value,expectedClose:expected.value,amount:amount.value===''?null:Number(amount.value),channel:channel.value,log:log.value,...Object.fromEntries(Object.entries(extra).map(([k,e])=>[k,e.value])),stage:stage.value,due:due.value?Date.parse(due.value):null,notes:notes.value,notesRich:notes.rich});await load();say('Suivi enregistré.')})
  projectEdit(root,r)
  let journal=add(root,'details','');add(journal,'summary','Journal du dossier')
  for(let x of r.history||[]){add(journal,'small',date(x.at));add(journal,'pre',x.text)}

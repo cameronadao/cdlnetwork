@@ -312,3 +312,16 @@ test('Aucune clé ni appel Apollo direct dans les fichiers servis au navigateur'
   assert.ok(!/api\.apollo\.io|X-Api-Key|APOLLO_API_KEY\s*[:=]/i.test(s),f)
  }
 })
+
+test('Le menu Pays inclut 249 pays/territoires, France en premier, sans réécrire les anciennes valeurs',()=>{
+ const names=cli.COUNTRIES
+ assert.equal(names.length,249)
+ assert.equal(new Set(names).size,249)
+ assert.equal(names[0],'France')
+ assert.deepEqual(names.slice(1),names.slice(1).sort(new Intl.Collator('fr').compare))
+ for(const name of ['Royaume-Uni','États-Unis','Suisse','Canada','Belgique','Émirats arabes unis'])assert.ok(names.includes(name),name)
+ assert.deepEqual(cli.countryOptions(''),[['','Non renseigné'],...names.map(n=>[n,n])])
+ assert.deepEqual(cli.countryOptions('United Kingdom').slice(0,3),[['','Non renseigné'],['United Kingdom','United Kingdom (valeur existante)'],['France','France']])
+ assert.equal(cli.countryOptions('France').filter(([v])=>v==='France').length,1)
+ assert.equal(cli.cleanItem('contacts',{country:'United Kingdom'}).country,'United Kingdom')
+})

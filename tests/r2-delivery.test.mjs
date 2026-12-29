@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createSignedDownloads, getDeliveryAssets, requiredEnvironment } from '../netlify/functions/_shared/commerce.mjs';
 import { presignR2, r2Settings } from '../netlify/functions/_shared/r2.mjs';
 
-const R2 = { R2_ENDPOINT: 'https://account.eu.r2.example.test', R2_BUCKET: 'files', R2_ACCESS_KEY_ID: 'id', R2_SECRET_ACCESS_KEY: 'hidden-secret' };
+const R2 = { R2_ENDPOINT: 'https://00000000000000000000000000000000.eu.r2.cloudflarestorage.com', R2_BUCKET: 'cdb-digital-products', R2_ACCESS_KEY_ID: 'id', R2_SECRET_ACCESS_KEY: 'hidden-secret' };
 
 function setup(t, answer, environment = {}) {
   const saved = { ...process.env }, realFetch = globalThis.fetch, realError = console.error;
@@ -14,7 +14,7 @@ function setup(t, answer, environment = {}) {
     STRIPE_SECRET_KEY: 'x', STRIPE_WEBHOOK_SECRET: 'x', RESEND_API_KEY: 'x', RESEND_FROM_EMAIL: 'x' }, R2, environment);
   globalThis.fetch = async (input, options = {}) => {
     const url = new URL(String(input));
-    if (url.host === 'account.eu.r2.example.test') {
+    if (url.host === new URL(R2.R2_ENDPOINT).host) {
       assert.equal(options.method, 'HEAD');
       calls.r2.push(decodeURIComponent(url.pathname));
       const status = answer(decodeURIComponent(url.pathname));
@@ -43,7 +43,7 @@ test('every delivered file gets a 24-hour R2 link that keeps its exact name and 
     assert.deepEqual(links.map((link) => link.name), entries.map((entry) => entry.name));
     links.forEach((link, index) => {
       const url = new URL(link.url);
-      assert.equal(decodeURIComponent(url.pathname), `/files/${entries[index].path}`);
+      assert.equal(decodeURIComponent(url.pathname), `/cdb-digital-products/${entries[index].path}`);
       assert.equal(url.searchParams.get('X-Amz-Expires'), '86400');
       assert.doesNotMatch(link.url, /hidden-secret/);
       assert.doesNotMatch(url.pathname, /[!'()*]/);
@@ -61,32 +61,25 @@ test('a path without its extension is found with .epub', async (t) => {
 });
 
 for (const [label, status] of [['missing', 404], ['refused', 403], ['down', 500], ['unreachable', 0]]) {
-  test(`Supabase delivers when R2 is ${label}`, async (t) => {
+  test(`R2 ${label} blocks delivery even with legacy storage configured`, async (t) => {
     const calls = setup(t, () => status);
-    const [link] = await createSignedDownloads('petit-utile-fini');
-    assert.equal(new URL(link.url).host, 'db.example.test');
-    assert.equal(calls.supabase.length, 1);
+    await assert.rejects(createSignedDownloads('petit-utile-fini'), /R2 answered|fetch failed/);
+    assert.ok(calls.r2.length);
+    assert.equal(calls.supabase.length, 0);
   });
 }
 
-test('without a fallback a missing file is an error, never a dead link', async (t) => {
-  setup(t, () => 404);
-  delete process.env.SUPABASE_BUCKET;
-  await assert.rejects(createSignedDownloads('petit-utile-fini'), /signing failed/);
-  assert.deepEqual(requiredEnvironment(), []);
-});
-
-test('Supabase stays in charge until all four R2 settings exist', async (t) => {
+test('invalid R2 configuration fails before any network call', async (t) => {
   const calls = setup(t, () => 200);
-  for (const key of Object.keys(R2)) {
-    const value = process.env[key];
-    delete process.env[key];
-    assert.equal(r2Settings(), null, key);
+  for (const [key, value] of [...Object.keys(R2).map(key => [key, ' ']),
+    ['R2_BUCKET', 'cdb-public-assets'], ['R2_ENDPOINT', 'https://example.test']]) {
     process.env[key] = value;
+    assert.equal(r2Settings(), null, key);
+    assert.ok(requiredEnvironment().length);
+    await assert.rejects(createSignedDownloads('petit-utile-fini'), /R2 EU delivery unavailable/);
+    process.env[key] = R2[key];
   }
-  delete process.env.R2_SECRET_ACCESS_KEY;
-  await createSignedDownloads('petit-utile-fini');
-  assert.deepEqual([calls.r2.length, calls.supabase.length], [0, 1]);
+  assert.deepEqual(calls, { r2: [], supabase: [] });
   delete process.env.SUPABASE_BUCKET;
-  assert.deepEqual(requiredEnvironment(), ['SUPABASE_BUCKET']);
+  assert.deepEqual(requiredEnvironment(), []);
 });

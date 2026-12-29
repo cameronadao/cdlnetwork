@@ -1,5 +1,293 @@
 [
   {
+    "id": "tirage-au-sort-stand-garder-adresses",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Tirage au sort sur un stand : pouvez-vous garder les adresses ?"
+    },
+    "seoTitle": {
+      "fr": "Tirage au sort au marché : garder les adresses ? | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Vous faites gagner un panier au marché ? Ce que vous pouvez faire des adresses, un bulletin à recopier et une version sans aucune adresse."
+    },
+    "summary": {
+      "fr": "Soixante bulletins dans l’urne, soixante e-mails. À qui pouvez-vous écrire ? Un bulletin à recopier, ce que l’on garde, et une version sans aucune adresse."
+    },
+    "category": {
+      "fr": "Vente sur les marchés · Méthode",
+      "en": "Selling at markets · How-to"
+    },
+    "publishedAt": "2026-12-26",
+    "image": "/assets/images/editorial/tirage-au-sort-stand-garder-adresses-photo.webp",
+    "imageAlt": {
+      "fr": "Un panier en osier rempli de raisins, de pommes, de figues et de poires, vu de dessus",
+      "en": "A wicker basket of grapes, apples, figs, and pears seen from above"
+    },
+    "url": {
+      "fr": "/article-tirage-au-sort-stand-garder-adresses.html?lang=fr",
+      "en": "/article-tirage-au-sort-stand-garder-adresses.html?lang=fr"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=we-met-on-saturday&lang=fr"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « On s’est croisés samedi »"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Le panier garni est sur la table, l’urne à côté. Le soir, vous rentrez avec soixante bulletins et soixante adresses e-mail. Il serait dommage de ne pas leur envoyer votre lettre d’information."
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : ces adresses servent à prévenir le gagnant, puis à rien d’autre. Pour écrire aux participants, il faut leur accord, donné à part, sur le bulletin. Et une personne qui refuse vos nouvelles garde exactement les mêmes chances de gagner."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : Corentin et le panier à café"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif. Corentin torréfie du café près de Vannes. En mai, au marché, il fait gagner un panier : trois paquets de café et deux tasses. Son bulletin demande le nom, l’e-mail, le téléphone et l’adresse postale. En bas, une ligne : « En participant, j’accepte de recevoir les offres de la brûlerie. »"
+        },
+        {
+          "type": "p",
+          "text": "Cette ligne pose problème. Elle mélange deux choses : jouer, et recevoir de la publicité."
+        },
+        {
+          "type": "h2",
+          "text": "Jouer d’un côté, recevoir des nouvelles de l’autre"
+        },
+        {
+          "type": "p",
+          "text": "La CNIL demande que l’on puisse participer à un jeu concours sans être obligé de recevoir de la prospection. Elle écarte aussi l’idée de donner des chances supplémentaires à ceux qui acceptent (CNIL, jeux concours, 2016)."
+        },
+        {
+          "type": "p",
+          "text": "Cette fiche a dix ans, et ses formalités de déclaration ne sont pas à reprendre telles quelles. Mais la règle de l’accord n’a pas faibli. Une page datée du 10 juin 2026 le répète : pour écrire à un particulier par e-mail ou par SMS, il faut son consentement préalable, par une action claire, par exemple une case qui lui est réservée. Une case déjà cochée est interdite (CNIL, prospection par courrier électronique)."
+        },
+        {
+          "type": "p",
+          "text": "La même page prévoit une exception pour vos clients, quand vous leur parlez de produits semblables à ceux qu’ils ont achetés. Un participant qui n’a rien acheté n’entre pas dedans."
+        },
+        {
+          "type": "h2",
+          "text": "Le bulletin, refait"
+        },
+        {
+          "type": "p",
+          "text": "Corentin a gardé une feuille de la taille d’une carte postale. Voici ses lignes, à recopier :"
+        },
+        {
+          "type": "table",
+          "label": "Le bulletin, refait",
+          "headers": {
+            "fr": [
+              "La ligne",
+              "Ce qui est écrit"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Le titre",
+                "« Gagnez le panier à café. Tirage samedi à midi, ici. »"
+              ],
+              [
+                "À remplir",
+                "Prénom, puis téléphone ou e-mail, « pour vous prévenir si vous gagnez »"
+              ],
+              [
+                "La case, vide",
+                "☐ « Je veux aussi recevoir la lettre de la brûlerie, une fois par mois, à cet e-mail : … »"
+              ],
+              [
+                "Juste dessous",
+                "« Cocher ou non ne change rien au tirage. Vous pouvez vous désinscrire à tout moment. »"
+              ],
+              [
+                "La date",
+                "Écrite par la personne"
+              ],
+              [
+                "En bas",
+                "Nom et adresse de la brûlerie. « Vos coordonnées servent à prévenir le gagnant. Les bulletins sans case cochée sont détruits le 30 juin. » Où lire le règlement et ses droits"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "L’adresse postale a disparu. Le gagnant viendra chercher son panier, ou la donnera à ce moment-là."
+        },
+        {
+          "type": "p",
+          "text": "Relisez la case. Elle dit quoi, à quel rythme et par quel moyen. « J’accepte de recevoir des informations » ne dit rien de tout cela."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que l’on garde, et jusqu’à quand"
+        },
+        {
+          "type": "table",
+          "label": "Ce que l’on garde, et jusqu’à quand",
+          "headers": {
+            "fr": [
+              "Sur le bulletin",
+              "À quoi il sert",
+              "Corentin le garde"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Prénom, téléphone ou e-mail",
+                "Prévenir le gagnant",
+                "Jusqu’au 30 juin, puis destruction"
+              ],
+              [
+                "Case vide",
+                "À rien : c’est un non",
+                "Jamais recopié ailleurs"
+              ],
+              [
+                "Case cochée et e-mail",
+                "Envoyer la lettre",
+                "Jusqu’à la désinscription"
+              ],
+              [
+                "Bulletin coché, avec sa date",
+                "Montrer que l’accord a été donné",
+                "Aussi longtemps que l’adresse sert"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La date du 30 juin est son choix : le temps de joindre le gagnant et d’en tirer un autre s’il ne répond pas. Choisissez la vôtre avant le marché et écrivez-la sur le bulletin."
+        },
+        {
+          "type": "h2",
+          "text": "Et le tirage lui-même, est-il permis ?"
+        },
+        {
+          "type": "p",
+          "text": "En France, les loteries sont interdites par principe. Il existe une exception pour les loteries publicitaires, à condition qu’elles ne soient pas déloyales. Elles doivent être gratuites ; une obligation d’achat est possible, mais l’achat doit porter sur le produit, pas sur le droit de jouer (DGCCRF, fiche du 11 mars 2026)."
+        },
+        {
+          "type": "p",
+          "text": "En clair, pour un stand :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Bulletin gratuit : le cas le plus simple.",
+              "Un bulletin par paquet acheté, au prix habituel : possible selon la même fiche.",
+              "Un ticket à deux euros pour tenter le panier : ce n’est plus une loterie publicitaire. Les tombolas payantes suivent d’autres règles, réservées à certains buts et soumises à une autorisation."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Écrivez un petit règlement : qui organise, ce que l’on gagne, la date, la façon de tirer, comment le gagnant est prévenu. Une page suffit pour un panier. Demandez aussi à l’organisateur du marché s’il a ses propres règles."
+        },
+        {
+          "type": "h2",
+          "text": "La version sans aucune adresse"
+        },
+        {
+          "type": "p",
+          "text": "Prenez un carnet de tickets à deux numéros. Une moitié pour la personne, l’autre dans l’urne. À midi, vous tirez, vous annoncez le numéro au micro ou sur l’ardoise, et vous l’affichez sur votre page jusqu’au samedi suivant."
+        },
+        {
+          "type": "p",
+          "text": "Il n’y a ni bulletin à détruire ni liste à protéger. Et le gagnant revient au stand. Si vous vouliez surtout que les gens s’arrêtent, c’est sans doute la meilleure version."
+        },
+        {
+          "type": "h2",
+          "text": "Vous avez déjà une boîte de vieux bulletins ?"
+        },
+        {
+          "type": "p",
+          "text": "Regardez ce qui était écrit dessus. S’il n’y avait pas de case séparée, vous n’avez pas d’accord. N’écrivez pas à tout le monde pour le demander : ce message ressemblerait déjà à de la prospection. Détruisez les bulletins et recommencez avec le nouveau modèle."
+        },
+        {
+          "type": "h2",
+          "text": "Ce qui s’est passé en mai"
+        },
+        {
+          "type": "p",
+          "text": "Suite de l’exemple fictif. Corentin a compté cinquante-deux bulletins et neuf cases cochées. Il a d’abord trouvé cela maigre. Puis il a relu les neuf. Deux personnes avaient ajouté un mot : « moulu, pas en grains » et « vous serez là en août ? »"
+        },
+        {
+          "type": "p",
+          "text": "Le panier est parti chez quelqu’un qui boit du thé."
+        },
+        {
+          "type": "h2",
+          "text": "À vérifier avant le marché"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "La participation est gratuite, ou l’achat porte sur un produit à son prix habituel",
+              "Le bulletin ne demande que ce qui sert à prévenir le gagnant",
+              "La case pour ma lettre est séparée et vide",
+              "J’ai écrit que la cocher ne change rien au tirage",
+              "Mon nom, la date de destruction et l’endroit où lire le règlement sont sur le bulletin",
+              "L’urne ferme, et personne ne peut lire les bulletins des autres"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Reprenez votre dernier bulletin et rayez tout ce qui ne sert pas à prévenir une seule personne. Ce qui reste tient souvent en deux lignes. Si vous ne faites qu’un tirage par an, cet article vous suffit."
+        },
+        {
+          "type": "p",
+          "text": "Un tirage attire des gens qui aiment les paniers. Pour garder le contact avec ceux qui s’intéressent à votre travail, une conversation et un papier bien fait vont plus loin. C’est le sujet de « On s’est croisés samedi » : 18 chapitres et 12 outils, dont un carton d’accord sans aucun lot à gagner, dans un fichier EPUB en français. Il ne promet ni ventes ni revenu. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle et ses exemples sont fictifs. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Ils promettent de repasser, puis ils perdent votre nom. L’ebook vous aide à rester trouvable, sans panier garni.",
+          "button": "Voir On s’est croisés samedi"
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "CNIL, La prospection commerciale par courrier électronique, SMS-MMS et automate d’appel, 10 juin 2026, consulté le 26 décembre 2026",
+              "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
+            },
+            {
+              "label": "CNIL, Parrainage et jeux concours (PDF), octobre 2016, consulté le 26 décembre 2026",
+              "url": "https://www.cnil.fr/sites/cnil/files/atoms/files/commerce-donnees_perso_parrainage_jeux_concours.pdf"
+            },
+            {
+              "label": "DGCCRF, Loterie : des pratiques commerciales réglementées, 11 mars 2026, consulté le 26 décembre 2026",
+              "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/loterie-des-pratiques-commerciales-reglementees"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale, sans valeur de conseil juridique."
+        }
+      ]
+    }
+  },
+  {
     "id": "client-demande-exclusivite-que-repondre",
     "audience": "business-builder",
     "title": {

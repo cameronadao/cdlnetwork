@@ -259,3 +259,142 @@ h2 .navCount{background:var(--c-surface-3);color:var(--c-text-2);vertical-align:
  .financeMetrics .memo h2{font-size:clamp(15px,4.4vw,20px)}
  .analytics details>summary{min-height:44px;align-content:center}
 }
+
+/* Éditeur Notes internes (Quill local). Barres d'outils repliables sur petit écran. */
+.noteEditor{min-width:0;margin:var(--s-3) 0}
+.noteEditorLabel{display:block;margin:0 0 6px;font-weight:650}
+.noteEditor .ql-toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:var(--c-surface-2,#f7f7f7);border-color:var(--c-border,#ccc);border-radius:8px 8px 0 0}
+.noteEditor .ql-toolbar .ql-formats{margin:0 7px 0 0;display:inline-flex;align-items:center;gap:2px}
+.noteEditor .ql-toolbar button{min-width:28px;min-height:28px;padding:3px 5px;border-radius:4px;background:transparent;color:inherit;box-shadow:none}
+.noteEditor .ql-toolbar button:hover,.noteEditor .ql-toolbar button.ql-active{background:#e2e8e4;color:#1c523a}
+.noteEditor .ql-toolbar .noteUndo,.noteEditor .ql-toolbar .noteRedo{font-size:20px;line-height:1}
+.noteEditor .ql-container{border-color:var(--c-border,#ccc);border-radius:0 0 8px 8px;font:inherit;background:#fff}
+.noteEditor .ql-editor{min-height:145px;max-height:420px;overflow:auto;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+.noteEditor .ql-editor,.noteEditor .ql-editor *{-webkit-user-select:text;user-select:text}
+.noteEditor .ql-editor::selection,.noteEditor .ql-editor *::selection{background:#b8d5ff;color:#10243f}
+.noteEditor .ql-editor:focus{outline:2px solid #8a9c92;outline-offset:-2px}
+.noteEditor .ql-snow .ql-tooltip{max-width:100%;z-index:5}
+.noteEditor .ql-snow .ql-tooltip[data-mode=link]::before{content:'Lien :'}
+.noteEditor .ql-snow .ql-tooltip a.ql-action::after{content:'Modifier'}
+.noteEditor .ql-snow .ql-tooltip.ql-editing a.ql-action::after{content:'Enregistrer'}
+.noteEditor .ql-snow .ql-tooltip a.ql-remove::before{content:'Retirer'}
+.noteEditor .noteCount{display:block;margin-top:4px;text-align:right}
+@media(max-width:600px){.noteEditor .ql-toolbar .ql-formats{margin:0;gap:1px}.noteEditor .ql-toolbar button{min-width:34px;min-height:34px}.noteEditor .ql-toolbar .ql-picker{max-width:110px}.noteEditor .ql-editor{min-height:135px}}
+
+/* Prospection : liens indépendants de la zone cliquable d'ouverture de fiche. */
+.prQuickLinks{display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin:10px 0}
+.prQuickLinks a,.prQuickLinks .prNotesShortcut{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid var(--c-border-strong);border-radius:var(--r-md);background:var(--c-surface);color:var(--c-text);font-size:var(--fs-sm);font-weight:600;text-decoration:none;overflow-wrap:anywhere;max-width:100%}
+.prQuickLinks a:hover,.prNotesShortcut:hover{background:var(--c-surface-3);text-decoration:underline}
+.prQuickLinks a:focus-visible,.prNotesShortcut:focus-visible{outline:2px solid var(--c-focus);outline-offset:2px}
+.prQuickLinks .prNotesShortcut.hasNotes{border-color:var(--c-accent);background:var(--c-accent-soft);color:var(--c-accent-ink)}
+.prNotesMessage{color:var(--c-warning);font-weight:600}.prNotesMessage:empty{display:none}
+.gFace.prWithQuickLinks{flex-wrap:wrap}
+.gFace.prWithQuickLinks>.prQuickLinks{flex:1 0 100%;width:100%;margin:0;padding:0 12px 10px;box-sizing:border-box}
+.gSelecting .prQuickLinks,.gOpen .prQuickLinks,.gDrag .prQuickLinks{display:none}
+.prSocialFields .pair{margin-top:8px}
+
+/* Fiches de prospection : l'en-tête reste atteignable dans le dialogue défilant. */
+#prospectDialog{--pr-dialog-pad:24px;scroll-padding-top:76px}
+#prospectDialog>.prStickyHead{position:sticky;top:calc(-1 * var(--pr-dialog-pad));z-index:var(--z-sticky);display:flex;flex-wrap:nowrap;gap:8px;align-items:center;margin:calc(-1 * var(--pr-dialog-pad)) calc(-1 * var(--pr-dialog-pad)) 12px;padding:12px var(--pr-dialog-pad);min-height:64px;background:var(--c-surface);border-bottom:1px solid var(--c-border)}
+#prospectDialog>.prStickyHead h2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;font-size:var(--fs-xl)}
+#prospectDialog>.prStickyHead>button,#prospectDialog>.prStickyHead>.dmMenu{flex:0 0 auto}
+#prospectDialog>.prStickyHead>button{min-height:44px}
+@media(max-width:750px){
+ #prospectDialog{--pr-dialog-pad:16px;scroll-padding-top:72px}
+ #prospectDialog>.prStickyHead{padding-block:8px}
+ #prospectDialog>.prStickyHead h2{font-size:var(--fs-lg)}
+}
+
+/* Thème natif : suit le réglage de l'appareil en direct, sans préférence persistée. */
+:root{color-scheme:light}
+@media(prefers-color-scheme:dark){
+ :root{
+  color-scheme:dark;
+  --c-bg:#121312;--c-surface:#1c1e1c;--c-surface-2:#242724;--c-surface-3:#30332f;
+  --c-text:#f2f1e9;--c-text-2:#d2d3cc;--c-text-3:#aeb3aa;
+  --c-border:#3b403a;--c-border-strong:#535a51;
+  --c-primary:#e8c98d;--c-primary-hover:#f6dca5;--c-on-primary:#211a0e;
+  --c-accent:#e0bf82;--c-accent-soft:#3d3220;--c-accent-ink:#f5d69c;
+  --c-success:#8bdbb3;--c-success-soft:#183b2c;
+  --c-info:#a8cbff;--c-info-soft:#20334c;
+  --c-warning:#f6cf84;--c-warning-soft:#42341d;
+  --c-danger:#ffb4ad;--c-danger-soft:#482522;
+  --c-focus:#a8cbff;
+  --c-danger-fill:#9d3932;--c-success-fill:#235a43;
+  --sh-1:0 1px 2px #0005;--sh-2:0 8px 24px #0006;--sh-3:0 18px 48px #0009;
+ }
+ html,body{background:var(--c-bg);color:var(--c-text)}
+ header{background:#121312;color:var(--c-text);border-bottom:1px solid var(--c-border)}
+ #exit{color:var(--c-text);border-color:var(--c-border-strong);background:transparent}
+ #board>small,#auth>small,small,#summary,.cycleTimeline small{color:var(--c-text-3)}
+ section,article,dialog,.card,.tiles button,#mobileAlerts,.strategy-cards .strategy-card,.strategy-chart,.prRow,.dmItems,.dmMenu>summary,.calList>.spread{background:var(--c-surface);color:var(--c-text);border-color:var(--c-border);box-shadow:none}
+ dialog::backdrop{background:#000b}
+ nav,#dock,hr,.firm,.calRow,.prTable th,.prTable td,.studioRow,.strategy-chart-row{border-color:var(--c-border)}
+ #dock{background:var(--c-surface)}
+ button,nav button.current,nav button:hover,.tiles button:first-child,.shortcuts button.alt:hover,#detail .shortcuts button.alt:hover,.calGrid button.current,.dmMenu[open]>summary{background:var(--c-primary);color:var(--c-on-primary)}
+ button:hover:not(:disabled){background:var(--c-primary-hover);color:var(--c-on-primary)}
+ button.alt,.lane,.memo,.shortcuts button.alt,#detail .shortcuts button.alt,#detail .memo,.prBulk{background:var(--c-surface-2);color:var(--c-text);border-color:var(--c-border)}
+ .memo .memo,#detail .memo .memo{background:var(--c-surface)}
+ button.alt:hover:not(:disabled),#items>button:hover,.card:hover,.tiles button:not(:first-child):hover{background:var(--c-surface-3);color:var(--c-text);border-color:var(--c-border-strong)}
+ nav button:not(.current),#tabs button:not(.current){background:transparent;color:var(--c-text-2)}
+ #tabs button:not(.current):hover,nav button:not(.current):hover{background:var(--c-surface-3);color:var(--c-text)}
+ #items>button,.prRow>div>button{background:var(--c-surface);color:var(--c-text);border-color:var(--c-border)}
+ .gBody,.gRow .gBody,.gRow .gBody:hover,.gMore,.gRow .gMore:hover,.gMenu button{color:var(--c-text)}
+ .gRow .gBody,.gRow .gBody:hover,.gMore{background:transparent}
+ .gRow .gMore:hover,.gMenu button:hover,.gMenu button:focus-visible{background:var(--c-surface-3)}
+ .gMenu button.danger{color:var(--c-danger)}
+ .gSel .gFace,.gRow.gSel:hover .gFace{background:var(--c-accent-soft)}
+ .gSelecting .gSel .gCheck::after{border-color:var(--c-on-primary)}
+ .gActs button{background:var(--c-surface-3);color:var(--c-text)}
+ .gActs button.primary{background:var(--c-success-fill);color:#fff}
+ .gActs button.danger,.gBar button.trash,.navCount,.relGroup.late h2 .navCount{background:var(--c-danger-fill);color:#fff}
+ .gBar,#notice.gToast{background:var(--c-surface-3);color:var(--c-text);border:1px solid var(--c-border-strong)}
+ #notice.gToast.error{background:var(--c-danger-fill);color:#fff}
+ .gBar button,#notice .gUndo,#notice .gClose{color:var(--c-text)}
+ .gBar button{background:#ffffff1f}
+ #notice:not(.gToast):not(:empty){background:var(--c-warning-soft);color:var(--c-warning)}
+ .trash{background:var(--c-danger-soft);color:var(--c-danger);border:1px solid #79504b}
+ .trash:hover:not(:disabled),.gBar button.trash:hover:not(:disabled){background:var(--c-danger-fill);color:#fff}
+ input,select,textarea{background:var(--c-surface-2);color:var(--c-text);border-color:var(--c-border-strong);accent-color:var(--c-primary)}
+ input::placeholder,textarea::placeholder{color:var(--c-text-3);opacity:1}
+ input:focus,select:focus,textarea:focus{outline-color:var(--c-focus)}
+ .remember input,.dmPick>input,.prCheck input,.prRow>input{accent-color:var(--c-primary)}
+ a,.studioLinks a{color:var(--c-info)}
+ .studioLinks a{background:var(--c-surface);border-color:var(--c-border)}
+ .studioLinks a:is(:hover,:focus-visible){background:var(--c-primary);color:var(--c-on-primary);border-color:var(--c-accent)}
+ .late{color:var(--c-danger)}
+ .badge,.prFlags .badge{background:var(--c-accent-soft);color:var(--c-accent-ink);border-color:var(--c-border)}
+ .badge.ok{background:var(--c-success-soft);color:var(--c-success)}
+ .badge.info{background:var(--c-info-soft);color:var(--c-info)}
+ .badge.danger{background:var(--c-danger-soft);color:var(--c-danger)}
+ .badge.muted{background:var(--c-surface-3);color:var(--c-text-2)}
+ .prFlags span{background:var(--c-surface-3);color:var(--c-text);border-color:var(--c-border)}
+ .prFlags .warn,.dmWarn{background:var(--c-warning-soft);color:var(--c-warning);border-color:#6a512a}
+ .registry-blocked{background:var(--c-danger-soft)!important;color:var(--c-danger)!important;border-color:#79504b}
+ .registry-clear{background:var(--c-success-soft)!important;color:var(--c-success)!important;border-color:#39664e}
+ .registry-unknown{background:var(--c-warning-soft)!important;color:var(--c-warning)!important;border-color:#6a512a}
+ .focusItem.danger,.relGroup.late{border-color:#79504b}
+ .focusItem.info{border-color:#3a577c}
+ .enrich{border-color:var(--c-border)}
+ .strategy-ring{background:conic-gradient(var(--c-success) var(--progress),var(--c-surface-3) 0)}
+ .strategy-ring:before{background:var(--c-surface)}
+ .strategy-ring.unknown,.strategy-chart-track{background:var(--c-surface-3)}
+ .strategy-values strong,.strategy-summary{color:var(--c-text)}
+ .strategy-key:before,.strategy-chart-fill{background:var(--c-accent)}
+ .strategy-key.actual:before,.strategy-chart-fill.actual{background:var(--c-success)}
+ .noteEditor .ql-container,.noteEditor .ql-snow .ql-tooltip,.noteEditor .ql-snow .ql-picker-options{background:var(--c-surface);color:var(--c-text);border-color:var(--c-border-strong)}
+ .noteEditor .ql-editor.ql-blank::before{color:var(--c-text-3)}
+ .noteEditor .ql-snow .ql-picker{color:var(--c-text-2)}
+ .noteEditor .ql-snow .ql-stroke{stroke:currentColor}
+ .noteEditor .ql-snow .ql-fill,.noteEditor .ql-snow .ql-stroke.ql-fill{fill:currentColor}
+ .noteEditor .ql-snow .ql-picker-label:hover,.noteEditor .ql-snow .ql-picker-item:hover,.noteEditor .ql-snow .ql-picker-item.ql-selected,.noteEditor .ql-toolbar button:hover,.noteEditor .ql-toolbar button.ql-active{background:var(--c-surface-3);color:var(--c-accent)}
+ .noteEditor .ql-snow .ql-tooltip a,.noteEditor .ql-editor a{color:var(--c-info)}
+ .noteEditor .ql-editor code{background:var(--c-surface-3);color:var(--c-text)}
+ .noteEditor .ql-editor blockquote,.noteEditor .ql-snow .ql-tooltip input{border-color:var(--c-border-strong)}
+}
+
+/* Enregistrement accessible pendant la saisie ; le contenu peut défiler entre les deux barres. */
+#prospectDialog{scroll-padding-bottom:72px}
+#prospectDialog>.prSaveBar{position:sticky;bottom:calc(-1 * var(--pr-dialog-pad));z-index:var(--z-sticky);display:flex;justify-content:flex-end;align-items:center;margin:12px calc(-1 * var(--pr-dialog-pad)) calc(-1 * var(--pr-dialog-pad));padding:10px var(--pr-dialog-pad);border-top:1px solid var(--c-border);background:var(--c-surface)}
+#prospectDialog>.prSaveBar button{min-height:44px}
+@media(max-width:750px){#prospectDialog>.prSaveBar button{width:100%}}

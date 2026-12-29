@@ -1,5 +1,6 @@
 import {store,prospectStore,rows,notify} from './_shared/pipeline.mjs'
 import {autoPurge} from './_shared/data-management.mjs'
+import {prospectReminders} from './_shared/prospect-reminders.mjs'
 export default async function(req,context){
  if(context?.deploy?.context!=='production'||context.deploy.published!==true)return
  const db=store()
@@ -22,6 +23,7 @@ export default async function(req,context){
  }catch{console.warn('Rappel à reprendre')}
  }
  }
+ await prospectReminders({db,pdb:prospectStore()}).catch(()=>console.warn('Rappels de prospection à reprendre'))
  // Purge de la corbeille : inactive tant que le propriétaire ne l'a pas activée (dm/settings.autoPurge).
  await autoPurge({db,pdb:prospectStore(),now:Date.now()}).then(v=>{if(v.purged)console.log('Corbeille · '+v.purged+' élément(s) purgé(s)')}).catch(()=>console.warn('Purge de la corbeille à reprendre'))
 }
