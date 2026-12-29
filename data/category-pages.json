@@ -1,0 +1,30 @@
+{
+  "workbooks-guides.html": {
+    "name": {"fr": "Guides et cahiers", "en": "Workbooks & Guides"},
+    "products": ["beauty-feed-method-30-day-workbook", "small-useful-finished", "apple-books-6843301285", "the-bible-explained-a-complete-guide-to-the-66-books", "walking-with-jesus-through-lent-46-day-devotional-ash-wednesday-resurrection-sunday", "the-power-of-affirmative-prayer-complete-guide-co-creating-reality", "the-art-of-the-first-date-masterclass-guide", "apple-books-6838911853"]
+  },
+  "planners-journals.html": {
+    "name": {"fr": "Planners et journaux", "en": "Planners & Journals"},
+    "products": ["digitals-planners-journals-canva-templates", "vacation-planner-pro-digital-excel", "beauty-feed-method-30-day-workbook", "apple-books-6838911853"]
+  },
+  "templates.html": {
+    "name": {"fr": "Modèles", "en": "Templates"},
+    "products": ["beauty-business-templates-bundle-150", "beauty-instagram-kit-160-templates-fr-en", "beauty-academy-workbook-template-bundle", "digitals-planners-journals-canva-templates"]
+  },
+  "ai-tools-resources.html": {
+    "name": {"fr": "Outils et ressources IA", "en": "AI Tools & Resources"},
+    "products": ["the-ai-marketing-edge", "the-ai-marketing-edge-bundle", "the-ai-marketing-edge-cheat-sheet", "the-ai-marketing-edge-resources-report"]
+  },
+  "digital-systems.html": {
+    "name": {"fr": "Systèmes numériques", "en": "Digital Systems"},
+    "products": ["the-shop-in-their-pocket", "who-gets-this-one", "the-page-missing-from-the-box", "apple-books-6843052713"]
+  },
+  "business-resources.html": {
+    "name": {"fr": "Ressources professionnelles", "en": "Business Resources"},
+    "products": ["the-first-revenue-stream", "three-customers-first", "one-more-leg-to-stand-on", "a-friend-sent-me", "write-to-the-people-who-said-yes", "before-you-put-your-name-on-it", "apple-books-6843301285", "instagram-b-roll-hooks-bonus"]
+  },
+  "bundles-collections.html": {
+    "name": {"fr": "Packs et collections", "en": "Bundles & Collections"},
+    "products": ["beauty-business-studio-complete-template-collection", "the-ai-marketing-edge-bundle", "the-ultimate-junior-explorer-collection", "cdl-master-library-400000-digital-products"]
+  }
+}
