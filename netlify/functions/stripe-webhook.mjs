@@ -130,6 +130,12 @@ const stripeDeliveryProducts = {
   "elle-est-de-vous-cette-photo": {
     "title": "Vendre les droits de vos photos : Elle est de vous, cette photo ?"
   },
+  "the-valentines-day-blueprint": {
+    "title": "The Valentine’s Day Blueprint"
+  },
+  "saint-valentin-mode-demploi": {
+    "title": "Saint-Valentin, mode d’emploi"
+  },
   "where-were-we": {
     "title": "Teaching a Language One-to-One: Where Were We?"
   },

@@ -60,6 +60,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | `/fr/articles/saint-valentin-savoir-ce-que-veut-son-partenaire/` | `/en/articles/what-does-your-partner-want-for-valentine-s-day-how-to-ask/` | `article-saint-valentin-savoir-ce-que-veut-son-partenaire.html, article-what-does-your-partner-want-for-valentines-day.html` |
 | article | — | `/en/articles/how-to-teach-your-spouse-english-without-turning-dinner-into-a-class/` | `article-teach-your-spouse-english.html` |
 | article | `/fr/articles/cours-particulier-annule-faire-payer/` | — | `article-cours-particulier-annule-faire-payer.html` |
 | article | — | `/en/articles/what-does-plus-plus-mean-on-a-catering-quote/` | `article-plus-plus-catering-quote.html` |
@@ -122,6 +123,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/beauty-brand-identity-consistent-touchpoints/` | `/en/articles/beauty-salon-brand-identity-keep-every-touchpoint-consistent/` | `identite-visuelle-institut-beaute-coherence-supports.html` |
 | article | `/fr/articles/campagne-noel-librairie-precommandes-retrait/` | `/en/articles/how-to-plan-a-christmas-bookshop-campaign-from-preorders-to-collection/` | `article-campagne-noel-librairie.html` |
 | article | `/fr/articles/promotion-noel-coffret-ou-remise/` | `/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/` | `article-promotion-noel-coffret-ou-remise.html` |
+| product | `/fr/produits/the-valentines-day-blueprint/` | `/en/products/the-valentines-day-blueprint/` | `/product.html?id=the-valentines-day-blueprint` |
 | product | `/fr/produits/where-were-we/` | `/en/products/where-were-we/` | `/product.html?id=where-were-we` |
 | product | `/fr/produits/the-wedding-one-decision-at-a-time/` | `/en/products/the-wedding-one-decision-at-a-time/` | `/product.html?id=the-wedding-one-decision-at-a-time` |
 | product | `/fr/produits/is-that-one-of-yours/` | `/en/products/is-that-one-of-yours/` | `/product.html?id=is-that-one-of-yours` |

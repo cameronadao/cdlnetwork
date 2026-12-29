@@ -1,5 +1,398 @@
 [
   {
+    "id": "saint-valentin-savoir-ce-que-veut-son-partenaire",
+    "audience": "family-niches-market",
+    "title": {
+      "fr": "Saint-Valentin : comment savoir ce que l’autre veut vraiment ?",
+      "en": "What Does Your Partner Want for Valentine’s Day? How to Ask"
+    },
+    "seoTitle": {
+      "fr": "Saint-Valentin : savoir ce que l’autre veut | CDB Projects",
+      "en": "What Your Partner Wants for Valentine’s Day | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "« Je ne veux rien » : que répondre ? Les phrases à dire, trois soirées possibles et comment garder la surprise.",
+      "en": "They said “nothing.” Here’s what to ask next, three kinds of evening to offer, and how to keep the surprise."
+    },
+    "summary": {
+      "fr": "L’autre dit « rien ». Voici la deuxième question à poser, et comment garder la surprise.",
+      "en": "They say “nothing.” Here’s the second question to ask, and how to keep the surprise."
+    },
+    "category": {
+      "fr": "Couple · Méthode",
+      "en": "Couples · How-to"
+    },
+    "publishedAt": "2026-12-29",
+    "image": "/assets/images/editorial/saint-valentin-savoir-ce-que-veut-son-partenaire-photo.webp",
+    "imageAlt": {
+      "fr": "Un carnet ouvert, deux tasses de café et une petite enveloppe sur une table de cuisine",
+      "en": "An open notebook, two coffee mugs, and a small envelope on a kitchen table"
+    },
+    "url": {
+      "fr": "/article-saint-valentin-savoir-ce-que-veut-son-partenaire.html?lang=fr",
+      "en": "/article-what-does-your-partner-want-for-valentines-day.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=the-valentines-day-blueprint&lang=fr",
+      "en": "/product.html?id=the-valentines-day-blueprint&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Saint-Valentin, mode d’emploi »",
+      "en": "See “The Valentine’s Day Blueprint”"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "« Tu veux quoi pour la Saint-Valentin ? — Oh, rien. » Vous voilà bien avancé."
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : ne demandez pas ce qui lui ferait plaisir. Demandez quelle soirée lui irait, entre deux ou trois options concrètes, et quel jour. Vous saurez l’essentiel, et vous garderez la surprise pour le reste."
+        },
+        {
+          "type": "p",
+          "text": "Le bon moment, c’est fin janvier. Il reste alors trois semaines pour réserver, commander ou trouver quelqu’un qui garde les enfants."
+        },
+        {
+          "type": "h2",
+          "text": "Pourquoi « rien » ne veut pas toujours dire rien"
+        },
+        {
+          "type": "p",
+          "text": "On répond « rien » pour ne pas réclamer, pour ne pas faire dépenser, ou parce que la question est trop large. Parfois aussi parce qu’on ne veut vraiment rien. Le mot est le même dans tous les cas. Il faut donc une deuxième question."
+        },
+        {
+          "type": "p",
+          "text": "« D’accord, je ne vais pas en faire trop. Un bon repas à la maison et une carte, ça te conviendrait, ou tu préfères vraiment qu’on n’en fasse rien cette année ? »"
+        },
+        {
+          "type": "p",
+          "text": "Choisir entre deux choses précises est plus facile que d’inventer une réponse. Et si c’est vraiment non, vous l’aurez entendu clairement."
+        },
+        {
+          "type": "h2",
+          "text": "Trois soirées possibles, et ce qui peut coincer"
+        },
+        {
+          "type": "table",
+          "label": "Trois soirées possibles",
+          "headers": {
+            "fr": [
+              "La soirée",
+              "À quoi elle ressemble",
+              "Ce qui peut coincer"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Discrète",
+                "Une carte, un plat préféré, les téléphones rangés",
+                "L’impression qu’il ne s’est rien passé"
+              ],
+              [
+                "Classique",
+                "Un dîner prévu, un cadeau choisi, un mot écrit",
+                "Tout est complet si l’on s’y prend tard"
+              ],
+              [
+                "Grand geste",
+                "Un voyage, une surprise avec des amis",
+                "La gêne, si l’autre voulait du calme"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La réponse de l’an dernier ne compte plus vraiment. Un bébé, un nouveau travail, un deuil ou un budget serré changent l’envie du moment."
+        },
+        {
+          "type": "h2",
+          "text": "La question qui garde la surprise"
+        },
+        {
+          "type": "p",
+          "text": "Dites tout de suite que vous ne demandez que le cadre :"
+        },
+        {
+          "type": "p",
+          "text": "« Je veux garder une partie surprise, alors je ne pose que les questions ennuyeuses. Le 14, ou un autre jour ? Plutôt discret, classique ou grandiose ? Et on s’offre des cadeaux, ou pas cette fois ? »"
+        },
+        {
+          "type": "p",
+          "text": "Vous repartez avec quatre informations utiles : l’ampleur, la date, les cadeaux et, si vous ajoutez la question, qui organise. L’autre sait que vous préparez quelque chose. Il ou elle ignore encore quoi."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple : le restaurant dont personne ne voulait"
+        },
+        {
+          "type": "p",
+          "text": "Exemple composé, tiré de notre livre. Marcus réserve chaque 14 février un restaurant coûteux. Il pense que Dana y tient. Dana est infirmière, en horaires décalés, et trouve les salles bondées épuisantes."
+        },
+        {
+          "type": "p",
+          "text": "Le jour où il pose la question, elle répond : une soirée calme, un repas cuisiné pour elle et une vraie lettre. Ils fêtent donc la Saint-Valentin le 15, son jour de repos. Marcus dépense environ un tiers de la somme habituelle. Il trouve d’abord cela trop modeste. C’est pourtant ce qu’elle avait demandé."
+        },
+        {
+          "type": "h2",
+          "text": "Que répondre ensuite"
+        },
+        {
+          "type": "table",
+          "label": "Que répondre ensuite",
+          "headers": {
+            "fr": [
+              "Vous entendez",
+              "Essayez"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "« Comme tu veux. »",
+                "Proposez deux idées précises et regardez laquelle la ou le fait sourire"
+              ],
+              [
+                "« N’en faisons pas toute une histoire. »",
+                "Un petit geste personnel, sans mise en scène"
+              ],
+              [
+                "« C’est une fête commerciale. »",
+                "« Tu préfères qu’on n’en fasse rien, ou un petit truc rien qu’à nous, un autre jour ? »"
+              ],
+              [
+                "« Tu te souviens de ce concert ? »",
+                "Notez-le. C’est une réponse."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Et s’il ou elle demande un cadeau précis ?"
+        },
+        {
+          "type": "p",
+          "text": "Offrez-le. Dans les études de Francesca Gino et Francis Flynn (2011), les personnes qui reçoivent apprécient davantage un cadeau qu’elles ont demandé qu’un cadeau choisi sans elles. Ceux qui offrent s’attendent plutôt au contraire."
+        },
+        {
+          "type": "p",
+          "text": "Le prix, lui, pèse moins qu’on ne le croit. Francis Flynn et Gabrielle Adams (2009) ont constaté que les personnes qui offrent pensent qu’un cadeau plus cher sera plus apprécié, mais que ceux qui reçoivent ne le ressentent pas ainsi. Ce sont des moyennes, pas une règle pour votre couple."
+        },
+        {
+          "type": "h2",
+          "text": "À faire cette semaine"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Choisissez un moment tranquille, pas une dispute ni un départ au travail",
+              "Posez la question du cadre : ampleur, date, cadeaux",
+              "Notez la réponse avec ses mots",
+              "Notez aussi ce qu’il vaut mieux éviter : la foule, un aliment, une surprise en public",
+              "Bloquez la date dans votre agenda"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Si vous traversez une période difficile, restez modeste. Un grand geste peut peser au lieu de rassurer, et cette soirée n’est pas le bon moment pour régler un conflit."
+        },
+        {
+          "type": "p",
+          "text": "Cet article s’appuie sur « Saint-Valentin, mode d’emploi », notre ebook. On y trouve aussi de quoi préparer la lettre, choisir le cadeau, cuisiner un dîner pour deux et répartir le tout sur 21 jours."
+        },
+        {
+          "type": "h2",
+          "text": "Sources"
+        },
+        {
+          "type": "p",
+          "text": "Gino, F. et Flynn, F. J. (2011), « Give them what they want », Journal of Experimental Social Psychology, 47 (5). Flynn, F. J. et Adams, G. S. (2009), « Money can’t buy love », Journal of Experimental Social Psychology, 45 (2)."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "“What do you want for Valentine’s Day?” “Oh, nothing.” Well, that settles it."
+        },
+        {
+          "type": "p",
+          "text": "The short answer: don’t ask what your partner wants. Ask which kind of evening sounds right, offer two or three concrete options, and ask which day. You’ll learn what matters and still keep the rest a surprise."
+        },
+        {
+          "type": "p",
+          "text": "Late January is a good time to ask. That leaves about three weeks to book a table, order a gift, or find a sitter."
+        },
+        {
+          "type": "h2",
+          "text": "Why “nothing” doesn’t always mean nothing"
+        },
+        {
+          "type": "p",
+          "text": "People say “nothing” because they don’t want to make demands, don’t want you to spend money, or can’t answer such a big question on the spot. Some people really do want nothing. The word sounds the same either way, so you need a second question."
+        },
+        {
+          "type": "p",
+          "text": "“Got it, I won’t go overboard. Would a nice meal at home and a card feel right, or would you genuinely rather we skip it this year?”"
+        },
+        {
+          "type": "p",
+          "text": "Picking between two specific things is easier than coming up with an answer from scratch. And if it’s a real no, you’ll have heard it clearly."
+        },
+        {
+          "type": "h2",
+          "text": "Three kinds of evening, and what can go wrong"
+        },
+        {
+          "type": "table",
+          "label": "Three kinds of evening",
+          "headers": {
+            "en": [
+              "The evening",
+              "What it looks like",
+              "What can go wrong"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Low-key",
+                "A card, a favorite meal, phones put away",
+                "It feels like nothing happened"
+              ],
+              [
+                "Classic",
+                "A planned dinner, a chosen gift, a written note",
+                "Everything is booked if you start late"
+              ],
+              [
+                "Big gesture",
+                "A trip, a surprise with friends",
+                "Awkwardness, if your partner wanted quiet"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Last year’s answer has expired. A new baby, a new job, a loss, or a tight month can all change what sounds good."
+        },
+        {
+          "type": "h2",
+          "text": "How to ask and keep the surprise"
+        },
+        {
+          "type": "p",
+          "text": "Say up front that you’re only asking about the outline:"
+        },
+        {
+          "type": "p",
+          "text": "“I want to keep some of this a surprise, so I’ll only ask the boring questions. The 14th, or another day? Quiet, classic, or a big deal? And are we doing gifts, or not this time?”"
+        },
+        {
+          "type": "p",
+          "text": "You come away with the scale, the date, and the gift question. Add “Do you want me to plan it?” and you have all four basics. Your partner knows something is coming, but not what."
+        },
+        {
+          "type": "h2",
+          "text": "An example: the restaurant nobody wanted"
+        },
+        {
+          "type": "p",
+          "text": "This is a composite example from our book. Every February 14, Marcus books an expensive restaurant because he assumes Dana expects it. Dana is a nurse who works late shifts, and she finds packed dining rooms exhausting."
+        },
+        {
+          "type": "p",
+          "text": "When he finally asks, she says she’d like a quiet night in, a meal cooked for her, and a real letter. So they celebrate on the 15th, her day off. Marcus spends about a third of the usual bill. At first he thinks it’s too small. It’s also exactly what she asked for."
+        },
+        {
+          "type": "h2",
+          "text": "What to say next"
+        },
+        {
+          "type": "table",
+          "label": "What to say next",
+          "headers": {
+            "en": [
+              "You hear",
+              "Try this"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "“Whatever you want.”",
+                "Offer two specific ideas and see which one gets the smile"
+              ],
+              [
+                "“Let’s not make a big deal of it.”",
+                "One small, personal thing, with no staging"
+              ],
+              [
+                "“It’s a commercial holiday.”",
+                "“Would you rather we skip it, or do something small that’s just ours, on a different day?”"
+              ],
+              [
+                "“Remember that concert?”",
+                "Write it down. That was an answer."
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "What if they ask for a specific gift?"
+        },
+        {
+          "type": "p",
+          "text": "Get it. In studies by Francesca Gino and Francis Flynn (2011), people appreciated gifts they had asked for more than gifts they hadn’t. The givers tended to expect the opposite."
+        },
+        {
+          "type": "p",
+          "text": "Price matters less than givers think, too. Francis Flynn and Gabrielle Adams (2009) found that givers expected a more expensive gift to be appreciated more, but the people receiving gifts didn’t report it that way. Those are averages, not a rule about your partner."
+        },
+        {
+          "type": "h2",
+          "text": "Do this week"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Pick a calm moment, not an argument or the rush out the door",
+              "Ask about the outline: scale, date, gifts",
+              "Write the answer down in your partner’s own words",
+              "Note what to avoid, too: crowds, a certain food, a public surprise",
+              "Put the date on your calendar"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If the two of you are going through a hard stretch, keep it modest. A big gesture can feel like pressure, and this isn’t the night to settle a conflict."
+        },
+        {
+          "type": "p",
+          "text": "This article draws on The Valentine’s Day Blueprint, our ebook. It also helps you write the letter, choose the gift, cook dinner for two, and spread the work over 21 days."
+        },
+        {
+          "type": "h2",
+          "text": "Sources"
+        },
+        {
+          "type": "p",
+          "text": "Gino, F., & Flynn, F. J. (2011). “Give them what they want.” Journal of Experimental Social Psychology, 47(5). Flynn, F. J., & Adams, G. S. (2009). “Money can’t buy love.” Journal of Experimental Social Psychology, 45(2)."
+        }
+      ]
+    }
+  },
+  {
     "id": "teach-your-spouse-english",
     "audience": "family-niches-market",
     "title": {
