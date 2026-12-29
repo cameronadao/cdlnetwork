@@ -1038,7 +1038,7 @@
     },
     "status": "published",
     "productLabel": {
-      "fr": "Voir « On s’est croisés samedi »"
+      "fr": "Acheter « On s’est croisés samedi »"
     },
     "sections": {
       "fr": [
@@ -1265,7 +1265,7 @@
         {
           "type": "cta",
           "text": "Ils promettent de repasser, puis ils perdent votre nom. L’ebook vous aide à rester trouvable, sans panier garni.",
-          "button": "Voir On s’est croisés samedi"
+          "button": "Acheter On s’est croisés samedi"
         },
         {
           "type": "sources",
