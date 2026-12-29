@@ -707,6 +707,16 @@
         "description": "Un guide en anglais pour créer un petit produit numérique et le vendre par e-mail. 13 chapitres, 3 fiches, un plan de 30 jours. EPUB."
       }
     },
+    "is-that-one-of-yours": {
+      "en": {
+        "title": "Sell Your Photos: Price, Rights, Agreement",
+        "description": "Choose thirty photos, check your rights, price each use, and write a one-page agreement. 18 chapters, 12 tools. EPUB ebook, US edition."
+      },
+      "fr": {
+        "title": "Vendre ses photos : prix, droits et accord",
+        "description": "Choisissez trente photos, vérifiez vos droits, calculez un prix par usage et écrivez un accord d'une page. 18 chapitres, 12 outils. EPUB."
+      }
+    },
     "we-met-on-saturday": {
       "en": {
         "title": "Market Booth Follow-Up: The Guide",

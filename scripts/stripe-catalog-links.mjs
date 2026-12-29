@@ -675,6 +675,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "is-that-one-of-yours",
+    "Is That One of Yours? (EPUB ebook, English)",
+    699,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "elle-est-de-vous-cette-photo",
+    "Elle est de vous, cette photo ? (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "we-met-on-saturday",
     "We Met on Saturday (EPUB ebook, English)",
     799,
