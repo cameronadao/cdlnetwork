@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { audit, readPage } from '../scripts/seo-audit.mjs';
 import { articleLinks, addRelated, relatedIds, fillArticleGrid, fillCatalogGrid, fillCategory } from '../scripts/internal-links.mjs';
 import { makeMatrix } from '../scripts/locale-routes.mjs';
+import { categoryCovers, lightCover } from '../scripts/category-covers.mjs';
 
 const json = async file => JSON.parse(await readFile(file,'utf8'));
 const [articles, products, related] = await Promise.all(['data/articles.json','data/products.json','data/related-articles.json'].map(json));
@@ -71,4 +72,14 @@ test('no page links to courses while none are sold', async () => {
   for (const file of (await readdir('.')).filter(f=>f.endsWith('.html') && f!=='courses-learning.html')) {
     assert.doesNotMatch(await readFile(file,'utf8'),/href="[^"]*(?:group=courses-training|\/courses-learning)/,file);
   }
+});
+
+test('category pages use light covers', async () => {
+  for (const cover of categoryCovers()) {
+    const light = lightCover(cover);
+    if (/^https?:/.test(light)) continue; // Hosted elsewhere, already 600 px.
+    const { size } = await stat('.'+decodeURIComponent(light.replace(/^\/?/,'/')));
+    assert.ok(size < 150*1024,cover+' weighs '+Math.round(size/1024)+' KB on the category pages: run node scripts/category-covers.mjs');
+  }
+  assert.equal(lightCover('/assets/images/missing.png'),'/assets/images/missing.png');
 });

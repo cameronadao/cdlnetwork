@@ -1,5 +1,6 @@
 // Links written into the HTML at build time, so they exist without JavaScript.
 import { slug } from './locale-routes.mjs';
+import { lightCover } from './category-covers.mjs';
 
 export const RELATED_MAX = 3;
 const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -59,7 +60,7 @@ export function fillCategory(html, file, lang, categories, entries, products) {
     if (!route) return []; // Not offered in this language.
     const product = products.find(p=>p.id===id), text = product.translations?.[lang] || {};
     const cover = product.covers?.[lang] || product.cover, summary = text.shortDescription || local(product.shortDescription,lang);
-    return ['<article class="category-item"><a href="'+route+'">'+(cover ? '<img src="'+escape(cover)+'" alt="" loading="lazy">' : '')+
+    return ['<article class="category-item"><a href="'+route+'">'+(cover ? '<img src="'+escape(lightCover(cover))+'" alt="" loading="lazy">' : '')+
       '<h3>'+escape(text.title || local(product.title,lang))+'</h3>'+(summary ? '<p>'+escape(summary)+'</p>' : '')+'</a></article>'];
   }).join('');
   const others = [...Object.keys(categories).filter(f=>f!==file).map(f=>[routeOf(f),categories[f].name[lang]]),
