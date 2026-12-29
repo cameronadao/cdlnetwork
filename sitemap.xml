@@ -1105,4 +1105,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=the-wedding-one-decision-at-a-time&amp;lang=fr" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=the-wedding-one-decision-at-a-time&amp;lang=en" />
   </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=where-were-we&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=where-were-we&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=where-were-we&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=where-were-we&amp;lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=where-were-we&amp;lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=where-were-we&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=where-were-we&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=where-were-we&amp;lang=en" />
+  </url>
 </urlset>

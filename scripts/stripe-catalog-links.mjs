@@ -703,6 +703,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "where-were-we",
+    "Where Were We? (EPUB ebook, English)",
+    699,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "on-en-etait-ou",
+    "On en était où ? (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "we-met-on-saturday",
     "We Met on Saturday (EPUB ebook, English)",
     799,
