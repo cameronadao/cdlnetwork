@@ -60,6 +60,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | — | `/en/articles/what-does-plus-plus-mean-on-a-catering-quote/` | `article-plus-plus-catering-quote.html` |
 | article | `/fr/articles/prestataire-mariage-annule-que-recuperer/` | — | `article-prestataire-mariage-annule-que-recuperer.html` |
 | article | — | `/en/articles/can-a-small-business-hold-a-raffle-try-a-free-drawing-instead/` | `article-small-business-raffle-free-drawing.html` |
 | article | `/fr/articles/tirage-au-sort-stand-garder-adresses/` | — | `article-tirage-au-sort-stand-garder-adresses.html` |

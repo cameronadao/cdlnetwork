@@ -1,5 +1,357 @@
 [
   {
+    "id": "plus-plus-catering-quote",
+    "audience": "family-niches-market",
+    "title": {
+      "en": "What Does “Plus Plus” Mean on a Catering Quote?"
+    },
+    "seoTitle": {
+      "en": "What Does “Plus Plus” Mean on a Catering Quote? | CDB Projects"
+    },
+    "metaDescription": {
+      "en": "A $70++ plate can cost $92. What the plus signs add, how to work out the real price per guest, and a message to send to every caterer."
+    },
+    "summary": {
+      "en": "One caterer says $70. The other says $86. By the time you’ve paid, they may cost the same."
+    },
+    "category": {
+      "fr": "Mariage · Méthode",
+      "en": "Weddings · How-to"
+    },
+    "publishedAt": "2026-12-29",
+    "image": "/assets/images/editorial/plus-plus-catering-quote-photo.webp",
+    "imageAlt": {
+      "en": "White plates and linen napkins on a long wedding table with candles and small flowers",
+      "fr": "Des assiettes blanches et des serviettes en lin sur une longue table de mariage, avec des bougies et de petites fleurs"
+    },
+    "url": {
+      "en": "/article-plus-plus-catering-quote.html?lang=en"
+    },
+    "productUrl": {
+      "en": "/product.html?id=the-wedding-one-decision-at-a-time&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "en": "See “The Wedding, One Decision at a Time”"
+    },
+    "sections": {
+      "en": [
+        {
+          "type": "lead",
+          "text": "“$70++ per person” means $70 before two things get added: a service charge and sales tax. With a 22 percent service charge and 8 percent tax on the whole amount, that $70 plate costs $92.23."
+        },
+        {
+          "type": "p",
+          "text": "To find your own number, you need three answers from the caterer: the service charge percentage, the tax rate, and whether the tax applies to the service charge. The math takes a minute. The message that gets you the answers is further down, ready to copy."
+        },
+        {
+          "type": "h2",
+          "text": "The Example: Renata, Cole, and Two Quotes"
+        },
+        {
+          "type": "p",
+          "text": "Renata and Cole are made up, and so are their numbers. They’re getting married in September with 90 guests, and they have two quotes on the kitchen table."
+        },
+        {
+          "type": "p",
+          "text": "Caterer A: “$70++ per person”"
+        },
+        {
+          "type": "p",
+          "text": "Caterer B: “$86 per person, service included, plus tax”"
+        },
+        {
+          "type": "p",
+          "text": "Cole has already circled the $70. Sixteen dollars times 90 guests is $1,440, and he has plans for it."
+        },
+        {
+          "type": "h2",
+          "text": "The Same Two Quotes, Side by Side"
+        },
+        {
+          "type": "p",
+          "text": "Caterer A adds a 22 percent service charge. For this example, sales tax is 8 percent, and it applies to everything on both bills."
+        },
+        {
+          "type": "table",
+          "label": "The Same Two Quotes, Side by Side",
+          "headers": {
+            "en": [
+              "Per guest",
+              "Caterer A",
+              "Caterer B"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Price on the quote",
+                "$70.00",
+                "$86.00"
+              ],
+              [
+                "Service charge",
+                "$15.40",
+                "Included"
+              ],
+              [
+                "Subtotal",
+                "$85.40",
+                "$86.00"
+              ],
+              [
+                "Sales tax, 8%",
+                "$6.83",
+                "$6.88"
+              ],
+              [
+                "What you pay",
+                "$92.23",
+                "$92.88"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The $16 gap is now 65 cents. For 90 guests, it’s about $58."
+        },
+        {
+          "type": "p",
+          "text": "It doesn’t make either caterer the better choice. It means the price has stopped being the reason, and they can go back to the food."
+        },
+        {
+          "type": "h2",
+          "text": "The Shortcut"
+        },
+        {
+          "type": "p",
+          "text": "Turn each percentage into a multiplier. A 22 percent charge becomes 1.22. An 8 percent tax becomes 1.08. Then multiply:"
+        },
+        {
+          "type": "p",
+          "text": "$70 × 1.22 × 1.08 = $92.23"
+        },
+        {
+          "type": "p",
+          "text": "Here’s what a $70 plate becomes at different service charges, still with 8 percent tax on the whole amount:"
+        },
+        {
+          "type": "table",
+          "label": "The Shortcut",
+          "headers": {
+            "en": [
+              "Service charge",
+              "Real price of a $70 plate"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "18%",
+                "$89.21"
+              ],
+              [
+                "20%",
+                "$90.72"
+              ],
+              [
+                "22%",
+                "$92.23"
+              ],
+              [
+                "24%",
+                "$93.74"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If the tax doesn’t apply to the service charge, work out each one on the $70 and add them: $70 + $15.40 + $5.60 = $91.00. For 90 guests, that small difference comes to about $111."
+        },
+        {
+          "type": "h2",
+          "text": "Is the Service Charge Taxed? It Depends on Your State"
+        },
+        {
+          "type": "p",
+          "text": "Three examples, read on December 29, 2026. They show how much a state line can change."
+        },
+        {
+          "type": "h3",
+          "text": "California"
+        },
+        {
+          "type": "p",
+          "text": "A mandatory service charge or gratuity on a catered meal is generally taxed, even if the caterer later pays it to the staff."
+        },
+        {
+          "type": "h3",
+          "text": "New York"
+        },
+        {
+          "type": "p",
+          "text": "A “service charge” is taxed. A mandatory “gratuity” isn’t, but only if it’s listed separately, called a gratuity, and paid in full to the employees. One word on the invoice can move the total."
+        },
+        {
+          "type": "h3",
+          "text": "Texas"
+        },
+        {
+          "type": "p",
+          "text": "A mandatory gratuity of 20 percent or less isn’t taxed if it’s clearly labeled and goes only to the employees who provide the service. Above 20 percent, it’s taxable."
+        },
+        {
+          "type": "p",
+          "text": "For your state, search its name plus “caterer sales tax service charge” and look for the page from the tax department. Or ask the caterer, who files the returns."
+        },
+        {
+          "type": "h2",
+          "text": "The Service Charge Probably Isn’t the Tip"
+        },
+        {
+          "type": "p",
+          "text": "This is the expensive misunderstanding. To the IRS, a tip is an amount the customer chooses freely. A charge added automatically, such as a banquet fee, is a service charge. The caterer may pass it on to the servers, keep part of it, or keep it all."
+        },
+        {
+          "type": "p",
+          "text": "So the line on the quote doesn’t tell you whether the people carrying the plates will see any of it. Ask. If the answer is yes, all of it, you may decide the matter is closed. If it’s no, decide on a tip now and give it its own line in the budget. It’s better than finding out at eleven at night, with your shoes off and no cash."
+        },
+        {
+          "type": "h2",
+          "text": "The Message to Send"
+        },
+        {
+          "type": "p",
+          "text": "Send the same one to every caterer, so the answers line up:"
+        },
+        {
+          "type": "table",
+          "label": "The Message to Send",
+          "headers": {
+            "en": [
+              "In the message",
+              "What it says"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Opening",
+                "“Hi, Thank you for the quote for September 18, for 90 guests. Before we compare, could you help us with the final price?”"
+              ],
+              [
+                "Question 1",
+                "“What is the service charge, as a percentage?”"
+              ],
+              [
+                "Question 2",
+                "“What sales tax rate do you use, and does it apply to the service charge?”"
+              ],
+              [
+                "Question 3",
+                "“Does the service charge go to the staff? All of it, or part? Is a tip expected on top?”"
+              ],
+              [
+                "Question 4",
+                "“What isn’t in the per-person price? For example: rentals, delivery, setup, bartenders, cake cutting, extra hours.”"
+              ],
+              [
+                "Question 5",
+                "“Is there a minimum number of guests or a minimum total?”"
+              ],
+              [
+                "Closing",
+                "“Could you send us one total for 90 guests with everything included, and the same total for 75? Thank you, Renata and Cole”"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The last request does most of the work. Two totals show you what 15 fewer guests would really save, and which costs don’t move at all."
+        },
+        {
+          "type": "h2",
+          "text": "What Happened with the $70 Quote"
+        },
+        {
+          "type": "p",
+          "text": "The example continues, still fictional. Caterer A wrote back the same afternoon. The service charge covered the company’s costs, tips were “appreciated,” and plates and glasses were a separate rental. Caterer B’s price included the plates."
+        },
+        {
+          "type": "p",
+          "text": "Renata and Cole chose A anyway. They’d tasted the short ribs. But they chose it at its real price, and they invited 84 people."
+        },
+        {
+          "type": "h2",
+          "text": "Before You Compare Two Quotes"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Both prices are for the same number of guests",
+              "I know each service charge, and whether the tax applies to it",
+              "I know who receives the service charge",
+              "I have a list of what isn’t included",
+              "I have one written total, not just a price per person",
+              "My budget uses the final number, not the one with the plus signs"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Take the quote you already have and find the plus signs, or the small line that says “subject to service charge and tax.” Do the multiplication on the back of it. If you only have one caterer to check, this article is all you need. The same habit helps with any big plan: separate what you owe from what you’re guessing."
+        },
+        {
+          "type": "p",
+          "text": "If the number changes how many people you can invite, that’s the harder conversation. The Wedding, One Decision at a Time starts there: its Backward Budget goes from the money you have to the number of chairs, and its Contract Read-Through covers what to check before you sign. There are 12 tools in all, in an EPUB ebook for the United States. It doesn’t promise savings. It was drafted with help from an AI tool, and its examples are fictional. It’s our product: we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "Know what a plate costs? The ebook takes you from the money you have to the number of chairs.",
+          "button": "See The Wedding, One Decision at a Time"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Internal Revenue Service. Tips versus service charges: How to report, opened December 29, 2026",
+              "url": "https://www.irs.gov/newsroom/tips-versus-service-charges-how-to-report"
+            },
+            {
+              "label": "New York State Department of Taxation and Finance. Gratuities and Service Charges. Updated October 16, 2026, opened December 29, 2026",
+              "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/gratuities.htm"
+            },
+            {
+              "label": "California Department of Tax and Fee Administration. Tips, Gratuities, and Service Charges (Publication 115). Revised September 2018, opened December 29, 2026",
+              "url": "https://cdtfa.ca.gov/formspubs/pub115/"
+            },
+            {
+              "label": "Texas Comptroller of Public Accounts. Restaurants and the Texas Sales Tax (94-117), March 2014 edition, opened December 29, 2026",
+              "url": "https://comptroller.texas.gov/taxes/publications/94-117.php"
+            },
+            {
+              "label": "Texas Administrative Code, Title 34, § 3.337. Gratuities. Read at Cornell’s Legal Information Institute, opened December 29, 2026",
+              "url": "https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-3-337"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information about U.S. rules, not legal or tax advice."
+        }
+      ]
+    }
+  },
+  {
     "id": "prestataire-mariage-annule-que-recuperer",
     "audience": "family-niches-market",
     "title": {
