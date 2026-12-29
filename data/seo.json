@@ -568,7 +568,12 @@
     },
     "the-bible-explained-a-complete-guide-to-the-66-books": {
       "en": {
-        "title": "The Bible Explained: Guide to the 66 Books"
+        "title": "The Bible Explained: 66-Book Bible Study Guide",
+        "description": "Understand all 66 books of the Bible, from Genesis to Revelation. Explore their context, themes and spiritual lessons in an accessible EPUB study guide."
+      },
+      "fr": {
+        "title": "La Bible expliquée : guide des 66 livres (ebook)",
+        "description": "Comprenez les 66 livres de la Bible, de la Genèse à l’Apocalypse : contexte, thèmes et enseignements spirituels dans un guide d’étude biblique au format EPUB."
       }
     },
     "the-art-of-the-first-date-masterclass-guide": {
