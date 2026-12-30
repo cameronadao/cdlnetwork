@@ -1474,13 +1474,14 @@
         "description": "**Recevoir, voyager, offrir, tenir le budget : en décembre, tout arrive en même temps.**\n\nCe guide vous aide à prendre les décisions dans un ordre qui allège le reste. Ses 25 chapitres courts se lisent selon vos besoins, même si vous commencez tard.\n\n**Ce que le guide vous aide à faire**\n\n- Choisir ce qui compte pour vous cette année\n- Préparer le repas et les trajets\n- Répartir les tâches\n- Prévoir les changements de dernière minute\n\n**Les outils inclus**\n\n- 28 outils à recopier dans un carnet ou une application de notes\n- Un compte à rebours sur quatre semaines\n- Une fiche budget\n- Un plan de repli\n\nVous recevez deux fichiers EPUB : l’un en français, l’autre en anglais."
       }
     },
-    "cover": "/assets/images/christmas-guide-gallery-0.jpg",
+    "cover": "/assets/images/christmas-guide-cover-en.jpg",
     "covers": {
-      "en": "/assets/images/christmas-guide-gallery-0.jpg",
-      "fr": "/assets/images/christmas-guide-gallery-fr-0.jpg"
+      "en": "/assets/images/christmas-guide-cover-en.jpg",
+      "fr": "/assets/images/christmas-guide-cover-fr.jpg"
     },
     "gallery": {
       "en": [
+        "/assets/images/christmas-guide-cover-en.jpg",
         "/assets/images/christmas-guide-gallery-0.jpg",
         "/assets/images/christmas-guide-gallery-1.jpg",
         "/assets/images/christmas-guide-gallery-2.jpg",
@@ -1488,6 +1489,7 @@
         "/assets/images/christmas-guide-gallery-4.jpg"
       ],
       "fr": [
+        "/assets/images/christmas-guide-cover-fr.jpg",
         "/assets/images/christmas-guide-gallery-fr-0.jpg",
         "/assets/images/christmas-guide-gallery-fr-1.jpg",
         "/assets/images/christmas-guide-gallery-fr-2.jpg",
