@@ -1,6 +1,27 @@
 // English text for listings Etsy only describes in French. Any other language keeps the listing's own text.
 // Contents were checked against the delivered files, or taken from the listing for the three Christmas kits.
 export const ENGLISH_LISTINGS = {
+  '4479121975': {
+    title: 'AI Marketing & SEO Mastery: 4 PDF Guides',
+    description: `4 short PDF guides to understand what AI changes in search and online advertising.
+
+**The 4 guides**
+
+- **Why Intent Matters for SEO and AI** (12 pages): the four types of search intent, how to read Google results, and how to adapt your pages.
+- **How AI Is Already Changing the Face of the Internet** (14 pages): AI-generated content, deepfakes, and your readers’ trust.
+- **How Machine Learning is Transforming Internet Marketing** (10 pages): recommendations, retargeting, lead scoring, and the data to collect.
+- **How Programmatic Advertising Uses AI to Make Smarter Campaigns** (7 pages): real-time bidding, targeting, ad fraud, and the end of cookies.
+
+**What you receive**
+
+1 ZIP file with 4 PDFs in English, 43 pages in total. After payment, we email you the download link. No physical item is shipped.
+
+**Before you buy**
+
+- These 4 guides are already in The AI Marketing Edge Bundle, which contains 10. If you own that bundle, do not buy this one.
+- These are introductory guides. They do not guarantee Google rankings or sales.
+- The tools and rules they mention change over time: check them before you apply them.`
+  },
   '4649449763': {
     title: 'Kids Flash Cards & Routine Charts: 48 Printable Vocabulary Cards, Ages 3 to 6',
     description: `One realistic picture and one word per card, to name everyday things. Plus routine cards that show the steps of the day.
