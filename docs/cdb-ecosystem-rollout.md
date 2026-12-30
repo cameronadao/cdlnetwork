@@ -62,3 +62,42 @@ accessible video captions. Use the existing learning resources for discovery.
 Publish the academy curriculum now only after reviewing the preview; open
 enrolment after the actual course, pricing, consumer terms, checkout and
 secure access are implemented.
+
+## Partner dashboard preview (29 December 2026)
+The bilingual dashboard at `/fr/espace-affilie/` and `/en/partner-portal/` shows
+fictional data by default. It intentionally is not indexed in the sitemap.
+`CDB_PARTNERS_PORTAL_ENABLED=true` is a separate flag and must be enabled only
+in the isolated pilot, with `CDB_PARTNERS_MODE=test` and
+`SUPABASE_PARTNER_PUBLISHABLE_KEY` for the same isolated project. Configure the
+Supabase **email OTP template** to display the six-digit token, and verify
+rate limits, abuse protection, expiration and an appropriate SMTP sender before
+any invite. Create and approve the auth user and partner separately: no public
+signup. The API validates the JWT with Supabase Auth and queries exclusively
+by the authenticated partner's database id. It reports actual stored approved
+and paid amounts; the monthly tier is indicative until reconciliation. No
+refresh token is returned or stored by the client. The UTC month filter and
+mode filter isolate reporting. Test actual login, emails, cross-account
+access and expired tokens before activation. Add an admin-only reconciliation
+and payout workflow before real commissions are approved.
+
+## Initial product pilot — verify each checkout and rights before enabling
+Proposed first pilot prioritizes existing business guides with direct Stripe
+checkout. These are candidates, not activated offers or rights grants.
+
+| Product ID | Pilot purpose | Existing scope |
+| --- | --- | --- |
+| three-customers-first | Validate an idea | FR/EN, direct checkout |
+| small-useful-finished | Build a product | FR/EN, direct checkout |
+| worth-recommending | Ethical affiliation | FR/EN, direct checkout |
+| write-to-the-people-who-said-yes | Newsletter | Verify locale-specific asset and price |
+| a-friend-sent-me | Referrals | FR/EN, direct checkout |
+| here-let-me-show-you | Content acquisition | FR/EN, direct checkout |
+| one-more-leg-to-stand-on | Revenue diversification | FR/EN, direct checkout |
+| the-first-revenue-stream | Email sales | English product; verify locale disclosure |
+
+Before enabling, reconcile the product's exact test Stripe link/ID, language,
+price, tax and secure delivery mapping. Keep current live payment links intact.
+No external marketplace commissions in this pilot. For licensing, separately
+review source files and every third-party asset in the Beauty Business Studio
+and Beauty Instagram Kit templates; do not infer resale rights from their
+catalogue descriptions or include a standalone stock asset in a PLR offer.

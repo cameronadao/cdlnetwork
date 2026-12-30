@@ -152,6 +152,7 @@ for (const entry of entries) {
     html = html.replace(/<link\b[^>]*(?:rel="canonical"|hreflang="[^"]+")[^>]*>/gi,'');
     html = applySeo(html,lang,seoFor(entry,lang,{seo,articles}));
     if (entry.main) html = markMain(html,entry.main);
+    if (entry.files[lang]==='partner-portal.html') html = html.replace(/<meta\b[^>]*name="robots"[^>]*>/gi,'').replace('</head>','<meta name="robots" content="noindex,nofollow">\n</head>');
     const canonical = origin+(entry.main?.[lang] || route);
     const head = [
       '<link rel="canonical" href="'+canonical+'">',
@@ -187,7 +188,7 @@ await writeFile(join(output,'_redirects'),moved.join('\n')+'\n'+await readFile('
 await writeFile(join(output,'data/locale-routes.json'),JSON.stringify(client));
 const xmlEscape = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 // Secondary addresses are left out: only the main address of an article is listed.
-const urls = entries.filter(e=>!e.main).flatMap(e=>Object.entries(e.routes).map(([lang,path])=>
+const urls = entries.filter(e=>!e.main && e.files.fr!=='partner-portal.html').flatMap(e=>Object.entries(e.routes).map(([lang,path])=>
   '  <url><loc>'+xmlEscape(origin+path)+'</loc>'+Object.entries(e.routes).map(([l,p])=>
     '<xhtml:link rel="alternate" hreflang="'+l+'" href="'+xmlEscape(origin+p)+'"/>').join('')+
     '<xhtml:link rel="alternate" hreflang="x-default" href="'+xmlEscape(origin+(e.routes.fr||e.routes.en))+'"/></url>'));
@@ -210,3 +211,4 @@ for (const block of historical.match(/<url>[\s\S]*?<\/url>/g) || []) {
 await writeFile(join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n'+
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+urls.join('\n')+'\n</urlset>\n');
 console.log('Localized routes generated:', urls.length);
+

@@ -57,3 +57,28 @@ test('migration guarded by RLS and no enabled seed offers',async()=>{
   for(const tab of ['cdb_partners','cdb_partner_offers','cdb_partner_sales','cdb_partner_adjustments','cdb_license_offers','cdb_license_entitlements']) assert.ok(sql.includes('alter table public.'+tab+' enable row level security;'));
   assert.match(sql,/from public, anon, authenticated/);assert.doesNotMatch(sql,/INSERT INTO/i);
 });
+
+import { makeHandler, monthBounds, summarize } from '../netlify/functions/cdb-partner-dashboard.mjs';
+test('dashboard disabled by default; no real mode in preview',async()=>{
+  const fetcher=()=>{throw Error('must not fetch')};
+  const r=new Request('https://example.test/api/cdb-partner-dashboard?action=status');
+  assert.equal((await makeHandler({env:{},fetcher})(r)).status,503);
+  assert.equal((await makeHandler({env:{CDB_PARTNERS_PORTAL_ENABLED:'true',CDB_PARTNERS_MODE:'live',CONTEXT:'deploy-preview',SUPABASE_URL:'https://test.example',SUPABASE_PARTNER_PUBLISHABLE_KEY:'test'},fetcher})(r)).status,503);
+});
+test('dashboard month bounds use UTC and validated amounts only',()=>{
+  assert.deepEqual(monthBounds('2026-12'),['2026-12-01T00:00:00.000Z','2027-01-01T00:00:00.000Z']);assert.equal(monthBounds('2026-15'),null);
+  assert.deepEqual(summarize([{status:'validated',commission_cents:200},{status:'paid',commission_cents:100},{status:'pending',commission_cents:900},{status:'review_required',commission_cents:800}]),{validated:2,pending:1,review:1,rate:20,approvedCents:200,paidCents:100});
+});
+test('dashboard checks authenticated id and mode; returns no payment or customer ids',async()=>{
+  const uid='11111111-1111-1111-1111-111111111111',pid='22222222-2222-2222-2222-222222222222';
+  const env={CDB_PARTNERS_PORTAL_ENABLED:'true',CDB_PARTNERS_MODE:'test',SUPABASE_URL:'https://test.example',SUPABASE_PARTNER_PUBLISHABLE_KEY:'test'};
+  const paths=[];
+  const h=makeHandler({env,fetcher:async(url,options)=>{assert.equal(url,'https://test.example/auth/v1/user');assert.match(options.headers.authorization,/Bearer /);return Response.json({id:uid})},database:async path=>{paths.push(path);if(path.startsWith('cdb_partners?'))return [{id:pid,code,accepted_at:'2026-12-01',terms_version:'v1'}];if(path.startsWith('cdb_partner_sales?'))return [{status:'validated',commission_cents:200,sold_at:'2026-12-03',commission_rate:20}];return [{product_id:'sample',locale:'fr'}]}});
+  const url='https://example.test/api/cdb-partner-dashboard?month=2026-12&partner_id=another';
+  assert.equal((await h(new Request(url))).status,401);assert.equal(paths.length,0);
+  const r=await h(new Request(url,{headers:{authorization:'Bearer abcdefghijklmnop'}}));assert.equal(r.status,200);const data=await r.json();
+  assert.ok(paths[0].includes('auth_user_id=eq.'+uid));assert.ok(paths[1].includes('partner_id=eq.'+pid+'&mode=eq.test'));assert.ok(!paths[1].includes('payment_intent'));assert.equal(data.summary.approvedCents,200);assert.equal(data.offers.length,1);assert.ok(!JSON.stringify(data).includes(uid));assert.ok(!JSON.stringify(data).includes(pid));
+});
+test('portal demo is bilingual and excluded from search index',async()=>{
+  const html=await readFile('partner-portal.html','utf8');assert.match(html,/data-home-lang="fr"/);assert.match(html,/data-home-lang="en"/);assert.match(html,/noindex,nofollow/);assert.match(html,/données fictives/);assert.match(await readFile('scripts/build-localized-routes.mjs','utf8'),/e\.files\.fr!==\x27partner-portal\.html\x27/);
+});

@@ -20,6 +20,7 @@ const pages = [
   ['academy.html','academie','academy'],
   ['licensing.html','licences','licensing'],
   ['partners.html','affiliation','partners'],
+  ['partner-portal.html','espace-affilie','partner-portal'],
   ['digital-systems.html','systemes-numeriques','digital-systems'],
   ['website-redesign.html','refonte-web','web-redesign'],
   ['contact.html','contact','contact'],
