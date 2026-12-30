@@ -1746,7 +1746,11 @@
       "PDF"
     ],
     "publishedAt": "2026-11-06T14:49:37+01:00",
-    "cover": "/assets/images/digital-planners-journals-canva-cover.png",
+    "cover": "/assets/images/digital-planners-journals-cover-en.jpg",
+    "covers": {
+      "en": "/assets/images/digital-planners-journals-cover-en.jpg",
+      "fr": "/assets/images/digital-planners-journals-cover-fr.jpg"
+    },
     "status": "published",
     "purchaseUrl": "https://payhip.com/buy?link=6laoM",
     "translations": {
@@ -1957,7 +1961,11 @@
       "PDF"
     ],
     "publishedAt": "2026-11-07T00:14:40+01:00",
-    "cover": "/assets/images/the-ultimate-junior-explorer-collection.jpg",
+    "cover": "/assets/images/junior-explorer-collection-cover-en.jpg",
+    "covers": {
+      "en": "/assets/images/junior-explorer-collection-cover-en.jpg",
+      "fr": "/assets/images/junior-explorer-collection-cover-fr.jpg"
+    },
     "status": "published",
     "purchaseUrl": "https://buy.stripe.com/4gMaEX3nu0vsgY0bbB4Vy09",
     "translations": {
@@ -2136,7 +2144,11 @@
       "ZIP"
     ],
     "publishedAt": "2026-11-07T16:00:00+01:00",
-    "cover": "/assets/images/o_1jkq171li1st1r8f19hn11cred17.png.avif",
+    "cover": "/assets/images/ai-marketing-edge-bundle-cover-en.jpg",
+    "covers": {
+      "en": "/assets/images/ai-marketing-edge-bundle-cover-en.jpg",
+      "fr": "/assets/images/ai-marketing-edge-bundle-cover-fr.jpg"
+    },
     "status": "published",
     "purchaseUrl": "https://payhip.com/buy?link=382An",
     "translations": {
@@ -2322,7 +2334,11 @@
       "PPTX"
     ],
     "publishedAt": "2026-11-15T00:00:00+01:00",
-    "cover": "/assets/images/ETSY_01.jpg",
+    "cover": "/assets/images/beauty-instagram-kit-cover-en.jpg",
+    "covers": {
+      "en": "/assets/images/beauty-instagram-kit-cover-en.jpg",
+      "fr": "/assets/images/beauty-instagram-kit-cover-fr.jpg"
+    },
     "status": "published",
     "purchaseUrl": "https://www.etsy.com/listing/4617847784",
     "etsyListingId": "4617847784",
@@ -2368,10 +2384,10 @@
         "description": "Structurez les supports de votre académie de beauté grâce à 180 templates PowerPoint modifiables répartis en 10 collections. Le pack comprend l’architecture du programme, des pages de théorie et de démonstration, des exercices, des évaluations, le suivi des élèves, des références de sécurité, un portfolio, des pages de fin de formation, des corrigés formateur et un guide d’utilisation. Il s’agit de templates à compléter, et non d’un cours déjà rédigé. Les fichiers sont en anglais et sont disponibles en téléchargement numérique instantané après achat sur Etsy."
       }
     },
-    "cover": "/assets/images/beauty-academy-workbook-cover-en.png",
+    "cover": "/assets/images/beauty-academy-workbook-cover-en.jpg",
     "covers": {
-      "en": "/assets/images/beauty-academy-workbook-cover-en.png",
-      "fr": "/assets/images/beauty-academy-workbook-cover-fr.png"
+      "en": "/assets/images/beauty-academy-workbook-cover-en.jpg",
+      "fr": "/assets/images/beauty-academy-workbook-cover-fr.jpg"
     }
   },
   {
@@ -2397,7 +2413,11 @@
       "PPTX"
     ],
     "publishedAt": "2026-11-22T00:00:00+01:00",
-    "cover": "/assets/images/beauty-business-studio-cover-fr.webp",
+    "cover": "/assets/images/beauty-business-studio-cover-en.jpg",
+    "covers": {
+      "en": "/assets/images/beauty-business-studio-cover-en.jpg",
+      "fr": "/assets/images/beauty-business-studio-cover-fr.jpg"
+    },
     "status": "published",
     "purchaseUrl": "https://www.etsy.com/fr/listing/4622518758/beauty-business-templates-bundle-150",
     "etsyListingId": "4622518758",
