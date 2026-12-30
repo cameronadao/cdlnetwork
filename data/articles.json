@@ -1,5 +1,272 @@
 [
   {
+    "id": "photo-client-site-autorisation",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Photo d’un client : pouvez-vous la mettre sur votre site ?"
+    },
+    "seoTitle": {
+      "fr": "Photo d’un client : pouvez-vous la publier ? | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Un client publie une belle photo de votre produit ? Qui doit dire oui, le message de cinq lignes à copier et la liste à cocher avant de publier."
+    },
+    "summary": {
+      "fr": "L’image est plus jolie que les vôtres, et il suffirait d’une capture d’écran. Voici à qui demander, quoi écrire et quoi vérifier avant de publier."
+    },
+    "category": {
+      "fr": "Photos de clients · Méthode",
+      "en": "Customer photos · How-to"
+    },
+    "publishedAt": "2026-12-30",
+    "image": "/assets/images/editorial/photo-client-site-autorisation-photo.webp",
+    "imageAlt": {
+      "fr": "Une tasse en grès remplie de café, posée sur une table en bois près d’une fenêtre embuée",
+      "en": "A stoneware mug of coffee on a wooden table beside a fogged window"
+    },
+    "url": {
+      "fr": "/article-photo-client-site-autorisation.html?lang=fr",
+      "en": "/article-photo-client-site-autorisation.html?lang=fr"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=is-that-one-of-yours&lang=fr"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir le livre sur les droits photo"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Pour mettre la photo d’un client sur votre site, demandez d’abord. L’image appartient en principe à la personne qui l’a prise, même si votre produit est dessus. Vous citer n’est pas vous donner la photo. Un message de cinq lignes suffit, à condition de dire où elle ira, pour quoi faire et pendant combien de temps."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : Maëlle et la tasse du matin"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif. Maëlle est céramiste à Vannes. Un dimanche, une cliente, Solenn, publie sur Instagram une de ses tasses, posée devant une fenêtre, avec de la vapeur. Elle écrit : « Mon café préféré, dans la tasse de Maëlle. »"
+        },
+        {
+          "type": "p",
+          "text": "Maëlle voudrait la photo pour trois endroits : sa page d’accueil, un dépliant pour un salon et une publicité payante. Dans sa tête, c’est une seule demande. En réalité, ce sont trois usages."
+        },
+        {
+          "type": "h2",
+          "text": "Republier, copier, imprimer : comparez"
+        },
+        {
+          "type": "table",
+          "label": "Republier, copier, imprimer : comparez",
+          "headers": {
+            "fr": [
+              "Ce que vous faites",
+              "Ce que cela change",
+              "Ce qu’il faut"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Partager avec la fonction prévue par le réseau",
+                "La publication reste reliée à la personne",
+                "Suivre les réglages et les règles du réseau. Un mot gentil reste une bonne idée"
+              ],
+              [
+                "Copier la photo sur votre site",
+                "Vous avez votre propre copie, dans votre boutique",
+                "Un accord écrit qui nomme le site et la durée"
+              ],
+              [
+                "L’imprimer ou en faire une publicité",
+                "L’image vend directement, et circule plus loin",
+                "Un accord qui le dit clairement. Une contrepartie se discute"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Un oui pour la première ligne ne vaut pas pour la troisième."
+        },
+        {
+          "type": "h2",
+          "text": "Deux accords, parfois"
+        },
+        {
+          "type": "h3",
+          "text": "La personne qui a pris la photo"
+        },
+        {
+          "type": "p",
+          "text": "Quand un auteur cède des droits, la loi demande de nommer chaque droit et de préciser l’étendue, le but, le lieu et la durée. « Oui oui, sers-toi ! » ne précise rien de tout cela."
+        },
+        {
+          "type": "p",
+          "text": "Toutes les photos ne sont pas protégées par le droit d’auteur : il faut de l’originalité. En mai 2023, la cour d’appel de Paris l’a refusée aux selfies d’une influenceuse, pris dans le miroir d’un ascenseur. Mais ce débat se tient devant un juge. Demander prend deux minutes."
+        },
+        {
+          "type": "h3",
+          "text": "La personne que l’on voit"
+        },
+        {
+          "type": "p",
+          "text": "Si quelqu’un est reconnaissable, il faut en principe son accord écrit, avec le support, le but et la durée. Pour un enfant, il faut celui des parents. La personne qui photographie et celle qui pose sont parfois deux personnes. Il faut alors deux réponses."
+        },
+        {
+          "type": "h2",
+          "text": "Le message à copier"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour Solenn,"
+        },
+        {
+          "type": "p",
+          "text": "Votre photo de la tasse devant la fenêtre me touche beaucoup. C’est bien vous qui l’avez prise ?"
+        },
+        {
+          "type": "p",
+          "text": "J’aimerais la mettre sur la page d’accueil de mon site, pendant un an, pour présenter mes tasses, avec votre prénom si vous le souhaitez. Je ne l’utiliserai nulle part ailleurs sans vous le redemander."
+        },
+        {
+          "type": "p",
+          "text": "Si cela vous va, répondez simplement “d’accord” et envoyez-moi le fichier d’origine. Si vous préférez non, aucun souci. Et si vous changez d’avis plus tard, écrivez-moi et je la retire."
+        },
+        {
+          "type": "p",
+          "text": "Maëlle »"
+        },
+        {
+          "type": "p",
+          "text": "Remarquez ce que Maëlle a laissé de côté : le dépliant et la publicité. Pour une photo du dimanche, un usage à la fois se comprend mieux."
+        },
+        {
+          "type": "p",
+          "text": "Si vous voulez aussi l’imprimer, ajoutez une phrase : « Je voudrais également l’imprimer sur un dépliant, en 500 exemplaires, pour le salon de mars. En échange, je vous propose une tasse. » Une somme ou un bon d’achat conviennent aussi."
+        },
+        {
+          "type": "p",
+          "text": "Pour une campagne publicitaire ou une grosse série, écrivez un vrai accord et faites-le relire par un professionnel du droit."
+        },
+        {
+          "type": "h2",
+          "text": "Trois réponses, et la suite"
+        },
+        {
+          "type": "h3",
+          "text": "« Oui, bien sûr ! »"
+        },
+        {
+          "type": "p",
+          "text": "Gardez l’échange. Notez la photo, l’usage et la date de fin. Demandez le fichier d’origine : une capture d’écran sera floue."
+        },
+        {
+          "type": "h3",
+          "text": "« Oui, mais pas mon nom. »"
+        },
+        {
+          "type": "p",
+          "text": "N’affichez pas son nom et retirez le lien vers son compte. Vérifiez que le nom n’est pas resté dans celui du fichier."
+        },
+        {
+          "type": "h3",
+          "text": "Pas de réponse"
+        },
+        {
+          "type": "p",
+          "text": "Ce n’est pas un oui. Relancez une fois, puis prenez votre propre photo. Une tasse, une fenêtre, un matin : l’idée est à portée de main. Ne recopiez pas l’image à l’identique."
+        },
+        {
+          "type": "h2",
+          "text": "Une phrase dans vos conditions, cela suffit ?"
+        },
+        {
+          "type": "p",
+          "text": "Imaginez cette ligne en bas de votre site : « En utilisant notre hashtag, vous nous cédez vos photos. » Une personne qui ne l’a jamais lue découvrira surtout sa cuisine dans votre publicité. Pour une petite activité, le message direct est plus clair, et il fait plaisir."
+        },
+        {
+          "type": "h2",
+          "text": "Vous en avez déjà copié ?"
+        },
+        {
+          "type": "p",
+          "text": "Faites la liste des photos de clients sur votre site. Pour chacune, cherchez l’accord dans vos messages. Si vous ne le trouvez pas, retirez l’image, puis demandez. Dans cet ordre."
+        },
+        {
+          "type": "h2",
+          "text": "Ce qui s’est passé pour la tasse"
+        },
+        {
+          "type": "p",
+          "text": "Suite de l’exemple fictif. Solenn a répondu le soir même. Ce n’était pas sa photo : son frère l’avait prise en visite. Maëlle a donc écrit au frère. Il a dit oui pour le site et non pour la publicité, « parce qu’on voit le salon de ma sœur »."
+        },
+        {
+          "type": "p",
+          "text": "Personne ne l’avait remarqué. Le salon était dans le reflet de la fenêtre."
+        },
+        {
+          "type": "h2",
+          "text": "La liste avant de publier"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Je sais qui a pris la photo",
+              "J’ai son accord écrit, avec l’endroit, le but et la durée",
+              "Personne n’est reconnaissable, ou j’ai aussi son accord",
+              "J’ai regardé l’arrière-plan : visages, courrier, adresse, reflets",
+              "J’ai le fichier d’origine",
+              "La date de fin est dans mon agenda"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Choisissez une seule photo, celle que vous aimeriez vraiment montrer, et envoyez le message ce soir."
+        },
+        {
+          "type": "p",
+          "text": "Si vous cherchez seulement à utiliser les photos de vos clients, cet article vous suffit. Elle est de vous, cette photo ? s’occupe de l’autre côté : c’est à vous que l’on demande une image. Il s’adresse aux personnes qui font de bonnes photos à côté d’un autre métier, et les aide à fixer un prix par usage et à écrire l’accord, en 18 chapitres et 12 outils. C’est notre livre : il a été rédigé avec un outil d’IA, ses personnages sont fictifs, et il ne promet aucun revenu."
+        },
+        {
+          "type": "cta",
+          "text": "Et si c’est votre photo que l’on demande ? L’ebook vous aide à répondre avec cinq questions, un prix et une page signée.",
+          "button": "Voir Elle est de vous, cette photo ?"
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "Justice.fr, Droit à l’image et respect de la vie privée, 6 mai 2022, consulté le 30 décembre 2026",
+              "url": "https://www.justice.fr/fiche/droit-image-respect-vie-privee"
+            },
+            {
+              "label": "Code de la propriété intellectuelle, article L131-3, texte lu sur marche-public.fr, consulté le 30 décembre 2026",
+              "url": "https://www.marche-public.fr/Marches-publics/Textes/Codes/CPI/CPI_article_131_3.htm"
+            },
+            {
+              "label": "Dalloz Actualité, Kamilia Bentaïeb, Pas de droit d’auteur pour les selfies !, 12 juin 2023 (cour d’appel de Paris, 12 mai 2023, n° 21/16270), début de l’article lu, consulté le 30 décembre 2026",
+              "url": "https://www.dalloz-actualite.fr/flash/pas-de-droit-d-auteur-pour-selfies"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale, sans valeur de conseil juridique."
+        }
+      ]
+    }
+  },
+  {
     "id": "record-your-grandparents-language",
     "audience": "family-niches-market",
     "title": {
