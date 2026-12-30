@@ -168,3 +168,80 @@ in this execution environment, so this SQL check remains UNRUN.
 - OTP delivery, throttling, expiry, email identity and session token revocation.
 - Admin reconciliation/payout controls including historical refund adjustments.
 - Legal and tax validation, and explicit activation decision.
+
+## Local CDB Workspace console — full operational rehearsal
+
+This standalone module is **not wired to the existing production Workspace**.
+No external account or service is required. If no clone exists, clone the branch
+into a dedicated folder (does not change another copy of your website):
+
+```sh
+cd "$HOME"
+git clone --branch feature/cdb-ecosystem-prelaunch --single-branch https://github.com/cameronadao/cdlnetwork.git CDB-Partners-Local
+cd CDB-Partners-Local
+node scripts/cdb-partner-sandbox.mjs
+```
+
+If already cloned, stop the server with Ctrl+C, then run:
+
+```sh
+cd "$HOME/CDB-Partners-Local" && git pull --ff-only && node scripts/cdb-partner-sandbox.mjs
+```
+
+Open `http://127.0.0.1:8787/sandbox/admin/` (admin),
+`/sandbox/apply/?lang=fr` or `?lang=en` (application),
+`/fr/espace-affilie/` or `/en/partner-portal/` (affiliate), and `/sandbox/`
+(event controls). Use only fabricated names and `*.test` addresses. All state
+is in memory, intentionally lost after reset/restart. No secrets needed.
+
+1. Apply using a new `.test` address; review and approve in the local admin.
+2. Log into the partner portal using that address and OTP `123456`; enable a
+   synthetic pilot offer, follow its test link and simulate a paid checkout.
+3. Confirm referral and commission; try suspend/reactivate and check rejected
+   links. Simulate a refund. Keep an existing payout reference in review.
+4. Close a period only after month end plus 30 days. The local console can
+   advance its review clock by 31 days; the raw event simulator has explicit
+   bypass buttons only for regression tests. Review required rows block closing;
+   rejected, unpaid, self purchases, duplicate events and mismatched mode do
+   not earn commissions. A refund after payout requires manual accounting
+   correction; no negative transfer or clawback is executed.
+5. The dummy product `synthetic-owned-demo` supports five indicative license
+   types. Enable each only after the synthetic proof and reviewer confirmation.
+   Simulate exact payment, consent and unique order reference, verify the local
+   entitlement then revoke it. Real catalogue assets are never distributed.
+6. Inspect the simulated mail queue and audit journal. Reset when finished.
+
+Test command: `node --test tests/*.test.mjs` (31 passing including 10 new
+subtests, as of 30 Dec 2026). Local HTTP checks only, not a visual browser test.
+
+### Production integration contract (intentionally not activated)
+
+- Workspace: use existing authenticated admin authorization and verify on the
+  server for every read/write; no public admin API; use auditable operations,
+  database transactions/locking and CSRF protection. Replace the disposable
+  in-memory state with a reviewed additive migration in a dedicated isolated
+  database. Use admin role claims controlled by the backend, not by the user.
+- Fillout: application free, FR/EN, contact + preferred promotion channel,
+  consent to actual terms and privacy notice (separate optional marketing
+  consent), no payment fields. On signed authenticated callback validate exact
+  form identifier, timestamp, replay/idempotency and schema. Queue candidate
+  for manual review; never automatically create a paid entitlement.
+- Stripe: preserve existing fulfillment webhook. Use independently signed
+  test events, explicit test-mode product/price mapping, tax-exclusive amounts,
+  one sale per session, one adjustment per event and a closed-month ledger.
+  Post-payout adjustments must create separately authorized journal entries;
+  never overwrite a paid record. Authenticate admin, export ledger, reconcile
+  Stripe payouts and pay only after explicit approval and relevant tax checks.
+- Supabase: no tenant data leakage, RLS, service role only on backend, graceful
+  session revocation, rate limiting, backup/restore test; run actual SQL tests.
+- R2: private files, short-lived signed URLs after verified entitlement; no
+  raw bucket public access. License version and rights evidence must correspond
+  to each product and each component/asset. Refund/revoke stops new downloads;
+  no promise that previously downloaded copies can be remotely removed.
+- Kit: separate opt-in for newsletters. Transactional mail and account access
+  through a configured sender. Audit event IDs in an outbox and retry with
+  idempotency; unsubscribed contacts never receive marketing campaigns.
+- HeyGen/Canva: prepare scripts/workbooks in Notion, then review and record
+  videos on existing quota only after approval. Keep FR/EN language separate.
+- No real launch until terms, consumer cancellation, VAT, privacy, affiliate
+  disclosure, license evidence, isolated Stripe/Supabase/R2 and rollback tested.
