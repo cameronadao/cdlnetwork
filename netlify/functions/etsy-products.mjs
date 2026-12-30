@@ -8,6 +8,14 @@ const MAX_LISTINGS = 1000;
 const SNAPSHOT_KEY = 'catalogue';
 const SNAPSHOT_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 const COVER_OVERRIDES = {
+  '4479121975': {
+    fr: '/assets/images/ai-marketing-seo-mastery-cover-fr.jpg',
+    en: '/assets/images/ai-marketing-seo-mastery-cover-en.jpg'
+  },
+  '4569454342': {
+    fr: '/assets/images/online-business-startup-guide-cover-fr.jpg',
+    en: '/assets/images/online-business-startup-guide-cover-en.jpg'
+  },
   '4649449763': {
     fr: '/assets/images/kids-flash-cards-routine-cover-fr.jpg',
     en: '/assets/images/kids-flash-cards-routine-cover-en.jpg'
@@ -25,8 +33,8 @@ const COVER_OVERRIDES = {
     en: '/assets/images/beauty-studio-welcome-guide-cover-en.jpg'
   },
   '4617045137': {
-    fr: '/assets/images/ai-marketing-desk-guide-cover-fr.jpg',
-    en: '/assets/images/ai-marketing-desk-guide-cover-en.jpg'
+    fr: '/assets/images/ai-marketing-desk-guide-portrait-cover-fr.jpg',
+    en: '/assets/images/ai-marketing-desk-guide-portrait-cover-en.jpg'
   },
   '4626092201': {
     fr: '/assets/images/business-startup-kit-cover-fr.jpg',

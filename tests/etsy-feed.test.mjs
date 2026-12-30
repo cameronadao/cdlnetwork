@@ -198,7 +198,7 @@ test('every English listing text is complete, in English and short enough for a 
   }
 });
 
-for (const [id, name] of [['4626092201', 'business-startup-kit'], ['4617045137', 'ai-marketing-desk-guide'], ['4623387359', 'beauty-studio-welcome-guide'],
+for (const [id, name] of [['4626092201', 'business-startup-kit'], ['4617045137', 'ai-marketing-desk-guide-portrait'], ['4479121975', 'ai-marketing-seo-mastery'], ['4569454342', 'online-business-startup-guide'], ['4623387359', 'beauty-studio-welcome-guide'],
   ['4649449763', 'kids-flash-cards-routine'], ['4649437358', 'beauty-gift-loyalty-cards'], ['4649403230', 'six-printable-posters']]) {
   test(`${name} shows its own cover in each language`, async () => {
     etsy({ids: [id]});
