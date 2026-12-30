@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "asOf": "2026-12-30",
   "categories": [
     {
@@ -99,6 +99,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -119,6 +123,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -136,6 +144,10 @@
         "en": "Teaching a Language One-to-One: Where Were We?"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -162,6 +174,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -179,6 +195,10 @@
         "en": "Licensing Your Photos: Is That One of Yours?"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -202,6 +222,10 @@
         "en": "Staying in Touch After the Market: We Met on Saturday"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -229,6 +253,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -250,6 +277,10 @@
         "en": "Serving Embarrassed Customers: They'd Rather Not Say"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -276,6 +307,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -296,6 +331,10 @@
         "en": "Helping Customers Use What They Bought: The Page Missing from the Box"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -323,6 +362,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -344,6 +387,10 @@
         "en": "A YouTube Channel for Your Small Business: Here, Let Me Show You"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -371,6 +418,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -395,6 +446,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -415,6 +470,10 @@
         "en": "Finding Clients in Online Communities: One Answer at a Time"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -442,6 +501,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -463,6 +526,10 @@
         "en": "Offering a Second Purchase Without Pushing: Anything Else?"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -489,6 +556,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -509,6 +580,10 @@
         "en": "Honest Affiliate Marketing: Worth Recommending"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -536,6 +611,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -559,6 +638,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -579,6 +662,10 @@
         "en": "Building an Online Store for Phones: The Shop in Their Pocket"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -606,6 +693,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -626,6 +717,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -640,6 +735,10 @@
         "en": "The 30-Day Beauty Feed Method"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -667,6 +766,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -685,6 +788,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -707,6 +813,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "PDF"
       ],
@@ -727,6 +836,10 @@
         "en": "Faceless Marketing & Faceless Instagram eBook and Template"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -755,6 +868,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB",
         "ZIP"
@@ -774,6 +891,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -799,6 +919,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "PDF"
       ],
@@ -817,6 +941,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -841,6 +968,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -859,6 +990,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -883,6 +1017,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -910,6 +1047,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "PDF",
         "EPUB"
@@ -929,6 +1069,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -956,6 +1099,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "ZIP"
       ],
@@ -976,6 +1122,10 @@
         "en": "The Chef's Method"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -1000,6 +1150,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "PDF",
         "EPUB"
@@ -1021,6 +1175,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "XLSX"
       ],
@@ -1039,6 +1197,7 @@
       "locales": [
         "fr"
       ],
+      "editions": [],
       "formats": [
         "PDF"
       ],
@@ -1058,6 +1217,10 @@
         "en": "Beauty Business Studio — Complete Beauty Business Template Collection"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -1084,6 +1247,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "PPTX"
       ],
@@ -1104,6 +1271,10 @@
         "en": "Beauty Academy Workbook Template Bundle"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -1130,6 +1301,10 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr",
+        "en"
+      ],
       "formats": [
         "PPTX"
       ],
@@ -1151,6 +1326,9 @@
       "locales": [
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "EPUB"
       ],
@@ -1168,6 +1346,10 @@
         "en": "From Library to Catalog"
       },
       "locales": [
+        "fr",
+        "en"
+      ],
+      "editions": [
         "fr",
         "en"
       ],
@@ -1191,6 +1373,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "fr"
+      ],
       "formats": [
         "PDF",
         "EPUB"
@@ -1210,6 +1395,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1232,6 +1420,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "PDF"
       ],
@@ -1250,6 +1441,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1272,6 +1466,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "PDF"
       ],
@@ -1290,6 +1487,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1316,6 +1516,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "ZIP"
       ],
@@ -1334,6 +1537,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1360,6 +1566,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "ZIP"
       ],
@@ -1380,6 +1589,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "PDF"
       ],
@@ -1398,6 +1610,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1424,6 +1639,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "ZIP"
       ],
@@ -1448,6 +1666,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "ZIP"
       ],
@@ -1469,6 +1690,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1495,6 +1719,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "ZIP"
       ],
@@ -1518,6 +1745,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "ZIP"
       ],
@@ -1539,6 +1769,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1565,6 +1798,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "ZIP"
       ],
@@ -1583,6 +1819,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1605,6 +1844,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "PDF"
       ],
@@ -1623,6 +1865,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1645,6 +1890,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "ZIP"
       ],
@@ -1663,6 +1911,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1685,6 +1936,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "ZIP"
       ],
@@ -1705,6 +1959,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "PDF"
       ],
@@ -1723,6 +1980,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1748,6 +2008,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "PDF"
       ],
@@ -1768,6 +2031,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "PDF"
       ],
@@ -1786,6 +2052,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1810,6 +2079,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "ZIP"
       ],
@@ -1831,6 +2103,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1857,6 +2132,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "PDF"
       ],
@@ -1875,6 +2153,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1897,6 +2178,9 @@
         "fr",
         "en"
       ],
+      "editions": [
+        "en"
+      ],
       "formats": [
         "ZIP"
       ],
@@ -1915,6 +2199,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [
@@ -1939,6 +2226,9 @@
       },
       "locales": [
         "fr",
+        "en"
+      ],
+      "editions": [
         "en"
       ],
       "formats": [

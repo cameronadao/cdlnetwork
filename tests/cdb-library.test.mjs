@@ -6,9 +6,10 @@ import {startSandbox} from '../scripts/cdb-partner-sandbox.mjs';
 const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
 
 test('library index only exposes discovery metadata, no rights or checkout data',async()=>{
- const index=JSON.parse(await read('data/cdb-library.json'));assert.equal(index.categories.length,12);assert.equal(index.products.length,85);assert.equal(index.products.filter(x=>x.tags.length&&x.locales.length).length,48);assert.equal(new Set(index.products.map(p=>p.id)).size,85);
- for(const row of index.products){assert.deepEqual(Object.keys(row).sort(),['id','title','titles','locales','formats','covers','tags'].sort());for(const cover of Object.values(row.covers))assert.match(cover,/^\/assets\/images\//);assert.ok(row.tags.every(t=>index.categories.some(c=>c.id===t)));}
- const single=libraryIndex([{id:'original',status:'published',title:'Original',language:'en',paymentLink:'secret',copyright:'not verified',cover:'https://external.test/a.png'},{id:'draft',status:'draft',title:'Draft'}],{categories:[{id:'books'}],collectionTags:{}},'2026-12-30');assert.equal(single.products.length,1);assert.deepEqual(single.products[0].tags,[]);assert.deepEqual(single.products[0].covers,{});assert.equal('paymentLink'in single.products[0],false);
+ const index=JSON.parse(await read('data/cdb-library.json'));assert.equal(index.version,2);assert.equal(index.categories.length,12);assert.equal(index.products.length,85);assert.equal(index.products.filter(x=>x.tags.length&&x.locales.length).length,48);assert.equal(new Set(index.products.map(p=>p.id)).size,85);
+ for(const row of index.products){assert.deepEqual(Object.keys(row).sort(),['id','title','titles','locales','editions','formats','covers','tags'].sort());for(const cover of Object.values(row.covers))assert.match(cover,/^\/assets\/images\//);assert.ok(row.editions.every(l=>row.locales.includes(l)));assert.ok(row.tags.every(t=>index.categories.some(c=>c.id===t)));}
+ const unknown=libraryIndex([{id:'unknown',status:'published',title:'Unknown',translations:{fr:{title:'Fiche'}}}],{categories:[],collectionTags:{}},'2026-12-30');assert.deepEqual(unknown.products[0].editions,[]);assert.deepEqual(unknown.products[0].locales,['fr']);
+ const single=libraryIndex([{id:'original',status:'published',title:'Original',language:'en',translations:{fr:{title:'Fiche française'}},paymentLink:'secret',copyright:'not verified',cover:'https://external.test/a.png'},{id:'draft',status:'draft',title:'Draft'}],{categories:[{id:'books'}],collectionTags:{}},'2026-12-30');assert.equal(single.products.length,1);assert.deepEqual(single.products[0].tags,[]);assert.deepEqual(single.products[0].locales,['fr','en']);assert.deepEqual(single.products[0].editions,['en']);assert.deepEqual(single.products[0].covers,{});assert.equal('paymentLink'in single.products[0],false);
 });
 test('public pages preserve brand, add bilingual library and do not open new offers',async()=>{
  const [page,eco,home,route,build,workspace,script]=await Promise.all(['library.html','ecosystem.html','index.html','scripts/locale-routes.mjs','scripts/build-localized-routes.mjs','workspace.html','js/cdb-workspace-ecosystem.js'].map(read));
@@ -24,4 +25,13 @@ test('complete local Library, rights review and teaching production lifecycle',a
  await t.test('synthetic 30-day membership requires consent and unique payment, revoked access denied',async()=>{const f={email:'member@example.test',payment:'sim_membership-01',confirmed:'yes',terms:'yes'};assert.equal((await act('membership-grant','',{...f,email:'real@example.com'})).status,400);assert.equal((await act('membership-grant','',{...f,terms:'no'})).status,400);assert.equal((await act('membership-grant','',f)).status,303);assert.equal((await act('membership-grant','',f)).status,409);const a=(await state()).libraryAccess[0];assert.equal((await get('/sandbox/library-access/?token='+a.token)).status,200);assert.equal((await act('membership-revoke',a.id)).status,303);assert.equal((await get('/sandbox/library-access/?token='+a.token)).status,403);});
  await t.test('cross-origin local operations denied and state reset',async()=>{const r=await s.fetch(s.url+'/sandbox/library/action',{method:'POST',headers:{origin:'https://external.test'},body:'action=membership-grant'});assert.equal(r.status,403);await post('/sandbox/event',{action:'reset'});const x=await state();assert.equal(x.libraryAccess.length,0);assert.ok(x.catalogue.every(r=>r.review==='pending'));assert.ok(x.courseProgress.every(m=>m.stage==='draft'));});
  }finally{await s.close();}
+});
+
+test('declared product language is not inferred from listing translations',async()=>{
+ const x=libraryIndex([{id:'translated-listing',status:'published',title:'English product',language:'en',translations:{fr:{title:'Fiche française'}}},{id:'unknown',status:'published',title:'Unknown',translations:{fr:{title:'Fiche'}}}],{categories:[],collectionTags:{}},'2026-12-30');
+ assert.deepEqual(x.products[0].locales,['fr','en']);
+ assert.deepEqual(x.products[0].editions,['en']);
+ assert.deepEqual(x.products[1].editions,[]);
+ const js=await read('js/cdb-library.js'),page=await read('library.html');
+ assert.match(js,/!edition\|\|p\.editions\.includes\(edition\)/);assert.doesNotMatch(js,/!edition\|\|p\.locales\.includes\(edition\)/);assert.match(js,/File language to confirm/);assert.match(page,/Une fiche traduite ne garantit pas une édition/);
 });

@@ -300,6 +300,11 @@
       "books",
       "social",
       "marketing"
+    ],
+    "small-affiliate-program": [
+      "books",
+      "marketing",
+      "business"
     ]
   }
 }
