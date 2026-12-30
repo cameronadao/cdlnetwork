@@ -142,6 +142,12 @@ const stripeDeliveryProducts = {
   "on-en-etait-ou": {
     "title": "Donner des cours particuliers de langue : On en était où ?"
   },
+  "learning-kituba": {
+    "title": "Learning Kituba"
+  },
+  "apprendre-le-kituba": {
+    "title": "Apprendre le kituba"
+  },
   "we-met-on-saturday": {
     "title": "Staying in Touch After the Market: We Met on Saturday"
   },

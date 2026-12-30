@@ -752,6 +752,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "learning-kituba",
+    "Learning Kituba (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "apprendre-le-kituba",
+    "Apprendre le kituba (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "we-met-on-saturday",
     "Staying in Touch After the Market: We Met on Saturday (EPUB ebook, English)",
     799,

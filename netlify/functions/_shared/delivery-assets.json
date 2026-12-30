@@ -1113,6 +1113,18 @@
       "path": "On_en_etait_ou_FR.epub"
     }
   ],
+  "learning-kituba": [
+    {
+      "name": "Learning_Kituba_EN.epub",
+      "path": "Kituba_Slowly_EN.epub"
+    }
+  ],
+  "apprendre-le-kituba": [
+    {
+      "name": "Apprendre_le_kituba_FR.epub",
+      "path": "Kituba_doucement_FR.epub"
+    }
+  ],
   "we-met-on-saturday": [
     {
       "name": "We_Met_on_Saturday_EN.epub",

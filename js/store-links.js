@@ -83,6 +83,7 @@
     "the-first-revenue-stream": "https://buy.stripe.com/00waEX9LS0vsdLOdjJ4Vy1X",
     "the-wedding-one-decision-at-a-time": {fr:"https://buy.stripe.com/dRm3cv9LS7XUcHK1B14Vy22",en:"https://buy.stripe.com/dRm7sL8HO3HE4be0wX4Vy23"},
     "the-valentines-day-blueprint": {fr:"https://buy.stripe.com/3cIeVdbU03HE8rugvV4Vy29",en:"https://buy.stripe.com/14A7sL6zGfqm5ficfF4Vy28"},
+    "learning-kituba": {fr:"https://buy.stripe.com/cNi9AT9LSba6fTW5Rh4Vy2c",en:"https://buy.stripe.com/4gM7sL9LScea7nq3J94Vy2d"},
     "where-were-we": {fr:"https://buy.stripe.com/cNi00j9LS3HEfTWdjJ4Vy25",en:"https://buy.stripe.com/5kQeVd6zG91YazC2F54Vy26"},
     "is-that-one-of-yours": {fr:"https://buy.stripe.com/aFa9ATf6c3HEcHK2F54Vy21",en:"https://buy.stripe.com/00w4gz3nu7XUazCgvV4Vy20"},
     "we-met-on-saturday": {fr:"https://buy.stripe.com/5kQfZhf6ca62fTWenN4Vy1Z",en:"https://buy.stripe.com/eVq14n6zG6TQ37aa7x4Vy1Y"},
