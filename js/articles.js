@@ -74,7 +74,7 @@
       .filter((article) => article?.status === 'published' && localized(article.title, language))
       // An article written in one language only stays off the other language's list.
       .filter((article) => typeof article.title === 'string' || article.title[language === 'fr' ? 'fr' : 'en'])
-      .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+      .sort((a, b) => localized(b.publishedAt, language).localeCompare(localized(a.publishedAt, language)));
     const visible = published.filter(articleMatchesAudience);
 
     if (!published.length) {
@@ -98,7 +98,8 @@
       const summary = localized(article.summary, language);
       const category = localized(article.category, language);
       const url = safeArticleUrl(localized(article.url, language));
-      const date = article.publishedAt ? new Date(`${article.publishedAt}T12:00:00`) : null;
+      const publishedAt = localized(article.publishedAt, language);
+      const date = publishedAt ? new Date(`${publishedAt}T12:00:00`) : null;
       const dateText = date && !Number.isNaN(date.valueOf())
         ? new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-US', { dateStyle: 'medium' }).format(date)
         : '';
@@ -135,7 +136,7 @@
       }
       if (dateText) {
         const time = document.createElement('time');
-        time.dateTime = article.publishedAt;
+        time.dateTime = publishedAt;
         time.textContent = dateText;
         meta.append(time);
       }

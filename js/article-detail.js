@@ -85,7 +85,7 @@
       headline,
       description,
       image: [image],
-      datePublished: currentArticle.publishedAt,
+      datePublished: text(currentArticle.publishedAt, language),
       inLanguage: language,
       mainEntityOfPage: canonicalUrl,
       author: { '@type': 'Organization', name: 'CDB Projects', url: 'https://cdbprojects.com/' },
@@ -168,8 +168,8 @@
     updateArticleMetadata(language);
     renderLinkedProductCover(language);
     if (currentArticle.publishedAt) {
-      date.dateTime = currentArticle.publishedAt;
-      date.textContent = new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-US', { dateStyle: 'long' }).format(new Date(`${currentArticle.publishedAt}T12:00:00`));
+      date.dateTime = t(currentArticle.publishedAt);
+      date.textContent = new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-US', { dateStyle: 'long' }).format(new Date(`${t(currentArticle.publishedAt)}T12:00:00`));
     }
     content.replaceChildren();
     toc.replaceChildren(Object.assign(document.createElement('p'), { textContent: t({ fr: 'Dans cet article', en: 'In this article' }) }));
@@ -319,7 +319,12 @@
                         : t({ fr: 'Découvrir les planificateurs ↗', en: 'Explore the planners ↗' });
     }
     const categoryLink = article.querySelector('.article-detail-end a:last-child');
-    if (categoryLink) {
+    // An article about a service ends on that service, not on a shop category.
+    const serviceUrl = currentArticle.productLabel && !productIdFromUrl(t(currentArticle.productUrl)) ? t(currentArticle.productUrl) : '';
+    if (categoryLink && serviceUrl) {
+      categoryLink.href = serviceUrl;
+      categoryLink.textContent = `${t(currentArticle.productLabel)} ↗`;
+    } else if (categoryLink) {
       categoryLink.href = (isChristmasCampaignArticle || isChristmasCandleArticle) ? '/shop.html?group=templates-documents' : isChristmasGuideArticle ? '/shop.html?audience=family-niches-market' : (isBeautyInstagramArticle || isBeautyPriceListArticle || isBeautyWelcomePackArticle || isBeautyBrandIdentityArticle) ? '/shop.html?audience=lifestyle-hobbyist&subcategory=beauty-fashion' : isPlrCatalogArticle ? '/shop.html?audience=business-builder' : isTravelBudgetArticle ? '/shop.html?audience=lifestyle-hobbyist' : isFacelessMarketingArticle ? '/shop.html?audience=business-builder' : (isAiArticle || isEbookGuideArticle) ? '/shop.html?group=learning-guides' : (isDiscographyArticle || isFamilyHostingArticle || isChefMethodArticle) ? '/shop.html?group=strategy-frameworks' : '/shop.html?group=planning-tracking';
       categoryLink.textContent = isChristmasCandleArticle
         ? t({ fr: 'Explorer les templates et documents ↗', en: 'Explore Templates & Documents ↗' })

@@ -13940,7 +13940,7 @@
     },
     "productUrl": {
       "fr": "/creation-site-vitrine",
-      "en": "/creation-site-vitrine"
+      "en": "/en/website-design/"
     },
     "status": "published",
     "productLabel": {
@@ -14255,7 +14255,7 @@
     },
     "productUrl": {
       "fr": "/business-development",
-      "en": "/business-development"
+      "en": "/en/business-development/"
     },
     "status": "published",
     "productLabel": {
@@ -14963,1384 +14963,2339 @@
     "id": "prix-site-internet-professionnel-2027",
     "audience": "business-builder",
     "title": {
-      "fr": "Combien coûte la création d’un site internet professionnel en 2027 ?"
+      "fr": "Combien coûte la création d’un site internet professionnel en 2027 ?",
+      "en": "How Much Does a Small Business Website Cost in 2027?"
     },
     "seoTitle": {
-      "fr": "Prix d’un site internet professionnel en 2027 | CDB Projects"
+      "fr": "Prix d’un site internet professionnel en 2027 | CDB Projects",
+      "en": "How Much Does a Website Cost in 2027? | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Pages, fonctions, contenus : ce qui fait varier un devis de site internet en 2027, et comment séparer le coût de création des coûts récurrents."
+      "fr": "Pages, fonctions, contenus : ce qui fait varier un devis de site internet en 2027, et comment séparer le coût de création des coûts récurrents.",
+      "en": "What makes a website quote go up, how to add up a full year instead of just the launch, and what to get in writing before you sign."
     },
     "summary": {
-      "fr": "Un devis dépend surtout du nombre de pages, des fonctions et des contenus à produire. Pour préparer votre budget 2027, séparez la création des coûts récurrents et demandez un périmètre écrit."
+      "fr": "Un devis dépend surtout du nombre de pages, des fonctions et des contenus à produire. Pour préparer votre budget 2027, séparez la création des coûts récurrents et demandez un périmètre écrit.",
+      "en": "Pages, features, and who writes the words: that’s most of the price. Here’s how to read a quote and add up the whole first year."
     },
     "category": {
       "fr": "Web Design",
       "en": "Web Design"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/prix-site-internet-professionnel-2027-photo.webp",
     "imageAlt": {
       "fr": "Deux professionnels examinent un budget de site web",
-      "en": "Two professionals review a website budget"
+      "en": "Two people going over a website budget at a laptop, with a calculator and printed quotes"
     },
     "url": {
       "fr": "/article-prix-site-internet-professionnel-2027.html?lang=fr",
-      "en": "/article-prix-site-internet-professionnel-2027.html?lang=fr"
+      "en": "/article-small-business-website-cost-2027.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/creation-site-vitrine?lang=fr"
+      "fr": "https://cdbprojects.com/creation-site-vitrine?lang=fr",
+      "en": "/en/website-design/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Un devis dépend surtout du nombre de pages, des fonctions et des contenus à produire. Pour préparer votre budget 2027, séparez la création des coûts récurrents et demandez un périmètre écrit."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un indépendant veut cinq pages et un formulaire. Le tarif affiché par CDB Projects pour un site vitrine de cinq pages est de 1 290 €. L’hébergement, le nom de domaine et les éventuelles options doivent être vérifiés au devis."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Définir le périmètre"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Listez les pages, les langues et les actions attendues. Distinguez une simple prise de contact d’une réservation avec paiement. Ces choix déterminent le travail de conception et d’intégration."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Comparer les devis"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Demandez le détail des contenus, des révisions et des accès remis à la livraison. Calculez le coût sur douze mois en ajoutant les abonnements et la maintenance éventuelle."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer 2027"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Demandez une durée estimée après validation des contenus. Les prix cités correspondent à l’offre consultée en décembre 2026 et peuvent évoluer en 2027."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un site vitrine de trois pages est proposé dès 990 € chez CDB Projects. Pour comparer deux budgets, utilisez la même liste de pages et de fonctions. Si vous ajoutez une boutique, demandez un chiffrage distinct pour le catalogue et le paiement."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Comparer deux devis"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Exemple de budget fictif sur un an. Offre A comprend 990 € de création et 12 × 49 € de suivi, soit 1 578 € hors autres frais. Offre B annonce 1 290 € de création et 20 € par mois de services, soit 1 530 €. Les périmètres diffèrent encore. Ajoutez les options nécessaires et vérifiez les taxes indiquées sur chaque devis avant de décider."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Construire votre budget sur douze mois"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Créez deux colonnes, lancement et fonctionnement. Dans la première, inscrivez le design, les pages, les formulaires et la préparation des contenus. Dans la seconde, notez domaine, hébergement, outils et suivi. Demandez quels montants sont facturés une seule fois et quelles dépenses sont récurrentes. Gardez une ligne pour les options que vous pourriez décider d’ajouter."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Ce que couvrent les prix affichés"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "La grille CDB Projects distingue une vitrine Essentiel de trois pages à 990 € et une Signature de cinq pages à 1 290 €. La première adapte une mise en page existante, la seconde comprend une proposition de design pour l’accueil et une prise en main de 45 minutes. Les textes et images sont fournis par le client sauf indication au devis. Les frais externes sont précisés selon le projet."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple de devis comparable"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour une boutique fictive de douze produits, ne partez pas du tarif vitrine. La boutique Essentielle est proposée dès 1 690 € pour dix produits, trois catégories, un moyen de paiement et une zone de livraison. Demandez le coût des deux fiches supplémentaires et des fonctions particulières. La grille indique une option de 190 € pour dix fiches à partir de contenus préparés."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer les questions avant signature"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Précisez qui achète le nom de domaine, détient les accès et rédige les textes. Faites inscrire le nombre de séries de corrections, les critères de validation et les délais de réponse attendus. Pour un calendrier de réservation, la configuration et l’intégration sont proposées dès 350 €, avec frais d’outil et de paiement séparés selon le devis."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Décider pour 2027"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Les prix sont ceux de la grille consultée en décembre 2026. Pour un lancement en 2027, demandez un devis daté et sa durée de validité. Ne déduisez pas un délai de livraison du prix seul. Préparez une date de lancement, une personne chargée des validations et une marge pour les contenus manquants."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Le tarif inclut-il le nom de domaine ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "La grille précise que les frais de domaine, hébergement et outils sont définis au devis. Demandez qui les paie et à quelle fréquence."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Puis-je prévoir une réservation ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "La configuration et l’intégration sont proposées dès 350 €. Les acomptes sont sur devis et les frais des outils et paiements restent à prévoir."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Évitez de comparer un tarif de vitrine avec celui d’une boutique sans tenir compte des paiements et du catalogue."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Un devis détaille-t-il les pages ?",
-            "Les frais récurrents sont-ils séparés ?",
-            "Les accès et la maintenance sont-ils précisés ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Un devis dépend surtout du nombre de pages, des fonctions et des contenus à produire. Pour préparer votre budget 2027, séparez la création des coûts récurrents et demandez un périmètre écrit."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un indépendant veut cinq pages et un formulaire. Le tarif affiché par CDB Projects pour un site vitrine de cinq pages est de 1 290 €. L’hébergement, le nom de domaine et les éventuelles options doivent être vérifiés au devis."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Définir le périmètre"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Listez les pages, les langues et les actions attendues. Distinguez une simple prise de contact d’une réservation avec paiement. Ces choix déterminent le travail de conception et d’intégration."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Comparer les devis"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Demandez le détail des contenus, des révisions et des accès remis à la livraison. Calculez le coût sur douze mois en ajoutant les abonnements et la maintenance éventuelle."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer 2027"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Demandez une durée estimée après validation des contenus. Les prix cités correspondent à l’offre consultée en décembre 2026 et peuvent évoluer en 2027."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un site vitrine de trois pages est proposé dès 990 € chez CDB Projects. Pour comparer deux budgets, utilisez la même liste de pages et de fonctions. Si vous ajoutez une boutique, demandez un chiffrage distinct pour le catalogue et le paiement."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Comparer deux devis"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Exemple de budget fictif sur un an. Offre A comprend 990 € de création et 12 × 49 € de suivi, soit 1 578 € hors autres frais. Offre B annonce 1 290 € de création et 20 € par mois de services, soit 1 530 €. Les périmètres diffèrent encore. Ajoutez les options nécessaires et vérifiez les taxes indiquées sur chaque devis avant de décider."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Construire votre budget sur douze mois"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Créez deux colonnes, lancement et fonctionnement. Dans la première, inscrivez le design, les pages, les formulaires et la préparation des contenus. Dans la seconde, notez domaine, hébergement, outils et suivi. Demandez quels montants sont facturés une seule fois et quelles dépenses sont récurrentes. Gardez une ligne pour les options que vous pourriez décider d’ajouter."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Ce que couvrent les prix affichés"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "La grille CDB Projects distingue une vitrine Essentiel de trois pages à 990 € et une Signature de cinq pages à 1 290 €. La première adapte une mise en page existante, la seconde comprend une proposition de design pour l’accueil et une prise en main de 45 minutes. Les textes et images sont fournis par le client sauf indication au devis. Les frais externes sont précisés selon le projet."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple de devis comparable"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour une boutique fictive de douze produits, ne partez pas du tarif vitrine. La boutique Essentielle est proposée dès 1 690 € pour dix produits, trois catégories, un moyen de paiement et une zone de livraison. Demandez le coût des deux fiches supplémentaires et des fonctions particulières. La grille indique une option de 190 € pour dix fiches à partir de contenus préparés."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer les questions avant signature"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Précisez qui achète le nom de domaine, détient les accès et rédige les textes. Faites inscrire le nombre de séries de corrections, les critères de validation et les délais de réponse attendus. Pour un calendrier de réservation, la configuration et l’intégration sont proposées dès 350 €, avec frais d’outil et de paiement séparés selon le devis."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Décider pour 2027"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Les prix sont ceux de la grille consultée en décembre 2026. Pour un lancement en 2027, demandez un devis daté et sa durée de validité. Ne déduisez pas un délai de livraison du prix seul. Préparez une date de lancement, une personne chargée des validations et une marge pour les contenus manquants."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Le tarif inclut-il le nom de domaine ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "La grille précise que les frais de domaine, hébergement et outils sont définis au devis. Demandez qui les paie et à quelle fréquence."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Puis-je prévoir une réservation ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "La configuration et l’intégration sont proposées dès 350 €. Les acomptes sont sur devis et les frais des outils et paiements restent à prévoir."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Évitez de comparer un tarif de vitrine avec celui d’une boutique sans tenir compte des paiements et du catalogue."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Un devis détaille-t-il les pages ?",
+              "Les frais récurrents sont-ils séparés ?",
+              "Les accès et la maintenance sont-ils précisés ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Préparer un devis de site vitrine"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CDB Projects — grille tarifaire 01"
+              },
+              "url": "https://cdbprojects.com/pricing/CDL-01-Conception-web-FR.pdf"
+            },
+            {
+              "label": {
+                "fr": "Tarifs CDB Projects — prestations web"
+              },
+              "url": "https://cdbprojects.com/pricing/tarifs.html"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/creation-site-vitrine?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "The cost of a small business website depends mostly on three things: how many pages it has, what visitors can do on it, and who writes the words. To give you a real number, our own price for a three-page site is €990, and €1,290 for five pages. Other studios charge less or a lot more. Whatever the quote says, add up the first twelve months before you compare."
         },
-        "button": {
-          "fr": "Préparer un devis de site vitrine"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "p",
+          "text": "We’re a studio based in France, so our prices are in euros. We don’t have a reliable average for the whole market, so you won’t find one here."
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CDB Projects — grille tarifaire 01"
-            },
-            "url": "https://cdbprojects.com/pricing/CDL-01-Conception-web-FR.pdf"
+        {
+          "type": "h2",
+          "text": "What Makes the Price Go Up"
+        },
+        {
+          "type": "table",
+          "label": "What makes the price go up",
+          "headers": {
+            "en": [
+              "What you ask for",
+              "Why it costs more",
+              "What to ask"
+            ]
           },
-          {
-            "label": {
-              "fr": "Tarifs CDB Projects — prestations web"
-            },
-            "url": "https://cdbprojects.com/pricing/tarifs.html"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/creation-site-vitrine?lang=fr"
+          "rows": {
+            "en": [
+              [
+                "More pages",
+                "Each one has to be designed, filled, and checked",
+                "What does one extra page cost, with the same layout and with a new one?"
+              ],
+              [
+                "Booking or payment",
+                "It has to be set up, connected, and tested",
+                "Is the booking tool’s own fee included?"
+              ],
+              [
+                "Someone to write the text",
+                "Writing is separate work from design",
+                "Who writes, and how many rounds of changes do I get?"
+              ],
+              [
+                "A store",
+                "Products, shipping, taxes, and checkout",
+                "How many products are included?"
+              ]
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "h2",
+          "text": "Launch Costs and Running Costs"
+        },
+        {
+          "type": "p",
+          "text": "Make two columns. In the first, put what you pay once: design, pages, forms, writing. In the second, put what keeps coming back: the domain name, hosting, tools, and maintenance."
+        },
+        {
+          "type": "p",
+          "text": "Most surprises live in the second column."
+        },
+        {
+          "type": "h2",
+          "text": "Two Quotes, Side by Side"
+        },
+        {
+          "type": "p",
+          "text": "Here’s a made-up example. Offer A is €990 to build and €49 a month for maintenance. Offer B is €1,290 to build and €20 a month for services."
+        },
+        {
+          "type": "table",
+          "label": "Two made-up offers over one year",
+          "headers": {
+            "en": [
+              "",
+              "Offer A",
+              "Offer B"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Build",
+                "€990",
+                "€1,290"
+              ],
+              [
+                "Twelve months",
+                "€588",
+                "€240"
+              ],
+              [
+                "First year",
+                "€1,578",
+                "€1,530"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The one that looked €300 more expensive comes out €48 cheaper. That still doesn’t make it the better deal. Look at what each monthly fee pays for, because €20 of “services” and €49 of maintenance may not be the same thing at all."
+        },
+        {
+          "type": "h2",
+          "text": "What Our Prices Include"
+        },
+        {
+          "type": "p",
+          "text": "The Essential website has three pages. We adapt an existing layout to your brand, add a contact form, and publish the site. The Signature website has five pages, with a homepage design made for you, and 45 minutes where we show you how to use it."
+        },
+        {
+          "type": "p",
+          "text": "With both, you supply the text and images unless the quote says otherwise, and you get two sets of changes. Domain, hosting, and tool fees are listed separately. Booking setup starts at €350. We can write a short page for €90."
+        },
+        {
+          "type": "p",
+          "text": "A store is a different project. Ours start at €1,690, so don’t compare a store quote with the price of a five-page site."
+        },
+        {
+          "type": "h2",
+          "text": "What to Get in Writing"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "The list of pages, by name",
+              "Who writes the text and supplies the photos",
+              "How many rounds of changes are included, and what the next one costs",
+              "What you’ll pay every month or every year, and to whom",
+              "Whose name the domain is registered in",
+              "The date the quote expires"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Does the price include the domain name?"
+        },
+        {
+          "type": "p",
+          "text": "Not always. With us, it’s listed separately in the quote. Whoever you hire, ask who pays for it, how often, and whose account it sits in."
+        },
+        {
+          "type": "h3",
+          "text": "Can I start small and add pages later?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, if you ask up front. Our price for an extra page is €120 with a layout you already have and €190 with a new one. Get the figure now, while you’re still comparing."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Write down your pages and the one thing a visitor should be able to do. Send that same note to everyone you ask for a quote. It’s the only way the numbers will be about the same website."
+        },
+        {
+          "type": "p",
+          "text": "The prices on this page are ours, checked in December 2026. They can change in 2027, so ask for a dated quote."
+        },
+        {
+          "type": "cta",
+          "text": "Know which pages you need? Send us the list, and we’ll put a price on it.",
+          "button": "See website design"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "CDB Projects, website design rate card (PDF), opened December 30, 2026",
+              "url": "https://cdbprojects.com/pricing/CDL-01-Website-design-EN.pdf"
+            },
+            {
+              "label": "CDB Projects, pricing, opened December 30, 2026",
+              "url": "https://cdbprojects.com/en/pricing/"
+            }
+          ]
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See our website design service",
+      "fr": "Préparer un devis de site vitrine"
+    }
   },
   {
     "id": "choisir-prestataire-creation-site",
     "audience": "business-builder",
     "title": {
-      "fr": "Comment choisir un prestataire pour créer son site internet ?"
+      "fr": "Comment choisir un prestataire pour créer son site internet ?",
+      "en": "How to Choose a Web Designer for Your Small Business"
     },
     "seoTitle": {
-      "fr": "Choisir un prestataire pour créer son site | CDB Projects"
+      "fr": "Choisir un prestataire pour créer son site | CDB Projects",
+      "en": "How to Choose a Web Designer: What to Ask | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Même brief, réalisations consultables, conditions de livraison : comment comparer les prestataires et obtenir un devis détaillé pour votre site."
+      "fr": "Même brief, réalisations consultables, conditions de livraison : comment comparer les prestataires et obtenir un devis détaillé pour votre site.",
+      "en": "One brief to send to everyone, what to test on their past sites, and the ownership question to settle before you pay a web designer."
     },
     "summary": {
-      "fr": "Comparez les prestataires à partir d’un même brief, de réalisations consultables et des conditions de livraison. Demandez un devis qui détaille les responsabilités de chacun."
+      "fr": "Comparez les prestataires à partir d’un même brief, de réalisations consultables et des conditions de livraison. Demandez un devis qui détaille les responsabilités de chacun.",
+      "en": "Send everyone the same brief, test their past work on your phone, and settle who owns what before you pay."
     },
     "category": {
       "fr": "Web Design",
       "en": "Web Design"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/choisir-prestataire-creation-site-photo.webp",
     "imageAlt": {
       "fr": "Un indépendant échange avec un spécialiste de la création web",
-      "en": "A business owner discusses a web design project"
+      "en": "A business owner and a web designer talking over a notebook and printed layouts"
     },
     "url": {
       "fr": "/article-choisir-prestataire-creation-site.html?lang=fr",
-      "en": "/article-choisir-prestataire-creation-site.html?lang=fr"
+      "en": "/article-how-to-choose-a-web-designer.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/creation-site-vitrine?lang=fr"
+      "fr": "https://cdbprojects.com/creation-site-vitrine?lang=fr",
+      "en": "/en/website-design/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Comparez les prestataires à partir d’un même brief, de réalisations consultables et des conditions de livraison. Demandez un devis qui détaille les responsabilités de chacun."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une praticienne compare deux offres de vitrine. L’une inclut la rédaction et les corrections, l’autre prévoit que la cliente fournisse les textes. Le prix seul ne permet pas de trancher."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Écrire un brief commun"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Décrivez votre public, vos prestations et l’action attendue. Joignez deux exemples commentés et indiquez qui fournit les textes et les images."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Examiner les réalisations"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Ouvrez les sites proposés sur téléphone et testez leurs formulaires. Demandez quel travail le prestataire a réellement réalisé sur chaque exemple."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Lire le devis"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Vérifiez les étapes de validation, les droits sur les contenus, les accès et le suivi après livraison. Faites préciser les options et les échéances."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Envoyez votre brief aux deux candidats le même jour. Demandez une réponse sur les livrables, les limites et le calendrier. Lors de l’entretien, faites expliquer une décision de conception prise sur un projet comparable."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Une grille pour départager les candidats"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Attribuez à chaque devis une ligne pour le contenu, le design, la technique, les accès et le suivi. Notez « inclus », « option » ou « absent ». Si un candidat prévoit deux validations et l’autre une seule, demandez le coût d’une validation supplémentaire. Gardez les réponses écrites avec le devis retenu."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Rédiger un brief que chaque candidat peut chiffrer"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Décrivez votre activité en trois phrases, puis listez les pages, les visiteurs et l’action attendue. Ajoutez vos contraintes de calendrier et de budget. Joignez deux exemples en précisant ce qui vous plaît dans chacun. Envoyez exactement le même brief aux candidats afin de comparer les réponses sur une base commune."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Examiner une réalisation en conditions réelles"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Ouvrez un exemple sur téléphone et ordinateur. Vérifiez le menu, les liens, le formulaire et le chemin vers l’offre. Demandez au prestataire ce qu’il a conçu et ce que le client avait fourni. Une réalisation réussie pour un autre métier donne des indices sur la méthode, sans garantir que votre périmètre sera identique."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Lire les lignes du devis"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Cherchez les livrables, les révisions, les conditions de publication et la propriété des accès. Demandez qui corrige les textes et qui installe les outils externes. Chez CDB Projects, une page courte rédigée est proposée à 90 € dans la grille de landing page. Vérifiez si cette option est nécessaire avant de comparer les montants."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Tester la collaboration"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Demandez comment transmettre vos retours et qui valide les étapes. Préparez un exemple de modification après validation et demandez comment elle serait chiffrée. Identifiez la personne qui assurera le suivi. Conservez les réponses dans le dossier du projet pour éviter les malentendus au démarrage."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Choisir avec une grille simple"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Attribuez à chaque critère la mention satisfait, à préciser ou absent. Comparez d’abord le périmètre et les responsabilités, puis le budget complet. Si deux offres restent proches, privilégiez celle dont les conditions de livraison et de reprise sont les plus claires pour votre équipe."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Comment comparer deux propositions très différentes ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Ramenez-les à la même liste de livrables. Demandez le prix des éléments absents et vérifiez les droits d’accès avant de comparer les totaux."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Faut-il demander un portfolio ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Oui, demandez des exemples pertinents et le rôle exact du prestataire. Testez les parcours publics et vérifiez les conditions de collaboration proposées."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un portfolio séduisant ne garantit pas que les mêmes fonctions soient comprises dans votre devis."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Le périmètre est-il écrit ?",
-            "Les accès seront-ils transmis ?",
-            "Qui assure les corrections et le suivi ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Comparez les prestataires à partir d’un même brief, de réalisations consultables et des conditions de livraison. Demandez un devis qui détaille les responsabilités de chacun."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une praticienne compare deux offres de vitrine. L’une inclut la rédaction et les corrections, l’autre prévoit que la cliente fournisse les textes. Le prix seul ne permet pas de trancher."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Écrire un brief commun"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Décrivez votre public, vos prestations et l’action attendue. Joignez deux exemples commentés et indiquez qui fournit les textes et les images."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Examiner les réalisations"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Ouvrez les sites proposés sur téléphone et testez leurs formulaires. Demandez quel travail le prestataire a réellement réalisé sur chaque exemple."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Lire le devis"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Vérifiez les étapes de validation, les droits sur les contenus, les accès et le suivi après livraison. Faites préciser les options et les échéances."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Envoyez votre brief aux deux candidats le même jour. Demandez une réponse sur les livrables, les limites et le calendrier. Lors de l’entretien, faites expliquer une décision de conception prise sur un projet comparable."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Une grille pour départager les candidats"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Attribuez à chaque devis une ligne pour le contenu, le design, la technique, les accès et le suivi. Notez « inclus », « option » ou « absent ». Si un candidat prévoit deux validations et l’autre une seule, demandez le coût d’une validation supplémentaire. Gardez les réponses écrites avec le devis retenu."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Rédiger un brief que chaque candidat peut chiffrer"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Décrivez votre activité en trois phrases, puis listez les pages, les visiteurs et l’action attendue. Ajoutez vos contraintes de calendrier et de budget. Joignez deux exemples en précisant ce qui vous plaît dans chacun. Envoyez exactement le même brief aux candidats afin de comparer les réponses sur une base commune."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Examiner une réalisation en conditions réelles"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Ouvrez un exemple sur téléphone et ordinateur. Vérifiez le menu, les liens, le formulaire et le chemin vers l’offre. Demandez au prestataire ce qu’il a conçu et ce que le client avait fourni. Une réalisation réussie pour un autre métier donne des indices sur la méthode, sans garantir que votre périmètre sera identique."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Lire les lignes du devis"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Cherchez les livrables, les révisions, les conditions de publication et la propriété des accès. Demandez qui corrige les textes et qui installe les outils externes. Chez CDB Projects, une page courte rédigée est proposée à 90 € dans la grille de landing page. Vérifiez si cette option est nécessaire avant de comparer les montants."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Tester la collaboration"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Demandez comment transmettre vos retours et qui valide les étapes. Préparez un exemple de modification après validation et demandez comment elle serait chiffrée. Identifiez la personne qui assurera le suivi. Conservez les réponses dans le dossier du projet pour éviter les malentendus au démarrage."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Choisir avec une grille simple"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Attribuez à chaque critère la mention satisfait, à préciser ou absent. Comparez d’abord le périmètre et les responsabilités, puis le budget complet. Si deux offres restent proches, privilégiez celle dont les conditions de livraison et de reprise sont les plus claires pour votre équipe."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Comment comparer deux propositions très différentes ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Ramenez-les à la même liste de livrables. Demandez le prix des éléments absents et vérifiez les droits d’accès avant de comparer les totaux."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Faut-il demander un portfolio ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Oui, demandez des exemples pertinents et le rôle exact du prestataire. Testez les parcours publics et vérifiez les conditions de collaboration proposées."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un portfolio séduisant ne garantit pas que les mêmes fonctions soient comprises dans votre devis."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Le périmètre est-il écrit ?",
+              "Les accès seront-ils transmis ?",
+              "Qui assure les corrections et le suivi ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Découvrir la création de sites vitrine"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CDB Projects — grille tarifaire 01"
+              },
+              "url": "https://cdbprojects.com/pricing/CDL-01-Conception-web-FR.pdf"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — création de site vitrine"
+              },
+              "url": "https://cdbprojects.com/creation-site-vitrine"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/creation-site-vitrine?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "To choose a web designer, send the same one-page brief to two or three people, try their past sites on your own phone, and compare what each quote includes before you compare the totals. Then settle one thing many people forget: who owns the website once you’ve paid for it."
         },
-        "button": {
-          "fr": "Découvrir la création de sites vitrine"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "p",
+          "text": "We build websites, so we’re not neutral. You can use everything here to compare us with someone else."
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CDB Projects — grille tarifaire 01"
-            },
-            "url": "https://cdbprojects.com/pricing/CDL-01-Conception-web-FR.pdf"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — création de site vitrine"
-            },
-            "url": "https://cdbprojects.com/creation-site-vitrine"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/creation-site-vitrine?lang=fr"
+        {
+          "type": "h2",
+          "text": "Send Everyone the Same Brief"
+        },
+        {
+          "type": "p",
+          "text": "One page is enough. Here’s one you can copy:"
+        },
+        {
+          "type": "p",
+          "text": "“I run [your business] in [your town]. My customers are mostly [who they are]. I need a website where people can [the one thing they should do]. I think I need these pages: [list]. I have / don’t have the text and the photos. I’d like to launch around [date], and my budget is about [amount]. Here are two sites I like, and what I like about each one.”"
+        },
+        {
+          "type": "p",
+          "text": "Send it the same day to everyone. Different briefs get you different websites, and prices you can’t compare."
+        },
+        {
+          "type": "h2",
+          "text": "Try Their Past Work on Your Phone"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Open the menu. Can you use it with your thumb?",
+              "Find the price or the main service. How many taps did it take?",
+              "Look at the contact form. Would you fill it in?",
+              "Ask the designer what they did on that site, and what the client supplied"
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "p",
+          "text": "That last question matters. Beautiful photos may have come from the client."
+        },
+        {
+          "type": "h2",
+          "text": "Read the Quote Line by Line"
+        },
+        {
+          "type": "p",
+          "text": "Put the quotes side by side and write “included,” “extra,” or “not mentioned” on each line."
+        },
+        {
+          "type": "table",
+          "label": "What to look for in a quote",
+          "headers": {
+            "en": [
+              "Line",
+              "What you want to know"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Text",
+                "Who writes it, and who fixes the typos?"
+              ],
+              [
+                "Changes",
+                "How many rounds, and what does one more cost?"
+              ],
+              [
+                "Tools",
+                "Who sets up booking or payment, and who pays the fees?"
+              ],
+              [
+                "Launch",
+                "Who puts the site online and tests the form?"
+              ],
+              [
+                "Afterward",
+                "Who do you call in March when something breaks?"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "“Not mentioned” isn’t a no. It’s an email you need to send."
+        },
+        {
+          "type": "h2",
+          "text": "Who Owns the Website?"
+        },
+        {
+          "type": "p",
+          "text": "In the United States, copyright belongs first to the person who created the work. When you hire a freelancer or a studio, paying the invoice doesn’t automatically make you the owner of the design. A transfer of ownership has to be in writing and signed by the person giving up the rights."
+        },
+        {
+          "type": "p",
+          "text": "You may not need full ownership. A license that lets you use, change, and move the site can be enough. But you want to know which one you’re getting, so ask:"
+        },
+        {
+          "type": "p",
+          "text": "“Once I’ve paid, what do I own, and what am I allowed to change or take to another designer? Can we put that in the contract?”"
+        },
+        {
+          "type": "p",
+          "text": "Do the same for the accounts. The domain name, the hosting, and the site’s admin login should be in your name, or at least in your hands on launch day."
+        },
+        {
+          "type": "h2",
+          "text": "One Good Test Before You Sign"
+        },
+        {
+          "type": "p",
+          "text": "Ask: “If I approve the home page and then change my mind, what happens?” You’ll learn the price of a change, and you’ll hear how they talk to you when something isn’t simple."
+        },
+        {
+          "type": "h2",
+          "text": "If Two Offers Are Close"
+        },
+        {
+          "type": "p",
+          "text": "Pick the one that’s clearer about what happens at launch and after it. A lower price with three lines “not mentioned” isn’t a lower price yet."
+        },
+        {
+          "type": "h2",
+          "text": "Before You Say Yes"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "The pages and features are listed in writing",
+              "I know who supplies the text and photos",
+              "The contract says what I own or what I’m licensed to use",
+              "I’ll have the domain, hosting, and admin logins",
+              "I know who fixes things after launch, and what it costs"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Fill in the brief tonight. If a blank gives you trouble, that’s the first thing to talk about with a designer."
+        },
+        {
+          "type": "cta",
+          "text": "Want us to be one of the two or three? Send us your brief, and use this page to check our answer.",
+          "button": "See website design"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "CDB Projects, website design rate card (PDF), opened December 30, 2026",
+              "url": "https://cdbprojects.com/pricing/CDL-01-Website-design-EN.pdf"
+            },
+            {
+              "label": "Copyright Law of the United States, 17 U.S.C. §§ 201 and 204, opened December 30, 2026",
+              "url": "https://www.copyright.gov/title17/92chap2.html"
+            },
+            {
+              "label": "Copyright Law of the United States, 17 U.S.C. § 101, definition of “work made for hire”, opened December 30, 2026",
+              "url": "https://www.copyright.gov/title17/92chap1.html"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal advice. For a large project, have a lawyer read the contract."
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See our website design service",
+      "fr": "Découvrir la création de sites vitrine"
+    }
   },
   {
     "id": "site-sur-mesure-ou-wordpress",
     "audience": "business-builder",
     "title": {
-      "fr": "Site internet sur mesure ou WordPress : quelle solution choisir ?"
+      "fr": "Site internet sur mesure ou WordPress : quelle solution choisir ?",
+      "en": "Custom Website or WordPress: Which One Fits Your Business?"
     },
     "seoTitle": {
-      "fr": "Site sur mesure ou WordPress : que choisir ? | CDB Projects"
+      "fr": "Site sur mesure ou WordPress : que choisir ? | CDB Projects",
+      "en": "Custom Website or WordPress? How to Choose | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Choisissez selon vos besoins de gestion, les fonctionnalités et le budget de maintenance. WordPress peut lui-même accueillir un thème développé sur mesure."
+      "fr": "Choisissez selon vos besoins de gestion, les fonctionnalités et le budget de maintenance. WordPress peut lui-même accueillir un thème développé sur mesure.",
+      "en": "It comes down to who will change the site and how often. Two cases, one demo to ask for, and how to leave without losing your content."
     },
     "summary": {
-      "fr": "Choisissez selon vos besoins de gestion, les fonctionnalités et le budget de maintenance. WordPress peut lui-même accueillir un thème développé sur mesure."
+      "fr": "Choisissez selon vos besoins de gestion, les fonctionnalités et le budget de maintenance. WordPress peut lui-même accueillir un thème développé sur mesure.",
+      "en": "Forget the technology for a minute. Who’s going to change the site, and how often? That answer settles most of it."
     },
     "category": {
       "fr": "Web Design",
       "en": "Web Design"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/site-sur-mesure-ou-wordpress-photo.webp",
     "imageAlt": {
       "fr": "Un développeur compare des approches de création web",
-      "en": "A developer compares approaches to building a website"
+      "en": "A web developer thinking at a desk, between a finished website and a screen of code"
     },
     "url": {
       "fr": "/article-site-sur-mesure-ou-wordpress.html?lang=fr",
-      "en": "/article-site-sur-mesure-ou-wordpress.html?lang=fr"
+      "en": "/article-custom-website-or-wordpress.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/creation-site-vitrine?lang=fr"
+      "fr": "https://cdbprojects.com/creation-site-vitrine?lang=fr",
+      "en": "/en/website-design/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Choisissez selon vos besoins de gestion, les fonctionnalités et le budget de maintenance. WordPress peut lui-même accueillir un thème développé sur mesure."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un cabinet publie chaque semaine des articles et veut donner un accès à son équipe. Un CMS peut faciliter l’édition. Une petite vitrine rarement modifiée peut aussi fonctionner avec des pages statiques."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Cartographier les mises à jour"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Listez les contenus modifiés par votre équipe et leur fréquence. Demandez une démonstration de l’éditeur envisagé."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Évaluer la maintenance"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "WordPress nécessite un hébergement compatible et un suivi des composants installés. Pour une solution statique, prévoyez aussi la gestion des déploiements et des formulaires."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Comparer un coût complet"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Faites chiffrer création, hébergement, mises à jour et reprise des données. Demandez comment récupérer vos contenus si vous changez de prestataire."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un thème sur mesure dans WordPress et un site statique développé sur mesure peuvent tous deux répondre au besoin. Faites préciser les composants utilisés, la personne responsable des mises à jour et les possibilités d’export."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Un choix selon votre équipe"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Si vous publiez chaque semaine sans développeur disponible, demandez une démonstration de la création d’un article dans le CMS. Si votre site change rarement, demandez le coût d’une modification ponctuelle sur la solution statique. Comparez le temps réel nécessaire à chaque opération et la personne qui pourra l’effectuer."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Distinguer le besoin de la technologie"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un site sur mesure peut être construit avec un thème WordPress spécifique ou avec une architecture indépendante du CMS. Commencez par compter les personnes qui publieront et les contenus modifiés. Demandez une démonstration de la tâche la plus fréquente, par exemple ajouter une réalisation ou changer un tarif."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Comparer les responsabilités techniques"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "WordPress nécessite un hébergement compatible. Les mises à jour et sauvegardes doivent être organisées selon les composants utilisés. Pour un site statique, prévoyez également la gestion des déploiements, des formulaires et des accès. Demandez qui intervient lorsqu’un outil tiers change ou qu’une publication échoue."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Chiffrer un scénario de changement"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Imaginez que vous ajoutez une page chaque mois. Demandez le coût d’une modification réalisée par votre équipe et celui d’une intervention externe. Incluez hébergement, extensions payantes et assistance. Notez le temps de formation nécessaire. Ce scénario donne une comparaison plus utile que le seul coût initial."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer la sortie"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Demandez comment exporter les textes, images et données. Identifiez le détenteur du domaine, les accès administrateurs et le format des sauvegardes. Une reprise doit être organisée avant le lancement. Si une fonctionnalité dépend d’une extension, notez son éditeur et les conditions de licence."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Décider selon votre fonctionnement"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une équipe qui publie souvent peut apprécier une interface d’édition. Une vitrine rarement modifiée peut fonctionner avec une solution plus légère si la maintenance est organisée. Faites valider le scénario retenu par la personne qui gérera réellement le site après sa mise en ligne."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "WordPress exclut-il le sur-mesure ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Non. Un thème ou des fonctionnalités peuvent être développés pour votre projet. Demandez comment les mises à jour seront prises en charge."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Quelle solution coûte le moins cher ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Cela dépend du périmètre et du suivi. Comparez les coûts sur une même durée, avec les mêmes fonctions et responsabilités."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Le mot sur mesure ne décrit pas à lui seul la technologie ni le coût de suivi."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Mon équipe doit-elle publier seule ?",
-            "Qui maintient les extensions ?",
-            "Comment récupérer les contenus ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Choisissez selon vos besoins de gestion, les fonctionnalités et le budget de maintenance. WordPress peut lui-même accueillir un thème développé sur mesure."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un cabinet publie chaque semaine des articles et veut donner un accès à son équipe. Un CMS peut faciliter l’édition. Une petite vitrine rarement modifiée peut aussi fonctionner avec des pages statiques."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Cartographier les mises à jour"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Listez les contenus modifiés par votre équipe et leur fréquence. Demandez une démonstration de l’éditeur envisagé."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Évaluer la maintenance"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "WordPress nécessite un hébergement compatible et un suivi des composants installés. Pour une solution statique, prévoyez aussi la gestion des déploiements et des formulaires."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Comparer un coût complet"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Faites chiffrer création, hébergement, mises à jour et reprise des données. Demandez comment récupérer vos contenus si vous changez de prestataire."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un thème sur mesure dans WordPress et un site statique développé sur mesure peuvent tous deux répondre au besoin. Faites préciser les composants utilisés, la personne responsable des mises à jour et les possibilités d’export."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Un choix selon votre équipe"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Si vous publiez chaque semaine sans développeur disponible, demandez une démonstration de la création d’un article dans le CMS. Si votre site change rarement, demandez le coût d’une modification ponctuelle sur la solution statique. Comparez le temps réel nécessaire à chaque opération et la personne qui pourra l’effectuer."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Distinguer le besoin de la technologie"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un site sur mesure peut être construit avec un thème WordPress spécifique ou avec une architecture indépendante du CMS. Commencez par compter les personnes qui publieront et les contenus modifiés. Demandez une démonstration de la tâche la plus fréquente, par exemple ajouter une réalisation ou changer un tarif."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Comparer les responsabilités techniques"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "WordPress nécessite un hébergement compatible. Les mises à jour et sauvegardes doivent être organisées selon les composants utilisés. Pour un site statique, prévoyez également la gestion des déploiements, des formulaires et des accès. Demandez qui intervient lorsqu’un outil tiers change ou qu’une publication échoue."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Chiffrer un scénario de changement"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Imaginez que vous ajoutez une page chaque mois. Demandez le coût d’une modification réalisée par votre équipe et celui d’une intervention externe. Incluez hébergement, extensions payantes et assistance. Notez le temps de formation nécessaire. Ce scénario donne une comparaison plus utile que le seul coût initial."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer la sortie"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Demandez comment exporter les textes, images et données. Identifiez le détenteur du domaine, les accès administrateurs et le format des sauvegardes. Une reprise doit être organisée avant le lancement. Si une fonctionnalité dépend d’une extension, notez son éditeur et les conditions de licence."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Décider selon votre fonctionnement"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une équipe qui publie souvent peut apprécier une interface d’édition. Une vitrine rarement modifiée peut fonctionner avec une solution plus légère si la maintenance est organisée. Faites valider le scénario retenu par la personne qui gérera réellement le site après sa mise en ligne."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "WordPress exclut-il le sur-mesure ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Non. Un thème ou des fonctionnalités peuvent être développés pour votre projet. Demandez comment les mises à jour seront prises en charge."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Quelle solution coûte le moins cher ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Cela dépend du périmètre et du suivi. Comparez les coûts sur une même durée, avec les mêmes fonctions et responsabilités."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Le mot sur mesure ne décrit pas à lui seul la technologie ni le coût de suivi."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Mon équipe doit-elle publier seule ?",
+              "Qui maintient les extensions ?",
+              "Comment récupérer les contenus ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Comparer les offres de création web"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CDB Projects — grille tarifaire 05"
+              },
+              "url": "https://cdbprojects.com/pricing/CDL-05-Maintenance-FR.pdf"
+            },
+            {
+              "label": {
+                "fr": "Google Search Central — migration de site"
+              },
+              "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes"
+            },
+            {
+              "label": {
+                "fr": "WordPress.org — Hosting WordPress"
+              },
+              "url": "https://wordpress.org/documentation/article/hosting-wordpress/"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/creation-site-vitrine?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "Choose WordPress if you or your team will publish often without calling a developer. Choose a lighter custom site if it will rarely change and someone can handle the few updates. And it isn’t always one or the other: a WordPress site can have a design built just for you."
         },
-        "button": {
-          "fr": "Comparer les offres de création web"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "h2",
+          "text": "Two Businesses, Two Answers"
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CDB Projects — grille tarifaire 05"
-            },
-            "url": "https://cdbprojects.com/pricing/CDL-05-Maintenance-FR.pdf"
+        {
+          "type": "p",
+          "text": "Both are made up. A small accounting office posts a tax tip every week, and three people take turns writing. They need a place to log in, write, and hit publish. WordPress makes sense."
+        },
+        {
+          "type": "p",
+          "text": "A piano tuner has four pages. His rates change once a year. A simple custom site does the job, as long as he knows who’ll change the rates in January."
+        },
+        {
+          "type": "h2",
+          "text": "The Difference That Matters"
+        },
+        {
+          "type": "table",
+          "label": "WordPress and a simple custom site",
+          "headers": {
+            "en": [
+              "",
+              "WordPress",
+              "Simple custom site"
+            ]
           },
-          {
-            "label": {
-              "fr": "Google Search Central — migration de site"
-            },
-            "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes"
-          },
-          {
-            "label": {
-              "fr": "WordPress.org — Hosting WordPress"
-            },
-            "url": "https://wordpress.org/documentation/article/hosting-wordpress/"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/creation-site-vitrine?lang=fr"
+          "rows": {
+            "en": [
+              [
+                "Changing the text",
+                "You log in and edit it yourself",
+                "Often someone does it for you, unless an editor is built in"
+              ],
+              [
+                "Hosting",
+                "Has to support WordPress, with recent versions of PHP and a database",
+                "Can be very light"
+              ],
+              [
+                "Updates",
+                "WordPress, the theme, and the plugins all need them",
+                "Fewer moving parts, but forms and logins still need checking"
+              ],
+              [
+                "What to watch",
+                "A plugin that stops being updated",
+                "Being the only client of the only person who understands it"
+              ]
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "h2",
+          "text": "Ask to See the Boring Part"
+        },
+        {
+          "type": "p",
+          "text": "Don’t ask for a demo of the home page. Ask to see the thing you’ll do most often: “Can you show me how I’d change a price, from login to live?”"
+        },
+        {
+          "type": "p",
+          "text": "Time it. If it takes two minutes and you understood every step, good. If the answer is “just email me,” ask what each email costs."
+        },
+        {
+          "type": "h2",
+          "text": "Price a Year of Changes"
+        },
+        {
+          "type": "p",
+          "text": "Say you’ll add one page a month. Work it out both ways:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "If you do it: how long will it take, and who’ll show you how?",
+              "If someone does it for you: the price of one page, times twelve",
+              "In both cases: hosting, paid plugins or tools, and maintenance"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "A cheap build with expensive changes can cost more by Christmas."
+        },
+        {
+          "type": "h2",
+          "text": "Who Looks After It?"
+        },
+        {
+          "type": "p",
+          "text": "WordPress recommends making a backup before you update, and checking that your plugins and theme work with the new version. That’s a small job, but it needs a name next to it. If nobody has it, nobody’s doing it."
+        },
+        {
+          "type": "p",
+          "text": "A custom site isn’t free of this. Someone still has to notice when the contact form stops sending."
+        },
+        {
+          "type": "h2",
+          "text": "Plan How You’d Leave"
+        },
+        {
+          "type": "p",
+          "text": "Ask before you sign: “If I change providers, what do I take with me, and in what format?” You want your text, your images, your customer data, and the domain name."
+        },
+        {
+          "type": "p",
+          "text": "If your page addresses change when you move, the old ones should redirect to the new ones. Google explains how in its guide to moving a site. Put that job in the next designer’s quote."
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Is WordPress free?"
+        },
+        {
+          "type": "p",
+          "text": "The software is. Hosting, some themes and plugins, design, and maintenance aren’t."
+        },
+        {
+          "type": "h3",
+          "text": "Which one is cheaper?"
+        },
+        {
+          "type": "p",
+          "text": "It depends on what the site does and who looks after it. Compare the same features over the same twelve months."
+        },
+        {
+          "type": "h2",
+          "text": "Before You Decide"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "I know who’ll change the site, and how often",
+              "I’ve seen that change being made, start to finish",
+              "Someone’s name is next to backups and updates",
+              "I know what I can take with me if I leave"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Look back at the last year. Write down every time you wanted to change something on your website, or would have. Twenty things? You want to be able to log in. Two? You want someone to call."
+        },
+        {
+          "type": "cta",
+          "text": "Tell us what you’d change and how often. We’ll tell you which kind of site fits, and why.",
+          "button": "See website design"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "WordPress.org, Requirements, opened December 30, 2026",
+              "url": "https://wordpress.org/about/requirements/"
+            },
+            {
+              "label": "WordPress.org, Updating WordPress, opened December 30, 2026",
+              "url": "https://wordpress.org/documentation/article/updating-wordpress/"
+            },
+            {
+              "label": "Google Search Central, Move a site with URL changes, opened December 30, 2026",
+              "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes"
+            },
+            {
+              "label": "CDB Projects, website design rate card (PDF), opened December 30, 2026",
+              "url": "https://cdbprojects.com/pricing/CDL-01-Website-design-EN.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See our website design service",
+      "fr": "Comparer les offres de création web"
+    }
   },
   {
     "id": "site-auto-entrepreneur",
     "audience": "business-builder",
     "title": {
-      "fr": "Créer un site internet quand on est auto-entrepreneur"
+      "fr": "Créer un site internet quand on est auto-entrepreneur",
+      "en": "What to Put on Your Website When You Work for Yourself"
     },
     "seoTitle": {
-      "fr": "Créer un site internet d’auto-entrepreneur | CDB Projects"
+      "fr": "Créer un site internet d’auto-entrepreneur | CDB Projects",
+      "en": "Self-Employed? What to Put on Your Website | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Commencez par une vitrine courte : votre activité, vos offres et votre moyen de contact, avec les informations légales adaptées à votre situation."
+      "fr": "Commencez par une vitrine courte : votre activité, vos offres et votre moyen de contact, avec les informations légales adaptées à votre situation.",
+      "en": "Three pages, the words to write for each service, and what US rules say about privacy policies and accessibility for a one-person business."
     },
     "summary": {
-      "fr": "Commencez par une vitrine courte qui présente votre activité, vos offres et votre moyen de contact. Préparez aussi les informations légales adaptées à votre situation en France."
+      "fr": "Commencez par une vitrine courte qui présente votre activité, vos offres et votre moyen de contact. Préparez aussi les informations légales adaptées à votre situation en France.",
+      "en": "Three pages will do for a start. What to write on them, what to leave out, and two US rules to know about before you publish."
     },
     "category": {
       "fr": "Web Design",
       "en": "Web Design"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/site-auto-entrepreneur-photo.webp",
     "imageAlt": {
       "fr": "Une entrepreneuse travaille sur son site depuis son studio",
-      "en": "An entrepreneur works on a website from a studio"
+      "en": "A self-employed woman working on her website from her studio"
     },
     "url": {
       "fr": "/article-site-auto-entrepreneur.html?lang=fr",
-      "en": "/article-site-auto-entrepreneur.html?lang=fr"
+      "en": "/article-website-when-you-work-for-yourself.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/creation-site-vitrine?lang=fr"
+      "fr": "https://cdbprojects.com/creation-site-vitrine?lang=fr",
+      "en": "/en/website-for-independents/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Commencez par une vitrine courte qui présente votre activité, vos offres et votre moyen de contact. Préparez aussi les informations légales adaptées à votre situation en France."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un photographe indépendant peut réunir une page d’accueil, une sélection de réalisations et un contact. Il ajoute ses mentions obligatoires et vérifie leur contenu sur le site officiel."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer les contenus"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Rédigez une présentation de votre activité et décrivez vos prestations. Sélectionnez des images dont vous pouvez justifier les droits de diffusion."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Construire le parcours"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Placez un bouton de contact près des offres. Vérifiez le formulaire sur téléphone et choisissez un nom de domaine que vous contrôlez."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Mettre en ligne avec les informations requises"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Service Public détaille les mentions selon le statut de l’éditeur et les informations sur l’hébergeur. Vérifiez aussi les règles applicables aux données et traceurs utilisés."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour une activité de service, une page par prestation n’est utile que si elle apporte des informations distinctes. Si vous utilisez un outil de réservation externe, indiquez clairement au visiteur qu’il quitte votre site."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Le contenu minimum à préparer"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour chaque prestation, écrivez à qui elle s’adresse, ce qui est livré et comment demander un devis. Préparez une photo autorisée et une adresse de contact professionnelle. Faites relire ces éléments par une personne qui ne connaît pas votre activité, puis corrigez les passages qui suscitent des questions."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Définir une vitrine minimale"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Écrivez votre public, vos prestations et la prochaine action souhaitée. Une page d’accueil explique l’activité, une page présente les services et une page permet de contacter l’entreprise. Ajoutez un portfolio si vous disposez de réalisations diffusables. Chaque page doit répondre à une question concrète de vos prospects."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer les contenus"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour chaque prestation, rassemblez le résultat attendu, les étapes, les contraintes et la manière de demander un devis. Choisissez des photos que vous pouvez utiliser. Si vous exercez en zone locale, précisez la zone réellement desservie et vos modalités de déplacement. Faites relire vos textes par une personne extérieure."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Vérifier les obligations françaises"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Service Public détaille les mentions à afficher selon le statut de l’éditeur et les informations relatives à l’hébergeur. Vérifiez aussi les règles applicables aux formulaires et aux traceurs. Si vous vendez en ligne, examinez les obligations propres au commerce électronique. Faites adapter les informations à votre activité et à votre situation."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Tester le contact sur téléphone"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Envoyez une demande depuis un téléphone et vérifiez sa réception. Contrôlez les messages d’erreur, les liens et la lisibilité des boutons. Si vous utilisez un calendrier externe, vérifiez la disponibilité et le retour vers votre site. Préparez une adresse de contact alternative en cas de panne."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer le lancement"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "La grille CDB Projects propose une vitrine trois pages à 990 € et cinq pages à 1 290 €. Les frais externes et contenus sont à préciser au devis. Avant publication, validez les accès au domaine, les textes et la procédure de modification. Notez une date pour revoir les demandes reçues."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Un site est-il nécessairement une boutique ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une vitrine présente les prestations et permet le contact. Si vous encaissez en ligne, examinez les obligations et fonctions propres à la vente à distance."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Que publier si je débute ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Présentez vos compétences et votre méthode. Utilisez des exemples personnels clairement identifiés et évitez d’inventer des références clients."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Ne recopiez pas les mentions d’une autre entreprise. Adaptez-les à votre statut et aux outils réellement utilisés."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Mes prestations sont-elles claires ?",
-            "Les mentions légales sont-elles accessibles ?",
-            "Le formulaire fonctionne-t-il sur mobile ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Commencez par une vitrine courte qui présente votre activité, vos offres et votre moyen de contact. Préparez aussi les informations légales adaptées à votre situation en France."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un photographe indépendant peut réunir une page d’accueil, une sélection de réalisations et un contact. Il ajoute ses mentions obligatoires et vérifie leur contenu sur le site officiel."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer les contenus"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Rédigez une présentation de votre activité et décrivez vos prestations. Sélectionnez des images dont vous pouvez justifier les droits de diffusion."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Construire le parcours"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Placez un bouton de contact près des offres. Vérifiez le formulaire sur téléphone et choisissez un nom de domaine que vous contrôlez."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Mettre en ligne avec les informations requises"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Service Public détaille les mentions selon le statut de l’éditeur et les informations sur l’hébergeur. Vérifiez aussi les règles applicables aux données et traceurs utilisés."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour une activité de service, une page par prestation n’est utile que si elle apporte des informations distinctes. Si vous utilisez un outil de réservation externe, indiquez clairement au visiteur qu’il quitte votre site."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Le contenu minimum à préparer"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour chaque prestation, écrivez à qui elle s’adresse, ce qui est livré et comment demander un devis. Préparez une photo autorisée et une adresse de contact professionnelle. Faites relire ces éléments par une personne qui ne connaît pas votre activité, puis corrigez les passages qui suscitent des questions."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Définir une vitrine minimale"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Écrivez votre public, vos prestations et la prochaine action souhaitée. Une page d’accueil explique l’activité, une page présente les services et une page permet de contacter l’entreprise. Ajoutez un portfolio si vous disposez de réalisations diffusables. Chaque page doit répondre à une question concrète de vos prospects."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer les contenus"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour chaque prestation, rassemblez le résultat attendu, les étapes, les contraintes et la manière de demander un devis. Choisissez des photos que vous pouvez utiliser. Si vous exercez en zone locale, précisez la zone réellement desservie et vos modalités de déplacement. Faites relire vos textes par une personne extérieure."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Vérifier les obligations françaises"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Service Public détaille les mentions à afficher selon le statut de l’éditeur et les informations relatives à l’hébergeur. Vérifiez aussi les règles applicables aux formulaires et aux traceurs. Si vous vendez en ligne, examinez les obligations propres au commerce électronique. Faites adapter les informations à votre activité et à votre situation."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Tester le contact sur téléphone"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Envoyez une demande depuis un téléphone et vérifiez sa réception. Contrôlez les messages d’erreur, les liens et la lisibilité des boutons. Si vous utilisez un calendrier externe, vérifiez la disponibilité et le retour vers votre site. Préparez une adresse de contact alternative en cas de panne."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer le lancement"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "La grille CDB Projects propose une vitrine trois pages à 990 € et cinq pages à 1 290 €. Les frais externes et contenus sont à préciser au devis. Avant publication, validez les accès au domaine, les textes et la procédure de modification. Notez une date pour revoir les demandes reçues."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Un site est-il nécessairement une boutique ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une vitrine présente les prestations et permet le contact. Si vous encaissez en ligne, examinez les obligations et fonctions propres à la vente à distance."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Que publier si je débute ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Présentez vos compétences et votre méthode. Utilisez des exemples personnels clairement identifiés et évitez d’inventer des références clients."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Ne recopiez pas les mentions d’une autre entreprise. Adaptez-les à votre statut et aux outils réellement utilisés."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Mes prestations sont-elles claires ?",
+              "Les mentions légales sont-elles accessibles ?",
+              "Le formulaire fonctionne-t-il sur mobile ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Voir les offres de site vitrine"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CDB Projects — grille tarifaire 01"
+              },
+              "url": "https://cdbprojects.com/pricing/CDL-01-Conception-web-FR.pdf"
+            },
+            {
+              "label": {
+                "fr": "CNIL — règles de prospection électronique"
+              },
+              "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
+            },
+            {
+              "label": {
+                "fr": "Service Public — mentions obligatoires sur un site internet"
+              },
+              "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F37351"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/creation-site-vitrine?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "When you work for yourself, a good first website needs three pages: what you do and for whom, your services, and a way to reach you. Add a page of past work if you have some you’re allowed to show. Everything else can wait until a customer asks for it."
         },
-        "button": {
-          "fr": "Voir les offres de site vitrine"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "h2",
+          "text": "Three Pages, Three Questions"
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CDB Projects — grille tarifaire 01"
-            },
-            "url": "https://cdbprojects.com/pricing/CDL-01-Conception-web-FR.pdf"
+        {
+          "type": "table",
+          "label": "Three pages for a first website",
+          "headers": {
+            "en": [
+              "Page",
+              "The question it answers",
+              "What to write"
+            ]
           },
-          {
-            "label": {
-              "fr": "CNIL — règles de prospection électronique"
-            },
-            "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
-          },
-          {
-            "label": {
-              "fr": "Service Public — mentions obligatoires sur un site internet"
-            },
-            "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F37351"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/creation-site-vitrine?lang=fr"
+          "rows": {
+            "en": [
+              [
+                "Home",
+                "Am I in the right place?",
+                "What you do, for whom, and where"
+              ],
+              [
+                "Services",
+                "Can you do this for me?",
+                "What each service includes, and what it costs or how to get a price"
+              ],
+              [
+                "Contact",
+                "What happens if I write?",
+                "A short form, an email address, and when you usually answer"
+              ]
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "h2",
+          "text": "Write One Service First"
+        },
+        {
+          "type": "p",
+          "text": "Here’s a made-up example. Renee fixes sewing machines in Knoxville, Tennessee. Her first draft says: “Quality service for all your sewing machine needs.”"
+        },
+        {
+          "type": "p",
+          "text": "Her second says: “I clean, oil, and adjust home sewing machines. It takes about a week. You bring it to my shop, and I call you before I replace anything.”"
+        },
+        {
+          "type": "p",
+          "text": "The second one answers three phone calls. Try the same thing with yours: what you do, how long it takes, and what happens before the customer pays more."
+        },
+        {
+          "type": "p",
+          "text": "Then ask someone who doesn’t know your trade to read it. Every question they ask is a sentence to add."
+        },
+        {
+          "type": "h2",
+          "text": "Just Starting Out?"
+        },
+        {
+          "type": "p",
+          "text": "You don’t have client work to show yet. Show how you work instead. You can post something you made for yourself, as long as you say so. Don’t invent a client or a review."
+        },
+        {
+          "type": "h2",
+          "text": "Two Rules to Know About in the US"
+        },
+        {
+          "type": "h3",
+          "text": "A privacy policy, if you have a form"
+        },
+        {
+          "type": "p",
+          "text": "A contact form collects names and email addresses. California requires a commercial website that collects personal information about consumers who live there to post a privacy policy where people can easily see it. The policy has to say what you collect and who you might share it with, among other things. You don’t have to be in California for a Californian to fill in your form."
+        },
+        {
+          "type": "p",
+          "text": "Don’t copy someone else’s. Theirs describes the tools they use, not yours."
+        },
+        {
+          "type": "h3",
+          "text": "A site people with disabilities can use"
+        },
+        {
+          "type": "p",
+          "text": "The Justice Department’s position is that the Americans with Disabilities Act covers what businesses open to the public offer online. Stores, restaurants, and medical offices are on its list of examples. If that’s you, take it seriously. If you’re not sure, the same habits still help your customers: text that stands out from the background, descriptions on your images, and a form that works without a mouse."
+        },
+        {
+          "type": "p",
+          "text": "Other rules may apply where you are or in your line of work, especially if you sell online or hold a professional license."
+        },
+        {
+          "type": "h2",
+          "text": "Test It Before You Tell Anyone"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Send yourself a message through the form, from a phone",
+              "Check that it arrived, and look in the spam folder",
+              "Tap every button with your thumb",
+              "Put a plain email address on the contact page in case the form breaks",
+              "Make sure the domain name is registered in your own account"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Do I need an online store?"
+        },
+        {
+          "type": "p",
+          "text": "Only if people can choose and pay without talking to you first. If every job needs a quote, a contact form is enough."
+        },
+        {
+          "type": "h3",
+          "text": "Do I need a page for each service?"
+        },
+        {
+          "type": "p",
+          "text": "Only if each page has something different to say. Three nearly identical pages are harder to read than one good one."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Tonight, write four sentences about one service. That’s half your Services page."
+        },
+        {
+          "type": "p",
+          "text": "If you’d like us to build the rest: our three-page website is €990 and the five-page one is €1,290. You supply the text and photos unless the quote says otherwise, and domain, hosting, and tool fees are separate. We’re based in France, so prices are in euros."
+        },
+        {
+          "type": "cta",
+          "text": "Have your four sentences? Send them to us, and we’ll tell you which pages you need.",
+          "button": "See websites for independents"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "California Business and Professions Code § 22575, opened December 30, 2026",
+              "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22575"
+            },
+            {
+              "label": "ADA.gov, Guidance on Web Accessibility and the ADA, opened December 30, 2026",
+              "url": "https://www.ada.gov/resources/web-guidance/"
+            },
+            {
+              "label": "CDB Projects, website design rate card (PDF), opened December 30, 2026",
+              "url": "https://cdbprojects.com/pricing/CDL-01-Website-design-EN.pdf"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal advice."
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See websites for independents",
+      "fr": "Voir les offres de site vitrine"
+    }
   },
   {
     "id": "cout-maintenance-site-internet",
     "audience": "business-builder",
     "title": {
-      "fr": "Combien coûte la maintenance d’un site internet ?"
+      "fr": "Combien coûte la maintenance d’un site internet ?",
+      "en": "How Much Does Website Maintenance Cost?"
     },
     "seoTitle": {
-      "fr": "Prix de la maintenance d’un site internet | CDB Projects"
+      "fr": "Prix de la maintenance d’un site internet | CDB Projects",
+      "en": "Website Maintenance Cost: What You Pay For | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Technologie, fréquence, assistance : ce qui compose le coût de la maintenance d’un site. Suivi dès 49 € par mois, dès 149 € pour une boutique."
+      "fr": "Technologie, fréquence, assistance : ce qui compose le coût de la maintenance d’un site. Suivi dès 49 € par mois, dès 149 € pour une boutique.",
+      "en": "What a monthly fee should cover, how to add up a year with the extras, and the questions to ask before you sign a website maintenance plan."
     },
     "summary": {
-      "fr": "Le coût dépend de la technologie, de la fréquence des interventions et du niveau d’assistance. CDB Projects affiche un suivi dès 49 € par mois et dès 149 € pour une boutique."
+      "fr": "Le coût dépend de la technologie, de la fréquence des interventions et du niveau d’assistance. CDB Projects affiche un suivi dès 49 € par mois et dès 149 € pour une boutique.",
+      "en": "A monthly fee can mean a lot or almost nothing. Here’s what to look for in a plan, with our own prices and a year added up."
     },
     "category": {
       "fr": "Web Design",
       "en": "Web Design"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/cout-maintenance-site-internet-photo.webp",
     "imageAlt": {
       "fr": "Un spécialiste contrôle un site sur son écran",
-      "en": "A specialist reviews a website on a monitor"
+      "en": "A web specialist checking a website on a large monitor"
     },
     "url": {
       "fr": "/article-cout-maintenance-site-internet.html?lang=fr",
-      "en": "/article-cout-maintenance-site-internet.html?lang=fr"
+      "en": "/article-website-maintenance-cost.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/maintenance-site-internet?lang=fr"
+      "fr": "https://cdbprojects.com/maintenance-site-internet?lang=fr",
+      "en": "/en/website-maintenance/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Le coût dépend de la technologie, de la fréquence des interventions et du niveau d’assistance. CDB Projects affiche un suivi dès 49 € par mois et dès 149 € pour une boutique."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une vitrine suivie au tarif de départ représente 588 € sur douze mois, hors options. Une boutique au tarif de départ représente 1 788 € sur la même période. Vérifiez les prestations incluses avant comparaison."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Inventorier le site"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Notez l’hébergement, les composants, les formulaires et les paiements. Identifiez les mises à jour qui nécessitent une intervention technique."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Définir le forfait"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Demandez si les sauvegardes, contrôles et modifications de contenu sont inclus. Fixez la procédure de signalement et les limites du temps prévu."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Calculer le coût annuel"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Multipliez le forfait mensuel par douze, puis ajoutez les interventions hors forfait et abonnements. Demandez un bilan régulier des actions effectuées."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Demandez ce qui se passe en cas de panne et qui détient les accès. Pour une boutique, vérifiez aussi le fonctionnement du panier après les mises à jour. Prévoyez un budget séparé pour les évolutions importantes."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Calculer un budget de suivi"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Dans un scénario fictif, un forfait à 49 € par mois et deux interventions hors forfait à 80 € donnent 748 € sur l’année. Le prix des interventions est ici une hypothèse. Demandez votre propre tarif horaire ou forfaitaire et vérifiez si les frais d’hébergement sont compris."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Identifier la formule adaptée"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "La grille CDB Projects indique 49 € par mois pour un site simple avec vérification du site et du formulaire et jusqu’à 30 minutes de petites modifications. La formule avec administration est à 89 € avec suivi des mises à jour et sauvegardes si la plateforme le permet, et jusqu’à 45 minutes de modifications."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Comprendre la maintenance boutique"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "La formule boutique est indiquée à 149 € par mois, avec vérification du panier, du paiement et des options de sauvegarde ou d’export de la plateforme. Elle inclut jusqu’à 90 minutes de petites modifications. Vérifiez au devis les accès nécessaires, les outils externes et le traitement des incidents urgents."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Calculer le coût complet"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Sur douze mois, les montants de base représentent 588 €, 1 068 € ou 1 788 €. Une intervention ponctuelle est affichée à 70 € par heure avec un minimum de deux heures. La vérification avant reprise est à 150 €. Ajoutez les abonnements et évolutions hors forfait à votre propre budget."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prévoir une mise à jour sûre"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour WordPress, la documentation recommande de préparer une sauvegarde avant une mise à jour. Identifiez les composants concernés, vérifiez les formulaires et testez les fonctions importantes après intervention. Sur une boutique, contrôlez le panier et la confirmation de commande avec une méthode de test adaptée à votre plateforme."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Suivre le service chaque mois"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Demandez un compte rendu indiquant les contrôles réalisés, les modifications consommées et les actions restantes. Précisez le canal de signalement et les délais de réponse convenus. Une refonte ou une nouvelle intégration doit faire l’objet d’un périmètre séparé si elle dépasse les petites modifications prévues."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Une sauvegarde suffit-elle ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Vérifiez aussi la possibilité de restauration et les accès. Les contrôles de formulaire et de paiement restent nécessaires selon votre installation."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Comment gérer une nouvelle fonctionnalité ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Décrivez son besoin et demandez un devis séparé. Les minutes de petites modifications ne couvrent pas nécessairement une évolution importante."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un forfait peu coûteux peut exclure la restauration ou les mises à jour importantes. Faites préciser chaque exclusion."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Les sauvegardes sont-elles incluses ?",
-            "Quel délai de réponse est prévu ?",
-            "Comment sont facturées les demandes supplémentaires ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Le coût dépend de la technologie, de la fréquence des interventions et du niveau d’assistance. CDB Projects affiche un suivi dès 49 € par mois et dès 149 € pour une boutique."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une vitrine suivie au tarif de départ représente 588 € sur douze mois, hors options. Une boutique au tarif de départ représente 1 788 € sur la même période. Vérifiez les prestations incluses avant comparaison."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Inventorier le site"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Notez l’hébergement, les composants, les formulaires et les paiements. Identifiez les mises à jour qui nécessitent une intervention technique."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Définir le forfait"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Demandez si les sauvegardes, contrôles et modifications de contenu sont inclus. Fixez la procédure de signalement et les limites du temps prévu."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Calculer le coût annuel"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Multipliez le forfait mensuel par douze, puis ajoutez les interventions hors forfait et abonnements. Demandez un bilan régulier des actions effectuées."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Demandez ce qui se passe en cas de panne et qui détient les accès. Pour une boutique, vérifiez aussi le fonctionnement du panier après les mises à jour. Prévoyez un budget séparé pour les évolutions importantes."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Calculer un budget de suivi"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Dans un scénario fictif, un forfait à 49 € par mois et deux interventions hors forfait à 80 € donnent 748 € sur l’année. Le prix des interventions est ici une hypothèse. Demandez votre propre tarif horaire ou forfaitaire et vérifiez si les frais d’hébergement sont compris."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Identifier la formule adaptée"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "La grille CDB Projects indique 49 € par mois pour un site simple avec vérification du site et du formulaire et jusqu’à 30 minutes de petites modifications. La formule avec administration est à 89 € avec suivi des mises à jour et sauvegardes si la plateforme le permet, et jusqu’à 45 minutes de modifications."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Comprendre la maintenance boutique"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "La formule boutique est indiquée à 149 € par mois, avec vérification du panier, du paiement et des options de sauvegarde ou d’export de la plateforme. Elle inclut jusqu’à 90 minutes de petites modifications. Vérifiez au devis les accès nécessaires, les outils externes et le traitement des incidents urgents."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Calculer le coût complet"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Sur douze mois, les montants de base représentent 588 €, 1 068 € ou 1 788 €. Une intervention ponctuelle est affichée à 70 € par heure avec un minimum de deux heures. La vérification avant reprise est à 150 €. Ajoutez les abonnements et évolutions hors forfait à votre propre budget."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prévoir une mise à jour sûre"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour WordPress, la documentation recommande de préparer une sauvegarde avant une mise à jour. Identifiez les composants concernés, vérifiez les formulaires et testez les fonctions importantes après intervention. Sur une boutique, contrôlez le panier et la confirmation de commande avec une méthode de test adaptée à votre plateforme."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Suivre le service chaque mois"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Demandez un compte rendu indiquant les contrôles réalisés, les modifications consommées et les actions restantes. Précisez le canal de signalement et les délais de réponse convenus. Une refonte ou une nouvelle intégration doit faire l’objet d’un périmètre séparé si elle dépasse les petites modifications prévues."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Une sauvegarde suffit-elle ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Vérifiez aussi la possibilité de restauration et les accès. Les contrôles de formulaire et de paiement restent nécessaires selon votre installation."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Comment gérer une nouvelle fonctionnalité ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Décrivez son besoin et demandez un devis séparé. Les minutes de petites modifications ne couvrent pas nécessairement une évolution importante."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un forfait peu coûteux peut exclure la restauration ou les mises à jour importantes. Faites préciser chaque exclusion."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Les sauvegardes sont-elles incluses ?",
+              "Quel délai de réponse est prévu ?",
+              "Comment sont facturées les demandes supplémentaires ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Découvrir la maintenance de site"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CDB Projects — grille tarifaire 05"
+              },
+              "url": "https://cdbprojects.com/pricing/CDL-05-Maintenance-FR.pdf"
+            },
+            {
+              "label": {
+                "fr": "WordPress — mise à jour et sauvegarde"
+              },
+              "url": "https://wordpress.org/documentation/article/updating-wordpress/"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — tarifs de maintenance"
+              },
+              "url": "https://cdbprojects.com/pricing/tarifs.html"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/maintenance-site-internet?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "The cost of website maintenance depends on how the site is built, how often someone has to work on it, and how much help you want. Our own plans run €49 a month for a simple site, €89 for a site with an admin area, and €149 for an online store. Before you compare that with anyone else’s price, look at what the monthly fee pays for."
         },
-        "button": {
-          "fr": "Découvrir la maintenance de site"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "p",
+          "text": "We’re a studio based in France, so our prices are in euros. They’re ours, not a market average."
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CDB Projects — grille tarifaire 05"
-            },
-            "url": "https://cdbprojects.com/pricing/CDL-05-Maintenance-FR.pdf"
+        {
+          "type": "h2",
+          "text": "What You Get for the Money"
+        },
+        {
+          "type": "table",
+          "label": "Our maintenance plans",
+          "headers": {
+            "en": [
+              "Plan",
+              "What we check each month",
+              "Small changes included",
+              "One year"
+            ]
           },
-          {
-            "label": {
-              "fr": "WordPress — mise à jour et sauvegarde"
-            },
-            "url": "https://wordpress.org/documentation/article/updating-wordpress/"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — tarifs de maintenance"
-            },
-            "url": "https://cdbprojects.com/pricing/tarifs.html"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/maintenance-site-internet?lang=fr"
+          "rows": {
+            "en": [
+              [
+                "Basic, €49",
+                "The site and the contact form work",
+                "Up to 30 minutes",
+                "€588"
+              ],
+              [
+                "With admin tools, €89",
+                "Updates, backups where your platform supports them, key pages",
+                "Up to 45 minutes",
+                "€1,068"
+              ],
+              [
+                "Online store, €149",
+                "Cart, checkout, and your platform’s backup or export options",
+                "Up to 90 minutes",
+                "€1,788"
+              ]
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "p",
+          "text": "A new feature isn’t a small change. It gets its own quote."
+        },
+        {
+          "type": "h2",
+          "text": "Add Up a Real Year"
+        },
+        {
+          "type": "p",
+          "text": "Here’s a made-up year on the €49 plan. In May, the owner wants something the plan doesn’t cover. One-off work is €70 an hour with a two-hour minimum, so that’s €140."
+        },
+        {
+          "type": "p",
+          "text": "Twelve months at €49 is €588. Add €140, and the year costs €728, before hosting, the domain name, and any paid tools."
+        },
+        {
+          "type": "p",
+          "text": "Do that sum with any plan you’re offered. You need two numbers: the monthly fee, and the price of the first hour outside it."
+        },
+        {
+          "type": "h2",
+          "text": "Do You Need a Plan at All?"
+        },
+        {
+          "type": "p",
+          "text": "Maybe not. If your site is a few pages that rarely change, you could check it yourself. Once a month, send yourself a message through the form, open the main pages on your phone, and look at the renewal dates for your domain and hosting."
+        },
+        {
+          "type": "p",
+          "text": "A plan starts to make sense when a broken page costs you customers, when there are updates to install, or when you know you won’t do that monthly check. Be honest about the last one."
+        },
+        {
+          "type": "h2",
+          "text": "If Your Site Runs on WordPress"
+        },
+        {
+          "type": "p",
+          "text": "WordPress recommends backing up your site before an update, and making sure your plugins and theme work with the new version. So ask who makes the backup, where it’s kept, and whether anyone has ever tried to restore one."
+        },
+        {
+          "type": "p",
+          "text": "After an update, someone should test what matters: the form, the booking page, the checkout."
+        },
+        {
+          "type": "h2",
+          "text": "Questions to Ask Before You Sign"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "What do you check every month, exactly?",
+              "Are backups included? Is restoring the site included?",
+              "How fast do you answer when the site is down?",
+              "What happens to minutes I don’t use?",
+              "What does an hour outside the plan cost, and is there a minimum?",
+              "Who has the logins if I leave?"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Ask for a short report every month too: what was checked, what was changed, what’s left to do. Three lines are plenty. Without them, it’s hard to know what you’re paying for."
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Is hosting included?"
+        },
+        {
+          "type": "p",
+          "text": "Don’t assume it is. With us, domain, hosting, and tool fees are listed separately in the quote."
+        },
+        {
+          "type": "h3",
+          "text": "Can someone take over a site they didn’t build?"
+        },
+        {
+          "type": "p",
+          "text": "Often, yes, but they’ll need to look at it first. We charge €150 for that check, and we quote any repairs separately."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Open your site on your phone and send yourself a message through the form. If it arrives, you’re off to a good start. If it doesn’t, you’ve just learned what maintenance is for."
+        },
+        {
+          "type": "cta",
+          "text": "Not sure which plan fits, or whether you need one? Tell us what your site does.",
+          "button": "See maintenance plans"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "CDB Projects, website maintenance rate card (PDF), opened December 30, 2026",
+              "url": "https://cdbprojects.com/pricing/CDL-05-Maintenance-EN.pdf"
+            },
+            {
+              "label": "CDB Projects, pricing, opened December 30, 2026",
+              "url": "https://cdbprojects.com/en/pricing/"
+            },
+            {
+              "label": "WordPress.org, Updating WordPress, opened December 30, 2026",
+              "url": "https://wordpress.org/documentation/article/updating-wordpress/"
+            }
+          ]
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See our maintenance plans",
+      "fr": "Découvrir la maintenance de site"
+    }
   },
   {
     "id": "prix-video-publicitaire-ia",
