@@ -3,16 +3,20 @@
     "id": "photo-client-site-autorisation",
     "audience": "business-builder",
     "title": {
-      "fr": "Photo d’un client : pouvez-vous la mettre sur votre site ?"
+      "fr": "Photo d’un client : pouvez-vous la mettre sur votre site ?",
+      "en": "Can You Use a Customer’s Photo on Your Website?"
     },
     "seoTitle": {
-      "fr": "Photo d’un client : pouvez-vous la publier ? | CDB Projects"
+      "fr": "Photo d’un client : pouvez-vous la publier ? | CDB Projects",
+      "en": "Can I Use a Customer’s Photo on My Website? | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Un client publie une belle photo de votre produit ? Qui doit dire oui, le message de cinq lignes à copier et la liste à cocher avant de publier."
+      "fr": "Un client publie une belle photo de votre produit ? Qui doit dire oui, le message de cinq lignes à copier et la liste à cocher avant de publier.",
+      "en": "Who has to say yes before you post a customer’s photo of your product, a five-line message to copy, and a checklist to run through first."
     },
     "summary": {
-      "fr": "L’image est plus jolie que les vôtres, et il suffirait d’une capture d’écran. Voici à qui demander, quoi écrire et quoi vérifier avant de publier."
+      "fr": "L’image est plus jolie que les vôtres, et il suffirait d’une capture d’écran. Voici à qui demander, quoi écrire et quoi vérifier avant de publier.",
+      "en": "The picture is better than yours, and a screenshot would take two seconds. Here’s who to ask, what to write, and what to look for before you post it."
     },
     "category": {
       "fr": "Photos de clients · Méthode",
@@ -26,14 +30,16 @@
     },
     "url": {
       "fr": "/article-photo-client-site-autorisation.html?lang=fr",
-      "en": "/article-photo-client-site-autorisation.html?lang=fr"
+      "en": "/article-use-a-customers-photo-on-your-website.html?lang=en"
     },
     "productUrl": {
-      "fr": "/product.html?id=is-that-one-of-yours&lang=fr"
+      "fr": "/product.html?id=is-that-one-of-yours&lang=fr",
+      "en": "/product.html?id=is-that-one-of-yours&lang=en"
     },
     "status": "published",
     "productLabel": {
-      "fr": "Voir le livre sur les droits photo"
+      "fr": "Voir le livre sur les droits photo",
+      "en": "See the photo licensing ebook"
     },
     "sections": {
       "fr": [
@@ -262,6 +268,246 @@
         {
           "type": "p",
           "text": "Information générale, sans valeur de conseil juridique."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "You can use a customer’s photo on your website if the person who took it says yes. The picture generally belongs to whoever pressed the button, even when your product is in it, and tagging you isn’t permission. A short message is enough, as long as it says where the photo will go, what it’s for, and how long you’ll keep it up."
+        },
+        {
+          "type": "h2",
+          "text": "The Example: Maren and the Morning Mug"
+        },
+        {
+          "type": "p",
+          "text": "Maren is fictional. She makes pottery in Duluth, Minnesota. One Sunday, a customer named Josie posts one of her mugs on Instagram, by a window, with the steam still coming off it. The caption says, “Best part of my morning, and @Maren made it.”"
+        },
+        {
+          "type": "p",
+          "text": "Maren wants the photo for three things: her home page, a postcard for a spring craft fair, and a paid ad. In her head, that’s one favor. It’s really three."
+        },
+        {
+          "type": "h2",
+          "text": "Share It, Copy It, or Print It"
+        },
+        {
+          "type": "table",
+          "label": "Share it, copy it, or print it",
+          "headers": {
+            "en": [
+              "What you do",
+              "What changes",
+              "What you need"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Use the platform’s own share button",
+                "The post stays connected to the person who made it",
+                "Follow their settings and the platform’s rules. A thank-you is still nice"
+              ],
+              [
+                "Copy the photo to your website",
+                "Now you have your own copy, in your own store",
+                "A written yes that names the site and the length of time"
+              ],
+              [
+                "Print it, or run it as an ad",
+                "The picture is selling for you, and it travels farther",
+                "A yes that says so in plain words. Offering something in return is fair"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "A yes to the first line doesn’t cover the third."
+        },
+        {
+          "type": "h2",
+          "text": "You May Need Two Yeses"
+        },
+        {
+          "type": "h3",
+          "text": "The person who took the picture"
+        },
+        {
+          "type": "p",
+          "text": "In the United States, copyright starts when the photo is taken. Your customer doesn’t have to register it, and it doesn’t need a © in the corner."
+        },
+        {
+          "type": "p",
+          "text": "Do you need a signed contract? Federal law requires a signed document when someone hands over the copyright itself or gives you an exclusive license. Permission to use one picture, while they stay free to share it with anybody else, isn’t in that group. Get it in writing anyway. “Sure!!” is friendly, but it won’t tell either of you, a year from now, what you agreed to."
+        },
+        {
+          "type": "h3",
+          "text": "The person in the picture"
+        },
+        {
+          "type": "p",
+          "text": "If you can recognize someone, that person has a say too, and the rules change from state to state. In California, using someone’s photo to advertise or sell without consent can cost you $750 or their actual damages, whichever is more, plus any profits that came from it. For a minor, the consent has to come from a parent or legal guardian."
+        },
+        {
+          "type": "p",
+          "text": "The person holding the camera and the person holding the mug may be two different people. Then you need two answers. A child in the shot? Pick another photo."
+        },
+        {
+          "type": "h2",
+          "text": "The Message to Copy"
+        },
+        {
+          "type": "p",
+          "text": "“Hi Josie,"
+        },
+        {
+          "type": "p",
+          "text": "I love your picture of the mug by the window. Did you take it yourself?"
+        },
+        {
+          "type": "p",
+          "text": "I’d like to put it on the home page of my website for one year, to show what my mugs look like in real life. I’m happy to credit you by first name, or not at all. I won’t use it anywhere else without asking you again."
+        },
+        {
+          "type": "p",
+          "text": "If that’s okay, just reply ‘yes’ and send me the original file. If you’d rather not, no problem. And if you change your mind later, tell me and I’ll take it down."
+        },
+        {
+          "type": "p",
+          "text": "Maren”"
+        },
+        {
+          "type": "p",
+          "text": "Look at what she left out: the postcard and the ad. For a Sunday morning picture, one use at a time is easier to say yes to."
+        },
+        {
+          "type": "p",
+          "text": "If you do want to print it, add this: “I’d also like to put it on a postcard, 500 copies, for a craft fair in April. I’d love to send you a mug to thank you.” Money or store credit works too."
+        },
+        {
+          "type": "p",
+          "text": "For an ad campaign or a big print run, write a real agreement and have a lawyer look it over."
+        },
+        {
+          "type": "h2",
+          "text": "Three Answers, and What to Do Next"
+        },
+        {
+          "type": "h3",
+          "text": "“Of course!”"
+        },
+        {
+          "type": "p",
+          "text": "Save the conversation. Write down which photo, which use, and the end date. Ask for the original file, because a screenshot will look soft on a big screen."
+        },
+        {
+          "type": "h3",
+          "text": "“Yes, but leave my name out of it.”"
+        },
+        {
+          "type": "p",
+          "text": "Don’t show the name, and don’t link to the account. Check the file name as well. “josie-kitchen.jpg” gives it away."
+        },
+        {
+          "type": "h3",
+          "text": "No answer"
+        },
+        {
+          "type": "p",
+          "text": "That isn’t a yes. Follow up once, then take your own. You have the mug, and you probably have a window. Borrow the idea of morning light, not her exact picture."
+        },
+        {
+          "type": "h2",
+          "text": "Can’t You Just Put It in Your Terms?"
+        },
+        {
+          "type": "p",
+          "text": "Picture this line at the bottom of your site: “By using our hashtag, you give us the right to use your photos.” Someone who never read it will find out when their kitchen shows up in your ad. For a small business, a direct message is clearer. It’s also a nice message to get."
+        },
+        {
+          "type": "h2",
+          "text": "What If You’ve Already Copied a Few?"
+        },
+        {
+          "type": "p",
+          "text": "List every customer photo on your site. For each one, look for the yes in your messages. If you can’t find it, take the picture down first and ask second."
+        },
+        {
+          "type": "h2",
+          "text": "What Happened with the Mug"
+        },
+        {
+          "type": "p",
+          "text": "Still fictional: Josie wrote back that night. She hadn’t taken the picture. Her roommate had. So Maren asked the roommate, who said yes to the website and no to the ad, “because you can see our whole living room.”"
+        },
+        {
+          "type": "p",
+          "text": "Nobody had noticed. It was in the window, reflected behind the steam."
+        },
+        {
+          "type": "h2",
+          "text": "Before You Post It"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "I know who took the photo",
+              "I have their yes in writing, with the place, the purpose, and the length of time",
+              "Nobody can be recognized, or I have their yes too",
+              "I checked the background: faces, mail, an address, reflections",
+              "I have the original file",
+              "The end date is on my calendar"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Pick one photo, the one you’d really love to show, and send the message tonight."
+        },
+        {
+          "type": "p",
+          "text": "If all you want is to use your customers’ pictures, this page may be all you need. Is That One of Yours? is about the other side: you’re the one being asked for a photo. It’s for people who take good pictures alongside another job, and it helps you set a price for each use and put the agreement on one page, with 18 chapters and 12 tools. It was drafted with help from an AI tool, its characters are fictional, and it promises no income. It’s our product: we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "What if it’s your photo they want? The ebook helps you answer with five questions, a price, and one signed page.",
+          "button": "See Is That One of Yours?"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "U.S. Copyright Office, What Is Copyright?, opened December 30, 2026",
+              "url": "https://www.copyright.gov/what-is-copyright/"
+            },
+            {
+              "label": "U.S. Copyright Office, What Photographers Should Know about Copyright, opened December 30, 2026",
+              "url": "https://www.copyright.gov/engage/photographers/"
+            },
+            {
+              "label": "Copyright Law of the United States, 17 U.S.C. § 101, definition of “transfer of copyright ownership,” opened December 30, 2026",
+              "url": "https://www.copyright.gov/title17/92chap1.html"
+            },
+            {
+              "label": "Copyright Law of the United States, 17 U.S.C. § 204, opened December 30, 2026",
+              "url": "https://www.copyright.gov/title17/92chap2.html"
+            },
+            {
+              "label": "California Civil Code § 3344, opened December 30, 2026",
+              "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=3344"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal advice. Other states have their own rules about using a person’s image."
         }
       ]
     }
