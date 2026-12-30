@@ -125,6 +125,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/beauty-brand-identity-consistent-touchpoints/` | `/en/articles/beauty-salon-brand-identity-keep-every-touchpoint-consistent/` | `identite-visuelle-institut-beaute-coherence-supports.html` |
 | article | `/fr/articles/campagne-noel-librairie-precommandes-retrait/` | `/en/articles/how-to-plan-a-christmas-bookshop-campaign-from-preorders-to-collection/` | `article-campagne-noel-librairie.html` |
 | article | `/fr/articles/promotion-noel-coffret-ou-remise/` | `/en/articles/christmas-gift-set-or-discount-compare-the-margin-before-you-choose/` | `article-promotion-noel-coffret-ou-remise.html` |
+| product | `/fr/produits/small-affiliate-program/` | `/en/products/small-affiliate-program/` | `/product.html?id=small-affiliate-program` |
 | product | `/fr/produits/learning-kituba/` | `/en/products/learning-kituba/` | `/product.html?id=learning-kituba` |
 | product | `/fr/produits/the-valentines-day-blueprint/` | `/en/products/the-valentines-day-blueprint/` | `/product.html?id=the-valentines-day-blueprint` |
 | product | `/fr/produits/where-were-we/` | `/en/products/where-were-we/` | `/product.html?id=where-were-we` |

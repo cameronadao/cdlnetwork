@@ -759,6 +759,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "small-affiliate-program",
+    "Starting a Small Affiliate Program: Their Fair Share (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "petit-programme-affiliation",
+    "Créer un petit programme d'affiliation : La part des autres (ebook EPUB, français)",
+    699,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "we-met-on-saturday",
     "Staying in Touch After the Market: We Met on Saturday (EPUB ebook, English)",
     799,
