@@ -88,11 +88,11 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/site-vitrine-landing-page-ou-boutique/` | `/en/articles/business-website-landing-page-or-online-store-which-one-do-you-need/` | `article-site-vitrine-landing-page-ou-boutique.html` |
 | article | `/fr/articles/organiser-prospection-b2b-relance-devis/` | `/en/articles/b2b-outreach-and-quote-follow-up-a-simple-routine-you-can-keep/` | `article-organiser-prospection-b2b-relance-devis.html` |
 | article | `/fr/articles/the-ai-marketing-edge-strategie-2027/` | `/en/articles/the-ai-marketing-edge-how-to-transform-your-strategy-in-2027/` | `article-marketing-ia-strategie-2027.html, article-ai-marketing-strategy-2027.html` |
-| article | `/fr/articles/prix-site-internet-professionnel-2027/` | — | `article-prix-site-internet-professionnel-2027.html` |
-| article | `/fr/articles/choisir-prestataire-creation-site/` | — | `article-choisir-prestataire-creation-site.html` |
-| article | `/fr/articles/site-sur-mesure-ou-wordpress/` | — | `article-site-sur-mesure-ou-wordpress.html` |
-| article | `/fr/articles/site-auto-entrepreneur/` | — | `article-site-auto-entrepreneur.html` |
-| article | `/fr/articles/cout-maintenance-site-internet/` | — | `article-cout-maintenance-site-internet.html` |
+| article | `/fr/articles/prix-site-internet-professionnel-2027/` | `/en/articles/how-much-does-a-small-business-website-cost-in-2027/` | `article-prix-site-internet-professionnel-2027.html, article-small-business-website-cost-2027.html` |
+| article | `/fr/articles/choisir-prestataire-creation-site/` | `/en/articles/how-to-choose-a-web-designer-for-your-small-business/` | `article-choisir-prestataire-creation-site.html, article-how-to-choose-a-web-designer.html` |
+| article | `/fr/articles/site-sur-mesure-ou-wordpress/` | `/en/articles/custom-website-or-wordpress-which-one-fits-your-business/` | `article-site-sur-mesure-ou-wordpress.html, article-custom-website-or-wordpress.html` |
+| article | `/fr/articles/site-auto-entrepreneur/` | `/en/articles/what-to-put-on-your-website-when-you-work-for-yourself/` | `article-site-auto-entrepreneur.html, article-website-when-you-work-for-yourself.html` |
+| article | `/fr/articles/cout-maintenance-site-internet/` | `/en/articles/how-much-does-website-maintenance-cost/` | `article-cout-maintenance-site-internet.html, article-website-maintenance-cost.html` |
 | article | `/fr/articles/prix-video-publicitaire-ia/` | — | `article-prix-video-publicitaire-ia.html` |
 | article | `/fr/articles/photos-produits-sans-shooting/` | — | `article-photos-produits-sans-shooting.html` |
 | article | `/fr/articles/ia-promouvoir-sa-marque/` | — | `article-ia-promouvoir-sa-marque.html` |

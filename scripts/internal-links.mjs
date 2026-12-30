@@ -12,7 +12,7 @@ export function articleLinks(articles, entries, lang) {
   const routes = new Set(entries.filter(e=>e.kind==='article').map(e=>e.routes[lang]));
   return new Map(articles.filter(a=>a.status==='published' && a.title?.[lang]).flatMap(a=>{
     const route = '/'+lang+'/articles/'+slug(lang==='fr' ? a.id : a.title.en)+'/';
-    return routes.has(route) ? [[a.id,{id:a.id,route,anchor:anchor(a,lang),title:a.title[lang],date:a.publishedAt || ''}]] : [];
+    return routes.has(route) ? [[a.id,{id:a.id,route,anchor:anchor(a,lang),title:a.title[lang],date:(typeof a.publishedAt==='string' ? a.publishedAt : a.publishedAt?.[lang]) || ''}]] : [];
   }));
 }
 

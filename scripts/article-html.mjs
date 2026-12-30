@@ -55,7 +55,7 @@ export function articleSchema(html, article, lang, url) {
     '@context':'https://schema.org','@type':'BlogPosting',headline:pick(article.title,lang),
     description:pick(article.metaDescription,lang) || pick(article.summary,lang),
     ...(article.image ? {image:[new URL(pick(article.image,lang),'https://cdbprojects.com').href]} : {}),
-    datePublished:article.publishedAt,inLanguage:lang,mainEntityOfPage:url,
+    datePublished:pick(article.publishedAt,lang),inLanguage:lang,mainEntityOfPage:url,
     author:{'@type':'Organization',name:'CDB Projects',url:'https://cdbprojects.com/'},
     publisher:{'@type':'Organization',name:'CDB Projects',url:'https://cdbprojects.com/'}
   })+'</script>';

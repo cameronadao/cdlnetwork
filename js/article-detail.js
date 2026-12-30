@@ -85,7 +85,7 @@
       headline,
       description,
       image: [image],
-      datePublished: currentArticle.publishedAt,
+      datePublished: text(currentArticle.publishedAt, language),
       inLanguage: language,
       mainEntityOfPage: canonicalUrl,
       author: { '@type': 'Organization', name: 'CDB Projects', url: 'https://cdbprojects.com/' },
@@ -168,8 +168,8 @@
     updateArticleMetadata(language);
     renderLinkedProductCover(language);
     if (currentArticle.publishedAt) {
-      date.dateTime = currentArticle.publishedAt;
-      date.textContent = new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-US', { dateStyle: 'long' }).format(new Date(`${currentArticle.publishedAt}T12:00:00`));
+      date.dateTime = t(currentArticle.publishedAt);
+      date.textContent = new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-US', { dateStyle: 'long' }).format(new Date(`${t(currentArticle.publishedAt)}T12:00:00`));
     }
     content.replaceChildren();
     toc.replaceChildren(Object.assign(document.createElement('p'), { textContent: t({ fr: 'Dans cet article', en: 'In this article' }) }));
