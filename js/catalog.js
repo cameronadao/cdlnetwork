@@ -302,6 +302,36 @@
       "shortDescription": "Un guide pour choisir un soin et savoir à quoi vous attendre lors d’une première visite."
     }
   },
+  "etsy-4649449763": {
+    "en": {
+      "title": "Kids Flash Cards & Routine Charts, Ages 3 to 6",
+      "shortDescription": "48 vocabulary cards, 24 routine cards and a matching game to print at home."
+    },
+    "fr": {
+      "title": "Cartes éducatives et tableaux de routine, 3 à 6 ans",
+      "shortDescription": "48 cartes de vocabulaire, 24 cartes de routine et un jeu de paires à imprimer."
+    }
+  },
+  "etsy-4649437358": {
+    "en": {
+      "title": "Beauty Gift Certificates & Loyalty Cards: 6 Editable Styles",
+      "shortDescription": "Editable PowerPoint gift certificates and loyalty cards, with an Excel register."
+    },
+    "fr": {
+      "title": "Bons cadeaux et cartes de fidélité : 6 styles à modifier",
+      "shortDescription": "Des bons cadeaux et des cartes de fidélité à modifier dans PowerPoint, avec un registre Excel."
+    }
+  },
+  "etsy-4649403230": {
+    "en": {
+      "title": "Six Printable Posters for Bathroom and Treatment Room",
+      "shortDescription": "Six matching linocut-style posters in 6 ratios, up to A1."
+    },
+    "fr": {
+      "title": "Six affiches à imprimer pour salle de bain et institut",
+      "shortDescription": "Six affiches assorties, au style de linogravure, en 6 proportions jusqu’à A1."
+    }
+  },
   "etsy-4623375699": {
     "en": {
       "title": "Beauty Salon Aftercare Cards: 10 Editable Templates",
@@ -694,7 +724,9 @@
         ...asValues(product?.aliasIds).map((id) => String(id).match(/^etsy-(\d+)$/)?.[1]).filter(Boolean)
       ]).filter(Boolean));
       const importedProducts = (Array.isArray(etsyPayload.products) ? etsyPayload.products : [])
-        .filter((product) => !knownListingIds.has(String(product?.etsyListingId || '')));
+        .filter((product) => !knownListingIds.has(String(product?.etsyListingId || '')))
+        // A listing without a Stripe link could only be bought on Etsy: it joins the shop once it is sold here.
+        .filter((product) => Object.hasOwn(window.CDB_STORE_LINKS?.stripe || {}, product?.id));
       const payhipKeyFromUrl = (value) => {
         const url = String(value || '');
         return url.match(/\/b\/([a-z0-9]{4,32})(?:[/?#]|$)/i)?.[1]

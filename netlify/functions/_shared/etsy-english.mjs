@@ -1,6 +1,148 @@
 // English text for listings Etsy only describes in French. Any other language keeps the listing's own text.
 // Contents were checked against the delivered files, or taken from the listing for the three Christmas kits.
 export const ENGLISH_LISTINGS = {
+  '4649449763': {
+    title: 'Kids Flash Cards & Routine Charts: 48 Printable Vocabulary Cards, Ages 3 to 6',
+    description: `One realistic picture and one word per card, to name everyday things. Plus routine cards that show the steps of the day.
+
+**48 vocabulary cards**
+
+8 themes with 6 cards each: animals, fruits, vegetables, clothes, home, vehicles, school, nature. The picture and the word are on the front. The word, in large print, is on the back.
+
+**24 routine cards**
+
+Morning, school, home, and evening: 6 cards for each part of the day. They come in a large size and a small size. The small cards have a blank back.
+
+**Also included**
+
+- 2 charts: “My Day” and “My Week,” sized for the small cards
+- 1 matching game with 24 pairs (48 cards)
+- 1 sheet of 6 large blank cards and 1 sheet of 30 small blank cards
+
+**Formats**
+
+- 8 PDF files, 37 pages each: 4 in English and 4 in French
+- US Letter and A4, in color and in black and white
+- Cut marks on the card pages; double-sided, flip on the long edge
+- Large cards: 3.5 × 3.3 in. Small cards: 1.3 × 1.5 in. Matching cards: 2.4 × 2.4 in
+
+**Software**
+
+A PDF reader and a printer.
+
+**Not included**
+
+Printed cards, lamination, editable files, game rules, educational advice.
+
+**License**
+
+Allowed: use at home or in your own classroom, as many prints as you like.
+Not allowed: reselling or sharing the files, selling printed cards.
+
+**Transparency**
+
+The artwork was created with the help of AI, then selected, corrected and laid out by CDB Projects. The pictures are realistic, but they are not real photos: the children and families shown do not exist. The images on this page were also prepared with the help of these tools.
+
+Digital product. No physical item will be shipped.`
+  },
+  '4649437358': {
+    title: 'Beauty Gift Certificates & Loyalty Cards: 6 Editable PowerPoint Styles',
+    description: `Gift certificates and loyalty cards with your own name, for salons, nails, lashes, hair or massage.
+
+Change the name, colors and offer in PowerPoint, then print or send.
+
+**6 different styles**
+
+Fine Line, Arches, Moonlight, Color Blocks, Garden, Retro Ticket.
+
+**In every style**
+
+- Gift certificate with an amount, front and back
+- Gift certificate for a service, front and back
+- 10-box loyalty card, front and back
+- Matching gift tag
+- Certificate to send by message
+
+**On the certificate**
+
+Number, value or service, to, from, issue date, expiration, terms and contact details. The expiration and terms are blank, so you can add your own.
+
+**The register**
+
+An Excel spreadsheet records every certificate and every redemption. It works out the balance and flags a certificate that is used up, expired, unknown or duplicated. It holds 500 certificates and 1,000 redemptions.
+
+**Your files**
+
+2 .zip folders, one in English and one in French. In each folder:
+
+- 18 PowerPoint .pptx files with editable text and shapes
+- 12 PDFs to fill in by hand: US Letter sheets and cards with 1/8 in bleed
+- 12 PNG images, 1080 × 1350 pixels
+- 2 Excel .xlsx spreadsheets: blank and example
+
+**Format**
+
+3.5 × 2 in card, 1.77 × 2.95 in tag, US Letter sheet of 8 cards. The French files use European sizes (A4). RGB colors. Tested with PowerPoint and Excel for Mac. A computer is recommended.
+
+**Not included**
+
+Printed cards, PowerPoint, Excel, a Canva template, wording of the terms and legal advice. Gift certificate rules vary by state and country.
+
+**License**
+
+For use in your own business, with unlimited printing of your cards. Reselling, sharing or redistributing the templates is not allowed.
+
+**Transparency**
+
+This file was designed by CDB Projects with the help of AI tools, then reviewed and tested before sale. The images on this page were also prepared with the help of these tools.
+
+Digital product. No physical item will be shipped.`
+  },
+  '4649403230': {
+    title: 'Six Printable Wall Art Posters for Bathroom and Treatment Room',
+    description: `Six printable posters for a bathroom, a treatment room, or a salon. They follow one day, from dawn to evening, with self-care objects resting on the same shelf.
+
+**The six posters**
+
+- Dawn: the pitcher and basin
+- Morning: the folded towels
+- Noon: the clay bowl and brush
+- Afternoon: the soap and bubbles
+- Sundown: the dropper bottle and olive branch
+- Evening: the candle
+
+The shelf sits at the same height in all six images. Hung side by side, in one size and at one height, the posters form a single line. Each one also works on its own.
+
+**What you get**
+
+5 ZIP files with 36 JPG images: the 6 posters in 6 ratios. Each ratio has its own framing.
+- 2:3: up to 24 × 36 in
+- 3:4: up to 18 × 24 in
+- 4:5: up to 16 × 20 in, including 8 × 10 in
+- 5:7: 5 × 7 in, up to 50 × 70 cm
+- 11 × 14 in
+- ISO A: up to A1, including A4 and A3
+
+300 dpi at the largest size, sRGB color. No text on the posters.
+
+**Software and printing**
+
+A computer to open the ZIP files. The artwork runs to the edges with no extra bleed, so a print shop may trim a small amount. Colors vary slightly with your screen, paper, and printer.
+
+**Not included**
+
+Printing, paper, frames, hanging hardware, editable files, custom colors.
+
+**License**
+
+Personal use in your home, and display in your own business space. Reselling, sharing, or redistributing the files or prints is not allowed.
+
+**Transparency**
+
+The artwork was created with the help of AI, then selected, corrected and laid out by CDB Projects. These are digital drawings in a linocut style, not block prints. The images on this page were also prepared with the help of these tools.
+
+Digital product. No physical item will be shipped.`
+  },
   '4623098079': {
     description: `Your price list should look like your studio, not like a Word document.
 

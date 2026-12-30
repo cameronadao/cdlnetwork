@@ -521,6 +521,27 @@ const catalogue = [
     "txcd_10503000"
   ],
   [
+    "etsy-4649449763",
+    "Cartes éducatives et tableaux de routine / Kids Flash Cards & Routine Charts (PDF, FR + EN)",
+    719,
+    "eur",
+    "txcd_10503000"
+  ],
+  [
+    "etsy-4649437358",
+    "Bons cadeaux et cartes de fidélité / Beauty Gift Certificates & Loyalty Cards (PPTX, PDF, FR + EN)",
+    1199,
+    "eur",
+    "txcd_10503000"
+  ],
+  [
+    "etsy-4649403230",
+    "Six affiches à imprimer, « Un jour de soin » / Six Printable Wall Art Posters (JPG)",
+    959,
+    "eur",
+    "txcd_10503000"
+  ],
+  [
     "etsy-4623375699",
     "Cartes Après-Soin Institut de Beauté, 10 Modèles PPTX, Cils Sourcils Ongles Visage, Imprimable",
     1440,

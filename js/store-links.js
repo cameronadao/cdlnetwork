@@ -67,6 +67,9 @@
     "etsy-4556937409": "https://buy.stripe.com/cNidR9aPW2DA5fienN4Vy1i",
     "etsy-4535762176": "https://buy.stripe.com/5kQ7sL7DK1zw8rucfF4Vy18",
     "etsy-4556199127": "https://buy.stripe.com/28E7sLf6cba69vy3J94Vy1c",
+    "etsy-4649449763": "https://buy.stripe.com/6oU9ATbU0a625fi4Nd4Vy2e",
+    "etsy-4649437358": "https://buy.stripe.com/9B6bJ18HO4LIePS1B14Vy2f",
+    "etsy-4649403230": "https://buy.stripe.com/6oUdR99LS3HE37a1B14Vy2g",
     "apple-books-6843301285": "https://buy.stripe.com/3cI5kD7DK1zw7nqgvV4Vy1l",
     // Two Stripe products, so the checkout shows the title in the visitor's language.
     "apple-books-6838911853": {fr:"https://buy.stripe.com/aFa3cv3nuemi0Z23J94Vy0D",en:"https://buy.stripe.com/7sY00jaPWemifTWa7x4Vy0E"},
