@@ -60,6 +60,8 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | — | `/en/articles/a-shop-wants-to-carry-your-product-consignment-or-wholesale/` | `article-consignment-or-wholesale.html` |
+| article | `/fr/articles/demande-produit-gratuit-que-repondre/` | — | `article-demande-produit-gratuit-que-repondre.html` |
 | article | `/fr/articles/photo-client-site-autorisation/` | `/en/articles/can-you-use-a-customer-s-photo-on-your-website/` | `article-photo-client-site-autorisation.html, article-use-a-customers-photo-on-your-website.html` |
 | article | — | `/en/articles/how-to-record-your-grandparents-language-on-your-phone/` | `article-record-your-grandparents-language.html` |
 | article | `/fr/articles/lingala-ou-kituba-lequel-apprendre/` | — | `article-lingala-ou-kituba-lequel-apprendre.html` |
