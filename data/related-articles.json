@@ -32,11 +32,11 @@
   "campagne-noel-librairie-precommandes-retrait": ["promotion-noel-coffret-ou-remise", "etiquette-bougie-noel-impression", "noel-sans-stress-methode-organisation"],
   "promotion-noel-coffret-ou-remise": ["campagne-noel-librairie-precommandes-retrait", "etiquette-bougie-noel-impression", "valider-idee-entreprise-methode-fondations"],
   "noel-sans-stress-methode-organisation": ["organiser-grand-repas-famille-sans-epuisement", "travel-budget-separate-commitments-estimates", "routine-developpement-personnel-durable"],
-  "organiser-grand-repas-famille-sans-epuisement": ["arreter-dependre-recettes-cuisiner-methode", "saint-valentin-savoir-ce-que-veut-son-partenaire", "plus-plus-catering-quote", "prestataire-mariage-annule-que-recuperer", "noel-sans-stress-methode-organisation", "initier-enfants-science-experiences-maison"],
+  "organiser-grand-repas-famille-sans-epuisement": ["arreter-dependre-recettes-cuisiner-methode", "record-your-grandparents-language", "lingala-ou-kituba-lequel-apprendre", "saint-valentin-savoir-ce-que-veut-son-partenaire", "plus-plus-catering-quote", "prestataire-mariage-annule-que-recuperer", "noel-sans-stress-methode-organisation", "initier-enfants-science-experiences-maison"],
   "arreter-dependre-recettes-cuisiner-methode": ["organiser-grand-repas-famille-sans-epuisement", "saint-valentin-savoir-ce-que-veut-son-partenaire", "initier-enfants-science-experiences-maison", "analyser-discographie-nourrir-creativite"],
   "initier-enfants-science-experiences-maison": ["arreter-dependre-recettes-cuisiner-methode", "organiser-grand-repas-famille-sans-epuisement", "travel-budget-separate-commitments-estimates"],
-  "travel-budget-separate-commitments-estimates": ["noel-sans-stress-methode-organisation", "plus-plus-catering-quote", "organiser-grand-repas-famille-sans-epuisement", "routine-developpement-personnel-durable"],
-  "routine-developpement-personnel-durable": ["analyser-discographie-nourrir-creativite", "teach-your-spouse-english", "travel-budget-separate-commitments-estimates", "arreter-dependre-recettes-cuisiner-methode"],
+  "travel-budget-separate-commitments-estimates": ["noel-sans-stress-methode-organisation", "lingala-ou-kituba-lequel-apprendre", "plus-plus-catering-quote", "organiser-grand-repas-famille-sans-epuisement", "routine-developpement-personnel-durable"],
+  "routine-developpement-personnel-durable": ["analyser-discographie-nourrir-creativite", "record-your-grandparents-language", "lingala-ou-kituba-lequel-apprendre", "teach-your-spouse-english", "travel-budget-separate-commitments-estimates", "arreter-dependre-recettes-cuisiner-methode"],
   "analyser-discographie-nourrir-creativite": ["routine-developpement-personnel-durable", "initier-enfants-science-experiences-maison", "arreter-dependre-recettes-cuisiner-methode"],
   "client-demande-exclusivite-que-repondre": ["de-la-part-d-un-ami-vous-me-faites-un-prix", "cours-particulier-annule-faire-payer", "client-raconte-sa-vie-message-que-repondre", "organiser-prospection-b2b-relance-devis"],
   "client-raconte-sa-vie-message-que-repondre": {"fr": ["trop-complique-remboursement-que-repondre", "cours-particulier-annule-faire-payer", "client-demande-exclusivite-que-repondre", "tirage-au-sort-stand-garder-adresses", "demande-liste-adresses-email-que-repondre"], "en": ["trop-complique-remboursement-que-repondre", "corriger-refaire-supprimer-video-youtube", "client-demande-exclusivite-que-repondre"]},
@@ -60,6 +60,8 @@
   "prestataire-mariage-annule-que-recuperer": ["organiser-grand-repas-famille-sans-epuisement", "combien-de-t-shirts-commander-association", "trop-complique-remboursement-que-repondre"],
   "plus-plus-catering-quote": ["organiser-grand-repas-famille-sans-epuisement", "travel-budget-separate-commitments-estimates", "accessoire-inclus-ou-vendu-a-part"],
   "cours-particulier-annule-faire-payer": ["trop-complique-remboursement-que-repondre", "client-raconte-sa-vie-message-que-repondre", "client-demande-exclusivite-que-repondre"],
-  "teach-your-spouse-english": ["routine-developpement-personnel-durable", "tester-guide-avant-vente", "organiser-grand-repas-famille-sans-epuisement"],
-  "saint-valentin-savoir-ce-que-veut-son-partenaire": ["organiser-grand-repas-famille-sans-epuisement", "arreter-dependre-recettes-cuisiner-methode", "routine-developpement-personnel-durable"]
+  "teach-your-spouse-english": ["routine-developpement-personnel-durable", "record-your-grandparents-language", "tester-guide-avant-vente", "organiser-grand-repas-famille-sans-epuisement"],
+  "saint-valentin-savoir-ce-que-veut-son-partenaire": ["organiser-grand-repas-famille-sans-epuisement", "arreter-dependre-recettes-cuisiner-methode", "routine-developpement-personnel-durable"],
+  "lingala-ou-kituba-lequel-apprendre": ["organiser-grand-repas-famille-sans-epuisement", "routine-developpement-personnel-durable", "travel-budget-separate-commitments-estimates"],
+  "record-your-grandparents-language": ["organiser-grand-repas-famille-sans-epuisement", "teach-your-spouse-english", "routine-developpement-personnel-durable"]
 }
