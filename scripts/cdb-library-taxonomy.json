@@ -1,0 +1,305 @@
+{
+  "categories": [
+    {
+      "id": "books",
+      "title": {
+        "fr": "Livres et guides",
+        "en": "Books & guides"
+      }
+    },
+    {
+      "id": "templates",
+      "title": {
+        "fr": "Templates",
+        "en": "Templates"
+      }
+    },
+    {
+      "id": "ai",
+      "title": {
+        "fr": "IA et prompts",
+        "en": "AI & prompts"
+      }
+    },
+    {
+      "id": "business",
+      "title": {
+        "fr": "Entrepreneuriat",
+        "en": "Business"
+      }
+    },
+    {
+      "id": "marketing",
+      "title": {
+        "fr": "Marketing",
+        "en": "Marketing"
+      }
+    },
+    {
+      "id": "social",
+      "title": {
+        "fr": "Réseaux sociaux",
+        "en": "Social media"
+      }
+    },
+    {
+      "id": "sales",
+      "title": {
+        "fr": "Prospection et vente",
+        "en": "Sales"
+      }
+    },
+    {
+      "id": "productivity",
+      "title": {
+        "fr": "Productivité",
+        "en": "Productivity"
+      }
+    },
+    {
+      "id": "workbooks",
+      "title": {
+        "fr": "Workbooks et checklists",
+        "en": "Workbooks & checklists"
+      }
+    },
+    {
+      "id": "courses",
+      "title": {
+        "fr": "Formations",
+        "en": "Courses"
+      }
+    },
+    {
+      "id": "automation",
+      "title": {
+        "fr": "Automatisation",
+        "en": "Automation"
+      }
+    },
+    {
+      "id": "tools",
+      "title": {
+        "fr": "Outils digitaux",
+        "en": "Digital tools"
+      }
+    }
+  ],
+  "collectionTags": {
+    "where-were-we": [
+      "books",
+      "workbooks"
+    ],
+    "is-that-one-of-yours": [
+      "books",
+      "business"
+    ],
+    "we-met-on-saturday": [
+      "books",
+      "sales",
+      "marketing"
+    ],
+    "the-first-revenue-stream": [
+      "books",
+      "business",
+      "sales"
+    ],
+    "theyd-rather-not-say": [
+      "books",
+      "sales"
+    ],
+    "one-more-leg-to-stand-on": [
+      "books",
+      "business"
+    ],
+    "the-page-missing-from-the-box": [
+      "books",
+      "business",
+      "sales"
+    ],
+    "three-customers-first": [
+      "books",
+      "business",
+      "sales"
+    ],
+    "here-let-me-show-you": [
+      "books",
+      "social",
+      "marketing"
+    ],
+    "a-friend-sent-me": [
+      "books",
+      "sales",
+      "marketing"
+    ],
+    "who-gets-this-one": [
+      "books",
+      "marketing"
+    ],
+    "one-answer-at-a-time": [
+      "books",
+      "sales",
+      "social"
+    ],
+    "the-shirt-they-wear-again": [
+      "books",
+      "business",
+      "marketing"
+    ],
+    "anything-else": [
+      "books",
+      "sales"
+    ],
+    "small-useful-finished": [
+      "books",
+      "business"
+    ],
+    "worth-recommending": [
+      "books",
+      "marketing",
+      "sales"
+    ],
+    "write-to-the-people-who-said-yes": [
+      "books",
+      "marketing"
+    ],
+    "before-you-put-your-name-on-it": [
+      "books",
+      "business"
+    ],
+    "the-shop-in-their-pocket": [
+      "books",
+      "business",
+      "tools"
+    ],
+    "beauty-feed-method-30-day-workbook": [
+      "workbooks",
+      "social",
+      "marketing"
+    ],
+    "digitals-planners-journals-canva-templates": [
+      "productivity",
+      "templates"
+    ],
+    "faceless-marketing-faceless-instagram-ebook-template": [
+      "books",
+      "templates",
+      "marketing",
+      "social"
+    ],
+    "the-resonance-blueprint": [
+      "business",
+      "marketing"
+    ],
+    "the-ai-marketing-edge": [
+      "books",
+      "marketing",
+      "ai"
+    ],
+    "the-ai-marketing-edge-cheat-sheet": [
+      "workbooks",
+      "ai",
+      "marketing"
+    ],
+    "the-ai-marketing-edge-resources-report": [
+      "ai",
+      "marketing",
+      "tools"
+    ],
+    "the-ai-marketing-edge-bundle": [
+      "marketing",
+      "ai"
+    ],
+    "instagram-b-roll-hooks-bonus": [
+      "social",
+      "marketing"
+    ],
+    "beauty-business-studio-complete-template-collection": [
+      "templates",
+      "business"
+    ],
+    "beauty-instagram-kit-160-templates-fr-en": [
+      "templates",
+      "social"
+    ],
+    "beauty-academy-workbook-template-bundle": [
+      "workbooks",
+      "templates"
+    ],
+    "beauty-business-templates-bundle-150": [
+      "templates",
+      "business"
+    ],
+    "apple-books-6843301285": [
+      "books",
+      "productivity"
+    ],
+    "apple-books-6843052713": [
+      "books",
+      "business"
+    ],
+    "etsy-4535762176": [
+      "books",
+      "marketing",
+      "ai"
+    ],
+    "etsy-4561127334": [
+      "books",
+      "marketing",
+      "ai"
+    ],
+    "etsy-4569411589": [
+      "workbooks",
+      "marketing",
+      "social"
+    ],
+    "etsy-4561074930": [
+      "ai",
+      "marketing",
+      "tools"
+    ],
+    "etsy-4561057643": [
+      "business",
+      "productivity"
+    ],
+    "etsy-4561064631": [
+      "tools",
+      "ai",
+      "marketing"
+    ],
+    "etsy-4561070649": [
+      "ai",
+      "marketing"
+    ],
+    "etsy-4561108822": [
+      "ai",
+      "marketing"
+    ],
+    "etsy-4561114970": [
+      "ai",
+      "marketing",
+      "books"
+    ],
+    "etsy-4556205590": [
+      "business",
+      "productivity"
+    ],
+    "etsy-4556212319": [
+      "business"
+    ],
+    "etsy-4556772568": [
+      "marketing",
+      "productivity"
+    ],
+    "etsy-4556776979": [
+      "ai",
+      "marketing",
+      "productivity"
+    ],
+    "etsy-4542956167": [
+      "books",
+      "social",
+      "marketing"
+    ]
+  }
+}

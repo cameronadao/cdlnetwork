@@ -245,3 +245,48 @@ subtests, as of 30 Dec 2026). Local HTTP checks only, not a visual browser test.
   videos on existing quota only after approval. Keep FR/EN language separate.
 - No real launch until terms, consumer cancellation, VAT, privacy, affiliate
   disclosure, license evidence, isolated Stripe/Supabase/R2 and rollback tested.
+
+## CDB Library / Workspace preview — expansion of the existing brand
+
+The existing CDB logo, DM Sans / Manrope typography, site and business
+activities are retained. The Library page uses 12 professional discovery
+collections linked to the existing shop listings. The 30 Dec 2026 snapshot
+contains 85 published catalogue entries; 48 are in curated professional
+collections. This is **discovery**, not a PLR/rights library, an ownership
+claim or a paid membership. Existing checkout and product prices are untouched.
+The page is noindexed and excluded from the sitemap until launch review.
+It is not a copy of any third-party library. Existing rights always prevail.
+
+- Regenerate public discovery metadata after catalog updates using
+  `node scripts/build-cdb-library.mjs` in the complete repo. New entries are
+  unclassified until explicitly curated; no private data, license evidence,
+  file URLs or checkout IDs belong in the public index.
+- Existing Workspace has a preview-only **Écosystème** button behind the
+  existing board, with read-only public catalogue counts and links. The button
+  remains hidden on the production hostname. No existing CRM functions or
+  auth flows have changed. The actual admin integration continues to require
+  server authorization, an isolated database, transactions and reconciliation.
+- Local dashboard at `/sandbox/workspace/` links discovery, rights register,
+  Academy production progress, Partners admin and library access simulation.
+- `/sandbox/rights/`: all 85 catalogue records remain pending, triage only;
+  packs/collections are highlighted by name pattern for review, not accused of
+  noncompliance. CSV export lists the 85 records. Only two synthetic assets
+  may be reviewed in simulation; rights checks for a restricted third-party
+  example refuse PLR and MRR. No real rights are activated. Audit real sources
+  and each asset before adding an actual rights offer.
+- `/sandbox/academy/`: 30 local progress tracks for 15 FR/EN modules, explicit
+  sequential confirmation and reset. Actual lessons remain Notion drafts,
+  not recorded or published. Labels are simulated, not actual completed QA.
+- `/sandbox/library-membership/`: synthetic 30-day access grant, consent,
+  unique fictional payment, token check and revocation. No actual recurring
+  charge, price, Stripe subscription, downloadable catalogue or renewal.
+- `node --test tests/*.test.mjs`: 40 passing checks including discovery index,
+  gated Workspace, local rights CSV and third-party denial, course stages,
+  membership grant/dedup/revoke/cross-origin/reset. Actual PostgreSQL, Stripe,
+  R2 and the full repository Netlify build remain required before release.
+
+For strategic planning, use the internal plan and backlog; no internal
+business metrics, third-party file contents or real rights evidence belong in
+GitHub. Backlog entries are not completed original assets; translations and
+bundles must not inflate original-product counts. Test the
+business case before committing to any paid or lifetime membership offer.

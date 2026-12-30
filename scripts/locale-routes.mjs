@@ -18,6 +18,7 @@ const pages = [
   ['courses-learning.html','formations','courses-learning'],
   ['ecosystem.html','ecosysteme','ecosystem'],
   ['academy.html','academie','academy'],
+  ['library.html','bibliotheque','library'],
   ['licensing.html','licences','licensing'],
   ['partners.html','affiliation','partners'],
   ['partner-portal.html','espace-affilie','partner-portal'],

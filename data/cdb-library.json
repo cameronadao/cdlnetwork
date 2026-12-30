@@ -1,0 +1,1954 @@
+{
+  "version": 1,
+  "asOf": "2026-12-30",
+  "categories": [
+    {
+      "id": "books",
+      "title": {
+        "fr": "Livres et guides",
+        "en": "Books & guides"
+      }
+    },
+    {
+      "id": "templates",
+      "title": {
+        "fr": "Templates",
+        "en": "Templates"
+      }
+    },
+    {
+      "id": "ai",
+      "title": {
+        "fr": "IA et prompts",
+        "en": "AI & prompts"
+      }
+    },
+    {
+      "id": "business",
+      "title": {
+        "fr": "Entrepreneuriat",
+        "en": "Business"
+      }
+    },
+    {
+      "id": "marketing",
+      "title": {
+        "fr": "Marketing",
+        "en": "Marketing"
+      }
+    },
+    {
+      "id": "social",
+      "title": {
+        "fr": "Réseaux sociaux",
+        "en": "Social media"
+      }
+    },
+    {
+      "id": "sales",
+      "title": {
+        "fr": "Prospection et vente",
+        "en": "Sales"
+      }
+    },
+    {
+      "id": "productivity",
+      "title": {
+        "fr": "Productivité",
+        "en": "Productivity"
+      }
+    },
+    {
+      "id": "workbooks",
+      "title": {
+        "fr": "Workbooks et checklists",
+        "en": "Workbooks & checklists"
+      }
+    },
+    {
+      "id": "courses",
+      "title": {
+        "fr": "Formations",
+        "en": "Courses"
+      }
+    },
+    {
+      "id": "automation",
+      "title": {
+        "fr": "Automatisation",
+        "en": "Automation"
+      }
+    },
+    {
+      "id": "tools",
+      "title": {
+        "fr": "Outils digitaux",
+        "en": "Digital tools"
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "learning-kituba",
+      "title": "Learning Kituba",
+      "titles": {
+        "fr": "Apprendre le kituba",
+        "en": "Learning Kituba"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/learning-kituba-fr-0.jpg",
+        "en": "/assets/images/learning-kituba-en-0.jpg"
+      },
+      "tags": []
+    },
+    {
+      "id": "the-valentines-day-blueprint",
+      "title": "The Valentine’s Day Blueprint",
+      "titles": {
+        "fr": "Saint-Valentin, mode d’emploi",
+        "en": "The Valentine’s Day Blueprint"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/the-valentines-day-blueprint-fr-0.jpg",
+        "en": "/assets/images/the-valentines-day-blueprint-en-0.jpg"
+      },
+      "tags": []
+    },
+    {
+      "id": "where-were-we",
+      "title": "Teaching a Language One-to-One: Where Were We?",
+      "titles": {
+        "fr": "Donner des cours particuliers de langue : On en était où ?",
+        "en": "Teaching a Language One-to-One: Where Were We?"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/where-were-we-fr-0.jpg",
+        "en": "/assets/images/where-were-we-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "workbooks"
+      ]
+    },
+    {
+      "id": "the-wedding-one-decision-at-a-time",
+      "title": "The Wedding, One Decision at a Time",
+      "titles": {
+        "fr": "Le Mariage, décision par décision",
+        "en": "The Wedding, One Decision at a Time"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/the-wedding-one-decision-at-a-time-fr-0.jpg",
+        "en": "/assets/images/the-wedding-one-decision-at-a-time-en-0.jpg"
+      },
+      "tags": []
+    },
+    {
+      "id": "is-that-one-of-yours",
+      "title": "Licensing Your Photos: Is That One of Yours?",
+      "titles": {
+        "fr": "Vendre les droits de vos photos : Elle est de vous, cette photo ?",
+        "en": "Licensing Your Photos: Is That One of Yours?"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/is-that-one-of-yours-fr-0.jpg",
+        "en": "/assets/images/is-that-one-of-yours-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "business"
+      ]
+    },
+    {
+      "id": "we-met-on-saturday",
+      "title": "Staying in Touch After the Market: We Met on Saturday",
+      "titles": {
+        "fr": "Garder le contact après le marché : On s'est croisés samedi",
+        "en": "Staying in Touch After the Market: We Met on Saturday"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/we-met-on-saturday-fr-0.jpg",
+        "en": "/assets/images/we-met-on-saturday-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "sales",
+        "marketing"
+      ]
+    },
+    {
+      "id": "the-first-revenue-stream",
+      "title": "Your First Digital Product, Sold by Email: The First Revenue Stream",
+      "titles": {
+        "fr": "Créer et vendre un premier produit numérique par e-mail : The First Revenue Stream (livre en anglais)",
+        "en": "Your First Digital Product, Sold by Email: The First Revenue Stream"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/the-first-revenue-stream-0.jpg",
+        "en": "/assets/images/the-first-revenue-stream-0.jpg"
+      },
+      "tags": [
+        "books",
+        "business",
+        "sales"
+      ]
+    },
+    {
+      "id": "theyd-rather-not-say",
+      "title": "Serving Embarrassed Customers: They'd Rather Not Say",
+      "titles": {
+        "fr": "Bien recevoir un client gêné : Sans avoir à le dire",
+        "en": "Serving Embarrassed Customers: They'd Rather Not Say"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/theyd-rather-not-say-fr-0.jpg",
+        "en": "/assets/images/theyd-rather-not-say-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "sales"
+      ]
+    },
+    {
+      "id": "one-more-leg-to-stand-on",
+      "title": "Adding a Second Source of Income: One More Leg to Stand On",
+      "titles": {
+        "fr": "Ajouter une deuxième source de revenus : Un pied de plus sous la table",
+        "en": "Adding a Second Source of Income: One More Leg to Stand On"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/one-more-leg-to-stand-on-fr-0.jpg",
+        "en": "/assets/images/one-more-leg-to-stand-on-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "business"
+      ]
+    },
+    {
+      "id": "the-page-missing-from-the-box",
+      "title": "Helping Customers Use What They Bought: The Page Missing from the Box",
+      "titles": {
+        "fr": "Aider vos clients à utiliser leur achat : La page qui manquait dans la boîte",
+        "en": "Helping Customers Use What They Bought: The Page Missing from the Box"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/the-page-missing-from-the-box-fr-0.jpg",
+        "en": "/assets/images/the-page-missing-from-the-box-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "business",
+        "sales"
+      ]
+    },
+    {
+      "id": "three-customers-first",
+      "title": "Testing an Online Business Idea: Three Customers First",
+      "titles": {
+        "fr": "Tester une idée d'activité en ligne : Trois clients d'abord",
+        "en": "Testing an Online Business Idea: Three Customers First"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/three-customers-first-fr-0.jpg",
+        "en": "/assets/images/three-customers-first-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "business",
+        "sales"
+      ]
+    },
+    {
+      "id": "here-let-me-show-you",
+      "title": "A YouTube Channel for Your Small Business: Here, Let Me Show You",
+      "titles": {
+        "fr": "Une chaîne YouTube pour votre petite activité : Attendez, je vous montre",
+        "en": "A YouTube Channel for Your Small Business: Here, Let Me Show You"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/here-let-me-show-you-fr-0.jpg",
+        "en": "/assets/images/here-let-me-show-you-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "social",
+        "marketing"
+      ]
+    },
+    {
+      "id": "a-friend-sent-me",
+      "title": "Getting Referrals from Your Clients: A Friend Sent Me",
+      "titles": {
+        "fr": "Se faire recommander par ses clients : De la part d'une amie",
+        "en": "Getting Referrals from Your Clients: A Friend Sent Me"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/a-friend-sent-me-fr-0.jpg",
+        "en": "/assets/images/a-friend-sent-me-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "sales",
+        "marketing"
+      ]
+    },
+    {
+      "id": "who-gets-this-one",
+      "title": "Sorting a Small Email List: Who Gets This One?",
+      "titles": {
+        "fr": "Trier sa liste e-mail : Chacun son courrier",
+        "en": "Sorting a Small Email List: Who Gets This One?"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/who-gets-this-one-fr-0.jpg",
+        "en": "/assets/images/who-gets-this-one-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "marketing"
+      ]
+    },
+    {
+      "id": "one-answer-at-a-time",
+      "title": "Finding Clients in Online Communities: One Answer at a Time",
+      "titles": {
+        "fr": "Trouver des clients dans les groupes en ligne : Une réponse à la fois",
+        "en": "Finding Clients in Online Communities: One Answer at a Time"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/one-answer-at-a-time-fr-0.jpg",
+        "en": "/assets/images/one-answer-at-a-time-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "sales",
+        "social"
+      ]
+    },
+    {
+      "id": "the-shirt-they-wear-again",
+      "title": "Selling a Print-on-Demand Shirt: The Shirt They Wear Again",
+      "titles": {
+        "fr": "Vendre un t-shirt imprimé à la demande : Le t-shirt qu’on remet",
+        "en": "Selling a Print-on-Demand Shirt: The Shirt They Wear Again"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/the-shirt-they-wear-again-fr-0.jpg",
+        "en": "/assets/images/the-shirt-they-wear-again-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "business",
+        "marketing"
+      ]
+    },
+    {
+      "id": "anything-else",
+      "title": "Offering a Second Purchase Without Pushing: Anything Else?",
+      "titles": {
+        "fr": "Proposer un deuxième achat sans insister : Et avec ceci ?",
+        "en": "Offering a Second Purchase Without Pushing: Anything Else?"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/anything-else-fr-0.jpg",
+        "en": "/assets/images/anything-else-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "sales"
+      ]
+    },
+    {
+      "id": "small-useful-finished",
+      "title": "Making Your First Digital Product: Small, Useful, Finished",
+      "titles": {
+        "fr": "Créer son premier produit numérique : Petit, utile, fini",
+        "en": "Making Your First Digital Product: Small, Useful, Finished"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/small-useful-finished-fr-0.jpg",
+        "en": "/assets/images/small-useful-finished-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "business"
+      ]
+    },
+    {
+      "id": "worth-recommending",
+      "title": "Honest Affiliate Marketing: Worth Recommending",
+      "titles": {
+        "fr": "Débuter dans l'affiliation honnêtement : Ce qui mérite d'être recommandé",
+        "en": "Honest Affiliate Marketing: Worth Recommending"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/worth-recommending-fr-0.jpg",
+        "en": "/assets/images/worth-recommending-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "marketing",
+        "sales"
+      ]
+    },
+    {
+      "id": "write-to-the-people-who-said-yes",
+      "title": "Starting Your First Newsletter: Write to the People Who Said Yes",
+      "titles": {
+        "fr": "Créer sa première newsletter : Écrire à ceux qui ont dit oui",
+        "en": "Starting Your First Newsletter: Write to the People Who Said Yes"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/write-to-people-said-yes-fr-0.jpg",
+        "en": "/assets/images/write-to-people-said-yes-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "marketing"
+      ]
+    },
+    {
+      "id": "before-you-put-your-name-on-it",
+      "title": "Buying and Reworking PLR Content: Before You Put Your Name on It",
+      "titles": {
+        "fr": "Acheter et retravailler un contenu PLR : Avant d’y mettre votre nom",
+        "en": "Buying and Reworking PLR Content: Before You Put Your Name on It"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/before-you-put-your-name-fr-0.jpg",
+        "en": "/assets/images/before-you-put-your-name-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "business"
+      ]
+    },
+    {
+      "id": "the-shop-in-their-pocket",
+      "title": "Building an Online Store for Phones: The Shop in Their Pocket",
+      "titles": {
+        "fr": "Créer une boutique en ligne pour téléphone : La boutique dans leur poche",
+        "en": "Building an Online Store for Phones: The Shop in Their Pocket"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/shop-in-their-pocket-fr-0.jpg",
+        "en": "/assets/images/shop-in-their-pocket-en-0.jpg"
+      },
+      "tags": [
+        "books",
+        "business",
+        "tools"
+      ]
+    },
+    {
+      "id": "ultimate-guide-stress-free-christmas",
+      "title": "The Ultimate Guide to a Stress-free Christmas",
+      "titles": {
+        "fr": "Le Guide ultime pour un Noël sans stress",
+        "en": "The Ultimate Guide to a Stress-free Christmas"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/christmas-guide-gallery-fr-0.jpg",
+        "en": "/assets/images/christmas-guide-gallery-0.jpg"
+      },
+      "tags": []
+    },
+    {
+      "id": "apple-books-6838911853",
+      "title": "Christmas, Simplified: A 30-Day Plan for Holiday Spending, Hosting and Traditions",
+      "titles": {
+        "fr": "Noël, simplifié : un plan de 30 jours pour les dépenses de vacances, l'hébergement et les traditions",
+        "en": "Christmas, Simplified: A 30-Day Plan for Holiday Spending, Hosting and Traditions"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {},
+      "tags": []
+    },
+    {
+      "id": "beauty-feed-method-30-day-workbook",
+      "title": "The 30-Day Beauty Feed Method",
+      "titles": {
+        "fr": "La Méthode Feed Beauté en 30 jours",
+        "en": "The 30-Day Beauty Feed Method"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/beauty-feed-method-cover-fr.jpg",
+        "en": "/assets/images/beauty-feed-method-cover-en.jpg"
+      },
+      "tags": [
+        "workbooks",
+        "social",
+        "marketing"
+      ]
+    },
+    {
+      "id": "the-bible-explained-a-complete-guide-to-the-66-books",
+      "title": "The Bible Explained: A Complete Guide to the 66 Books",
+      "titles": {
+        "fr": "La Bible expliquée : guide complet des 66 livres",
+        "en": "The Bible Explained: A Complete Guide to the 66 Books"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/the-bible-explained-cover-fr.jpg",
+        "en": "/assets/images/the-bible-explained-cover.png"
+      },
+      "tags": []
+    },
+    {
+      "id": "walking-with-jesus-through-lent-46-day-devotional-ash-wednesday-resurrection-sunday",
+      "title": "Walking with Jesus Through Lent: A 46-Day Devotional from Ash Wednesday to Resurrection Sunday",
+      "titles": {
+        "fr": "Marcher avec Jésus pendant le Carême : dévotionnel de 46 jours, du mercredi des Cendres au dimanche de la Résurrection",
+        "en": "Walking with Jesus Through Lent: A 46-Day Devotional from Ash Wednesday to Resurrection Sunday"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/walking-with-jesus-through-lent-cover.png",
+        "en": "/assets/images/walking-with-jesus-through-lent-cover.png"
+      },
+      "tags": []
+    },
+    {
+      "id": "digitals-planners-journals-canva-templates",
+      "title": "Digitals Planners & Journals (Canva Templates)",
+      "titles": {
+        "fr": "Planners et journaux numériques (modèles Canva)",
+        "en": "Digitals Planners & Journals (Canva Templates)"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/digital-planners-journals-canva-cover.png",
+        "en": "/assets/images/digital-planners-journals-canva-cover.png"
+      },
+      "tags": [
+        "productivity",
+        "templates"
+      ]
+    },
+    {
+      "id": "faceless-marketing-faceless-instagram-ebook-template",
+      "title": "Faceless Marketing & Faceless Instagram eBook and Template",
+      "titles": {
+        "fr": "Marketing sans visage : guide Instagram",
+        "en": "Faceless Marketing & Faceless Instagram eBook and Template"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/marketing-sans-visage-cover.png",
+        "en": "/assets/images/faceless-marketing-instagram-cover.png"
+      },
+      "tags": [
+        "books",
+        "templates",
+        "marketing",
+        "social"
+      ]
+    },
+    {
+      "id": "the-art-of-the-first-date-masterclass-guide",
+      "title": "The Art of the First Date: The Masterclass Guide",
+      "titles": {
+        "fr": "L’Art du Premier Rendez-vous : Le Guide Masterclass",
+        "en": "The Art of the First Date: The Masterclass Guide"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB",
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/lart-du-premier-rendez-vous-cover-fr.png",
+        "en": "/assets/images/the-art-of-the-first-date-cover-en.png"
+      },
+      "tags": []
+    },
+    {
+      "id": "the-resonance-blueprint",
+      "title": "The Resonance Blueprint",
+      "titles": {
+        "fr": "Le Blueprint de la résonance",
+        "en": "The Resonance Blueprint"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/the-resonance-blueprint-cover.png",
+        "en": "/assets/images/the-resonance-blueprint-cover.png"
+      },
+      "tags": [
+        "business",
+        "marketing"
+      ]
+    },
+    {
+      "id": "cdl-master-library-400000-digital-products",
+      "title": "CDL Master Library: 400,000+ Digital Products",
+      "titles": {
+        "fr": "Bibliothèque CDL : plus de 400 000 produits numériques",
+        "en": "CDL Master Library: 400,000+ Digital Products"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/cdl-master-library-cover-fr.png",
+        "en": "/assets/images/cdl-master-library-cover-en.png"
+      },
+      "tags": []
+    },
+    {
+      "id": "the-ultimate-junior-explorer-collection",
+      "title": "The Ultimate Junior Explorer Collection",
+      "titles": {
+        "fr": "La collection ultime des jeunes explorateurs",
+        "en": "The Ultimate Junior Explorer Collection"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP",
+        "EPUB",
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/the-ultimate-junior-explorer-collection.jpg",
+        "en": "/assets/images/the-ultimate-junior-explorer-collection.jpg"
+      },
+      "tags": []
+    },
+    {
+      "id": "the-power-of-affirmative-prayer-complete-guide-co-creating-reality",
+      "title": "The Power of Affirmative Prayer / Complete Guide to Co-creating Reality",
+      "titles": {
+        "fr": "La Puissance de la Prière Affirmative / Guide Complet pour Cocréer sa Réalité",
+        "en": "The Power of Affirmative Prayer / Complete Guide to Co-creating Reality"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/affirmative-prayer-cover-fr.png",
+        "en": "/assets/images/affirmative-prayer-cover-en.png"
+      },
+      "tags": []
+    },
+    {
+      "id": "the-ai-marketing-edge",
+      "title": "THE AI MARKETING EDGE",
+      "titles": {
+        "fr": "L’AVANTAGE DU MARKETING PAR L’IA",
+        "en": "THE AI MARKETING EDGE"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/the-ai-marketing-edge-cover.png",
+        "en": "/assets/images/the-ai-marketing-edge-cover.png"
+      },
+      "tags": [
+        "books",
+        "marketing",
+        "ai"
+      ]
+    },
+    {
+      "id": "the-ai-marketing-edge-cheat-sheet",
+      "title": "THE AI MARKETING EDGE - Cheat Sheet",
+      "titles": {
+        "fr": "THE AI MARKETING EDGE – Fiche mémo",
+        "en": "THE AI MARKETING EDGE - Cheat Sheet"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF",
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/the-ai-marketing-edge-cheatsheet-cover.png",
+        "en": "/assets/images/the-ai-marketing-edge-cheatsheet-cover.png"
+      },
+      "tags": [
+        "workbooks",
+        "ai",
+        "marketing"
+      ]
+    },
+    {
+      "id": "michael-jackson-songs-context-truth",
+      "title": "MICHAEL JACKSON / Songs, Context, Truth",
+      "titles": {
+        "fr": "MICHAEL JACKSON / Songs, Context, Truth",
+        "en": "MICHAEL JACKSON / Songs, Context, Truth"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF",
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/michael-jackson-songs-context-truth-cover.png",
+        "en": "/assets/images/michael-jackson-songs-context-truth-cover.png"
+      },
+      "tags": []
+    },
+    {
+      "id": "the-ai-marketing-edge-resources-report",
+      "title": "THE AI MARKETING EDGE - Resources Report",
+      "titles": {
+        "fr": "L’avantage du marketing par l’IA : rapport de ressources",
+        "en": "THE AI MARKETING EDGE - Resources Report"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF",
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/the-ai-marketing-edge-resources-report-cover.png",
+        "en": "/assets/images/the-ai-marketing-edge-resources-report-cover.png"
+      },
+      "tags": [
+        "ai",
+        "marketing",
+        "tools"
+      ]
+    },
+    {
+      "id": "the-ai-marketing-edge-bundle",
+      "title": "The AI Marketing Edge Bundle",
+      "titles": {
+        "fr": "Pack L’avantage du marketing par l’IA",
+        "en": "The AI Marketing Edge Bundle"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/o_1jkq171li1st1r8f19hn11cred17.png.avif",
+        "en": "/assets/images/o_1jkq171li1st1r8f19hn11cred17.png.avif"
+      },
+      "tags": [
+        "marketing",
+        "ai"
+      ]
+    },
+    {
+      "id": "the-chefs-method",
+      "title": "The Chef's Method",
+      "titles": {
+        "fr": "La Méthode du Chef",
+        "en": "The Chef's Method"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF",
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/The Chef’s Method.png",
+        "en": "/assets/images/The Chef’s Method.png"
+      },
+      "tags": []
+    },
+    {
+      "id": "the-thanksgiving-method",
+      "title": "The Thanksgiving Method",
+      "titles": {
+        "fr": "La Méthode Thanksgiving",
+        "en": "The Thanksgiving Method"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF",
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/Gemini_Generated_Image_hjw4s9hjw4s9hjw4.jpg",
+        "en": "/assets/images/Gemini_Generated_Image_hjw4s9hjw4s9hjw4.jpg"
+      },
+      "tags": []
+    },
+    {
+      "id": "vacation-planner-pro-digital-excel",
+      "title": "Vacation Planner Pro – Digital Excel Travel Planner | Budget, Itinerary, Packing & Checklist",
+      "titles": {
+        "fr": "Organisateur de Voyage Pro",
+        "en": "Vacation Planner Pro – Digital Excel Travel Planner | Budget, Itinerary, Packing & Checklist"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "XLSX"
+      ],
+      "covers": {
+        "fr": "/assets/images/planificateur-de-voyage.png",
+        "en": "/assets/images/planificateur-de-voyage.png"
+      },
+      "tags": []
+    },
+    {
+      "id": "instagram-b-roll-hooks-bonus",
+      "title": "Instagram Bonus: 100 B-Roll & 30 Hooks",
+      "titles": {
+        "fr": "Bonus Instagram : 100 B-Roll et 30 accroches"
+      },
+      "locales": [
+        "fr"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/bonus-ig.png"
+      },
+      "tags": [
+        "social",
+        "marketing"
+      ]
+    },
+    {
+      "id": "beauty-business-studio-complete-template-collection",
+      "title": "Beauty Business Studio — Complete Beauty Business Template Collection",
+      "titles": {
+        "fr": "Beauty Business Studio — Collection complète de templates pour les professionnels de la beauté",
+        "en": "Beauty Business Studio — Complete Beauty Business Template Collection"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PowerPoint"
+      ],
+      "covers": {
+        "fr": "/assets/images/beauty-business-studio-cover.jpg",
+        "en": "/assets/images/beauty-business-studio-cover.jpg"
+      },
+      "tags": [
+        "templates",
+        "business"
+      ]
+    },
+    {
+      "id": "beauty-instagram-kit-160-templates-fr-en",
+      "title": "Beauty Instagram Kit: 160 Editable Templates for Beauty Brands (FR/EN)",
+      "titles": {
+        "fr": "Beauty Instagram Kit : 160 templates personnalisables pour les professionnels de la beauté (FR/EN)",
+        "en": "Beauty Instagram Kit: 160 Editable Templates for Beauty Brands (FR/EN)"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PPTX"
+      ],
+      "covers": {
+        "fr": "/assets/images/ETSY_01.jpg",
+        "en": "/assets/images/ETSY_01.jpg"
+      },
+      "tags": [
+        "templates",
+        "social"
+      ]
+    },
+    {
+      "id": "beauty-academy-workbook-template-bundle",
+      "title": "Beauty Academy Workbook Template Bundle",
+      "titles": {
+        "fr": "Pack de templates de formation pour académie de beauté",
+        "en": "Beauty Academy Workbook Template Bundle"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PPTX"
+      ],
+      "covers": {
+        "fr": "/assets/images/beauty-academy-workbook-cover-fr.png",
+        "en": "/assets/images/beauty-academy-workbook-cover-en.png"
+      },
+      "tags": [
+        "workbooks",
+        "templates"
+      ]
+    },
+    {
+      "id": "beauty-business-templates-bundle-150",
+      "title": "Beauty Business Studio: 150 Editable Templates",
+      "titles": {
+        "fr": "Beauty Business Studio : 150 modèles modifiables",
+        "en": "Beauty Business Studio: 150 Editable Templates"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PPTX"
+      ],
+      "covers": {
+        "fr": "/assets/images/beauty-business-studio-cover-fr.webp",
+        "en": "/assets/images/beauty-business-studio-cover-fr.webp"
+      },
+      "tags": [
+        "templates",
+        "business"
+      ]
+    },
+    {
+      "id": "apple-books-6843301285",
+      "title": "Follow Through",
+      "titles": {
+        "en": "Follow Through"
+      },
+      "locales": [
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {},
+      "tags": [
+        "books",
+        "productivity"
+      ]
+    },
+    {
+      "id": "apple-books-6843052713",
+      "title": "From Library to Catalog",
+      "titles": {
+        "fr": "De la bibliothèque au catalogue",
+        "en": "From Library to Catalog"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {},
+      "tags": [
+        "books",
+        "business"
+      ]
+    },
+    {
+      "id": "etsy-4556937409",
+      "title": "Learn Kituba in French",
+      "titles": {
+        "fr": "Maîtriser le kituba",
+        "en": "Learn Kituba in French"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF",
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4556937409.svg",
+        "en": "/assets/images/editions/4556937409.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4556199127",
+      "title": "Old Testament Study Cards",
+      "titles": {
+        "fr": "Cartes d’étude de l’Ancien Testament",
+        "en": "Old Testament Study Cards"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4556199127.svg",
+        "en": "/assets/images/editions/4556199127.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4555854693",
+      "title": "The Bible Compendium",
+      "titles": {
+        "fr": "Les 66 livres en bref",
+        "en": "The Bible Compendium"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4555854693.svg",
+        "en": "/assets/images/editions/4555854693.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4555850648",
+      "title": "The Sacred Canon",
+      "titles": {
+        "fr": "Cahier d’étude des 66 livres",
+        "en": "The Sacred Canon"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4555850648.svg",
+        "en": "/assets/images/editions/4555850648.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4554772054",
+      "title": "The Scripture Compass",
+      "titles": {
+        "fr": "La boussole biblique",
+        "en": "The Scripture Compass"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4554772054.svg",
+        "en": "/assets/images/editions/4554772054.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4535762176",
+      "title": "The AI Marketing Edge Playbook",
+      "titles": {
+        "fr": "Marketing et IA en 90 jours",
+        "en": "The AI Marketing Edge Playbook"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4535762176.svg",
+        "en": "/assets/images/editions/4535762176.svg"
+      },
+      "tags": [
+        "books",
+        "marketing",
+        "ai"
+      ]
+    },
+    {
+      "id": "etsy-4556004965",
+      "title": "The Ritual Architecture",
+      "titles": {
+        "fr": "Des rituels au quotidien",
+        "en": "The Ritual Architecture"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4556004965.svg",
+        "en": "/assets/images/editions/4556004965.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4561127334",
+      "title": "AI Marketing Quick Start",
+      "titles": {
+        "fr": "Premiers pas en marketing avec l’IA",
+        "en": "AI Marketing Quick Start"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4561127334.svg",
+        "en": "/assets/images/editions/4561127334.svg"
+      },
+      "tags": [
+        "books",
+        "marketing",
+        "ai"
+      ]
+    },
+    {
+      "id": "etsy-4556203420",
+      "title": "The Alabaster Year",
+      "titles": {
+        "fr": "Une année de lecture biblique",
+        "en": "The Alabaster Year"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4556203420.svg",
+        "en": "/assets/images/editions/4556203420.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4556210697",
+      "title": "Bible Study Toolkit",
+      "titles": {
+        "fr": "Outils pour étudier la Bible",
+        "en": "Bible Study Toolkit"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4556210697.svg",
+        "en": "/assets/images/editions/4556210697.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4569411589",
+      "title": "Content Marketing Guide",
+      "titles": {
+        "fr": "Atelier de marketing de contenu",
+        "en": "Content Marketing Guide"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4569411589.svg",
+        "en": "/assets/images/editions/4569411589.svg"
+      },
+      "tags": [
+        "workbooks",
+        "marketing",
+        "social"
+      ]
+    },
+    {
+      "id": "etsy-4561074930",
+      "title": "AI Marketing Toolkit",
+      "titles": {
+        "fr": "260 cartes pour le marketing et le SEO",
+        "en": "AI Marketing Toolkit"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4561074930.svg",
+        "en": "/assets/images/editions/4561074930.svg"
+      },
+      "tags": [
+        "ai",
+        "marketing",
+        "tools"
+      ]
+    },
+    {
+      "id": "etsy-4561057643",
+      "title": "The 90-Day Executive Plan",
+      "titles": {
+        "fr": "Plan marketing de direction",
+        "en": "The 90-Day Executive Plan"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4561057643.svg",
+        "en": "/assets/images/editions/4561057643.svg"
+      },
+      "tags": [
+        "business",
+        "productivity"
+      ]
+    },
+    {
+      "id": "etsy-4561064631",
+      "title": "AI Marketing ROI Calculator",
+      "titles": {
+        "fr": "Calculateur de rentabilité marketing",
+        "en": "AI Marketing ROI Calculator"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4561064631.svg",
+        "en": "/assets/images/editions/4561064631.svg"
+      },
+      "tags": [
+        "tools",
+        "ai",
+        "marketing"
+      ]
+    },
+    {
+      "id": "etsy-4561070649",
+      "title": "AI Marketing Library · 147",
+      "titles": {
+        "fr": "Bibliothèque IA · 147 pages",
+        "en": "AI Marketing Library · 147"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4561070649.svg",
+        "en": "/assets/images/editions/4561070649.svg"
+      },
+      "tags": [
+        "ai",
+        "marketing"
+      ]
+    },
+    {
+      "id": "etsy-4561108822",
+      "title": "AI Marketing Library · 343",
+      "titles": {
+        "fr": "Bibliothèque IA · 343 pages",
+        "en": "AI Marketing Library · 343"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4561108822.svg",
+        "en": "/assets/images/editions/4561108822.svg"
+      },
+      "tags": [
+        "ai",
+        "marketing"
+      ]
+    },
+    {
+      "id": "etsy-4561114970",
+      "title": "AI Marketing Library · Guidebook",
+      "titles": {
+        "fr": "Bibliothèque IA · Édition guide",
+        "en": "AI Marketing Library · Guidebook"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4561114970.svg",
+        "en": "/assets/images/editions/4561114970.svg"
+      },
+      "tags": [
+        "ai",
+        "marketing",
+        "books"
+      ]
+    },
+    {
+      "id": "etsy-4567219720",
+      "title": "Bible Study Guide Bundle",
+      "titles": {
+        "fr": "Collection pour étudier les 66 livres",
+        "en": "Bible Study Guide Bundle"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4567219720.svg",
+        "en": "/assets/images/editions/4567219720.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4568038770",
+      "title": "Bible Study Guide Manual",
+      "titles": {
+        "fr": "Manuel d’étude pour le ministère",
+        "en": "Bible Study Guide Manual"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4568038770.svg",
+        "en": "/assets/images/editions/4568038770.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4555858270",
+      "title": "Bible Reading Journal",
+      "titles": {
+        "fr": "Journal de lecture biblique",
+        "en": "Bible Reading Journal"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4555858270.svg",
+        "en": "/assets/images/editions/4555858270.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4555870638",
+      "title": "Bible Study Operating System",
+      "titles": {
+        "fr": "Liste de suivi des 66 livres",
+        "en": "Bible Study Operating System"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4555870638.svg",
+        "en": "/assets/images/editions/4555870638.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4555877747",
+      "title": "The Bible, the Method, the Skill",
+      "titles": {
+        "fr": "Lire, comprendre et appliquer la Bible",
+        "en": "The Bible, the Method, the Skill"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4555877747.svg",
+        "en": "/assets/images/editions/4555877747.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4555903023",
+      "title": "Bible Study Procedures",
+      "titles": {
+        "fr": "Procédures d’étude biblique",
+        "en": "Bible Study Procedures"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4555903023.svg",
+        "en": "/assets/images/editions/4555903023.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4555999487",
+      "title": "The Sacred Prompt Library",
+      "titles": {
+        "fr": "Consignes IA pour responsables d’église",
+        "en": "The Sacred Prompt Library"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4555999487.svg",
+        "en": "/assets/images/editions/4555999487.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4556013869",
+      "title": "Bible Overview Study Deck",
+      "titles": {
+        "fr": "La Bible en cartes",
+        "en": "Bible Overview Study Deck"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4556013869.svg",
+        "en": "/assets/images/editions/4556013869.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4556205590",
+      "title": "Strategic Transformation Roadmap",
+      "titles": {
+        "fr": "Feuille de route pour la transformation",
+        "en": "Strategic Transformation Roadmap"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4556205590.svg",
+        "en": "/assets/images/editions/4556205590.svg"
+      },
+      "tags": [
+        "business",
+        "productivity"
+      ]
+    },
+    {
+      "id": "etsy-4556209108",
+      "title": "Pastoral Competency Assessment",
+      "titles": {
+        "fr": "Évaluation des compétences pastorales",
+        "en": "Pastoral Competency Assessment"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4556209108.svg",
+        "en": "/assets/images/editions/4556209108.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4556217542",
+      "title": "Bible Companion Guide",
+      "titles": {
+        "fr": "Guide de lecture de la Bible",
+        "en": "Bible Companion Guide"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4556217542.svg",
+        "en": "/assets/images/editions/4556217542.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4556212319",
+      "title": "Faith Entrepreneur Ideas",
+      "titles": {
+        "fr": "Entreprendre à partir de sa foi",
+        "en": "Faith Entrepreneur Ideas"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4556212319.svg",
+        "en": "/assets/images/editions/4556212319.svg"
+      },
+      "tags": [
+        "business"
+      ]
+    },
+    {
+      "id": "etsy-4556772568",
+      "title": "EDGEWORK Marketing Planner",
+      "titles": {
+        "fr": "Planificateur marketing EDGEWORK",
+        "en": "EDGEWORK Marketing Planner"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4556772568.svg",
+        "en": "/assets/images/editions/4556772568.svg"
+      },
+      "tags": [
+        "marketing",
+        "productivity"
+      ]
+    },
+    {
+      "id": "etsy-4556776979",
+      "title": "AI Marketing Tracker",
+      "titles": {
+        "fr": "Suivi marketing sur 90 jours",
+        "en": "AI Marketing Tracker"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4556776979.svg",
+        "en": "/assets/images/editions/4556776979.svg"
+      },
+      "tags": [
+        "ai",
+        "marketing",
+        "productivity"
+      ]
+    },
+    {
+      "id": "etsy-4573812695",
+      "title": "Speaking French Without Freezing",
+      "titles": {
+        "fr": "Prendre la parole en français",
+        "en": "Speaking French Without Freezing"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4573812695.svg",
+        "en": "/assets/images/editions/4573812695.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4512199632",
+      "title": "Funeral & Memorial Planning",
+      "titles": {
+        "fr": "Préparer une cérémonie d’hommage",
+        "en": "Funeral & Memorial Planning"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "PDF"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4512199632.svg",
+        "en": "/assets/images/editions/4512199632.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4517829497",
+      "title": "The Travel Companion",
+      "titles": {
+        "fr": "100 conseils de voyage",
+        "en": "The Travel Companion"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4517829497.svg",
+        "en": "/assets/images/editions/4517829497.svg"
+      },
+      "tags": []
+    },
+    {
+      "id": "etsy-4542956167",
+      "title": "Video That Converts",
+      "titles": {
+        "fr": "Créer des vidéos marketing",
+        "en": "Video That Converts"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "EPUB"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4542956167.svg",
+        "en": "/assets/images/editions/4542956167.svg"
+      },
+      "tags": [
+        "books",
+        "social",
+        "marketing"
+      ]
+    },
+    {
+      "id": "etsy-4479266755",
+      "title": "Weekly Wellness Tracker",
+      "titles": {
+        "fr": "Suivi hebdomadaire des repas",
+        "en": "Weekly Wellness Tracker"
+      },
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "formats": [
+        "ZIP"
+      ],
+      "covers": {
+        "fr": "/assets/images/editions/4479266755.svg",
+        "en": "/assets/images/editions/4479266755.svg"
+      },
+      "tags": []
+    }
+  ]
+}
