@@ -773,6 +773,20 @@ const catalogue = [
     "txcd_10302000"
   ],
   [
+    "questions-you-keep-getting",
+    "Answering the Questions You Keep Getting: Still True Next Year (EPUB ebook, English)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
+    "repondre-questions-qui-reviennent",
+    "Répondre aux questions qui reviennent : Encore vrai l'an prochain (ebook EPUB, français)",
+    799,
+    "eur",
+    "txcd_10302000"
+  ],
+  [
     "we-met-on-saturday",
     "Staying in Touch After the Market: We Met on Saturday (EPUB ebook, English)",
     799,

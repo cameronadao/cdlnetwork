@@ -782,6 +782,16 @@
         "description": "Calculez une part que vous pouvez tenir, choisissez trois partenaires, écrivez l'accord sur une page. 18 chapitres, 12 outils. Ebook EPUB."
       }
     },
+    "questions-you-keep-getting": {
+      "en": {
+        "title": "Answer the Questions Customers Keep Asking",
+        "description": "Pick the question that keeps coming back, write a good answer, and reread it every year. 18 chapters, 12 tools. EPUB ebook."
+      },
+      "fr": {
+        "title": "Répondre aux questions de ses clients",
+        "description": "Choisissez la question qui revient, écrivez une bonne réponse et relisez-la chaque année. 18 chapitres, 12 outils. Ebook EPUB."
+      }
+    },
     "we-met-on-saturday": {
       "en": {
         "title": "Market Booth Follow-Up: The Guide",

@@ -160,6 +160,12 @@ const stripeDeliveryProducts = {
   "petit-programme-affiliation": {
     "title": "Créer un petit programme d'affiliation : La part des autres"
   },
+  "questions-you-keep-getting": {
+    "title": "Answering the Questions You Keep Getting: Still True Next Year"
+  },
+  "repondre-questions-qui-reviennent": {
+    "title": "Répondre aux questions qui reviennent : Encore vrai l'an prochain"
+  },
   "we-met-on-saturday": {
     "title": "Staying in Touch After the Market: We Met on Saturday"
   },
