@@ -150,8 +150,9 @@ for (const entry of entries) {
         .map(([l,p])=>'data-cdb-route-'+l+'="'+escape(p)+'"').join(' ')+'>';
     });
     html = html.replace(/<link\b[^>]*(?:rel="canonical"|hreflang="[^"]+")[^>]*>/gi,'');
-    html = applySeo(html,lang,seoFor(entry,lang,{seo,articles}));
+    html = applySeo(html,lang,entry.files[lang]==='library.html'?{title:lang==='fr'?'CDB Library — Collections professionnelles':'CDB Library — Professional collections',description:lang==='fr'?'Explorez les ressources professionnelles de CDB Projects.':'Explore professional resources from CDB Projects.'}:seoFor(entry,lang,{seo,articles}));
     if (entry.main) html = markMain(html,entry.main);
+    if (['partner-portal.html','library.html'].includes(entry.files[lang])) html = html.replace(/<meta\b[^>]*name="robots"[^>]*>/gi,'').replace('</head>','<meta name="robots" content="noindex,nofollow">\n</head>');
     const canonical = origin+(entry.main?.[lang] || route);
     const head = [
       '<link rel="canonical" href="'+canonical+'">',
@@ -187,7 +188,7 @@ await writeFile(join(output,'_redirects'),moved.join('\n')+'\n'+await readFile('
 await writeFile(join(output,'data/locale-routes.json'),JSON.stringify(client));
 const xmlEscape = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 // Secondary addresses are left out: only the main address of an article is listed.
-const urls = entries.filter(e=>!e.main).flatMap(e=>Object.entries(e.routes).map(([lang,path])=>
+const urls = entries.filter(e=>!e.main && e.files.fr!=='partner-portal.html'&&e.files.fr!=='library.html').flatMap(e=>Object.entries(e.routes).map(([lang,path])=>
   '  <url><loc>'+xmlEscape(origin+path)+'</loc>'+Object.entries(e.routes).map(([l,p])=>
     '<xhtml:link rel="alternate" hreflang="'+l+'" href="'+xmlEscape(origin+p)+'"/>').join('')+
     '<xhtml:link rel="alternate" hreflang="x-default" href="'+xmlEscape(origin+(e.routes.fr||e.routes.en))+'"/></url>'));
