@@ -1,7 +1,7 @@
 import {test, afterEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {etsyClient} from '../netlify/functions/_shared/etsy.mjs';
-import {readFileSync} from 'node:fs';
+import {readdirSync, readFileSync} from 'node:fs';
 import {handleEtsyProducts, STRIPE_PRICES} from '../netlify/functions/etsy-products.mjs';
 import {ENGLISH_LISTINGS} from '../netlify/functions/_shared/etsy-english.mjs';
 
@@ -223,4 +223,23 @@ test('corrected listing texts match the delivered files', async () => {
   assert.equal(product.title, 'Salon Client Guide | Editable PowerPoint');
   assert.match(product.description, /24 pages par langue, au format portrait 4:5/);
   assert.doesNotMatch(product.description, /20 pages|A4/);
+});
+
+test('nothing on the site sends a product to its Etsy listing', () => {
+  const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  const pages = readdirSync(new URL('..', import.meta.url)).filter(file => file.endsWith('.html'));
+  for (const file of [...pages, 'data/articles.json']) assert.doesNotMatch(read(file), /etsy\.com\/[^"]*listing\//, file);
+  // The shop only imports the listings that are paid for on the site.
+  assert.match(read('js/catalog.js'), /Object\.hasOwn\(window\.CDB_STORE_LINKS\?\.stripe \|\| \{\}, product\?\.id\)/);
+});
+
+test('every Etsy listing sold here has a payment link, a price and files to deliver', () => {
+  const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  const links = read('js/store-links.js'), webhook = read('netlify/functions/stripe-webhook.mjs');
+  const assets = JSON.parse(read('netlify/functions/_shared/delivery-assets.json'));
+  for (const id of ['4649449763', '4649437358', '4649403230']) {
+    assert.match(links, new RegExp(`"etsy-${id}": "https://buy\\.stripe\\.com/`), id);
+    assert(webhook.includes(`"etsy-${id}": {`), id);
+    assert(STRIPE_PRICES[id] > 0 && assets['etsy-' + id].length > 1, id);
+  }
 });

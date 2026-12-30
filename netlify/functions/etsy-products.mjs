@@ -95,7 +95,10 @@ export const STRIPE_PRICES = {
   '4624733718': 14.40,
   '4623387359': 18.00,
   '4535762176': 2.04,
-  '4556199127': 11.99
+  '4556199127': 11.99,
+  '4649449763': 7.19,
+  '4649437358': 11.99,
+  '4649403230': 9.59
 };
 // Language of the files when the description is written in another one, or when both editions are included.
 const FILE_LANGUAGES = {
@@ -104,6 +107,9 @@ const FILE_LANGUAGES = {
   '4633863816': ['en', 'fr'],
   '4626092201': ['en', 'fr'],
   '4624836019': ['en', 'fr'],
+  '4649449763': ['en', 'fr'],
+  '4649437358': ['en', 'fr'],
+  '4649403230': ['en', 'fr'],
   '4624733718': 'en',
   '4623387359': 'en',
   '4623098079': 'en',
@@ -111,6 +117,14 @@ const FILE_LANGUAGES = {
 };
 // Listing texts that announced something else than the files.
 const TEXT_CORRECTIONS = {
+  // The site delivers both editions together.
+  '4649449763': [
+    ['4 fichiers PDF de 37 pages', '8 fichiers PDF de 37 pages : 4 en français et 4 en anglais']
+  ],
+  '4649437358': [
+    ['VOS FICHIERS (1 dossier .zip)', 'VOS FICHIERS (2 dossiers .zip : un en français, un en anglais)\nDans chaque dossier :'],
+    ['planche A4 de 8 cartes.', 'planche A4 de 8 cartes. Les fichiers en anglais suivent les formats américains (US Letter).']
+  ],
   '4512199632': [
     ['Easy to Use – Fillable sections; print at home or keep digitally.', 'Easy to Use – Clear sections to fill in; print at home or keep digitally.'],
     ['Instant Access – Download immediately after purchase – no waiting, no shipping.', 'Digital Access – Your download link arrives by email after payment. Nothing is shipped.'],

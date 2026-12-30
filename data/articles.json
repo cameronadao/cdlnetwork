@@ -18079,8 +18079,8 @@
       "en": "An esthetician and client review a consultation form together."
     },
     "productUrl": {
-      "fr": "https://cdbproject.etsy.com/fr/listing/4624733718/beauty-consultation-forms-facial-client",
-      "en": "https://cdbproject.etsy.com/fr/listing/4624733718/beauty-consultation-forms-facial-client"
+      "fr": "/product.html?id=etsy-4624733718&lang=fr",
+      "en": "/product.html?id=etsy-4624733718&lang=en"
     },
     "sections": [
       {
@@ -18268,14 +18268,14 @@
               "fr": "Brief éditorial et fiche de contenu du kit fournis pour la rédaction",
               "en": "Editorial brief and kit content sheet supplied for this article"
             },
-            "url": "https://cdbproject.etsy.com/fr/listing/4624733718/beauty-consultation-forms-facial-client"
+            "url": "/product.html?id=etsy-4624733718"
           },
           {
             "label": {
-              "fr": "Fiche Etsy — Beauty Consultation Forms for Facial Client",
-              "en": "Etsy listing — Beauty Consultation Forms for Facial Client"
+              "fr": "Fiche produit : Beauty Consultation Forms for Facial Client",
+              "en": "Product page: Beauty Consultation Forms for Facial Client"
             },
-            "url": "https://cdbproject.etsy.com/fr/listing/4624733718/beauty-consultation-forms-facial-client"
+            "url": "/product.html?id=etsy-4624733718"
           }
         ]
       }

@@ -346,6 +346,15 @@ const stripeDeliveryProducts = {
   "etsy-4623813287": {
     "title": "Kit Identité Visuelle Beauté"
   },
+  "etsy-4649449763": {
+    "title": "Cartes éducatives et tableaux de routine / Kids Flash Cards & Routine Charts"
+  },
+  "etsy-4649437358": {
+    "title": "Bons cadeaux et cartes de fidélité / Gift Certificates & Loyalty Cards"
+  },
+  "etsy-4649403230": {
+    "title": "Six affiches à imprimer / Six Printable Wall Art Posters"
+  },
   "etsy-4623375699": {
     "title": "Cartes Après-Soin Institut de Beauté"
   },
