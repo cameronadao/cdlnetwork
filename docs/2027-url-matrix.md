@@ -172,7 +172,6 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | product | `/fr/produits/beauty-business-templates-bundle-150/` | `/en/products/beauty-business-templates-bundle-150/` | `/product.html?id=beauty-business-templates-bundle-150` |
 | product | — | `/en/products/apple-books-6843301285/` | `/product.html?id=apple-books-6843301285` |
 | product | `/fr/produits/apple-books-6843052713/` | `/en/products/apple-books-6843052713/` | `/product.html?id=apple-books-6843052713` |
-| product | `/fr/produits/etsy-4556937409/` | `/en/products/etsy-4556937409/` | `/product.html?id=etsy-4556937409` |
 | product | `/fr/produits/etsy-4556199127/` | `/en/products/etsy-4556199127/` | `/product.html?id=etsy-4556199127` |
 | product | `/fr/produits/etsy-4555854693/` | `/en/products/etsy-4555854693/` | `/product.html?id=etsy-4555854693` |
 | product | `/fr/produits/etsy-4555850648/` | `/en/products/etsy-4555850648/` | `/product.html?id=etsy-4555850648` |

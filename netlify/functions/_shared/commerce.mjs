@@ -40,7 +40,7 @@ export async function getStripeProducts() {
 }
 
 // Listings whose content differs from the product their old address now points to.
-const NOT_EQUIVALENT = new Set(['etsy-4521317929']);
+const NOT_EQUIVALENT = new Set(['etsy-4521317929', 'etsy-4556937409']);
 
 // IDs of retired listings are kept as aliases of the product that replaced them.
 export function resolveCatalogId(id, products) {

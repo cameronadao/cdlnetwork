@@ -47,7 +47,8 @@
     },
     "status": "published",
     "aliasIds": [
-      "apprendre-le-kituba"
+      "apprendre-le-kituba",
+      "etsy-4556937409"
     ],
     "translations": {
       "en": {
@@ -2424,41 +2425,6 @@
     "covers": {
       "en": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/f6/3b/51/f63b516b-dae7-b407-330a-66237ac68a53/d4ab4e9f-aac2-43b4-8cf9-31cf2d2be85a_cover_image.png/600x600bb.jpg",
       "fr": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/39/fb/71/39fb717d-9243-b487-8ab1-cc6aeae6c5c7/2eba9270-0966-46fc-99c8-11b4eff3128d_cover_image.png/600x600bb.jpg"
-    }
-  },
-  {
-    "id": "etsy-4556937409",
-    "title": "Learn Kituba in French",
-    "shortDescription": "Study everyday Kituba through French. Keep the guide on your phone to look up an expression before starting a conversation.",
-    "description": "Study everyday Kituba through French. Keep the guide on your phone to look up an expression before starting a conversation.\n\nFrench · PDF + EPUB\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours.",
-    "category": "Learning & Guides",
-    "productGroup": "Learning & Guides",
-    "productFamily": "learning-guides",
-    "productType": "guidebook",
-    "audience": "Specialist",
-    "subcategory": "LANGUAGE LEARNING",
-    "language": "fr",
-    "price": 15.59,
-    "currency": "EUR",
-    "formats": [
-      "PDF",
-      "EPUB"
-    ],
-    "publishedAt": "2026-12-27",
-    "cover": "/assets/images/editions/4556937409.svg",
-    "status": "published",
-    "purchaseUrl": "https://buy.stripe.com/cNidR9aPW2DA5fienN4Vy1i",
-    "translations": {
-      "fr": {
-        "title": "Maîtriser le kituba",
-        "shortDescription": "Apprenez à vous présenter et à échanger en kituba. Gardez le guide sur votre téléphone pour retrouver une expression avant une conversation.",
-        "description": "Apprenez à vous présenter et à échanger en kituba. Gardez le guide sur votre téléphone pour retrouver une expression avant une conversation.\n\nFrançais · PDF + EPUB\n\nAprès le paiement, vous recevrez par e-mail un lien de téléchargement privé valable 24 heures."
-      },
-      "en": {
-        "title": "Learn Kituba in French",
-        "shortDescription": "Study everyday Kituba through French. Keep the guide on your phone to look up an expression before starting a conversation.",
-        "description": "Study everyday Kituba through French. Keep the guide on your phone to look up an expression before starting a conversation.\n\nFrench · PDF + EPUB\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours."
-      }
     }
   },
   {
