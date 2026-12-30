@@ -1,5 +1,645 @@
 [
   {
+    "id": "consignment-or-wholesale",
+    "audience": "business-builder",
+    "title": {
+      "en": "A Shop Wants to Carry Your Product: Consignment or Wholesale?"
+    },
+    "seoTitle": {
+      "en": "Consignment or Wholesale? How Makers Can Decide | CDB Projects"
+    },
+    "metaDescription": {
+      "en": "A shop wants to carry your product. Compare what wholesale and consignment really pay, what to say at the counter, and what to put in writing."
+    },
+    "summary": {
+      "en": "“I’d love to carry these. Do you do consignment?” Here’s the math, three ways to answer, and the one page to sign."
+    },
+    "category": {
+      "fr": "Vendre en boutique · Méthode",
+      "en": "Selling to shops · How-to"
+    },
+    "publishedAt": "2026-12-30",
+    "image": "/assets/images/editorial/consignment-or-wholesale-photo.webp",
+    "imageAlt": {
+      "en": "Beeswax pillar candles on a wooden shelf in a small gift shop",
+      "fr": "Des bougies en cire d’abeille sur une étagère en bois, dans une petite boutique"
+    },
+    "url": {
+      "en": "/article-consignment-or-wholesale.html?lang=en"
+    },
+    "productUrl": {
+      "en": "/product.html?id=small-affiliate-program&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "en": "See “Starting a Small Affiliate Program”"
+    },
+    "sections": {
+      "en": [
+        {
+          "type": "lead",
+          "text": "The owner picks up your candle, smells it, turns it over to read the label, and says the sentence you’ve been waiting two years to hear. “I’d love to carry these.” Then she asks, “Do you do consignment?”"
+        },
+        {
+          "type": "p",
+          "text": "The short answer: with wholesale, the shop buys your goods now, for less, and the unsold ones are its problem. With consignment, you get a bigger cut of each sale, but only after it happens, and the unsold ones are still yours. If you need the cash or can’t check on the shop, ask for wholesale. If you both want to test a new product, try consignment with a small batch and an end date."
+        },
+        {
+          "type": "p",
+          "text": "Here’s how the numbers compare, what to put in writing, and what to say at the counter."
+        },
+        {
+          "type": "h2",
+          "text": "The example: Nora’s twelve candles"
+        },
+        {
+          "type": "p",
+          "text": "Nora is made up, and so are her numbers. She makes beeswax candles in Missoula, Montana. They sell for $24. Each one costs her $8 to make, counting her time."
+        },
+        {
+          "type": "p",
+          "text": "A gift shop wants twelve. She can sell them wholesale at half the retail price, or leave them on consignment and keep 60 percent of each sale."
+        },
+        {
+          "type": "table",
+          "label": "The example: Nora’s twelve candles",
+          "headers": {
+            "en": [
+              "",
+              "Wholesale",
+              "Consignment"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Nora gets, per candle",
+                "$12.00",
+                "$14.40"
+              ],
+              [
+                "When",
+                "On delivery, or on the date they agree",
+                "After each sale"
+              ],
+              [
+                "If all 12 sell",
+                "$144.00",
+                "$172.80"
+              ],
+              [
+                "If 10 sell",
+                "$144.00",
+                "$144.00, and 2 candles back"
+              ],
+              [
+                "If 5 sell",
+                "$144.00",
+                "$72.00, and 7 candles back"
+              ],
+              [
+                "Who owns the unsold ones",
+                "The shop",
+                "Nora"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Look at the row where ten sell. The shop has to sell ten out of twelve before consignment brings in the same cash. After that, Nora comes out ahead. Before that, she’s waiting, with her beeswax on somebody else’s shelf."
+        },
+        {
+          "type": "p",
+          "text": "The candles that come back aren’t lost, if they come back clean. Faded labels and dusty wax are another story."
+        },
+        {
+          "type": "h2",
+          "text": "Which one fits you?"
+        },
+        {
+          "type": "p",
+          "text": "Lean toward wholesale if:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "you need money for the next batch",
+              "the shop is too far away to visit",
+              "your product fades, melts, spoils, or goes out of season",
+              "half the retail price still covers your costs and leaves something"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Lean toward consignment if:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "the product is new and neither of you knows whether it will sell",
+              "you can stop in once a month and count",
+              "the shop already pays other makers on time, and they’ll tell you so",
+              "you can afford to have those pieces gone for ninety days"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If half the retail price doesn’t cover what it costs to make, stop there. No arrangement fixes that. The price has to change first, or the product isn’t meant for shops."
+        },
+        {
+          "type": "h2",
+          "text": "What you can say at the counter"
+        },
+        {
+          "type": "p",
+          "text": "If you want wholesale:"
+        },
+        {
+          "type": "p",
+          "text": "I’d love that. I sell wholesale at $12 each, twelve to a case. If you’d like to see how they do first, start with one case and we’ll talk in the spring."
+        },
+        {
+          "type": "p",
+          "text": "If you’re open to a test:"
+        },
+        {
+          "type": "p",
+          "text": "I can do consignment for a first batch: twelve candles, ninety days, 60 percent to me, paid by the tenth of each month. If they do well, we switch to wholesale. Does that work for you?"
+        },
+        {
+          "type": "p",
+          "text": "If you need to think:"
+        },
+        {
+          "type": "p",
+          "text": "Let me run the numbers tonight. Can I email you tomorrow morning?"
+        },
+        {
+          "type": "p",
+          "text": "That last one is a perfectly good answer. If a stranger is asking about price in a public group instead, that calls for a different kind of reply."
+        },
+        {
+          "type": "h2",
+          "text": "Put consignment on paper"
+        },
+        {
+          "type": "p",
+          "text": "A handshake works until the shop changes hands, floods, or forgets. One page, two signatures:"
+        },
+        {
+          "type": "table",
+          "label": "Put consignment on paper",
+          "headers": {
+            "en": [
+              "Point",
+              "What Nora wrote"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "What’s being left",
+                "12 beeswax candles, listed by scent, $24 each"
+              ],
+              [
+                "Who owns them",
+                "Nora, until a customer pays"
+              ],
+              [
+                "The split",
+                "60% Nora, 40% shop, on the full price"
+              ],
+              [
+                "Discounts",
+                "None without asking first"
+              ],
+              [
+                "Payment",
+                "By the 10th, with a list of what sold"
+              ],
+              [
+                "Theft or damage",
+                "The shop pays Nora’s share"
+              ],
+              [
+                "End date",
+                "Ninety days, then count together"
+              ],
+              [
+                "Getting them back",
+                "Within a week of either one asking"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Two lines cause most of the trouble, and people skip both: discounts and damage. If the shop runs a 30-percent-off weekend, whose 30 percent is it? Settle that on a calm Tuesday."
+        },
+        {
+          "type": "p",
+          "text": "A signed page helps, but it may not protect your goods if the shop goes under and owes other people money. For a large amount of stock, ask a lawyer in your state."
+        },
+        {
+          "type": "h2",
+          "text": "The tax side, briefly"
+        },
+        {
+          "type": "p",
+          "text": "For federal income tax, leaving goods on consignment isn’t a sale. The IRS says the merchandise still belongs to you, and stays in your inventory, until the shop sells it (IRS Publication 334). So keep a list of what’s sitting where."
+        },
+        {
+          "type": "p",
+          "text": "Sales tax depends on the state. California is one example. There, a shop that buys from you to resell can give you a resale certificate, and if it’s valid and you accept it on time and in good faith, you don’t owe sales tax on that sale (CDTFA Publication 103). A shop that sells goods it’s holding for someone else, and can hand over ownership on its own, is treated as the retailer when the buyer is a consumer (CDTFA Regulation 1569). Look up your own state’s rule before the first delivery."
+        },
+        {
+          "type": "h2",
+          "text": "Before you leave the candles"
+        },
+        {
+          "type": "table",
+          "label": "Before you leave the candles",
+          "headers": {
+            "en": [
+              "Check",
+              "Your note"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "What one piece costs me, with my time",
+                ""
+              ],
+              [
+                "What I get per piece, wholesale and consignment",
+                ""
+              ],
+              [
+                "How many must sell before consignment wins",
+                ""
+              ],
+              [
+                "Another maker I asked about this shop",
+                ""
+              ],
+              [
+                "The end date, already on my calendar",
+                ""
+              ],
+              [
+                "A photo of the shelf on day one",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "To find the third line, divide what wholesale would pay for the whole batch by what you’d get for one consigned piece. For Nora, that’s $144 divided by $14.40. Ten."
+        },
+        {
+          "type": "h2",
+          "text": "When it’s a person, not a shop"
+        },
+        {
+          "type": "p",
+          "text": "Sometimes the one who wants to help doesn’t have a shelf. She has a newsletter, a class, or a lot of friends, and she’d send people to you for a share of each sale. Nothing gets left anywhere. The questions change: how much, how do you count, and when do you pay?"
+        },
+        {
+          "type": "p",
+          "text": "That’s what Starting a Small Affiliate Program is about. It’s our guide to building a small partner program, from first agreement to first payout, with 12 tools filled in for a fictional maker. It doesn’t promise partners or sales."
+        },
+        {
+          "type": "cta",
+          "text": "Does someone want to send you customers instead? The ebook helps you work out a share before you promise it.",
+          "button": "See the book"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Internal Revenue Service. Publication 334, Tax Guide for Small Business, “Consignments,” opened December 30, 2026",
+              "url": "https://www.irs.gov/publications/p334"
+            },
+            {
+              "label": "California Department of Tax and Fee Administration. Publication 103, Sales for Resale",
+              "url": "https://cdtfa.ca.gov/formspubs/pub103/"
+            },
+            {
+              "label": "California Department of Tax and Fee Administration. Regulation 1569, Consignees and Lienors of Tangible Personal Property for Sale",
+              "url": "https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1569.html"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not tax or legal advice. Prepared with the help of an AI tool and published by CDB Projects, which answers for it. The book mentioned is ours."
+        }
+      ]
+    }
+  },
+  {
+    "id": "demande-produit-gratuit-que-repondre",
+    "audience": "business-builder",
+    "title": {
+      "fr": "Une créatrice de contenu vous demande un produit gratuit : que répondre ?"
+    },
+    "seoTitle": {
+      "fr": "Demande de produit gratuit : que répondre ? | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Une créatrice de contenu vous demande un produit contre une story ? Calculez le vrai coût, regardez son compte et copiez l’une des trois réponses."
+    },
+    "summary": {
+      "fr": "Un message gentil, un dimanche soir : « une tasse contre une story ? » Un petit calcul, dix minutes de lecture et trois réponses à copier."
+    },
+    "category": {
+      "fr": "Vendre ses créations · Méthode",
+      "en": "Selling what you make · How-to"
+    },
+    "publishedAt": "2026-12-30",
+    "image": "/assets/images/editorial/demande-produit-gratuit-que-repondre-photo.webp",
+    "imageAlt": {
+      "fr": "Une tasse en grès vert dans un carton ouvert, sur l’établi d’un atelier de poterie",
+      "en": "A green stoneware cup in an open cardboard box on a pottery workbench"
+    },
+    "url": {
+      "fr": "/article-demande-produit-gratuit-que-repondre.html?lang=fr",
+      "en": "/article-demande-produit-gratuit-que-repondre.html?lang=fr"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=small-affiliate-program&lang=fr"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Créer un petit programme d’affiliation »"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "« Coucou ! J’adore ce que vous faites. Je peux recevoir une tasse contre une story ? » Le message arrive un dimanche soir. Il est gentil. Vous ne savez pas s’il s’agit d’une chance ou d’une tasse perdue."
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : ne dites ni oui ni non tout de suite. Regardez son compte pendant dix minutes, calculez ce que le cadeau vous coûte vraiment, puis répondez par écrit en disant ce que vous attendez, ou que vous n’attendez rien. Si vous acceptez, la personne doit dire que le produit lui a été offert dans le cadre d’une collaboration."
+        },
+        {
+          "type": "p",
+          "text": "Voici comment décider, et trois réponses à copier."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple : Solène, céramiste"
+        },
+        {
+          "type": "p",
+          "text": "Solène est un personnage inventé, et ses chiffres aussi. Elle vend des tasses à 34 €. Elle reçoit deux demandes par mois. L’an dernier, elle a dit oui quatre fois, sans rien demander. Deux personnes ont publié une photo. Une troisième n’a jamais répondu. La quatrième a revendu la tasse."
+        },
+        {
+          "type": "p",
+          "text": "Elle ne veut pas devenir méfiante. Elle veut savoir à quoi elle dit oui."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que coûte une tasse gratuite"
+        },
+        {
+          "type": "p",
+          "text": "Pas 34 €. Pas zéro non plus."
+        },
+        {
+          "type": "table",
+          "label": "Ce que coûte une tasse gratuite",
+          "headers": {
+            "fr": [
+              "Ce que Solène compte",
+              "Montant"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "La terre, l’émail, la cuisson et son temps",
+                "13 €"
+              ],
+              [
+                "Le carton et l’envoi",
+                "8 €"
+              ],
+              [
+                "Le cadeau lui coûte",
+                "21 €"
+              ],
+              [
+                "Ce qu’une tasse vendue lui laisse, une fois tout payé",
+                "12 €"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Il lui faut donc deux ventes de plus pour rembourser une tasse offerte. Ce n’est pas énorme. Ce n’est pas rien, et deux demandes par mois font vite 500 € par an."
+        },
+        {
+          "type": "p",
+          "text": "Faites ce petit calcul une fois et gardez-le près de votre messagerie. Il répond à votre place les soirs de fatigue."
+        },
+        {
+          "type": "h2",
+          "text": "Dix minutes sur son compte"
+        },
+        {
+          "type": "p",
+          "text": "Ne regardez pas d’abord le nombre d’abonnés. Lisez."
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "De quoi parle cette personne d’habitude ? Une tasse se perd au milieu de vingt colis déballés dans la semaine.",
+              "Que disent les commentaires ? Des questions précises valent mieux qu’une rangée de cœurs.",
+              "Signale-t-elle ses partenariats ? Si elle ne l’a jamais fait, elle ne commencera sans doute pas avec vous.",
+              "Son public peut-il acheter chez vous ? Si vous n’envoyez qu’en France et que ses lectrices vivent ailleurs, la réponse est simple.",
+              "Le message parle-t-il de votre travail ? « J’adore ce que vous faites » peut partir vers cent boutiques."
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Oui, non, ou autrement"
+        },
+        {
+          "type": "table",
+          "label": "Oui, non, ou autrement",
+          "headers": {
+            "fr": [
+              "Ce que vous voyez",
+              "Votre réponse"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Elle parle de votre sujet, son public pose des questions, elle signale ses partenariats",
+                "Oui, avec un message clair"
+              ],
+              [
+                "Le compte vous plaît, mais le cadeau est trop cher pour vous",
+                "Un prêt, une visite de l’atelier ou une pièce avec un petit défaut"
+              ],
+              [
+                "Rien à voir avec votre métier",
+                "Non merci, poliment"
+              ],
+              [
+                "Elle promet un avis positif en échange",
+                "Non. Un avis ne s’achète pas"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h3",
+          "text": "Pour dire oui"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour Inès, merci pour votre message. J’ai lu votre série sur les petits-déjeuners, et je veux bien vous envoyer une tasse. Je vous l’offre. Si vous en parlez, dites ce que vous en pensez vraiment, y compris ce qui vous gêne, et écrivez « Collaboration commerciale : tasse offerte par l’atelier » au début de la publication. Pouvez-vous me dire où et vers quelle date vous pensez la montrer ? J’aimerais aussi savoir si je peux reprendre votre photo sur mon site, avec votre nom. »"
+        },
+        {
+          "type": "h3",
+          "text": "Pour dire non"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour Inès, merci d’avoir pensé à moi. J’offre peu de pièces, parce que je les fabrique seule, et ce ne sera pas possible cette fois. Je vous souhaite une belle continuation. »"
+        },
+        {
+          "type": "p",
+          "text": "Vous n’avez pas à vous justifier davantage."
+        },
+        {
+          "type": "h3",
+          "text": "Pour proposer autre chose"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour Inès, je ne peux pas offrir de tasse en ce moment. En revanche, si vous passez dans le coin, je vous ouvre l’atelier un vendredi. Vous pourrez filmer le tour et poser toutes vos questions. Cela vous dirait ? »"
+        },
+        {
+          "type": "h2",
+          "text": "Ce que dit la règle en France"
+        },
+        {
+          "type": "p",
+          "text": "Un produit offert en échange d’une publication n’est pas un simple cadeau. Quand une personne utilise sa notoriété, à titre onéreux, pour faire la promotion d’un produit en ligne, elle exerce une activité d’influence commerciale. L’intention commerciale doit être indiquée de façon claire, lisible et compréhensible. Les mots « publicité » ou « collaboration commerciale » conviennent (Bpifrance Création)."
+        },
+        {
+          "type": "p",
+          "text": "Depuis le 1er janvier 2026, un contrat écrit est obligatoire lorsque les sommes versées et la valeur des avantages en nature dépassent 1 000 € hors taxes sur une année, pour un même objectif promotionnel (Service Public). Une tasse n’y arrive pas. Mais les produits comptent dans le total, pas seulement l’argent."
+        },
+        {
+          "type": "p",
+          "text": "Sous ce montant, un échange de messages clair reste une bonne habitude. Pour la façon d’écrire la mention, lisez aussi notre article sur les liens affiliés, proposé en bas de page."
+        },
+        {
+          "type": "h2",
+          "text": "La fiche à garder"
+        },
+        {
+          "type": "table",
+          "label": "La fiche à garder",
+          "headers": {
+            "fr": [
+              "Avant de répondre",
+              "Votre note"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Ce que le cadeau me coûte, envoi compris",
+                ""
+              ],
+              [
+                "Le nombre de ventes pour le rembourser",
+                ""
+              ],
+              [
+                "Une chose précise que j’ai lue sur son compte",
+                ""
+              ],
+              [
+                "Où et quand elle en parlera",
+                ""
+              ],
+              [
+                "La phrase qui dira que c’est offert",
+                ""
+              ],
+              [
+                "Puis-je reprendre sa photo ?",
+                ""
+              ],
+              [
+                "Combien de cadeaux je peux faire cette année",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La dernière ligne est la plus utile. Solène a écrit « six ». Au septième message, elle n’hésite plus. Elle envoie la réponse polie et retourne à son tour."
+        },
+        {
+          "type": "h2",
+          "text": "Et si cela marche ?"
+        },
+        {
+          "type": "p",
+          "text": "Parfois, la photo paraît, les questions arrivent et trois tasses partent dans la semaine. Vous aurez alors envie d’aller plus loin qu’un cadeau : verser une part sur chaque vente. C’est un autre calcul, et il se fait avant de promettre."
+        },
+        {
+          "type": "p",
+          "text": "C’est le sujet de Créer un petit programme d’affiliation, notre guide pour créer un petit programme de partenaires, de l’accord au premier versement. Il contient 12 outils remplis avec un exemple fictif. Il ne promet ni partenaires, ni ventes."
+        },
+        {
+          "type": "cta",
+          "text": "La photo a plu et les ventes arrivent ? L’ebook vous aide à calculer une part avant de la promettre.",
+          "button": "Voir le livre"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Bpifrance Création, Influenceur : réglementation, mise à jour du 23 juin 2026, consulté le 30 décembre 2026",
+              "url": "https://bpifrance-creation.fr/activites-reglementees/influenceur"
+            },
+            {
+              "label": "Service Public, Les contrats entre marques et influenceurs plus encadrés dès 2026, 3 décembre 2025, consulté le 30 décembre 2026",
+              "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18674"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Informations générales, sans valeur de conseil juridique. Article préparé avec l’aide d’un outil d’IA et publié par CDB Projects, qui en répond. Le livre cité est le nôtre."
+        }
+      ]
+    }
+  },
+  {
     "id": "photo-client-site-autorisation",
     "audience": "business-builder",
     "title": {
