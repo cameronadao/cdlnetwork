@@ -154,6 +154,12 @@ const stripeDeliveryProducts = {
   "apprendre-le-kituba": {
     "title": "Apprendre le kituba"
   },
+  "small-affiliate-program": {
+    "title": "Starting a Small Affiliate Program: Their Fair Share"
+  },
+  "petit-programme-affiliation": {
+    "title": "Créer un petit programme d'affiliation : La part des autres"
+  },
   "we-met-on-saturday": {
     "title": "Staying in Touch After the Market: We Met on Saturday"
   },
