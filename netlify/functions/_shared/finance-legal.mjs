@@ -36,7 +36,8 @@ export function legalSettings(raw=process.env.CDB_FINANCE_CONFIG){
 }
 export function vatNotice(date,en,exempt){
  if(!exempt)return en?'VAT treatment pending confirmation.':'Régime de TVA à confirmer.'
- return date>='2026-09-01'
-  ?'TVA non applicable, article L. 223-3 du Code des impositions sur les biens et services (CIBS).'
+ // Transfert de la TVA au CIBS reporté au 1er janvier 2027 par l’ordonnance n° 2026-671 du 27 juillet 2026.
+ return date>='2027-01-01'
+  ?'TVA non applicable, article L. 233-3 du Code des impositions sur les biens et services (CIBS), ancien article 293 B du Code général des impôts.'
   :'TVA non applicable, article 293 B du Code général des impôts.'
 }
