@@ -2531,35 +2531,60 @@
   },
   {
     "id": "etsy-4554772054",
-    "title": "The Scripture Compass",
-    "shortDescription": "Follow a guided path through the 66 books, connecting questions from one reading with discoveries in the next.",
-    "description": "Follow a guided path through the 66 books, connecting questions from one reading with discoveries in the next.\n\nEnglish · PDF\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours.",
+    "title": "The Scripture Compass: 66-Book Bible Workbook",
+    "shortDescription": "A printable workbook that walks you through all 66 books in twelve weeks, whatever you believe.",
+    "description": "**You open the Bible at page one, determined to read it all. A few weeks later you’re lost in the middle of Leviticus, and the book goes back on the shelf.**\n\nThis workbook gives you a thread to follow: twelve weeks, 66 books, one pencil. Each week brings together books that speak to one another. It places them in their time, suggests passages to read in your own Bible, and then leaves you room to write.\n\n**What you get**\n\n- 1 PDF workbook in English, 52 A4 pages to print\n- The French edition, *La boussole biblique*, 55 A4 pages, included in the same purchase\n- 12 weeks, each with context, a question, an exercise, and key takeaways\n- A starting check, a progress chart, and a checklist of all 66 books\n- A 12-step plan to keep going after the workbook\n\n**Who it is for**\n\n- Anyone opening the Bible for the first time, or coming back after years away\n- With or without a religion: the workbook assumes no belief\n- The 66 books are those of Protestant Bibles. The additional books in Catholic and Orthodox Bibles are not covered\n- It does not replace religious teaching or a university course\n\n**How to use it**\n\nPrint it and keep your own Bible beside you: the workbook lists the passages but does not contain the Bible text. Plan two or three sessions a week. The pages are A4: on US Letter paper, choose “Fit to page.” The PDF has no fields to fill in on screen.\n\n**Good to know**\n\nVerses come from the World English Bible. The text, layout, and cover photo were prepared with AI tools. This is a revised edition: it covers all 66 books. After payment, check your email for a private download link. The link is valid for 24 hours.",
     "category": "Learning & Guides",
     "productGroup": "Learning & Guides",
     "productFamily": "learning-guides",
     "productType": "workbooks",
     "audience": "Daily Grace Room",
     "subcategory": null,
-    "language": "en",
+    "language": [
+      "en",
+      "fr"
+    ],
     "price": 6.0,
     "currency": "EUR",
     "formats": [
       "PDF"
     ],
     "publishedAt": "2026-12-27",
-    "cover": "/assets/images/editions/4554772054.svg",
+    "cover": "/assets/images/the-scripture-compass-en-0.jpg",
+    "covers": {
+      "en": "/assets/images/the-scripture-compass-en-0.jpg",
+      "fr": "/assets/images/the-scripture-compass-fr-0.jpg"
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/the-scripture-compass-en-0.jpg",
+        "/assets/images/the-scripture-compass-en-1.jpg",
+        "/assets/images/the-scripture-compass-en-2.jpg",
+        "/assets/images/the-scripture-compass-en-3.jpg",
+        "/assets/images/the-scripture-compass-en-4.jpg",
+        "/assets/images/the-scripture-compass-en-5.jpg"
+      ],
+      "fr": [
+        "/assets/images/the-scripture-compass-fr-0.jpg",
+        "/assets/images/the-scripture-compass-fr-1.jpg",
+        "/assets/images/the-scripture-compass-fr-2.jpg",
+        "/assets/images/the-scripture-compass-fr-3.jpg",
+        "/assets/images/the-scripture-compass-fr-4.jpg",
+        "/assets/images/the-scripture-compass-fr-5.jpg"
+      ]
+    },
     "status": "published",
     "purchaseUrl": "https://buy.stripe.com/00wcN58HO7XUgY0gvV4Vy19",
     "translations": {
       "fr": {
-        "title": "La boussole biblique",
-        "shortDescription": "Suivez un parcours guidé à travers les 66 livres et reliez les questions d’une lecture aux découvertes de la suivante.",
-        "description": "Suivez un parcours guidé à travers les 66 livres et reliez les questions d’une lecture aux découvertes de la suivante.\n\nAnglais · PDF\n\nAprès le paiement, vous recevrez par e-mail un lien de téléchargement privé valable 24 heures."
+        "title": "La boussole biblique : cahier sur les 66 livres",
+        "shortDescription": "Un cahier à imprimer pour parcourir les 66 livres en douze semaines, que vous soyez croyant ou non.",
+        "description": "**Vous ouvrez la Bible à la première page, décidé à tout lire. Quelques semaines plus tard, vous êtes perdu au milieu du Lévitique et le livre retourne sur l’étagère.**\n\nCe cahier vous donne un fil à suivre : douze semaines, les 66 livres, un crayon. Chaque semaine réunit des livres qui se répondent. Il les situe dans leur époque, propose des passages à lire dans votre Bible, puis vous laisse de la place pour écrire.\n\n**Ce que vous recevez**\n\n- 1 cahier PDF en français, 55 pages A4 à imprimer\n- L’édition anglaise, *The Scripture Compass*, 52 pages A4, comprise dans le même achat\n- 12 semaines : le contexte, une question, un exercice et l’essentiel à retenir\n- Un bilan de départ, un tableau de suivi et la liste des 66 livres à cocher\n- Un plan de 12 étapes pour continuer après le cahier\n\n**Pour qui**\n\n- Pour découvrir la Bible, ou y revenir après des années\n- Avec ou sans religion : le cahier ne suppose aucune croyance\n- Les 66 livres sont ceux des bibles protestantes. Les livres propres aux bibles catholiques et orthodoxes ne sont pas traités\n- Il ne remplace ni un enseignement religieux ni un cours universitaire\n\n**Comment l’utiliser**\n\nImprimez-le au format A4 et gardez votre propre Bible à côté : le cahier indique les passages, il ne contient pas le texte biblique. Comptez deux ou trois séances par semaine. Le PDF n’a pas de champs à remplir à l’écran.\n\n**Bon à savoir**\n\nLes versets cités viennent de la Bible Louis Segond de 1910. Le texte, la mise en page et la photo de couverture ont été préparés avec des outils d’intelligence artificielle. Après le paiement, vous recevez par e-mail un lien de téléchargement privé valable 24 heures."
       },
       "en": {
-        "title": "The Scripture Compass",
-        "shortDescription": "Follow a guided path through the 66 books, connecting questions from one reading with discoveries in the next.",
-        "description": "Follow a guided path through the 66 books, connecting questions from one reading with discoveries in the next.\n\nEnglish · PDF\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours."
+        "title": "The Scripture Compass: 66-Book Bible Workbook",
+        "shortDescription": "A printable workbook that walks you through all 66 books in twelve weeks, whatever you believe.",
+        "description": "**You open the Bible at page one, determined to read it all. A few weeks later you’re lost in the middle of Leviticus, and the book goes back on the shelf.**\n\nThis workbook gives you a thread to follow: twelve weeks, 66 books, one pencil. Each week brings together books that speak to one another. It places them in their time, suggests passages to read in your own Bible, and then leaves you room to write.\n\n**What you get**\n\n- 1 PDF workbook in English, 52 A4 pages to print\n- The French edition, *La boussole biblique*, 55 A4 pages, included in the same purchase\n- 12 weeks, each with context, a question, an exercise, and key takeaways\n- A starting check, a progress chart, and a checklist of all 66 books\n- A 12-step plan to keep going after the workbook\n\n**Who it is for**\n\n- Anyone opening the Bible for the first time, or coming back after years away\n- With or without a religion: the workbook assumes no belief\n- The 66 books are those of Protestant Bibles. The additional books in Catholic and Orthodox Bibles are not covered\n- It does not replace religious teaching or a university course\n\n**How to use it**\n\nPrint it and keep your own Bible beside you: the workbook lists the passages but does not contain the Bible text. Plan two or three sessions a week. The pages are A4: on US Letter paper, choose “Fit to page.” The PDF has no fields to fill in on screen.\n\n**Good to know**\n\nVerses come from the World English Bible. The text, layout, and cover photo were prepared with AI tools. This is a revised edition: it covers all 66 books. After payment, check your email for a private download link. The link is valid for 24 hours."
       }
     }
   },

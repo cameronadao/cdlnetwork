@@ -425,11 +425,11 @@
   "etsy-4554772054": {
     "en": {
       "title": "The Scripture Compass: 66-Book Bible Workbook",
-      "shortDescription": "A guided 12-week journey through the Bible with reflection and practical exercises."
+      "shortDescription": "A printable workbook that walks you through all 66 books in twelve weeks, whatever you believe."
     },
     "fr": {
-      "title": "La boussole des Écritures : cahier sur les 66 livres",
-      "shortDescription": "Un parcours guidé de 12 semaines avec réflexions et exercices pratiques."
+      "title": "La boussole biblique : cahier sur les 66 livres",
+      "shortDescription": "Un cahier à imprimer pour parcourir les 66 livres en douze semaines, que vous soyez croyant ou non."
     }
   }
 };

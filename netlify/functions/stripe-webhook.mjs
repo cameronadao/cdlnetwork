@@ -332,7 +332,7 @@ const stripeDeliveryProducts = {
     "title": "Funeral & Memorial Planning Guide"
   },
   "etsy-4554772054": {
-    "title": "The Scripture Compass Workbook"
+    "title": "La boussole biblique / The Scripture Compass"
   },
   "etsy-4555850648": {
     "title": "The Sacred Canon Workbook"
