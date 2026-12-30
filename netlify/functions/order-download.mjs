@@ -1,6 +1,6 @@
 import {
   createSignedDownloads, getDeliveryAssets, getProductAssets, getProducts, jsonResponse, requiredEnvironment,
-  resolveCatalogId, stripeRequest, isNonProduction, isSettled
+  resolveCatalogId, stripeRequest, isNonProduction, isSettled, paymentLinkCatalogId
 } from './_shared/commerce.mjs';
 
 // Shown on a page that can be opened from an email: enough to recognize the address, not to collect it.
@@ -23,8 +23,8 @@ export default async function orderDownload(request) {
       return jsonResponse({ error: 'This order was refunded.' }, 403);
     }
     let productId = session.metadata?.product_id;
-    if (!productId && session.payment_link && session.metadata?.cdb_catalog_id) {
-      const soldId = session.metadata.cdb_catalog_id;
+    const soldId = paymentLinkCatalogId(session);
+    if (!productId && soldId) {
       productId = getProductAssets(soldId, await getDeliveryAssets()).length ? soldId : resolveCatalogId(soldId, await getProducts());
     }
     if (!productId) return jsonResponse({ error: 'No product is attached to this order.' }, 404);
@@ -37,3 +37,4 @@ export default async function orderDownload(request) {
 }
 
 export const config = { path: '/api/order-download', method: 'GET' };
+
