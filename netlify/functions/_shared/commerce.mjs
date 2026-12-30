@@ -40,12 +40,34 @@ export async function getStripeProducts() {
 }
 
 // Listings whose content differs from the product their old address now points to.
-const NOT_EQUIVALENT = new Set(['etsy-4521317929']);
+const NOT_EQUIVALENT = new Set(['etsy-4521317929', 'etsy-4556937409']);
 
 // IDs of retired listings are kept as aliases of the product that replaced them.
 export function resolveCatalogId(id, products) {
   if (NOT_EQUIVALENT.has(id)) return id;
   return products.find((item) => item?.id !== id && Array.isArray(item?.aliasIds) && item.aliasIds.includes(id))?.id || id;
+}
+
+// These two Stripe Payment Links were created with the older catalog_id/language
+// metadata rather than cdb_catalog_id. Resolve each to its own private file.
+// The link ID and language must agree; never infer a delivery file from a name.
+const WEDDING_FAVOR_LINKS = Object.freeze({
+  plink_1Us89wE2U8puF4rUQXIC8q0h: { language: 'fr', productId: 'cadeaux-invites-mariage-faits-main' },
+  plink_1Us8A9E2U8puF4rUeKaDkOO3: { language: 'en', productId: 'handmade-wedding-favors' }
+});
+
+export function paymentLinkCatalogId(session) {
+  if (!session?.payment_link) return undefined;
+  const metadata = session.metadata || {};
+  const wedding = Object.hasOwn(WEDDING_FAVOR_LINKS, session.payment_link)
+    ? WEDDING_FAVOR_LINKS[session.payment_link] : null;
+  if (wedding) {
+    if (metadata.catalog_id === 'cadeaux-invites-mariage-faits-main' && metadata.language === wedding.language) {
+      return wedding.productId;
+    }
+    return undefined;
+  }
+  return metadata.cdb_catalog_id || undefined;
 }
 
 export function getSiteUrl() {
@@ -126,3 +148,4 @@ export function escapeHtml(value) {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[character]);
 }
+

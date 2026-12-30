@@ -1,4 +1,16 @@
 {
+  "cadeaux-invites-mariage-faits-main": [
+    {
+      "name": "Cadeaux_invites_mariage_faits_main_FR.epub",
+      "path": "Cadeaux_invites_mariage_faits_main_FR.epub"
+    }
+  ],
+  "handmade-wedding-favors": [
+    {
+      "name": "Handmade_Wedding_Favors_EN.epub",
+      "path": "Handmade_Wedding_Favors_EN.epub"
+    }
+  ],
   "the-bible-explained-a-complete-guide-to-the-66-books": [
     {
       "name": "The Bible Explained: A Complete Guide to the 66 Books.epub",
@@ -1246,3 +1258,4 @@
     }
   ]
 }
+

@@ -1,9 +1,15 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { measurePurchase } from './_shared/purchase-measurement.mjs';
-import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders, isNonProduction, isSettled, resolveCatalogId } from './_shared/commerce.mjs';
+import { createSignedDownloads, escapeHtml, getProducts, jsonResponse, supabaseAuthHeaders, isNonProduction, isSettled, resolveCatalogId, paymentLinkCatalogId } from './_shared/commerce.mjs';
 import { ownDownloadUrl } from './_shared/download-links.mjs';
 
 const stripeDeliveryProducts = {
+  "cadeaux-invites-mariage-faits-main": {
+    "title": "Cadeaux d’invités de mariage faits main : 12 idées à fabriquer en série, personnaliser et offrir le jour J"
+  },
+  "handmade-wedding-favors": {
+    "title": "Handmade Wedding Favors: 12 Ideas to Make in Batches, Personalize, and Give on the Day"
+  },
   "etsy-4633981573": {
     "title": "Christmas Sale Campaign Kit"
   },
@@ -431,7 +437,7 @@ function emailMarkup(product, links, locale, hasConfirmationPage, session) {
 const FRENCH_COUNTRIES = new Set(['FR', 'BE', 'LU', 'MC', 'CH', 'GP', 'MQ', 'GF', 'RE', 'YT', 'PF', 'NC', 'PM', 'WF', 'BL', 'MF',
   'CI', 'SN', 'CM', 'BJ', 'TG', 'ML', 'BF', 'NE', 'GA', 'CG', 'CD', 'MG', 'GN', 'TD', 'CF', 'KM', 'DJ', 'HT', 'TN', 'DZ', 'MA']);
 export function deliveryLocale(session) {
-  const chosen = String(session.metadata?.locale || session.locale || '').slice(0, 2).toLowerCase();
+  const chosen = String(session.metadata?.locale || session.metadata?.language || session.locale || '').slice(0, 2).toLowerCase();
   if (chosen === 'fr' || chosen === 'en') return chosen;
   const country = session.customer_details?.address?.country;
   return country && !FRENCH_COUNTRIES.has(country) ? 'en' : 'fr';
@@ -551,7 +557,7 @@ export default async function stripeWebhook(request) {
     }
     const session = event.data?.object;
     if (!isSettled(session)) return jsonResponse({ received: true });
-    const soldId = session.metadata?.cdb_catalog_id;
+    const soldId = paymentLinkCatalogId(session);
     const classicLink = Boolean(session.payment_link && soldId);
     // Older payment links carry the ID of a retired listing: deliver the product that replaced it.
     const catalogId = classicLink && !Object.hasOwn(stripeDeliveryProducts, soldId)
@@ -626,9 +632,10 @@ export default async function stripeWebhook(request) {
     return jsonResponse({ received: true, delivered: true });
   } catch (error) {
     console.error('Stripe webhook fulfillment failed:', error);
-    if (paid) await alertOwner(paid.session, paid.productId, 'delivery-error');
+    if (paid) await alertOwner(paid.session, paid.productId || paid.session.metadata?.catalog_id, 'delivery-error');
     return jsonResponse({ error: 'Order fulfillment will be retried.' }, 500);
   }
 }
 
 export const config = { path: '/api/stripe-webhook', method: 'POST' };
+

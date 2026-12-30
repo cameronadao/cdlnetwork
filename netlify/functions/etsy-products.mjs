@@ -42,7 +42,9 @@ const HIDDEN_LISTING_IDS = new Set(['4475628519', '4475159726', '4516622469', '4
   // Same content as products sold on the site: their old addresses are aliases in data/products.json.
   '4556201877', '4467515140', '4467518386', '4521317929',
   // Speaking Yoruba: withdrawn, its greetings and tones are wrong. Files stay available to past buyers.
-  '4573859880']);
+  '4573859880',
+  // Maîtriser le kituba: replaced by Apprendre le kituba, its old address leads there. Files stay available to past buyers.
+  '4556937409']);
 // Sold through Stripe: the page must show the amount Stripe charges, whatever the Etsy price becomes.
 export const STRIPE_PRICES = {
   '4633981573': 9.60,
@@ -92,7 +94,6 @@ export const STRIPE_PRICES = {
   '4623375699': 14.40,
   '4624733718': 14.40,
   '4623387359': 18.00,
-  '4556937409': 15.59,
   '4535762176': 2.04,
   '4556199127': 11.99,
   '4649449763': 7.19,
