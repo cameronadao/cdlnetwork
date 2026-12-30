@@ -1153,4 +1153,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=learning-kituba&amp;lang=fr" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=learning-kituba&amp;lang=en" />
   </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=small-affiliate-program&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=small-affiliate-program&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=small-affiliate-program&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=small-affiliate-program&amp;lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=small-affiliate-program&amp;lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=small-affiliate-program&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=small-affiliate-program&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=small-affiliate-program&amp;lang=en" />
+  </url>
 </urlset>
