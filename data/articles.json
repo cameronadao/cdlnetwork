@@ -17301,1384 +17301,2452 @@
     "id": "prix-video-publicitaire-ia",
     "audience": "business-builder",
     "title": {
-      "fr": "Combien coûte une vidéo publicitaire réalisée avec l’IA ?"
+      "fr": "Combien coûte une vidéo publicitaire réalisée avec l’IA ?",
+      "en": "How Much Does an AI Video Ad Cost?"
     },
     "seoTitle": {
-      "fr": "Prix d’une vidéo publicitaire réalisée avec l’IA | CDB Projects"
+      "fr": "Prix d’une vidéo publicitaire réalisée avec l’IA | CDB Projects",
+      "en": "AI Video Ad Cost: What You Pay For | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Durée, scènes, formats, retouches : ce qui compose le budget d’une vidéo IA. Vidéos courtes dès 119 € et campagnes créatives dès 590 €."
+      "fr": "Durée, scènes, formats, retouches : ce qui compose le budget d’une vidéo IA. Vidéos courtes dès 119 € et campagnes créatives dès 590 €.",
+      "en": "Our own prices for AI video, what a starting price leaves out, and a 15-second brief to write before you ask anyone for a quote."
     },
     "summary": {
-      "fr": "Le budget dépend de la durée, du nombre de scènes, des formats et des retouches. CDB Projects affiche des vidéos courtes dès 119 € et des campagnes créatives dès 590 €."
+      "fr": "Le budget dépend de la durée, du nombre de scènes, des formats et des retouches. CDB Projects affiche des vidéos courtes dès 119 € et des campagnes créatives dès 590 €.",
+      "en": "Length, scenes, formats, and fixes make the price. Here are our own rates, what they don’t cover, and a short brief to copy."
     },
     "category": {
       "fr": "Intelligence artificielle",
       "en": "Artificial Intelligence"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/prix-video-publicitaire-ia-photo.webp",
     "imageAlt": {
       "fr": "Une équipe examine un montage publicitaire vidéo",
-      "en": "A creative team reviews a video advertisement"
+      "en": "A creative team reviewing the edit of a video ad"
     },
     "url": {
       "fr": "/article-prix-video-publicitaire-ia.html?lang=fr",
-      "en": "/article-prix-video-publicitaire-ia.html?lang=fr"
+      "en": "/article-ai-video-ad-cost.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/video-publicitaire-ia?lang=fr"
+      "fr": "https://cdbprojects.com/video-publicitaire-ia?lang=fr",
+      "en": "/en/ai-advertising-video/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Le budget dépend de la durée, du nombre de scènes, des formats et des retouches. CDB Projects affiche des vidéos courtes dès 119 € et des campagnes créatives dès 590 €."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour une annonce de produit, prévoyez une vidéo principale et deux recadrages. Demandez si les recadrages sont inclus avant d’utiliser le tarif de départ dans votre budget."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Définir le message"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Choisissez un public, une promesse vérifiable et une action finale. Écrivez un découpage scène par scène avant de générer les images."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Chiffrer la production"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Indiquez durée, dimensions, voix, musique et nombre de versions. Demandez le nombre de corrections incluses et les droits des éléments utilisés."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Valider le rendu"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Contrôlez les détails du produit, les textes et le son sur téléphone. Réservez une étape de validation avant de lancer les déclinaisons."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour établir un budget, séparez la création du scénario, la génération, le montage et les adaptations. Demandez un prix pour chaque version supplémentaire afin de comparer des devis sur le même périmètre."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer un brief de 15 secondes"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Découpez la vidéo en trois plans de cinq secondes. Le premier montre le produit, le deuxième son usage et le troisième l’action attendue. Précisez le format vertical si la diffusion se fait sur mobile. Faites chiffrer séparément une version horizontale et une éventuelle voix off."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Comparer les formats de production"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "La grille CDB Projects distingue la vidéo courte de 10 à 20 secondes dès 119 €, la publicité de 20 à 30 secondes dès 249 € et la présentation avec avatar jusqu’à 60 secondes dès 149 €. Une vidéo explicative de 45 à 60 secondes démarre à 349 €. Les prix d’entrée couvrent une production simple et un format de livraison."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Écrire le scénario avant de chiffrer"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour une publicité de 25 secondes, préparez une accroche, une démonstration et une action finale. Écrivez le texte exact à l’écran et les caractéristiques à montrer. Une marque de thé pourrait ouvrir sur le sachet, montrer la préparation puis inviter à découvrir la gamme. Faites valider ces éléments avant la génération."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Séparer les coûts supplémentaires"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Demandez le coût des ratios supplémentaires, de la voix, des scènes complexes et des retouches dépassant le périmètre. La grille indique que les projets complexes ou exigeant une forte fidélité au produit sont sur devis. Le budget de diffusion publicitaire et la gestion des campagnes doivent être mentionnés spécifiquement."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer les droits et les validations"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Fournissez les références que vous êtes autorisé à utiliser. Précisez les pays, canaux et durées de diffusion afin de vérifier les licences. Demandez les droits sur les voix et musiques. Les fichiers sources modifiables et la publication nécessitent une mention au devis selon la grille du studio."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Comparer deux devis"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Exemple fictif, deux devis de 249 € et 320 €. Le second inclut un recadrage et une correction supplémentaire. Demandez le prix de ces mêmes éléments au premier prestataire. Comparez ensuite le coût à périmètre égal et notez les éléments exclus. Le montant le plus bas ne suffit pas pour décider."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Le prix de 119 € correspond-il à une publicité ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "La grille distingue la vidéo courte dès 119 € de la publicité de 20 à 30 secondes dès 249 €. Faites préciser le format retenu."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Une voix est-elle incluse ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Les éléments sonores et leurs droits dépendent du format et du devis. La vidéo avec avatar mentionne une voix synthétique, à confirmer selon le projet."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une génération réussie ne garantit pas que le produit soit représenté fidèlement. Comparez chaque plan aux références."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Durée et formats précisés ?",
-            "Droits sur les éléments vérifiés ?",
-            "Corrections et livraison chiffrées ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Le budget dépend de la durée, du nombre de scènes, des formats et des retouches. CDB Projects affiche des vidéos courtes dès 119 € et des campagnes créatives dès 590 €."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour une annonce de produit, prévoyez une vidéo principale et deux recadrages. Demandez si les recadrages sont inclus avant d’utiliser le tarif de départ dans votre budget."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Définir le message"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Choisissez un public, une promesse vérifiable et une action finale. Écrivez un découpage scène par scène avant de générer les images."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Chiffrer la production"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Indiquez durée, dimensions, voix, musique et nombre de versions. Demandez le nombre de corrections incluses et les droits des éléments utilisés."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Valider le rendu"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Contrôlez les détails du produit, les textes et le son sur téléphone. Réservez une étape de validation avant de lancer les déclinaisons."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour établir un budget, séparez la création du scénario, la génération, le montage et les adaptations. Demandez un prix pour chaque version supplémentaire afin de comparer des devis sur le même périmètre."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer un brief de 15 secondes"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Découpez la vidéo en trois plans de cinq secondes. Le premier montre le produit, le deuxième son usage et le troisième l’action attendue. Précisez le format vertical si la diffusion se fait sur mobile. Faites chiffrer séparément une version horizontale et une éventuelle voix off."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Comparer les formats de production"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "La grille CDB Projects distingue la vidéo courte de 10 à 20 secondes dès 119 €, la publicité de 20 à 30 secondes dès 249 € et la présentation avec avatar jusqu’à 60 secondes dès 149 €. Une vidéo explicative de 45 à 60 secondes démarre à 349 €. Les prix d’entrée couvrent une production simple et un format de livraison."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Écrire le scénario avant de chiffrer"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour une publicité de 25 secondes, préparez une accroche, une démonstration et une action finale. Écrivez le texte exact à l’écran et les caractéristiques à montrer. Une marque de thé pourrait ouvrir sur le sachet, montrer la préparation puis inviter à découvrir la gamme. Faites valider ces éléments avant la génération."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Séparer les coûts supplémentaires"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Demandez le coût des ratios supplémentaires, de la voix, des scènes complexes et des retouches dépassant le périmètre. La grille indique que les projets complexes ou exigeant une forte fidélité au produit sont sur devis. Le budget de diffusion publicitaire et la gestion des campagnes doivent être mentionnés spécifiquement."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer les droits et les validations"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Fournissez les références que vous êtes autorisé à utiliser. Précisez les pays, canaux et durées de diffusion afin de vérifier les licences. Demandez les droits sur les voix et musiques. Les fichiers sources modifiables et la publication nécessitent une mention au devis selon la grille du studio."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Comparer deux devis"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Exemple fictif, deux devis de 249 € et 320 €. Le second inclut un recadrage et une correction supplémentaire. Demandez le prix de ces mêmes éléments au premier prestataire. Comparez ensuite le coût à périmètre égal et notez les éléments exclus. Le montant le plus bas ne suffit pas pour décider."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Le prix de 119 € correspond-il à une publicité ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "La grille distingue la vidéo courte dès 119 € de la publicité de 20 à 30 secondes dès 249 €. Faites préciser le format retenu."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Une voix est-elle incluse ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Les éléments sonores et leurs droits dépendent du format et du devis. La vidéo avec avatar mentionne une voix synthétique, à confirmer selon le projet."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une génération réussie ne garantit pas que le produit soit représenté fidèlement. Comparez chaque plan aux références."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Durée et formats précisés ?",
+              "Droits sur les éléments vérifiés ?",
+              "Corrections et livraison chiffrées ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Découvrir les vidéos IA du studio"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CDB Projects — grille tarifaire 07"
+              },
+              "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — prestations de contenu IA"
+              },
+              "url": "https://cdbprojects.com/ai-content.html"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/video-publicitaire-ia?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "The cost of an AI video ad depends on how long it is, how many scenes it has, how many formats you need, and how closely your product has to match the real one. With us, a 20–30 second ad starts at €249, and a simpler 10–20 second video starts at €119. Those are starting prices, so the useful question is what they leave out."
         },
-        "button": {
-          "fr": "Découvrir les vidéos IA du studio"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "p",
+          "text": "We’re a studio based in France, so prices are in euros. They’re our own rates, not a market average."
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CDB Projects — grille tarifaire 07"
-            },
-            "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+        {
+          "type": "h2",
+          "text": "Our Starting Prices"
+        },
+        {
+          "type": "table",
+          "label": "AI video starting prices",
+          "headers": {
+            "en": [
+              "Video",
+              "Length",
+              "From"
+            ]
           },
-          {
-            "label": {
-              "fr": "CDB Projects — prestations de contenu IA"
-            },
-            "url": "https://cdbprojects.com/ai-content.html"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/video-publicitaire-ia?lang=fr"
+          "rows": {
+            "en": [
+              [
+                "Short AI video",
+                "10–20 seconds",
+                "€119"
+              ],
+              [
+                "Avatar video",
+                "Up to 60 seconds",
+                "€149"
+              ],
+              [
+                "Product video, from your images",
+                "Set in the quote",
+                "€199"
+              ],
+              [
+                "Advertising video",
+                "20–30 seconds",
+                "€249"
+              ],
+              [
+                "Explainer video",
+                "45–60 seconds",
+                "€349"
+              ],
+              [
+                "Campaign: 3 images and 2 short videos",
+                "One shared concept",
+                "€590"
+              ]
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "p",
+          "text": "Each starting price covers a simple production, one delivery format, and one set of minor changes. The advertising video includes a script, editing, on-screen text, and suitable audio."
+        },
+        {
+          "type": "h2",
+          "text": "What Can Cost Extra"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "A second format, such as a wide version of a vertical video",
+              "Several complex scenes",
+              "A product that has to match exactly, down to the label",
+              "A new idea after you’ve approved the first one",
+              "Posting the video, managing the ads, and paying the platform"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The last one surprises people. Making the ad and showing the ad are two separate bills."
+        },
+        {
+          "type": "h2",
+          "text": "Write the Brief Before You Ask for a Price"
+        },
+        {
+          "type": "p",
+          "text": "Here’s a made-up example. A small tea company wants 15 seconds for people scrolling on their phones:"
+        },
+        {
+          "type": "table",
+          "label": "A 15-second brief",
+          "headers": {
+            "en": [
+              "Seconds",
+              "What we see",
+              "Words on screen"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "0–5",
+                "The tea bag, close up, steam rising",
+                "Mornings are loud."
+              ],
+              [
+                "5–10",
+                "Someone pours the water and sits down",
+                "This part isn’t."
+              ],
+              [
+                "10–15",
+                "The box on a kitchen counter",
+                "Find your blend at [website]"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Then add four lines: vertical, no voice-over, one round of changes, needed by the 10th. Anyone can put a price on that. Nobody can put a serious price on “a cool AI video for our tea.”"
+        },
+        {
+          "type": "h2",
+          "text": "Compare Two Quotes Fairly"
+        },
+        {
+          "type": "p",
+          "text": "Also made up: one quote says €249, the other €320. The second includes a wide version and one more round of changes. Ask the first studio what those two things would cost. Only then do you know which one is cheaper."
+        },
+        {
+          "type": "h2",
+          "text": "Check the Product Before You Check the Mood"
+        },
+        {
+          "type": "p",
+          "text": "AI video can be beautiful and wrong. A lid changes shape, a label turns into nonsense, a handle switches sides. Put the real product next to the screen and go through every shot. Do it on a phone, with the sound on and then off."
+        },
+        {
+          "type": "p",
+          "text": "In the US, advertising has to be truthful, and that includes what the pictures suggest. If the video makes the box look twice its size, that’s your problem, even if a machine drew it."
+        },
+        {
+          "type": "h2",
+          "text": "If There’s a Person in It"
+        },
+        {
+          "type": "p",
+          "text": "Since June 2026, New York requires an advertiser to say clearly in the ad when it knowingly features a “synthetic performer,” meaning a computer-made person who looks like a real human performing. A first violation costs $1,000. There are exceptions, so read the text if your ads run there."
+        },
+        {
+          "type": "p",
+          "text": "Tell your studio where the ad will run. It’s easier to add that line now than after the final edit."
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Is a voice included?"
+        },
+        {
+          "type": "p",
+          "text": "It depends on the video. With us, the avatar video comes with a synthetic voice, and the explainer comes with narration. For anything else, check that the quote says so."
+        },
+        {
+          "type": "h3",
+          "text": "Do I get the editable files?"
+        },
+        {
+          "type": "p",
+          "text": "Not by default. We deliver an MP4. Editable source files have to be written into the quote."
+        },
+        {
+          "type": "h2",
+          "text": "Before You Say Yes"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "The length and every format are listed",
+              "The script is approved before anything is generated",
+              "I know how many changes I get",
+              "The rights for the images, music, and voice cover where the ad will run",
+              "Someone will compare each shot with the real product"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Draw three boxes on a piece of paper. Put one shot in each, and the words that go with it. That’s your brief."
+        },
+        {
+          "type": "cta",
+          "text": "Three boxes filled in? Send them to us, and we’ll tell you what the video would cost.",
+          "button": "See AI advertising video"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "CDB Projects, AI content rate card (PDF), opened December 30, 2026",
+              "url": "https://cdbprojects.com/pricing/CDL-07-AI-content-EN.pdf"
+            },
+            {
+              "label": "Federal Trade Commission, Advertising FAQ’s: A Guide for Small Business, opened December 30, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business"
+            },
+            {
+              "label": "New York General Business Law § 396-b, Advertisements, opened December 30, 2026",
+              "url": "https://www.nysenate.gov/legislation/laws/GBS/396-B"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal advice. Other states and countries have their own rules."
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See AI advertising video",
+      "fr": "Découvrir les vidéos IA du studio"
+    }
   },
   {
     "id": "photos-produits-sans-shooting",
     "audience": "business-builder",
     "title": {
-      "fr": "Créer des photos de produits sans organiser de shooting complet"
+      "fr": "Créer des photos de produits sans organiser de shooting complet",
+      "en": "How to Get Product Photos Without a Full Photo Shoot"
     },
     "seoTitle": {
-      "fr": "Créer des photos de produits sans shooting | CDB Projects"
+      "fr": "Créer des photos de produits sans shooting | CDB Projects",
+      "en": "Product Photos Without a Photo Shoot | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Partez de photos de référence nettes, préparez des décors numériques adaptés à votre campagne et vérifiez la fidélité du résultat avant publication."
+      "fr": "Partez de photos de référence nettes, préparez des décors numériques adaptés à votre campagne et vérifiez la fidélité du résultat avant publication.",
+      "en": "Take six honest photos with your phone, use AI for the setting, and keep one real picture on the page. What to check before you post."
     },
     "summary": {
-      "fr": "Partez de photos de référence nettes du produit, puis préparez des décors numériques adaptés à votre campagne. Vérifiez la fidélité du résultat avant publication."
+      "fr": "Partez de photos de référence nettes du produit, puis préparez des décors numériques adaptés à votre campagne. Vérifiez la fidélité du résultat avant publication.",
+      "en": "Six plain photos by a window, an AI-made setting, and one real picture you never replace. Here’s how to do it without misleading anyone."
     },
     "category": {
       "fr": "Intelligence artificielle",
       "en": "Artificial Intelligence"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/photos-produits-sans-shooting-photo.webp",
     "imageAlt": {
       "fr": "Des produits de beauté sous les lumières d’un studio photo",
-      "en": "Beauty products under studio photography lights"
+      "en": "Beauty products under studio lights"
     },
     "url": {
       "fr": "/article-photos-produits-sans-shooting.html?lang=fr",
-      "en": "/article-photos-produits-sans-shooting.html?lang=fr"
+      "en": "/article-product-photos-without-a-photo-shoot.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/photographie-produit-ia?lang=fr"
+      "fr": "https://cdbprojects.com/photographie-produit-ia?lang=fr",
+      "en": "/en/ai-product-photography/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Partez de photos de référence nettes du produit, puis préparez des décors numériques adaptés à votre campagne. Vérifiez la fidélité du résultat avant publication."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une marque de bougies utilise une photo frontale de son pot pour composer une scène hivernale. Le nom sur l’étiquette et la forme du couvercle sont contrôlés sur le visuel final."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Réunir les références"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Photographiez le produit sous plusieurs angles avec une lumière régulière. Conservez une référence de couleur et notez les dimensions réelles."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Choisir le décor"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Définissez une scène et son éclairage. Un flux de travail possible consiste à détourer le produit puis à générer un arrière-plan, comme dans la démonstration Adobe."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Contrôler le résultat"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Comparez les contours, les inscriptions, les matières et les ombres avec les références. Gardez une vraie photo pour les détails que la génération déforme."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Si le produit possède une étiquette précise, conservez-la depuis la photo d’origine lorsque c’est possible. Une image générée peut servir de mise en scène, tandis qu’un gros plan réel documente les finitions."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer un contrôle visuel"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Créez une planche avec la photo d’origine et la scène générée côte à côte. Comparez la silhouette, la couleur, le logo et les dimensions apparentes. Si un détail diffère, notez la correction à faire. Pour une boutique, gardez une vue réelle qui permet au client de vérifier le produit vendu."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer un dossier de références"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Photographiez le produit de face, de côté et sous un angle qui montre son volume. Joignez les dimensions, une photo nette de l’étiquette et les couleurs de référence. Identifiez les détails qui doivent rester exacts, comme une fermeture, une inscription ou une texture. Conservez les fichiers originaux avant toute retouche."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Choisir entre trois types de visuels"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un fond généré autour d’une photo existante peut préserver le produit original. Une scène entièrement générée offre davantage de liberté mais demande un contrôle plus important. Une photographie réelle reste utile pour les détails techniques. Décidez du rôle de chaque image dans la fiche et dans la campagne."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Rédiger un brief de décor"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Décrivez le support final, la position du produit, la lumière et les objets autorisés. Pour une bougie, demandez par exemple une table en bois, une lumière latérale douce et une place libre pour un titre. Précisez que le texte de l’étiquette doit rester conforme à la référence."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Valider à taille réelle"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Comparez la scène au produit physique ou à sa photo originale. Vérifiez le nombre d’éléments, la couleur, les proportions et les ombres. Affichez ensuite l’image à la taille de la fiche sur téléphone. Si une inscription devient illisible, utilisez une vue rapprochée réelle."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Comprendre le prix et les limites"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "La grille CDB Projects indique une photographie produit IA dès 79 € à partir de références fournies. Le visuel IA professionnel démarre à 39 € et le pack de cinq visuels est affiché à 149 €. Une forte exigence de fidélité ou une production complexe peut nécessiter un devis spécifique."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Puis-je utiliser une seule photo ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une photo nette peut suffire pour certains cadrages. Des vues supplémentaires aident à contrôler les côtés et les détails invisibles."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Que faire si le logo change ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Revenir à la référence originale, remplacer la zone si possible et contrôler le rendu. Pour une inscription déterminante, privilégiez une vue réelle."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Évitez de promettre une caractéristique que le décor ou la génération fait apparaître à tort."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Références nettes disponibles ?",
-            "Texte et proportions conformes ?",
-            "Formats de publication validés ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Partez de photos de référence nettes du produit, puis préparez des décors numériques adaptés à votre campagne. Vérifiez la fidélité du résultat avant publication."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une marque de bougies utilise une photo frontale de son pot pour composer une scène hivernale. Le nom sur l’étiquette et la forme du couvercle sont contrôlés sur le visuel final."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Réunir les références"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Photographiez le produit sous plusieurs angles avec une lumière régulière. Conservez une référence de couleur et notez les dimensions réelles."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Choisir le décor"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Définissez une scène et son éclairage. Un flux de travail possible consiste à détourer le produit puis à générer un arrière-plan, comme dans la démonstration Adobe."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Contrôler le résultat"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Comparez les contours, les inscriptions, les matières et les ombres avec les références. Gardez une vraie photo pour les détails que la génération déforme."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Si le produit possède une étiquette précise, conservez-la depuis la photo d’origine lorsque c’est possible. Une image générée peut servir de mise en scène, tandis qu’un gros plan réel documente les finitions."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer un contrôle visuel"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Créez une planche avec la photo d’origine et la scène générée côte à côte. Comparez la silhouette, la couleur, le logo et les dimensions apparentes. Si un détail diffère, notez la correction à faire. Pour une boutique, gardez une vue réelle qui permet au client de vérifier le produit vendu."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer un dossier de références"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Photographiez le produit de face, de côté et sous un angle qui montre son volume. Joignez les dimensions, une photo nette de l’étiquette et les couleurs de référence. Identifiez les détails qui doivent rester exacts, comme une fermeture, une inscription ou une texture. Conservez les fichiers originaux avant toute retouche."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Choisir entre trois types de visuels"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un fond généré autour d’une photo existante peut préserver le produit original. Une scène entièrement générée offre davantage de liberté mais demande un contrôle plus important. Une photographie réelle reste utile pour les détails techniques. Décidez du rôle de chaque image dans la fiche et dans la campagne."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Rédiger un brief de décor"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Décrivez le support final, la position du produit, la lumière et les objets autorisés. Pour une bougie, demandez par exemple une table en bois, une lumière latérale douce et une place libre pour un titre. Précisez que le texte de l’étiquette doit rester conforme à la référence."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Valider à taille réelle"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Comparez la scène au produit physique ou à sa photo originale. Vérifiez le nombre d’éléments, la couleur, les proportions et les ombres. Affichez ensuite l’image à la taille de la fiche sur téléphone. Si une inscription devient illisible, utilisez une vue rapprochée réelle."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Comprendre le prix et les limites"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "La grille CDB Projects indique une photographie produit IA dès 79 € à partir de références fournies. Le visuel IA professionnel démarre à 39 € et le pack de cinq visuels est affiché à 149 €. Une forte exigence de fidélité ou une production complexe peut nécessiter un devis spécifique."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Puis-je utiliser une seule photo ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une photo nette peut suffire pour certains cadrages. Des vues supplémentaires aident à contrôler les côtés et les détails invisibles."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Que faire si le logo change ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Revenir à la référence originale, remplacer la zone si possible et contrôler le rendu. Pour une inscription déterminante, privilégiez une vue réelle."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Évitez de promettre une caractéristique que le décor ou la génération fait apparaître à tort."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Références nettes disponibles ?",
+              "Texte et proportions conformes ?",
+              "Formats de publication validés ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Découvrir la photographie produit IA"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CDB Projects — grille tarifaire 07"
+              },
+              "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+            },
+            {
+              "label": {
+                "fr": "Adobe — arrière-plans générés pour la photographie produit"
+              },
+              "url": "https://www.adobe.com/uk/products/firefly/discover/ai-generated-backgrounds-for-product-photography.html"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/photographie-produit-ia?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "You can get good product photos without a full photo shoot: take a few sharp, plain pictures of the real product, then use AI to build the setting around it. The product stays real, the kitchen table doesn’t have to be. Always keep at least one untouched photo on the page, so customers can see what will arrive."
         },
-        "button": {
-          "fr": "Découvrir la photographie produit IA"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "h2",
+          "text": "Start with Six Plain Photos"
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CDB Projects — grille tarifaire 07"
-            },
-            "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
-          },
-          {
-            "label": {
-              "fr": "Adobe — arrière-plans générés pour la photographie produit"
-            },
-            "url": "https://www.adobe.com/uk/products/firefly/discover/ai-generated-backgrounds-for-product-photography.html"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/photographie-produit-ia?lang=fr"
+        {
+          "type": "p",
+          "text": "You need a window, a plain background, and a phone. No filter."
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "The front",
+              "The back",
+              "One side",
+              "An angle that shows how deep it is",
+              "The label, close enough to read",
+              "The detail people ask about: a clasp, a seam, a lid"
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "p",
+          "text": "Write down the real measurements too. Keep the original files somewhere you won’t edit them."
+        },
+        {
+          "type": "h2",
+          "text": "Three Kinds of Picture"
+        },
+        {
+          "type": "table",
+          "label": "Three kinds of product picture",
+          "headers": {
+            "en": [
+              "Picture",
+              "What’s real",
+              "Good for"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Your own photo",
+                "Everything",
+                "The label, the texture, the size"
+              ],
+              [
+                "Your photo with an AI background",
+                "The product",
+                "The main image, social posts, a season"
+              ],
+              [
+                "A scene made entirely by AI",
+                "Maybe nothing",
+                "A mood, and only with careful checking"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "For a product page, the middle one is often the safest choice. The product comes from your photo, so there’s less for the AI to get wrong."
+        },
+        {
+          "type": "h2",
+          "text": "Describe the Setting"
+        },
+        {
+          "type": "p",
+          "text": "Here’s a made-up example. Dale makes soy candles in Asheville, North Carolina. “Make it cozy” gave him a fireplace, a dog, and a jar that wasn’t his."
+        },
+        {
+          "type": "p",
+          "text": "This worked better: “Keep the jar and the label exactly as they are in the photo. Put it on an oak table. Soft light from the left. A folded wool blanket behind it, out of focus. Leave the top third empty. No other candle, no text.”"
+        },
+        {
+          "type": "p",
+          "text": "Say what must not change first. Then the surface, the light, and one object. Then what you don’t want."
+        },
+        {
+          "type": "h2",
+          "text": "Check It Next to the Real Thing"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Is the shape the same? Count the parts",
+              "Is the label word for word?",
+              "Is the color close to the one in your hand?",
+              "Does it look the right size next to the objects around it?",
+              "Do the shadows all fall the same way?",
+              "Is there anything in the picture that isn’t in the box?"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Take that last one seriously. If the scene shows a wooden lid and you ship a tin one, you’ve advertised a lid you don’t sell. In the US, an ad has to be truthful, and pictures count along with words."
+        },
+        {
+          "type": "h2",
+          "text": "When You Still Need a Photographer"
+        },
+        {
+          "type": "p",
+          "text": "Jewelry, glass, fabric, food people will eat: when the material is the reason to buy, real photos are hard to replace. The same goes for anything where a wrong detail could hurt someone or cost you a return."
+        },
+        {
+          "type": "p",
+          "text": "You can mix the two. Pay for one good session with the product, and use AI to change the season afterward."
+        },
+        {
+          "type": "h2",
+          "text": "What It Costs with Us"
+        },
+        {
+          "type": "p",
+          "text": "AI product photography starts at €79, made from the photos you send. A single AI image starts at €39, and a set of five in the same style is €149. If the product has to match exactly, we quote it separately. We’re based in France, so prices are in euros."
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Is one photo enough?"
+        },
+        {
+          "type": "p",
+          "text": "Sometimes, for a front view. The AI has to guess whatever your photo doesn’t show, so send more than one."
+        },
+        {
+          "type": "h3",
+          "text": "The logo came out wrong. Now what?"
+        },
+        {
+          "type": "p",
+          "text": "Go back to your original photo and put the real label back over it. If it still isn’t right, use the real photo for that shot."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Tomorrow morning, put your best seller by a window and take the six photos. Even if you never use AI, your page will be better for it."
+        },
+        {
+          "type": "cta",
+          "text": "Got your six photos? Send them to us, and we’ll build the setting around your product.",
+          "button": "See AI product photography"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "CDB Projects, AI content rate card (PDF), opened December 30, 2026",
+              "url": "https://cdbprojects.com/pricing/CDL-07-AI-content-EN.pdf"
+            },
+            {
+              "label": "Federal Trade Commission, Advertising FAQ’s: A Guide for Small Business, opened December 30, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business"
+            }
+          ]
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See AI product photography",
+      "fr": "Découvrir la photographie produit IA"
+    }
   },
   {
     "id": "ia-promouvoir-sa-marque",
     "audience": "business-builder",
     "title": {
-      "fr": "Utiliser l’intelligence artificielle pour promouvoir sa marque"
+      "fr": "Utiliser l’intelligence artificielle pour promouvoir sa marque",
+      "en": "How to Use AI to Promote Your Product: A One-Week Plan"
     },
     "seoTitle": {
-      "fr": "Utiliser l’IA pour promouvoir sa marque | CDB Projects"
+      "fr": "Utiliser l’IA pour promouvoir sa marque | CDB Projects",
+      "en": "Use AI to Promote a Product: One-Week Plan | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Préparez avec l’IA des variantes de messages et de visuels autour d’une offre précise, puis validez chaque affirmation avant de les diffuser."
+      "fr": "Préparez avec l’IA des variantes de messages et de visuels autour d’une offre précise, puis validez chaque affirmation avant de les diffuser.",
+      "en": "One product, one message, one week. What to give the AI, what to check yourself, and how to tell on Friday whether any of it worked."
     },
     "summary": {
-      "fr": "Utilisez l’IA pour préparer des variantes de messages et de visuels autour d’une offre précise. Validez les affirmations et les créations avant de les diffuser."
+      "fr": "Utilisez l’IA pour préparer des variantes de messages et de visuels autour d’une offre précise. Validez les affirmations et les créations avant de les diffuser.",
+      "en": "One product, one message, five days. What to hand to the AI, what to keep for yourself, and what to look at on Friday."
     },
     "category": {
       "fr": "Intelligence artificielle",
       "en": "Artificial Intelligence"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/ia-promouvoir-sa-marque-photo.webp",
     "imageAlt": {
       "fr": "Une stratège prépare une campagne de marque",
-      "en": "A strategist plans a brand campaign"
+      "en": "A strategist planning a brand campaign"
     },
     "url": {
       "fr": "/article-ia-promouvoir-sa-marque.html?lang=fr",
-      "en": "/article-ia-promouvoir-sa-marque.html?lang=fr"
+      "en": "/article-use-ai-to-promote-a-product.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/contenu-ia-reseaux-sociaux?lang=fr"
+      "fr": "https://cdbprojects.com/contenu-ia-reseaux-sociaux?lang=fr",
+      "en": "/en/ai-social-content/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Utilisez l’IA pour préparer des variantes de messages et de visuels autour d’une offre précise. Validez les affirmations et les créations avant de les diffuser."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une petite marque de thé prépare une campagne de découverte. Elle décline le même message en publication sociale et en email, puis mesure les clics vers la fiche produit."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Définir une campagne"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Écrivez le public, l’offre et l’action recherchée. Rassemblez les caractéristiques vérifiées du produit et les règles visuelles de la marque."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Produire des variantes"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Demandez plusieurs accroches à partir de ces éléments. Sélectionnez celles qui restent fidèles au produit et adaptez-les à chaque canal."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Mesurer et améliorer"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Associez chaque lien à une campagne identifiable. Comparez les visites et commandes sur une période définie en respectant les règles applicables aux traceurs."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Préparez un tableau avec une ligne par canal et trois colonnes pour le message, le format et le lien. Une personne de l’équipe valide chaque ligne avant programmation. Conservez les variantes et leurs dates pour comparer les résultats."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Organiser une semaine de diffusion"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Le lundi, préparez un visuel de présentation et son texte. Le mercredi, adaptez une variante au réseau choisi. Le vendredi, vérifiez les clics vers la fiche et les demandes reçues. Gardez le même objectif pendant la semaine pour interpréter les résultats. Ces dates servent d’exemple et peuvent être adaptées."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Partir d’un objectif commercial"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Choisissez une action mesurable, comme consulter une fiche ou envoyer une demande. Décrivez le public et la question qu’il se pose avant l’achat. Préparez une liste de caractéristiques vérifiées. Une accroche générée doit rester compatible avec ces faits et avec les conditions réelles de l’offre."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer une matrice de contenus"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour chaque canal, notez format, message, destination et date. Une publication sociale peut présenter un bénéfice, une vidéo peut montrer l’usage et une page peut détailler les caractéristiques. Réutilisez le message central tout en adaptant la longueur et le cadrage au contexte de lecture."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Conserver une validation humaine"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Relisez les textes, vérifiez les noms, prix et promesses, puis comparez les visuels aux références. Faites approuver la version finale par la personne responsable de la marque. Conservez les sources et les versions pour retrouver rapidement une erreur après diffusion."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Protéger les données et les personnes"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Évitez d’envoyer des données clients ou des images identifiantes à un outil sans examiner les conditions applicables. Vérifiez les règles de prospection avant d’utiliser une liste email. La CNIL distingue notamment les situations de particuliers et de professionnels. Documentez les autorisations relatives aux images et aux voix."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Mesurer sans surinterpréter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Suivez les visites et les actions correspondant à votre objectif sur une période définie. Comparez les résultats avec les dépenses, le public et la date de diffusion. La grille CDB Projects propose une campagne créative IA dès 590 €, comprenant trois visuels et deux vidéos courtes sous une direction artistique commune."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Faut-il automatiser la publication ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Commencez par valider les contenus et les droits. Si vous souhaitez programmer les publications, définissez qui contrôle le calendrier et les réponses."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Quel indicateur choisir ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Choisissez celui lié à votre objectif, par exemple les demandes reçues. Gardez une période et une méthode de mesure cohérentes."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Ne transmettez pas de données clients à un outil sans vérifier ses conditions et vos obligations de protection des données."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Objectif et public définis ?",
-            "Messages relus par une personne ?",
-            "Mesure et consentement vérifiés ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Utilisez l’IA pour préparer des variantes de messages et de visuels autour d’une offre précise. Validez les affirmations et les créations avant de les diffuser."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une petite marque de thé prépare une campagne de découverte. Elle décline le même message en publication sociale et en email, puis mesure les clics vers la fiche produit."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Définir une campagne"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Écrivez le public, l’offre et l’action recherchée. Rassemblez les caractéristiques vérifiées du produit et les règles visuelles de la marque."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Produire des variantes"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Demandez plusieurs accroches à partir de ces éléments. Sélectionnez celles qui restent fidèles au produit et adaptez-les à chaque canal."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Mesurer et améliorer"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Associez chaque lien à une campagne identifiable. Comparez les visites et commandes sur une période définie en respectant les règles applicables aux traceurs."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Préparez un tableau avec une ligne par canal et trois colonnes pour le message, le format et le lien. Une personne de l’équipe valide chaque ligne avant programmation. Conservez les variantes et leurs dates pour comparer les résultats."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Organiser une semaine de diffusion"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Le lundi, préparez un visuel de présentation et son texte. Le mercredi, adaptez une variante au réseau choisi. Le vendredi, vérifiez les clics vers la fiche et les demandes reçues. Gardez le même objectif pendant la semaine pour interpréter les résultats. Ces dates servent d’exemple et peuvent être adaptées."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Partir d’un objectif commercial"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Choisissez une action mesurable, comme consulter une fiche ou envoyer une demande. Décrivez le public et la question qu’il se pose avant l’achat. Préparez une liste de caractéristiques vérifiées. Une accroche générée doit rester compatible avec ces faits et avec les conditions réelles de l’offre."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer une matrice de contenus"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour chaque canal, notez format, message, destination et date. Une publication sociale peut présenter un bénéfice, une vidéo peut montrer l’usage et une page peut détailler les caractéristiques. Réutilisez le message central tout en adaptant la longueur et le cadrage au contexte de lecture."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Conserver une validation humaine"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Relisez les textes, vérifiez les noms, prix et promesses, puis comparez les visuels aux références. Faites approuver la version finale par la personne responsable de la marque. Conservez les sources et les versions pour retrouver rapidement une erreur après diffusion."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Protéger les données et les personnes"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Évitez d’envoyer des données clients ou des images identifiantes à un outil sans examiner les conditions applicables. Vérifiez les règles de prospection avant d’utiliser une liste email. La CNIL distingue notamment les situations de particuliers et de professionnels. Documentez les autorisations relatives aux images et aux voix."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Mesurer sans surinterpréter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Suivez les visites et les actions correspondant à votre objectif sur une période définie. Comparez les résultats avec les dépenses, le public et la date de diffusion. La grille CDB Projects propose une campagne créative IA dès 590 €, comprenant trois visuels et deux vidéos courtes sous une direction artistique commune."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Faut-il automatiser la publication ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Commencez par valider les contenus et les droits. Si vous souhaitez programmer les publications, définissez qui contrôle le calendrier et les réponses."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Quel indicateur choisir ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Choisissez celui lié à votre objectif, par exemple les demandes reçues. Gardez une période et une méthode de mesure cohérentes."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Ne transmettez pas de données clients à un outil sans vérifier ses conditions et vos obligations de protection des données."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Objectif et public définis ?",
+              "Messages relus par une personne ?",
+              "Mesure et consentement vérifiés ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Découvrir les kits marketing CDB Projects"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CDB Projects — grille tarifaire 07"
+              },
+              "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+            },
+            {
+              "label": {
+                "fr": "CNIL — règles de prospection électronique"
+              },
+              "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
+            },
+            {
+              "label": {
+                "fr": "CNIL — solutions de mesure d’audience"
+              },
+              "url": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/contenu-ia-reseaux-sociaux?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "To promote a product with AI, give it one product, a short list of true facts, and one thing you want people to do. Let it write several versions. Then you choose, correct, and post. AI is good at the tenth way to say something. It doesn’t know whether it’s true."
         },
-        "button": {
-          "fr": "Découvrir les kits marketing CDB Projects"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "h2",
+          "text": "Monday: Write the Fact Sheet"
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CDB Projects — grille tarifaire 07"
-            },
-            "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
-          },
-          {
-            "label": {
-              "fr": "CNIL — règles de prospection électronique"
-            },
-            "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
-          },
-          {
-            "label": {
-              "fr": "CNIL — solutions de mesure d’audience"
-            },
-            "url": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/contenu-ia-reseaux-sociaux?lang=fr"
+        {
+          "type": "p",
+          "text": "Before you open any tool, write down what you can prove. Here’s a made-up example, for a small tea company:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "What it is: a black tea with orange peel, 20 bags, $9",
+              "Who it’s for: people who want something in the afternoon that isn’t a third coffee",
+              "What’s true: blended in Vermont, the bags have no staples",
+              "What we can’t say: that it helps you sleep, lose weight, or feel less stressed",
+              "What we want: a visit to the product page"
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "p",
+          "text": "The fourth line is the one people skip. AI will happily promise calm, energy, and better skin. In the US, you need proof for what your ads say, and also for what they suggest."
+        },
+        {
+          "type": "h2",
+          "text": "Tuesday: Ask for Versions"
+        },
+        {
+          "type": "p",
+          "text": "Copy this and change the brackets:"
+        },
+        {
+          "type": "p",
+          "text": "“Here are the facts about my product: [paste the sheet]. Use only these facts. Write eight opening lines for [Instagram], under 12 words each, for [who it’s for]. Don’t make any claim about health or results. Don’t use the words ‘elevate,’ ‘discover,’ or ‘unlock.’”"
+        },
+        {
+          "type": "p",
+          "text": "Throw out six. Keep the two you’d actually say to a customer, and fix them until they sound like you."
+        },
+        {
+          "type": "h2",
+          "text": "Wednesday: One Message, Three Places"
+        },
+        {
+          "type": "table",
+          "label": "One message in three places",
+          "headers": {
+            "en": [
+              "Place",
+              "What it does",
+              "Link"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "A social post",
+                "Shows the product being used",
+                "Product page, tagged “social”"
+              ],
+              [
+                "An email to your list",
+                "Tells the story in five lines",
+                "Product page, tagged “email”"
+              ],
+              [
+                "The product page",
+                "Answers the last questions",
+                "The buy button"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Give each link its own tag, so you’ll know on Friday where people came from."
+        },
+        {
+          "type": "p",
+          "text": "About that email: in the US, a marketing message needs an honest subject line, your postal address, and a clear way to opt out. It also has to be recognizable as an ad. A nice AI draft may leave all of that out."
+        },
+        {
+          "type": "h2",
+          "text": "Thursday: One Person Checks Everything"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "The price, the name, and the date",
+              "Every claim, against Monday’s sheet",
+              "The product in the picture, against the real one",
+              "The link, on a phone",
+              "Any person in the picture: are they real, and did they agree?"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Don’t paste customer names, emails, or messages into an AI tool until you’ve read what it does with them."
+        },
+        {
+          "type": "h2",
+          "text": "Friday: Look at One Number"
+        },
+        {
+          "type": "p",
+          "text": "You wanted visits to the product page, so look at visits to the product page. Likes are nice. Write down the number, what you spent, and which version you used."
+        },
+        {
+          "type": "p",
+          "text": "One week won’t prove much. Three or four, done the same way, will start to tell you something."
+        },
+        {
+          "type": "h2",
+          "text": "Who Owns What the AI Made?"
+        },
+        {
+          "type": "p",
+          "text": "The US Copyright Office says that prompts alone don’t make you the author of what comes out. What you write, choose, arrange, or change yourself can still be protected. So for something you’d hate to see copied, such as a logo, don’t rely on a raw AI image."
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Should I automate the posting?"
+        },
+        {
+          "type": "p",
+          "text": "Later, maybe. Schedule posts once someone has checked them. Keep a person on the replies."
+        },
+        {
+          "type": "h3",
+          "text": "How many tools do I need?"
+        },
+        {
+          "type": "p",
+          "text": "One for words, and one for images if you need them. The fact sheet matters more than the tool."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Write the “what we can’t say” line for your best seller. It takes five minutes, and it will save you from the worst AI sentence of the week."
+        },
+        {
+          "type": "p",
+          "text": "If you’d rather hand it over, we make the images and videos. A campaign with three images and two short videos starts at €590. Posting and ad management aren’t included unless the quote says so. We’re based in France, so prices are in euros."
+        },
+        {
+          "type": "cta",
+          "text": "Your fact sheet is ready? Send it to us, and we’ll suggest a first set of images and videos.",
+          "button": "See AI social media content"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Federal Trade Commission, Advertising FAQ’s: A Guide for Small Business, opened December 30, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business"
+            },
+            {
+              "label": "Federal Trade Commission, CAN-SPAM Act: A Compliance Guide for Business, opened December 30, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+            },
+            {
+              "label": "U.S. Copyright Office, NewsNet 1060, on copyright and artificial intelligence, opened December 30, 2026",
+              "url": "https://www.copyright.gov/newsnet/2025/1060.html"
+            },
+            {
+              "label": "CDB Projects, AI content rate card (PDF), opened December 30, 2026",
+              "url": "https://cdbprojects.com/pricing/CDL-07-AI-content-EN.pdf"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal advice. Other states and countries have their own rules."
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See AI social media content",
+      "fr": "Découvrir les kits marketing CDB Projects"
+    }
   },
   {
     "id": "mannequin-virtuel-boutique",
     "audience": "business-builder",
     "title": {
-      "fr": "Créer un mannequin virtuel pour sa boutique en ligne"
+      "fr": "Créer un mannequin virtuel pour sa boutique en ligne",
+      "en": "How to Use an AI Model in Your Online Clothing Store"
     },
     "seoTitle": {
-      "fr": "Mannequin virtuel pour boutique en ligne | CDB Projects"
+      "fr": "Mannequin virtuel pour boutique en ligne | CDB Projects",
+      "en": "AI Models for an Online Clothing Store | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Comment utiliser un mannequin virtuel dans votre boutique : définir un usage précis, contrôler les droits et la fidélité des vêtements représentés."
+      "fr": "Comment utiliser un mannequin virtuel dans votre boutique : définir un usage précis, contrôler les droits et la fidélité des vêtements représentés.",
+      "en": "What an AI model can show and what it can’t, how to check the clothes against the real ones, and the disclosure rule in New York."
     },
     "summary": {
-      "fr": "Définissez un usage précis, comme une image de présentation, puis contrôlez les droits et la fidélité des vêtements représentés. Une image générée peut nécessiter des photos réelles complémentaires."
+      "fr": "Définissez un usage précis, comme une image de présentation, puis contrôlez les droits et la fidélité des vêtements représentés. Une image générée peut nécessiter des photos réelles complémentaires.",
+      "en": "An AI model can set a mood. It can’t show how your jacket fits. What to use it for, what to check, and when to say it isn’t a real person."
     },
     "category": {
       "fr": "Intelligence artificielle",
       "en": "Artificial Intelligence"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/mannequin-virtuel-boutique-photo.webp",
     "imageAlt": {
       "fr": "Une directrice artistique examine des photos de mode sur écran",
-      "en": "An art director reviews fashion photographs on screen"
+      "en": "An art director reviewing fashion photos on a screen"
     },
     "url": {
       "fr": "/article-mannequin-virtuel-boutique.html?lang=fr",
-      "en": "/article-mannequin-virtuel-boutique.html?lang=fr"
+      "en": "/article-ai-model-for-online-clothing-store.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/mannequin-virtuel-ia?lang=fr"
+      "fr": "https://cdbprojects.com/mannequin-virtuel-ia?lang=fr",
+      "en": "/en/ai-virtual-model/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Définissez un usage précis, comme une image de présentation, puis contrôlez les droits et la fidélité des vêtements représentés. Une image générée peut nécessiter des photos réelles complémentaires."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une boutique imagine une scène éditoriale pour une veste. Elle compare la longueur des manches et les coutures à la vraie pièce avant de retenir l’image."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer les références"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Rassemblez des photos du vêtement, ses mesures et les détails de fabrication. Évitez d’utiliser l’image d’une personne identifiable sans autorisation adaptée."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Définir le personnage et la scène"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Choisissez une posture simple, un cadrage et un fond cohérents. Pour un avatar inspiré d’une personne réelle, vérifiez les autorisations et les règles applicables."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Vérifier la représentation"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Inspectez les mains, les proportions, les motifs et la coupe. Si l’image ne reflète pas le produit, remplacez-la par une photographie fidèle."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour une fiche de vente, présentez également les mesures du vêtement et des vues réelles lorsque nécessaires. Un visuel de contexte aide à imaginer une tenue, mais ne permet pas de confirmer la taille reçue."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Contrôler la coupe avant publication"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour une veste, comparez les coutures d’épaule, la longueur des manches et la position des poches avec une photo réelle. Si le mannequin virtuel fait paraître la veste plus longue, corrigez la scène ou utilisez la photo. Affichez les mesures du produit sur la fiche pour aider au choix de taille."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Définir ce que représente le mannequin"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Distinguez un avatar qui présente un produit, une silhouette de mode et une photographie produit en décor virtuel. Ces usages demandent des références et des validations différentes. La grille CDB Projects décrit la vidéo avec avatar et la photographie produit. Un mannequin de mode avec essayage précis demande un cadrage spécifique au devis."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer les références du vêtement"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Rassemblez les vues de face et de dos, les mesures et les détails de couture. Indiquez la taille représentée et les éléments qui ne doivent pas changer. Une image générée peut modifier la coupe apparente. Pour une fiche de vente, conservez des photos réelles permettant de vérifier le produit."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Définir une scène cohérente"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Choisissez une posture simple, un fond et un éclairage adaptés à la collection. Précisez le cadrage et le canal de diffusion. Si vous souhaitez reproduire l’apparence d’une personne identifiable, vérifiez les autorisations nécessaires. Ne présentez pas un personnage synthétique comme un client réel."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Contrôler la fidélité"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Comparez les manches, coutures, motifs et proportions à la référence. Vérifiez les mains et les zones où le vêtement se superpose au corps. Si la scène déforme le produit, corrigez-la ou remplacez-la par une photographie. Les mesures réelles restent importantes pour choisir une taille."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Choisir une prestation adaptée"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "La grille indique une vidéo avec avatar virtuel dès 149 €, jusqu’à 60 secondes avec script court, voix synthétique et sous-titres simples. La photographie produit IA démarre à 79 €. Aucun prix distinct n’y est indiqué pour l’essayage de mode virtuel. Décrivez ce besoin au devis pour confirmer sa faisabilité et son prix."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Un mannequin virtuel garantit-il la taille ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une scène générée ne prouve pas l’ajustement réel. Publiez les mesures du vêtement et des vues fiables pour aider les clients à choisir."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Le tarif avatar couvre-t-il un essayage ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Le tarif dès 149 € concerne une présentation vidéo avec avatar. Un essayage de mode demande une étude spécifique au devis."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un mannequin généré peut modifier la coupe apparente. Ne présentez pas une image incertaine comme preuve d’un ajustement réel."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Droits des références vérifiés ?",
-            "Coupe et couleurs contrôlées ?",
-            "Images réelles disponibles si nécessaire ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Définissez un usage précis, comme une image de présentation, puis contrôlez les droits et la fidélité des vêtements représentés. Une image générée peut nécessiter des photos réelles complémentaires."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une boutique imagine une scène éditoriale pour une veste. Elle compare la longueur des manches et les coutures à la vraie pièce avant de retenir l’image."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer les références"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Rassemblez des photos du vêtement, ses mesures et les détails de fabrication. Évitez d’utiliser l’image d’une personne identifiable sans autorisation adaptée."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Définir le personnage et la scène"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Choisissez une posture simple, un cadrage et un fond cohérents. Pour un avatar inspiré d’une personne réelle, vérifiez les autorisations et les règles applicables."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Vérifier la représentation"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Inspectez les mains, les proportions, les motifs et la coupe. Si l’image ne reflète pas le produit, remplacez-la par une photographie fidèle."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour une fiche de vente, présentez également les mesures du vêtement et des vues réelles lorsque nécessaires. Un visuel de contexte aide à imaginer une tenue, mais ne permet pas de confirmer la taille reçue."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Contrôler la coupe avant publication"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour une veste, comparez les coutures d’épaule, la longueur des manches et la position des poches avec une photo réelle. Si le mannequin virtuel fait paraître la veste plus longue, corrigez la scène ou utilisez la photo. Affichez les mesures du produit sur la fiche pour aider au choix de taille."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Définir ce que représente le mannequin"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Distinguez un avatar qui présente un produit, une silhouette de mode et une photographie produit en décor virtuel. Ces usages demandent des références et des validations différentes. La grille CDB Projects décrit la vidéo avec avatar et la photographie produit. Un mannequin de mode avec essayage précis demande un cadrage spécifique au devis."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer les références du vêtement"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Rassemblez les vues de face et de dos, les mesures et les détails de couture. Indiquez la taille représentée et les éléments qui ne doivent pas changer. Une image générée peut modifier la coupe apparente. Pour une fiche de vente, conservez des photos réelles permettant de vérifier le produit."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Définir une scène cohérente"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Choisissez une posture simple, un fond et un éclairage adaptés à la collection. Précisez le cadrage et le canal de diffusion. Si vous souhaitez reproduire l’apparence d’une personne identifiable, vérifiez les autorisations nécessaires. Ne présentez pas un personnage synthétique comme un client réel."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Contrôler la fidélité"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Comparez les manches, coutures, motifs et proportions à la référence. Vérifiez les mains et les zones où le vêtement se superpose au corps. Si la scène déforme le produit, corrigez-la ou remplacez-la par une photographie. Les mesures réelles restent importantes pour choisir une taille."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Choisir une prestation adaptée"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "La grille indique une vidéo avec avatar virtuel dès 149 €, jusqu’à 60 secondes avec script court, voix synthétique et sous-titres simples. La photographie produit IA démarre à 79 €. Aucun prix distinct n’y est indiqué pour l’essayage de mode virtuel. Décrivez ce besoin au devis pour confirmer sa faisabilité et son prix."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Un mannequin virtuel garantit-il la taille ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une scène générée ne prouve pas l’ajustement réel. Publiez les mesures du vêtement et des vues fiables pour aider les clients à choisir."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Le tarif avatar couvre-t-il un essayage ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Le tarif dès 149 € concerne une présentation vidéo avec avatar. Un essayage de mode demande une étude spécifique au devis."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un mannequin généré peut modifier la coupe apparente. Ne présentez pas une image incertaine comme preuve d’un ajustement réel."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Droits des références vérifiés ?",
+              "Coupe et couleurs contrôlées ?",
+              "Images réelles disponibles si nécessaire ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Explorer le mannequin virtuel IA"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CDB Projects — grille tarifaire 07"
+              },
+              "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+            },
+            {
+              "label": {
+                "fr": "Commission européenne — transparence du règlement IA"
+              },
+              "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+            },
+            {
+              "label": {
+                "fr": "CNIL — hypertrucage et image des personnes"
+              },
+              "url": "https://cnil.fr/fr/hypertrucage-deepfake"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/photographie-produit-ia?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "Use an AI model to show a mood, an outfit, or a season, and keep real photos and measurements for anything about fit. The image can change a sleeve or a hem without telling you, and your customer finds out when the package arrives. In some places, you also have to say that the person isn’t real."
         },
-        "button": {
-          "fr": "Explorer le mannequin virtuel IA"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "h2",
+          "text": "What It’s Good For, and What It Isn’t"
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CDB Projects — grille tarifaire 07"
-            },
-            "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+        {
+          "type": "table",
+          "label": "What an AI model can and can’t do",
+          "headers": {
+            "en": [
+              "Use",
+              "AI model?",
+              "Why"
+            ]
           },
-          {
-            "label": {
-              "fr": "Commission européenne — transparence du règlement IA"
-            },
-            "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
-          },
-          {
-            "label": {
-              "fr": "CNIL — hypertrucage et image des personnes"
-            },
-            "url": "https://cnil.fr/fr/hypertrucage-deepfake"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/photographie-produit-ia?lang=fr"
+          "rows": {
+            "en": [
+              [
+                "A banner for the fall collection",
+                "Yes",
+                "It sets a mood"
+              ],
+              [
+                "Showing what to wear with what",
+                "Yes, after checking",
+                "The pieces still have to look like yours"
+              ],
+              [
+                "Showing how it fits",
+                "No",
+                "No one has worn it"
+              ],
+              [
+                "Showing fabric or stitching",
+                "No",
+                "Use a close-up of the real thing"
+              ],
+              [
+                "“Here’s what our customers say”",
+                "Never",
+                "That customer doesn’t exist"
+              ]
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "h2",
+          "text": "The Example: The Barn Jacket"
+        },
+        {
+          "type": "p",
+          "text": "Joyce is fictional. She sells workwear from a small shop in Boise, Idaho. She wants a woman in her barn jacket, standing by a fence at sunrise."
+        },
+        {
+          "type": "p",
+          "text": "The first image is lovely. Then she puts it next to the jacket. The real one stops at the hip, and this one covers half the thigh. It also has a third pocket."
+        },
+        {
+          "type": "p",
+          "text": "She tries again, with better photos and a stricter request. If it still isn’t right, she’ll use the picture of the jacket on a hanger. It isn’t as pretty, but it has two pockets."
+        },
+        {
+          "type": "h2",
+          "text": "Prepare the Clothes First"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Front, back, and side photos, on a hanger or lying flat",
+              "Close-ups of the collar, the cuffs, the pockets, and the fabric",
+              "Real measurements for the size you photographed",
+              "A list of what must not change"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Then keep the scene simple: standing, facing the camera, one light, plain background. Crossed arms and long hair hide the places you need to check."
+        },
+        {
+          "type": "h2",
+          "text": "Check It Piece by Piece"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Shoulder seams, sleeve length, hem",
+              "Number of pockets and buttons",
+              "The pattern, especially where the fabric folds",
+              "The color, next to the real garment",
+              "The hands, and anywhere the clothes touch the body"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Whose Face Is It?"
+        },
+        {
+          "type": "p",
+          "text": "Don’t ask for someone who looks like a celebrity, a customer, or your cousin. In California, using a person’s likeness to sell something without their consent can cost you $750 or their actual damages, whichever is more, plus profits. Other states have rules of their own."
+        },
+        {
+          "type": "h2",
+          "text": "Do You Have to Say It’s AI?"
+        },
+        {
+          "type": "p",
+          "text": "In New York, yes, for many ads. Since June 2026, a business that knowingly uses a “synthetic performer” in an ad has to say so clearly in the ad. That means a computer-made figure meant to look like a real human performing. The first violation costs $1,000, and each one after that costs $5,000."
+        },
+        {
+          "type": "p",
+          "text": "If you sell online, you may well have customers in New York. A short line near the image does the job: “Model created with AI. See photos of the actual jacket below.”"
+        },
+        {
+          "type": "p",
+          "text": "We’d write it everywhere. It costs nothing, and it sends people to the pictures that show the real thing."
+        },
+        {
+          "type": "p",
+          "text": "And never let an AI person speak as a customer. Federal rules prohibit fake testimonials, whoever, or whatever, appears to give them."
+        },
+        {
+          "type": "h2",
+          "text": "What We Offer, and What We Don’t Price Online"
+        },
+        {
+          "type": "p",
+          "text": "A video with a virtual avatar starts at €149, for up to 60 seconds. AI product photography starts at €79. We don’t list a price for putting your clothes on an AI model, because it depends on how closely the garment has to match. Ask, and we’ll tell you if it can be done well. We’re based in France, so prices are in euros."
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Can it show my clothes in every size?"
+        },
+        {
+          "type": "p",
+          "text": "It can draw them. It can’t tell you how they fit. Give the measurements for each size, and use real photos when you can."
+        },
+        {
+          "type": "h3",
+          "text": "Will it bring down returns?"
+        },
+        {
+          "type": "p",
+          "text": "We don’t have numbers to give you. A picture that flatters the cut could just as well do the opposite."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Pick one garment. Photograph it flat, front and back, and measure it. You need that on the product page with or without an AI model."
+        },
+        {
+          "type": "cta",
+          "text": "Have a garment in mind? Send us your photos, and we’ll tell you honestly whether an AI model suits it.",
+          "button": "See AI virtual models"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "New York General Business Law § 396-b, Advertisements, opened December 30, 2026",
+              "url": "https://www.nysenate.gov/legislation/laws/GBS/396-B"
+            },
+            {
+              "label": "California Civil Code § 3344, opened December 30, 2026",
+              "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=3344"
+            },
+            {
+              "label": "Federal Trade Commission, The Consumer Reviews and Testimonials Rule: Questions and Answers, opened December 30, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+            },
+            {
+              "label": "CDB Projects, AI content rate card (PDF), opened December 30, 2026",
+              "url": "https://cdbprojects.com/pricing/CDL-07-AI-content-EN.pdf"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal advice. Other states and countries have their own rules."
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See AI virtual models",
+      "fr": "Explorer le mannequin virtuel IA"
+    }
   },
   {
     "id": "avantages-limites-publicite-ia",
     "audience": "business-builder",
     "title": {
-      "fr": "Publicité générée par IA : avantages et limites à connaître"
+      "fr": "Publicité générée par IA : avantages et limites à connaître",
+      "en": "AI-Generated Ads: What They Do Well and Where They Go Wrong"
     },
     "seoTitle": {
-      "fr": "Publicité par IA : avantages et limites | CDB Projects"
+      "fr": "Publicité par IA : avantages et limites | CDB Projects",
+      "en": "AI-Generated Ads: Pros, Cons, and Rules | CDB Projects"
     },
     "metaDescription": {
-      "fr": "L’IA accélère les variantes et la mise en scène, mais les produits, les messages et les droits demandent une validation humaine avant diffusion."
+      "fr": "L’IA accélère les variantes et la mise en scène, mais les produits, les messages et les droits demandent une validation humaine avant diffusion.",
+      "en": "What AI ads save you, what they get wrong, how to test two versions without fooling yourself, and the US rules to know before you run one."
     },
     "summary": {
-      "fr": "L’IA peut accélérer la création de variantes et la mise en scène. Elle demande une validation humaine des produits, des messages et des droits avant diffusion."
+      "fr": "L’IA peut accélérer la création de variantes et la mise en scène. Elle demande une validation humaine des produits, des messages et des droits avant diffusion.",
+      "en": "They make variations fast, and mistakes just as fast. How to use AI for ads, test two versions fairly, and stay honest."
     },
     "category": {
       "fr": "Intelligence artificielle",
       "en": "Artificial Intelligence"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/avantages-limites-publicite-ia-photo.webp",
     "imageAlt": {
       "fr": "Un analyste compare des créations publicitaires",
-      "en": "An analyst compares advertising concepts"
+      "en": "An analyst comparing two advertising concepts"
     },
     "url": {
       "fr": "/article-avantages-limites-publicite-ia.html?lang=fr",
-      "en": "/article-avantages-limites-publicite-ia.html?lang=fr"
+      "en": "/article-ai-generated-ads-pros-and-cons.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/video-publicitaire-ia?lang=fr"
+      "fr": "https://cdbprojects.com/video-publicitaire-ia?lang=fr",
+      "en": "/en/ai-advertising-video/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "L’IA peut accélérer la création de variantes et la mise en scène. Elle demande une validation humaine des produits, des messages et des droits avant diffusion."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une marque teste deux arrière-plans pour la même annonce. Elle garde le prix et la promesse identiques pour comparer les créations sur une période définie."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Identifier les gains possibles"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Les variantes de cadrage et de décor facilitent l’exploration visuelle. Estimez aussi le temps de contrôle, de correction et de validation."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Repérer les limites"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Les textes et détails peuvent être déformés. Contrôlez les affirmations et les droits des références. Les plateformes publicitaires peuvent refuser les présentations trompeuses."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Organiser un test"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Préparez deux variantes comparables, fixez votre indicateur et notez les dépenses. Examinez les résultats avec le contexte du ciblage et du budget."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un test utile change une seule variable principale. Si vous changez simultanément le public, le prix et la création, vous aurez du mal à attribuer un écart de résultats au visuel. Notez également la période et le volume de diffusion."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Lire un test avec prudence"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Dans un exemple fictif, deux visuels obtiennent respectivement 40 et 50 clics pour 1 000 impressions chacun. Les taux de clic sont de 4 % et 5 %. Ce petit écart ne suffit pas à conclure à une hausse des ventes. Examinez aussi les commandes, les coûts et la durée du test."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Identifier les gains possibles"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "L’IA peut faciliter l’exploration de décors et de variantes avant une campagne. Elle ne dispense pas de préparer les références ni de contrôler les résultats. Comparez le temps de préparation, de génération, de correction et de validation avec votre méthode habituelle. Notez les coûts réellement engagés."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Repérer les risques créatifs"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un visuel peut altérer un logo, une étiquette ou la taille apparente du produit. Une voix synthétique peut donner une impression de témoignage. Vérifiez les droits sur les références et évitez les affirmations trompeuses. Google Ads demande des annonces claires et honnêtes sur l’offre."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Vérifier la transparence applicable"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Dans l’Union européenne, l’article 50 du règlement sur l’IA prévoit des obligations de transparence selon le rôle et la nature du contenu. La Commission détaille notamment les hypertrucages. Examinez votre cas avec les règles applicables et les conditions du canal de diffusion. Conservez la décision de validation."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Organiser une comparaison utile"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Préparez deux variantes en conservant autant que possible le même public, le même prix et la même période. Définissez à l’avance votre indicateur principal. Si la variante A obtient 40 clics sur 1 000 impressions et B 50 sur 1 000, les taux sont de 4 % et 5 %. Examinez aussi les commandes et les dépenses."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Décider après le test"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Évaluez la fidélité des créations, le coût de production et les résultats commerciaux séparément. Un test court ou un faible volume peut rester peu concluant. Documentez les limites observées et gardez les versions validées. Pour une campagne complexe, demandez un devis détaillant les scènes, formats et corrections."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Faut-il signaler un contenu généré ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Les obligations dépendent du rôle, du contenu et du contexte. Consultez les indications de la Commission sur l’article 50 et les règles de la plateforme."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Comment comparer deux créations ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Fixez une période, un public et un budget comparables. Examinez clics, commandes et dépenses avant de conclure."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une baisse du coût de production ne garantit pas une amélioration des ventes. Mesurez séparément le coût créatif et les résultats."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Promesses vérifiables ?",
-            "Droits et règles de plateforme contrôlés ?",
-            "Indicateur défini avant diffusion ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "L’IA peut accélérer la création de variantes et la mise en scène. Elle demande une validation humaine des produits, des messages et des droits avant diffusion."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une marque teste deux arrière-plans pour la même annonce. Elle garde le prix et la promesse identiques pour comparer les créations sur une période définie."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Identifier les gains possibles"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Les variantes de cadrage et de décor facilitent l’exploration visuelle. Estimez aussi le temps de contrôle, de correction et de validation."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Repérer les limites"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Les textes et détails peuvent être déformés. Contrôlez les affirmations et les droits des références. Les plateformes publicitaires peuvent refuser les présentations trompeuses."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Organiser un test"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Préparez deux variantes comparables, fixez votre indicateur et notez les dépenses. Examinez les résultats avec le contexte du ciblage et du budget."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un test utile change une seule variable principale. Si vous changez simultanément le public, le prix et la création, vous aurez du mal à attribuer un écart de résultats au visuel. Notez également la période et le volume de diffusion."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Lire un test avec prudence"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Dans un exemple fictif, deux visuels obtiennent respectivement 40 et 50 clics pour 1 000 impressions chacun. Les taux de clic sont de 4 % et 5 %. Ce petit écart ne suffit pas à conclure à une hausse des ventes. Examinez aussi les commandes, les coûts et la durée du test."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Identifier les gains possibles"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "L’IA peut faciliter l’exploration de décors et de variantes avant une campagne. Elle ne dispense pas de préparer les références ni de contrôler les résultats. Comparez le temps de préparation, de génération, de correction et de validation avec votre méthode habituelle. Notez les coûts réellement engagés."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Repérer les risques créatifs"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un visuel peut altérer un logo, une étiquette ou la taille apparente du produit. Une voix synthétique peut donner une impression de témoignage. Vérifiez les droits sur les références et évitez les affirmations trompeuses. Google Ads demande des annonces claires et honnêtes sur l’offre."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Vérifier la transparence applicable"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Dans l’Union européenne, l’article 50 du règlement sur l’IA prévoit des obligations de transparence selon le rôle et la nature du contenu. La Commission détaille notamment les hypertrucages. Examinez votre cas avec les règles applicables et les conditions du canal de diffusion. Conservez la décision de validation."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Organiser une comparaison utile"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Préparez deux variantes en conservant autant que possible le même public, le même prix et la même période. Définissez à l’avance votre indicateur principal. Si la variante A obtient 40 clics sur 1 000 impressions et B 50 sur 1 000, les taux sont de 4 % et 5 %. Examinez aussi les commandes et les dépenses."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Décider après le test"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Évaluez la fidélité des créations, le coût de production et les résultats commerciaux séparément. Un test court ou un faible volume peut rester peu concluant. Documentez les limites observées et gardez les versions validées. Pour une campagne complexe, demandez un devis détaillant les scènes, formats et corrections."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Faut-il signaler un contenu généré ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Les obligations dépendent du rôle, du contenu et du contexte. Consultez les indications de la Commission sur l’article 50 et les règles de la plateforme."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Comment comparer deux créations ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Fixez une période, un public et un budget comparables. Examinez clics, commandes et dépenses avant de conclure."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une baisse du coût de production ne garantit pas une amélioration des ventes. Mesurez séparément le coût créatif et les résultats."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Promesses vérifiables ?",
+              "Droits et règles de plateforme contrôlés ?",
+              "Indicateur défini avant diffusion ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Découvrir les visuels publicitaires IA"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CDB Projects — grille tarifaire 07"
+              },
+              "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+            },
+            {
+              "label": {
+                "fr": "Commission européenne — transparence du règlement IA"
+              },
+              "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+            },
+            {
+              "label": {
+                "fr": "Google Ads — règles relatives aux déclarations trompeuses"
+              },
+              "url": "https://support.google.com/adspolicy/answer/6020955?hl=fr"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/video-publicitaire-ia?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "AI-generated ads are good at variety: ten backgrounds, five opening lines, three formats, in an afternoon. They’re bad at being right. They misspell labels, change products, and suggest things you never said. Use them to explore, and have a person approve every ad before it runs."
         },
-        "button": {
-          "fr": "Découvrir les visuels publicitaires IA"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "p",
+          "text": "We make AI images and videos for a living, so keep that in mind as you read."
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CDB Projects — grille tarifaire 07"
-            },
-            "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+        {
+          "type": "h2",
+          "text": "The Good and the Bad"
+        },
+        {
+          "type": "table",
+          "label": "AI-generated ads, good and bad",
+          "headers": {
+            "en": [
+              "What helps",
+              "What comes with it"
+            ]
           },
-          {
-            "label": {
-              "fr": "Commission européenne — transparence du règlement IA"
-            },
-            "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
-          },
-          {
-            "label": {
-              "fr": "Google Ads — règles relatives aux déclarations trompeuses"
-            },
-            "url": "https://support.google.com/adspolicy/answer/6020955?hl=fr"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/video-publicitaire-ia?lang=fr"
+          "rows": {
+            "en": [
+              [
+                "You can try many ideas early",
+                "You have to choose, and that takes time"
+              ],
+              [
+                "No location, no crew for a simple scene",
+                "The product may not look like yours"
+              ],
+              [
+                "Easy to adapt to each format",
+                "Text in the image can come out garbled"
+              ],
+              [
+                "A lower starting cost",
+                "A cheaper ad isn’t an ad that sells better"
+              ]
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "h2",
+          "text": "Count All the Hours"
+        },
+        {
+          "type": "p",
+          "text": "People count the minutes it takes to generate an image. Add the time to gather your photos, write the request, throw out the bad ones, fix the good one, and get it approved. Then compare that with how you do it today. Sometimes AI wins by a mile. Sometimes a photo by the window would have been faster."
+        },
+        {
+          "type": "h2",
+          "text": "Where AI Ads Go Wrong"
+        },
+        {
+          "type": "h3",
+          "text": "The product changes"
+        },
+        {
+          "type": "p",
+          "text": "The bottle gets taller, or the logo loses a letter. Check every image against the real thing."
+        },
+        {
+          "type": "h3",
+          "text": "The picture makes a promise"
+        },
+        {
+          "type": "p",
+          "text": "You wrote “moisturizing cream.” The image shows a 60-year-old with a teenager’s skin. In the US, an ad can mislead through what it implies, pictures included, and you need proof for that too."
+        },
+        {
+          "type": "h3",
+          "text": "A fake person sounds like a customer"
+        },
+        {
+          "type": "p",
+          "text": "The Federal Trade Commission doesn’t ban AI avatars in ads. But a fake testimonial is a fake testimonial, whoever reads it out."
+        },
+        {
+          "type": "h3",
+          "text": "Nobody says it’s AI"
+        },
+        {
+          "type": "p",
+          "text": "Since June 2026, New York requires a clear notice in ads that knowingly use a computer-made human performer, with some exceptions. If you also advertise in the European Union, look at its transparency rules for AI content. Ad platforms have policies too: Google’s requires ads to be clear and honest, and it covers manipulated media."
+        },
+        {
+          "type": "h2",
+          "text": "Test Two Versions Without Fooling Yourself"
+        },
+        {
+          "type": "p",
+          "text": "Change one thing. If you change the picture, the price, and the audience at the same time, you won’t know what made the difference."
+        },
+        {
+          "type": "p",
+          "text": "Here’s a made-up result:"
+        },
+        {
+          "type": "table",
+          "label": "A made-up test",
+          "headers": {
+            "en": [
+              "",
+              "Version A",
+              "Version B"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Times shown",
+                "1,000",
+                "1,000"
+              ],
+              [
+                "Clicks",
+                "40",
+                "50"
+              ],
+              [
+                "Click rate",
+                "4%",
+                "5%"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "It looks as if B wins. But ten clicks is a small gap, and it can easily be luck. Let the test run longer, and look at orders and at what you spent. A picture can get more clicks by being strange."
+        },
+        {
+          "type": "p",
+          "text": "Decide what you’re measuring before you start. If you wait until after, you’ll find a number that agrees with you."
+        },
+        {
+          "type": "h2",
+          "text": "Who Should Approve It?"
+        },
+        {
+          "type": "p",
+          "text": "One person, by name, who knows the product. Keep the approved version, the date, and the original photos. If a customer or a platform asks a question in six months, you’ll have the answer."
+        },
+        {
+          "type": "h2",
+          "text": "Before It Runs"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Every claim is one we can prove",
+              "The product matches the real one",
+              "We have the rights to the photos, music, and voices we used",
+              "No made-up customer",
+              "If there’s an AI person, the ad says so",
+              "We know which number we’ll look at, and when"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Take an ad you’ve already run. Ask AI for one new background, and keep everything else the same. That’s a fair test, and it’s small enough to do this week."
+        },
+        {
+          "type": "cta",
+          "text": "Have an ad you’d like to try in another version? Show it to us, and we’ll tell you what we’d change.",
+          "button": "See AI advertising video"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Federal Trade Commission, Advertising FAQ’s: A Guide for Small Business, opened December 30, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business"
+            },
+            {
+              "label": "Federal Trade Commission, The Consumer Reviews and Testimonials Rule: Questions and Answers, opened December 30, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+            },
+            {
+              "label": "New York General Business Law § 396-b, Advertisements, opened December 30, 2026",
+              "url": "https://www.nysenate.gov/legislation/laws/GBS/396-B"
+            },
+            {
+              "label": "Google Ads, Misrepresentation policy, opened December 30, 2026",
+              "url": "https://support.google.com/adspolicy/answer/6020955?hl=en"
+            },
+            {
+              "label": "European Commission, Transparency obligations under Article 50 of the AI Act, opened December 30, 2026",
+              "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+            },
+            {
+              "label": "CDB Projects, AI content rate card (PDF), opened December 30, 2026",
+              "url": "https://cdbprojects.com/pricing/CDL-07-AI-content-EN.pdf"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal advice. Other states and countries have their own rules."
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See AI advertising video",
+      "fr": "Découvrir les visuels publicitaires IA"
+    }
   },
   {
     "id": "trouver-templates-canva-professionnels",

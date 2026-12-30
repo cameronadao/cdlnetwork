@@ -95,11 +95,11 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/site-sur-mesure-ou-wordpress/` | `/en/articles/custom-website-or-wordpress-which-one-fits-your-business/` | `article-site-sur-mesure-ou-wordpress.html, article-custom-website-or-wordpress.html` |
 | article | `/fr/articles/site-auto-entrepreneur/` | `/en/articles/what-to-put-on-your-website-when-you-work-for-yourself/` | `article-site-auto-entrepreneur.html, article-website-when-you-work-for-yourself.html` |
 | article | `/fr/articles/cout-maintenance-site-internet/` | `/en/articles/how-much-does-website-maintenance-cost/` | `article-cout-maintenance-site-internet.html, article-website-maintenance-cost.html` |
-| article | `/fr/articles/prix-video-publicitaire-ia/` | — | `article-prix-video-publicitaire-ia.html` |
-| article | `/fr/articles/photos-produits-sans-shooting/` | — | `article-photos-produits-sans-shooting.html` |
-| article | `/fr/articles/ia-promouvoir-sa-marque/` | — | `article-ia-promouvoir-sa-marque.html` |
-| article | `/fr/articles/mannequin-virtuel-boutique/` | — | `article-mannequin-virtuel-boutique.html` |
-| article | `/fr/articles/avantages-limites-publicite-ia/` | — | `article-avantages-limites-publicite-ia.html` |
+| article | `/fr/articles/prix-video-publicitaire-ia/` | `/en/articles/how-much-does-an-ai-video-ad-cost/` | `article-prix-video-publicitaire-ia.html, article-ai-video-ad-cost.html` |
+| article | `/fr/articles/photos-produits-sans-shooting/` | `/en/articles/how-to-get-product-photos-without-a-full-photo-shoot/` | `article-photos-produits-sans-shooting.html, article-product-photos-without-a-photo-shoot.html` |
+| article | `/fr/articles/ia-promouvoir-sa-marque/` | `/en/articles/how-to-use-ai-to-promote-your-product-a-one-week-plan/` | `article-ia-promouvoir-sa-marque.html, article-use-ai-to-promote-a-product.html` |
+| article | `/fr/articles/mannequin-virtuel-boutique/` | `/en/articles/how-to-use-an-ai-model-in-your-online-clothing-store/` | `article-mannequin-virtuel-boutique.html, article-ai-model-for-online-clothing-store.html` |
+| article | `/fr/articles/avantages-limites-publicite-ia/` | `/en/articles/ai-generated-ads-what-they-do-well-and-where-they-go-wrong/` | `article-avantages-limites-publicite-ia.html, article-ai-generated-ads-pros-and-cons.html` |
 | article | `/fr/articles/trouver-templates-canva-professionnels/` | — | `article-trouver-templates-canva-professionnels.html` |
 | article | `/fr/articles/outils-numeriques-lancer-entreprise/` | — | `article-outils-numeriques-lancer-entreprise.html` |
 | article | `/fr/articles/creer-vendre-premier-produit-digital/` | — | `article-creer-vendre-premier-produit-digital.html` |
