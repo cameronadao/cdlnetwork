@@ -60,6 +60,9 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | page | `/fr/consultation-client-facialiste/` | `/en/facialist-client-consultation/` | `consultation-client-facialiste-methode-structurer.html` |
 | page | `/fr/valider-idee-entreprise/` | `/en/validate-business-idea/` | `valider-idee-entreprise-methode-fondations.html` |
 | page | `/fr/noel-sans-stress/` | `/en/stress-free-christmas/` | `noel-sans-stress-methode-organisation.html` |
+| article | `/fr/articles/par-ou-commencer-la-bible/` | `/en/articles/where-to-start-reading-the-bible-five-good-places/` | `article-par-ou-commencer-la-bible.html, article-where-to-start-reading-the-bible.html` |
+| article | — | `/en/articles/but-the-ai-said-you-were-open-what-to-do-when-a-chatbot-gets-your-business-wrong/` | `article-ai-said-you-were-open.html` |
+| article | `/fr/articles/ancien-prix-affiche-sur-votre-site-que-faire/` | — | `article-ancien-prix-affiche-sur-votre-site-que-faire.html` |
 | article | — | `/en/articles/a-shop-wants-to-carry-your-product-consignment-or-wholesale/` | `article-consignment-or-wholesale.html` |
 | article | `/fr/articles/demande-produit-gratuit-que-repondre/` | — | `article-demande-produit-gratuit-que-repondre.html` |
 | article | `/fr/articles/photo-client-site-autorisation/` | `/en/articles/can-you-use-a-customer-s-photo-on-your-website/` | `article-photo-client-site-autorisation.html, article-use-a-customers-photo-on-your-website.html` |

@@ -1,5 +1,628 @@
 [
   {
+    "id": "par-ou-commencer-la-bible",
+    "audience": "lifestyle-hobbyist",
+    "title": {
+      "fr": "Par où commencer la Bible ? Cinq points de départ",
+      "en": "Where to Start Reading the Bible: Five Good Places"
+    },
+    "seoTitle": {
+      "fr": "Par où commencer la Bible ? 5 points de départ | CDB Projects",
+      "en": "Where to Start Reading the Bible: 5 Places | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Marc, Ruth, Jonas ou les Psaumes ? Choisissez selon ce que vous cherchez, puis essayez sept jours de lecture avec trois questions simples.",
+      "en": "Mark, Ruth, Jonah, or the Psalms? Pick a starting point that fits what you’re after, then try seven days of reading with three simple questions."
+    },
+    "summary": {
+      "fr": "La première page n’est pas toujours la bonne. Choisissez selon ce que vous cherchez, puis essayez pendant sept jours.",
+      "en": "Page one isn’t always the best place. Pick a book that fits what you’re after, then give it seven days."
+    },
+    "category": {
+      "fr": "Lecture · Méthode",
+      "en": "Reading · How-to"
+    },
+    "publishedAt": "2026-12-30",
+    "image": "/assets/images/editorial/par-ou-commencer-la-bible-photo.webp",
+    "imageAlt": {
+      "fr": "Un livre épais rempli de marque-pages, posé près d’un carnet et d’un crayon",
+      "en": "A thick book full of bookmarks beside a notebook and a pencil"
+    },
+    "url": {
+      "fr": "/article-par-ou-commencer-la-bible.html?lang=fr",
+      "en": "/article-where-to-start-reading-the-bible.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=etsy-4554772054&lang=fr",
+      "en": "/product.html?id=etsy-4554772054&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir La boussole biblique",
+      "en": "See The Scripture Compass"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Commencez par l’évangile de Marc si vous voulez découvrir Jésus, par le livre de Ruth si vous aimez les histoires, par les Psaumes si vous traversez une période difficile. Évitez de partir de la première page avec l’idée d’aller jusqu’à la dernière : la Bible est une bibliothèque, pas un roman."
+        },
+        {
+          "type": "p",
+          "text": "Voici cinq points de départ, un essai de sept jours et trois questions pour lire un passage. Ce guide convient que vous soyez croyant, en recherche ou simplement curieux."
+        },
+        {
+          "type": "h2",
+          "text": "Choisir son point de départ"
+        },
+        {
+          "type": "table",
+          "label": "Choisir son point de départ",
+          "headers": {
+            "fr": [
+              "Ce que vous cherchez",
+              "Commencez par",
+              "Longueur"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Découvrir Jésus",
+                "L’évangile de Marc",
+                "16 chapitres"
+              ],
+              [
+                "Une belle histoire courte",
+                "Ruth",
+                "4 chapitres"
+              ],
+              [
+                "Un récit surprenant, avec de l’humour",
+                "Jonas",
+                "4 chapitres"
+              ],
+              [
+                "Des mots pour ce que vous ressentez",
+                "Psaumes 13, 23, 42 et 130",
+                "4 poèmes"
+              ],
+              [
+                "Comprendre les grandes références culturelles",
+                "Genèse 1 à 3, puis Exode 1 à 20",
+                "23 chapitres"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Beaucoup de guides conseillent un évangile en premier, souvent Marc. Le site catholique Aleteia rappelle qu’il est le plus court, tout en jugeant qu’il n’est « peut-être pas le plus facile ». C’est juste : Marc va vite et explique peu. Prenez une édition avec des notes."
+        },
+        {
+          "type": "h2",
+          "text": "Pourquoi la première page n’est pas toujours la bonne"
+        },
+        {
+          "type": "p",
+          "text": "La Genèse se lit bien. L’Exode aussi, jusqu’au chapitre 20 environ. Ensuite viennent la description détaillée d’un sanctuaire, puis le Lévitique et ses règles de sacrifice. C’est un endroit où il est facile de décrocher."
+        },
+        {
+          "type": "p",
+          "text": "Ces chapitres ont leur intérêt, mais ils demandent du contexte. Gardez-les pour plus tard. Vous ne trichez pas en changeant l’ordre : les livres de la Bible n’ont pas été écrits dans l’ordre où ils sont rangés."
+        },
+        {
+          "type": "h2",
+          "text": "Quelle Bible prendre ?"
+        },
+        {
+          "type": "p",
+          "text": "La meilleure traduction pour débuter est celle que vous comprenez."
+        },
+        {
+          "type": "table",
+          "label": "Quelle Bible prendre ?",
+          "headers": {
+            "fr": [
+              "Votre besoin",
+              "Traductions à essayer"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Lire facilement",
+                "Nouvelle Français courant ou Bible du Semeur"
+              ],
+              [
+                "Comprendre le contexte",
+                "Traduction œcuménique de la Bible (TOB) ou Bible de Jérusalem, dans une édition avec notes"
+              ],
+              [
+                "Une langue plus classique",
+                "Louis Segond 1910, que l’on trouve gratuitement en ligne"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Lisez le même passage, par exemple le psaume 23, dans deux traductions. Gardez celle qui vous donne envie de continuer."
+        },
+        {
+          "type": "h3",
+          "text": "Bible catholique ou protestante ?"
+        },
+        {
+          "type": "p",
+          "text": "Les Bibles protestantes contiennent 66 livres. Les Bibles catholiques en ajoutent sept, dont Tobie et la Sagesse. Les cinq points de départ ci-dessus se trouvent dans les deux."
+        },
+        {
+          "type": "p",
+          "text": "Un détail peut surprendre : les Bibles liturgiques, comme celle de l’AELF, numérotent la plupart des psaumes avec un chiffre de moins. Le psaume 23 y porte le numéro 22."
+        },
+        {
+          "type": "h2",
+          "text": "Trois questions pour lire un passage"
+        },
+        {
+          "type": "p",
+          "text": "Prenez un carnet et répondez en une phrase à chaque question."
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Que se passe-t-il ? Qui parle, à qui, et que change ce moment ?",
+              "Qu’est-ce qui me surprend ? Un geste, un mot, un silence. Notez aussi ce qui vous choque.",
+              "Qu’est-ce que je garde ? Une idée, une question ou rien du tout. Les trois réponses sont bonnes."
+            ]
+          }
+        },
+        {
+          "type": "h3",
+          "text": "Un exemple avec Ruth 1"
+        },
+        {
+          "type": "p",
+          "text": "Noémi a perdu son mari et ses deux fils en terre étrangère. Elle rentre chez elle et demande à ses belles-filles de ne pas la suivre. Ruth refuse : « Où tu iras j’irai, où tu demeureras je demeurerai » (Ruth 1:16, Segond 1910)."
+        },
+        {
+          "type": "table",
+          "label": "Un exemple avec Ruth 1",
+          "headers": {
+            "fr": [
+              "La question",
+              "Une réponse possible"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Que se passe-t-il ?",
+                "Une veuve choisit de rester avec une autre veuve, alors que rien ne l’y oblige."
+              ],
+              [
+                "Qu’est-ce qui me surprend ?",
+                "Cette phrase, parfois lue aux mariages, s’adresse à une belle-mère."
+              ],
+              [
+                "Qu’est-ce que je garde ?",
+                "Une question : à qui ai-je été fidèle quand cela ne me rapportait rien ?"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Un essai de sept jours"
+        },
+        {
+          "type": "p",
+          "text": "Comptez dix à quinze minutes par jour."
+        },
+        {
+          "type": "table",
+          "label": "Un essai de sept jours",
+          "headers": {
+            "fr": [
+              "Jour",
+              "Lecture",
+              "À noter"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "1",
+                "Ruth 1",
+                "Qu’est-ce que Ruth abandonne ?"
+              ],
+              [
+                "2",
+                "Ruth 2",
+                "Qui se montre généreux, et comment ?"
+              ],
+              [
+                "3",
+                "Ruth 3 et 4",
+                "Qu’est-ce qui a changé pour Noémi ?"
+              ],
+              [
+                "4",
+                "Psaume 13",
+                "À quel moment le ton bascule-t-il ?"
+              ],
+              [
+                "5",
+                "Jonas 1 et 2",
+                "Pourquoi Jonas s’enfuit-il ?"
+              ],
+              [
+                "6",
+                "Jonas 3 et 4",
+                "Que répondriez-vous à la dernière question ?"
+              ],
+              [
+                "7",
+                "Marc 1",
+                "Quel est le rythme de ce récit ?"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Si le septième jour vous plaît, continuez Marc à raison d’un chapitre par jour. Vous aurez terminé quinze jours plus tard."
+        },
+        {
+          "type": "p",
+          "text": "Vous avez sauté un jour ? Reprenez là où vous étiez."
+        },
+        {
+          "type": "h2",
+          "text": "Que faire d’un passage qui choque ?"
+        },
+        {
+          "type": "p",
+          "text": "La Bible contient des guerres, des injustices et des lois très éloignées de nous. Vous n’avez pas à les trouver belles."
+        },
+        {
+          "type": "p",
+          "text": "Demandez-vous d’abord si le texte approuve ce qu’il raconte ou s’il le montre seulement. Lisez ensuite la note de votre édition. Si la question reste ouverte, écrivez-la et passez à la suite. Un doute noté vaut mieux qu’une explication inventée."
+        },
+        {
+          "type": "h2",
+          "text": "Et après les sept jours ?"
+        },
+        {
+          "type": "p",
+          "text": "Pour continuer avec un fil à suivre, La boussole biblique propose un parcours de douze semaines. Chaque semaine réunit quelques livres, leur contexte, des passages à lire, une question et un exercice à remplir. Le cahier est un PDF en français, à imprimer. Il ne suppose aucune croyance et suit les 66 livres des Bibles protestantes."
+        },
+        {
+          "type": "cta",
+          "text": "Douze semaines, 66 livres, un crayon : le cahier vous dit quoi lire et vous laisse la place d’écrire.",
+          "button": "Voir La boussole biblique"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Aleteia, Par où commencer la lecture de la Bible ?, 2 août 2024, consulté le 30 décembre 2026",
+              "url": "https://fr.aleteia.org/2024/08/02/par-ou-commencer-la-lecture-de-la-bible/"
+            },
+            {
+              "label": "AELF, La Bible, liste des livres et numérotation des psaumes, consulté le 30 décembre 2026",
+              "url": "https://www.aelf.org/bible"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cet article donne des repères de lecture. Il ne remplace pas l’enseignement d’une communauté religieuse ni un cours d’histoire. Il a été préparé avec l’aide d’un outil d’IA et publié par CDB Projects, qui en répond. Le cahier cité est le nôtre."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "Start with the Gospel of Mark if you want to meet Jesus, with Ruth if you like a good story, or with a few Psalms if you’re having a hard time. Don’t open to page one and plan to read straight through. The Bible is a library, not a novel, and you’re allowed to pick the shelf."
+        },
+        {
+          "type": "p",
+          "text": "Here are five places to begin, a seven-day trial, and three questions to ask any passage. It works whether you believe, you’re not sure, or you’re just curious."
+        },
+        {
+          "type": "h2",
+          "text": "Pick Your Starting Point"
+        },
+        {
+          "type": "table",
+          "label": "Pick your starting point",
+          "headers": {
+            "en": [
+              "What you’re after",
+              "Start with",
+              "Length"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Who Jesus is",
+                "The Gospel of Mark",
+                "16 chapters"
+              ],
+              [
+                "A short, beautiful story",
+                "Ruth",
+                "4 chapters"
+              ],
+              [
+                "Something strange and a little funny",
+                "Jonah",
+                "4 chapters"
+              ],
+              [
+                "Words for how you feel",
+                "Psalms 13, 23, 42, and 130",
+                "4 poems"
+              ],
+              [
+                "The stories everyone refers to",
+                "Genesis 1–3, then Exodus 1–20",
+                "23 chapters"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h3",
+          "text": "Mark or John?"
+        },
+        {
+          "type": "p",
+          "text": "You’ll hear both. Bible Study Tools calls John one of the most popular starting points suggested by pastors. Bart Ehrman, who studies the New Testament as a historian, suggests Mark, because scholars think it was written first."
+        },
+        {
+          "type": "p",
+          "text": "Mark is the shortest Gospel, and it moves fast. John slows down and explains more. If you have a free evening, read the first chapter of each and go with the one you want to keep reading."
+        },
+        {
+          "type": "h2",
+          "text": "Why Page One Is Where Many Plans Stall"
+        },
+        {
+          "type": "p",
+          "text": "Genesis reads well. So does Exodus, up to about chapter 20. Then you get detailed building instructions for a sanctuary, followed by Leviticus and its rules for sacrifices. It’s an easy place to quit."
+        },
+        {
+          "type": "p",
+          "text": "Those chapters matter, but they need background. Save them. You aren’t cheating by skipping around: the books weren’t written in the order they’re printed."
+        },
+        {
+          "type": "h2",
+          "text": "Which Bible Should You Get?"
+        },
+        {
+          "type": "p",
+          "text": "The best one to start with is the one you understand."
+        },
+        {
+          "type": "table",
+          "label": "Which Bible should you get?",
+          "headers": {
+            "en": [
+              "What you need",
+              "Translations to try"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Easy reading",
+                "New Living Translation (NLT) or Common English Bible (CEB)"
+              ],
+              [
+                "Notes and background",
+                "A study edition of the NIV or NRSV, or the New American Bible (NABRE), which prints notes with the text"
+              ],
+              [
+                "The classic sound",
+                "King James Version (KJV)"
+              ],
+              [
+                "Free and in modern English",
+                "World English Bible (WEB), which is in the public domain"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Before you buy, read Psalm 23 in two of them. Keep the one that makes you want to turn the page."
+        },
+        {
+          "type": "h3",
+          "text": "Catholic or Protestant?"
+        },
+        {
+          "type": "p",
+          "text": "Protestant Bibles have 66 books. Catholic Bibles have seven more, including Tobit and Wisdom, along with longer versions of Esther and Daniel. All five starting points above are in both."
+        },
+        {
+          "type": "h2",
+          "text": "Three Questions for Any Passage"
+        },
+        {
+          "type": "p",
+          "text": "Grab a notebook and give each one a single sentence."
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "What’s happening? Who’s talking, who’s listening, and what changes?",
+              "What surprises me? A gesture, a word, a silence. Write down what bothers you, too.",
+              "What am I taking with me? An idea, a question, or nothing at all. All three count."
+            ]
+          }
+        },
+        {
+          "type": "h3",
+          "text": "Try it on Ruth 1"
+        },
+        {
+          "type": "p",
+          "text": "Naomi has lost her husband and both sons in a foreign country. She’s going home, and she tells her daughters-in-law not to come with her. Ruth won’t hear it: “Where you go, I will go; and where you stay, I will stay” (Ruth 1:16, World English Bible)."
+        },
+        {
+          "type": "table",
+          "label": "Try it on Ruth 1",
+          "headers": {
+            "en": [
+              "The question",
+              "One possible answer"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "What’s happening?",
+                "One widow decides to stay with another, when nothing says she has to."
+              ],
+              [
+                "What surprises me?",
+                "People read this line at weddings. Ruth is saying it to her mother-in-law."
+              ],
+              [
+                "What am I taking with me?",
+                "A question: who have I stood by when there was nothing in it for me?"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "A Seven-Day Trial"
+        },
+        {
+          "type": "p",
+          "text": "Set aside ten to fifteen minutes a day."
+        },
+        {
+          "type": "table",
+          "label": "A seven-day trial",
+          "headers": {
+            "en": [
+              "Day",
+              "Read",
+              "Write down"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "1",
+                "Ruth 1",
+                "What is Ruth giving up?"
+              ],
+              [
+                "2",
+                "Ruth 2",
+                "Who’s generous here, and how?"
+              ],
+              [
+                "3",
+                "Ruth 3–4",
+                "What has changed for Naomi?"
+              ],
+              [
+                "4",
+                "Psalm 13",
+                "Where does the mood turn?"
+              ],
+              [
+                "5",
+                "Jonah 1–2",
+                "Why does Jonah run?"
+              ],
+              [
+                "6",
+                "Jonah 3–4",
+                "The book ends on a question. What’s your answer?"
+              ],
+              [
+                "7",
+                "Mark 1",
+                "How fast does this story move?"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If day seven goes well, stay with Mark, one chapter a day. You’ll finish it fifteen days later."
+        },
+        {
+          "type": "p",
+          "text": "Missed a day? Pick up where you stopped. There’s nothing to catch up on."
+        },
+        {
+          "type": "h2",
+          "text": "What If a Passage Upsets You?"
+        },
+        {
+          "type": "p",
+          "text": "There are wars in the Bible, and injustice, and laws that belong to a very different world. You don’t have to like them."
+        },
+        {
+          "type": "p",
+          "text": "Ask first whether the text approves of what it’s describing or is only showing it to you. Then read the note in your edition. Still stuck? Write the question down and keep going. An honest question beats an answer you made up."
+        },
+        {
+          "type": "h2",
+          "text": "After the Seven Days"
+        },
+        {
+          "type": "p",
+          "text": "If you’d like a path to follow, The Scripture Compass is a twelve-week workbook. Each week puts a few books together, gives you the background, suggests passages to read, and leaves you a question and an exercise to fill in. It’s a PDF to print, and you read from your own Bible beside it. It doesn’t assume you believe anything, and it follows the 66 books of Protestant Bibles."
+        },
+        {
+          "type": "cta",
+          "text": "Twelve weeks, 66 books, one pencil. The workbook tells you what to read and leaves you room to write.",
+          "button": "See The Scripture Compass"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Bible Study Tools, 10 Best Places to Start Reading the Bible, opened December 30, 2026",
+              "url": "https://www.biblestudytools.com/bible-study/explore-the-bible/10-best-places-to-start-reading-the-bible.html"
+            },
+            {
+              "label": "Bart Ehrman, How to Read the Bible, opened December 30, 2026",
+              "url": "https://www.bartehrman.com/how-to-read-the-bible/"
+            },
+            {
+              "label": "United States Conference of Catholic Bishops, Books of the Bible, opened December 30, 2026",
+              "url": "https://bible.usccb.org/bible"
+            },
+            {
+              "label": "World English Bible, public domain text, opened December 30, 2026",
+              "url": "https://ebible.org/web/"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "This is a reading guide. It doesn’t replace the teaching of a faith community or a history course. It was prepared with the help of an AI tool and published by CDB Projects, which stands behind it. The workbook mentioned is ours."
+        }
+      ]
+    }
+  },
+  {
     "id": "ai-said-you-were-open",
     "audience": "business-builder",
     "title": {
