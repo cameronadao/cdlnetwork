@@ -8,6 +8,18 @@ const MAX_LISTINGS = 1000;
 const SNAPSHOT_KEY = 'catalogue';
 const SNAPSHOT_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 const COVER_OVERRIDES = {
+  '4649449763': {
+    fr: '/assets/images/kids-flash-cards-routine-cover-fr.jpg',
+    en: '/assets/images/kids-flash-cards-routine-cover-en.jpg'
+  },
+  '4649437358': {
+    fr: '/assets/images/beauty-gift-loyalty-cards-cover-fr.jpg',
+    en: '/assets/images/beauty-gift-loyalty-cards-cover-en.jpg'
+  },
+  '4649403230': {
+    fr: '/assets/images/six-printable-posters-cover-fr.jpg',
+    en: '/assets/images/six-printable-posters-cover-en.jpg'
+  },
   '4623387359': {
     fr: '/assets/images/beauty-studio-welcome-guide-cover-fr.jpg',
     en: '/assets/images/beauty-studio-welcome-guide-cover-en.jpg'
