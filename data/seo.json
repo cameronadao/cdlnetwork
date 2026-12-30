@@ -752,6 +752,16 @@
         "description": "Choisissez une scène, préparez l'heure sur une page, corrigez sans couper. 17 chapitres, 12 outils, 6 séances prêtes. Ebook EPUB."
       }
     },
+    "learning-kituba": {
+      "en": {
+        "title": "Learn Kituba: Dialogues and Worksheets",
+        "description": "Start speaking Kituba (Munukutuba): 18 short chapters, 20 translated dialogues, 10 worksheets, and a thirty-day plan. EPUB ebook in English."
+      },
+      "fr": {
+        "title": "Apprendre le kituba : dialogues et fiches",
+        "description": "Débuter en kituba (munukutuba) : 18 chapitres courts, 20 dialogues traduits, 10 fiches et un plan de trente jours. Ebook EPUB en français."
+      }
+    },
     "we-met-on-saturday": {
       "en": {
         "title": "Market Booth Follow-Up: The Guide",

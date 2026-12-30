@@ -24,7 +24,7 @@ for (const name of await readdir(root)) {
     || /^[0-9a-f]{32,64}\.txt$/.test(name)) // IndexNow key, read by Bing
     await cp(join(root,name),join(output,name));
 }
-for (const dir of ['assets','css','js','data','pricing','en','newsletter']) {
+for (const dir of ['assets','css','js','data','pricing','en','newsletter','offres','offers']) {
   if (await exists(join(root,dir))) await cp(join(root,dir),join(output,dir),{recursive:true});
 }
 const translations = JSON.parse(await readFile('data/translations.json','utf8'));
@@ -211,4 +211,3 @@ for (const block of historical.match(/<url>[\s\S]*?<\/url>/g) || []) {
 await writeFile(join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n'+
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+urls.join('\n')+'\n</urlset>\n');
 console.log('Localized routes generated:', urls.length);
-
