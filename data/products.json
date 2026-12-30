@@ -542,6 +542,9 @@
       ]
     },
     "status": "published",
+    "aliasIds": [
+      "etsy-4569454342"
+    ],
     "purchaseUrl": "https://buy.stripe.com/00waEX9LS0vsdLOdjJ4Vy1X",
     "translations": {
       "en": {
@@ -1727,7 +1730,9 @@
     "productGroup": "Learning & Guides",
     "productFamily": "learning-guides",
     "productType": "reference-guide",
-    "marketSegments": ["Spirituality"],
+    "marketSegments": [
+      "Spirituality"
+    ],
     "subject": "Religion et spiritualité",
     "language": [
       "en",
@@ -1766,7 +1771,9 @@
     "productGroup": "Learning & Guides",
     "productFamily": "learning-guides",
     "productType": "guidebook",
-    "marketSegments": ["Spirituality"],
+    "marketSegments": [
+      "Spirituality"
+    ],
     "language": "en",
     "price": 5.99,
     "currency": "EUR",
@@ -2046,7 +2053,9 @@
     "productGroup": "Learning & Guides",
     "productFamily": "learning-guides",
     "productType": "guidebook",
-    "marketSegments": ["Spirituality"],
+    "marketSegments": [
+      "Spirituality"
+    ],
     "language": [
       "en",
       "fr"
@@ -3096,8 +3105,8 @@
   {
     "id": "etsy-4561070649",
     "title": "AI Marketing Library · 147",
-    "shortDescription": "The 147-page edition brings together strategy, a handbook and a return calculator for planning and costing a marketing project.",
-    "description": "The 147-page edition brings together strategy, a handbook and a return calculator for planning and costing a marketing project.\n\nEnglish · ZIP\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP archive before opening its contents.",
+    "shortDescription": "Two PDFs and an Excel calculator to plan where AI fits in your marketing.",
+    "description": "Two PDFs and an Excel calculator to plan where AI fits in your marketing.\n\n**What you receive**\n\n- **Executive Briefing** (43 pages): a strategic read in 10 sections, with an action plan.\n- **Operational Handbook** (105 pages): 17 chapters and 6 appendices, from search to measurement, with a 90-day roadmap.\n- **Excel calculator**: 4 modules to fill in (traffic, email, advertising, content).\n\n**Which edition to choose**\n\nThis is the first of three editions. The “343” and “Guidebook” editions already contain all of its files: choose only one.\n\n**Good to know**\n\n- All files are in English.\n- The tools and rules mentioned change over time: check them before an important decision.\n- These guides promise no guaranteed result and do not replace legal advice.\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP file to open its contents.",
     "category": "Libraries & Collections",
     "productGroup": "Libraries & Collections",
     "productFamily": "libraries-collections",
@@ -3121,21 +3130,21 @@
     "translations": {
       "fr": {
         "title": "Bibliothèque IA · 147 pages",
-        "shortDescription": "Cette édition rassemble stratégie, manuel et calculateur de rentabilité pour préparer un projet marketing et estimer son coût.",
-        "description": "Cette édition rassemble stratégie, manuel et calculateur de rentabilité pour préparer un projet marketing et estimer son coût.\n\nAnglais · ZIP\n\nAprès le paiement, vous recevrez par e-mail un lien de téléchargement privé valable 24 heures. Décompressez l’archive ZIP pour accéder à son contenu."
+        "shortDescription": "Deux PDF et un calculateur Excel, en anglais, pour préparer la place de l’IA dans votre marketing.",
+        "description": "Deux PDF et un calculateur Excel, en anglais, pour préparer la place de l’IA dans votre marketing.\n\n**Ce que vous recevez**\n\n- **Executive Briefing** (43 pages) : une lecture stratégique en 10 sections, avec un plan d’action.\n- **Operational Handbook** (105 pages) : 17 chapitres et 6 annexes, de la recherche à la mesure des résultats, avec une feuille de route de 90 jours.\n- **Calculateur Excel** : 4 modules à remplir (trafic, e-mail, publicité, contenu).\n\n**Quelle édition choisir**\n\nCette édition est la première des trois. Les éditions « 343 pages » et « Édition guide » contiennent déjà tous ses fichiers : choisissez-en une seule.\n\n**Bon à savoir**\n\n- Tous les fichiers sont en anglais.\n- Les outils et les règles cités évoluent : vérifiez-les avant une décision importante.\n- Ces guides n’annoncent aucun résultat garanti et ne remplacent pas un conseil juridique.\n\nAprès le paiement, vous recevrez par e-mail un lien de téléchargement privé valable 24 heures. Décompressez le fichier ZIP pour ouvrir son contenu."
       },
       "en": {
         "title": "AI Marketing Library · 147",
-        "shortDescription": "The 147-page edition brings together strategy, a handbook and a return calculator for planning and costing a marketing project.",
-        "description": "The 147-page edition brings together strategy, a handbook and a return calculator for planning and costing a marketing project.\n\nEnglish · ZIP\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP archive before opening its contents."
+        "shortDescription": "Two PDFs and an Excel calculator to plan where AI fits in your marketing.",
+        "description": "Two PDFs and an Excel calculator to plan where AI fits in your marketing.\n\n**What you receive**\n\n- **Executive Briefing** (43 pages): a strategic read in 10 sections, with an action plan.\n- **Operational Handbook** (105 pages): 17 chapters and 6 appendices, from search to measurement, with a 90-day roadmap.\n- **Excel calculator**: 4 modules to fill in (traffic, email, advertising, content).\n\n**Which edition to choose**\n\nThis is the first of three editions. The “343” and “Guidebook” editions already contain all of its files: choose only one.\n\n**Good to know**\n\n- All files are in English.\n- The tools and rules mentioned change over time: check them before an important decision.\n- These guides promise no guaranteed result and do not replace legal advice.\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP file to open its contents."
       }
     }
   },
   {
     "id": "etsy-4561108822",
     "title": "AI Marketing Library · 343",
-    "shortDescription": "The 343-page edition pairs marketing strategy with operating procedures, templates and a return calculator.",
-    "description": "The 343-page edition pairs marketing strategy with operating procedures, templates and a return calculator.\n\nEnglish · ZIP\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP archive before opening its contents.",
+    "shortDescription": "Three PDFs and an Excel calculator to move from strategy to procedures.",
+    "description": "Three PDFs and an Excel calculator to move from strategy to procedures.\n\n**What you receive**\n\n- **Executive Briefing** (43 pages): a strategic read in 10 sections, with an action plan.\n- **Operational Handbook** (105 pages): 17 chapters and 6 appendices, from search to measurement, with a 90-day roadmap.\n- **Operations Manual** (196 pages): 11 chapters and 4 appendices, including a maturity assessment, a vendor scorecard, and a compliance checklist.\n- **Excel calculator**: 4 modules to fill in (traffic, email, advertising, content).\n\n**Which edition to choose**\n\nThis edition includes every file in the “147” edition and adds the Operations Manual. The “Guidebook” edition already contains everything here: choose only one.\n\n**Good to know**\n\n- All files are in English.\n- The tools and rules mentioned change over time: check them before an important decision.\n- These guides promise no guaranteed result and do not replace legal advice.\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP file to open its contents.",
     "category": "Libraries & Collections",
     "productGroup": "Libraries & Collections",
     "productFamily": "libraries-collections",
@@ -3159,21 +3168,21 @@
     "translations": {
       "fr": {
         "title": "Bibliothèque IA · 343 pages",
-        "shortDescription": "Cette édition approfondit les procédures marketing et associe stratégie, modèles et calcul de rentabilité.",
-        "description": "Cette édition approfondit les procédures marketing et associe stratégie, modèles et calcul de rentabilité.\n\nAnglais · ZIP\n\nAprès le paiement, vous recevrez par e-mail un lien de téléchargement privé valable 24 heures. Décompressez l’archive ZIP pour accéder à son contenu."
+        "shortDescription": "Trois PDF et un calculateur Excel, en anglais, pour passer de la stratégie aux procédures.",
+        "description": "Trois PDF et un calculateur Excel, en anglais, pour passer de la stratégie aux procédures.\n\n**Ce que vous recevez**\n\n- **Executive Briefing** (43 pages) : une lecture stratégique en 10 sections, avec un plan d’action.\n- **Operational Handbook** (105 pages) : 17 chapitres et 6 annexes, de la recherche à la mesure des résultats, avec une feuille de route de 90 jours.\n- **Operations Manual** (196 pages) : 11 chapitres et 4 annexes, dont une évaluation de maturité, une grille pour comparer les fournisseurs et une liste de contrôle réglementaire.\n- **Calculateur Excel** : 4 modules à remplir (trafic, e-mail, publicité, contenu).\n\n**Quelle édition choisir**\n\nCette édition reprend tous les fichiers de l’édition « 147 pages » et ajoute l’Operations Manual. L’« Édition guide » contient déjà tout ce qui est ici : choisissez-en une seule.\n\n**Bon à savoir**\n\n- Tous les fichiers sont en anglais.\n- Les outils et les règles cités évoluent : vérifiez-les avant une décision importante.\n- Ces guides n’annoncent aucun résultat garanti et ne remplacent pas un conseil juridique.\n\nAprès le paiement, vous recevrez par e-mail un lien de téléchargement privé valable 24 heures. Décompressez le fichier ZIP pour ouvrir son contenu."
       },
       "en": {
         "title": "AI Marketing Library · 343",
-        "shortDescription": "The 343-page edition pairs marketing strategy with operating procedures, templates and a return calculator.",
-        "description": "The 343-page edition pairs marketing strategy with operating procedures, templates and a return calculator.\n\nEnglish · ZIP\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP archive before opening its contents."
+        "shortDescription": "Three PDFs and an Excel calculator to move from strategy to procedures.",
+        "description": "Three PDFs and an Excel calculator to move from strategy to procedures.\n\n**What you receive**\n\n- **Executive Briefing** (43 pages): a strategic read in 10 sections, with an action plan.\n- **Operational Handbook** (105 pages): 17 chapters and 6 appendices, from search to measurement, with a 90-day roadmap.\n- **Operations Manual** (196 pages): 11 chapters and 4 appendices, including a maturity assessment, a vendor scorecard, and a compliance checklist.\n- **Excel calculator**: 4 modules to fill in (traffic, email, advertising, content).\n\n**Which edition to choose**\n\nThis edition includes every file in the “147” edition and adds the Operations Manual. The “Guidebook” edition already contains everything here: choose only one.\n\n**Good to know**\n\n- All files are in English.\n- The tools and rules mentioned change over time: check them before an important decision.\n- These guides promise no guaranteed result and do not replace legal advice.\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP file to open its contents."
       }
     }
   },
   {
     "id": "etsy-4561114970",
     "title": "AI Marketing Library · Guidebook",
-    "shortDescription": "Use the guidebook to connect strategic choices with team procedures and return estimates.",
-    "description": "Use the guidebook to connect strategic choices with team procedures and return estimates.\n\nEnglish · ZIP\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP archive before opening its contents.",
+    "shortDescription": "Four PDFs and an Excel calculator: the most complete of the three editions.",
+    "description": "Four PDFs and an Excel calculator: the most complete of the three editions.\n\n**What you receive**\n\n- **Executive Briefing** (43 pages): a strategic read in 10 sections, with an action plan.\n- **Operational Handbook** (105 pages): 17 chapters and 6 appendices, from search to measurement, with a 90-day roadmap.\n- **Operations Manual** (196 pages): 11 chapters and 4 appendices, including a maturity assessment, a vendor scorecard, and a compliance checklist.\n- **Practitioner’s Guidebook** (26 pages): 9 stages, from assessment to practice, with exercises and a glossary.\n- **Excel calculator**: 4 modules to fill in (traffic, email, advertising, content).\n\n**Which edition to choose**\n\nThis edition includes every file in the “147” and “343” editions and adds the Practitioner’s Guidebook. If you already own one of them, much of the content will be the same.\n\n**Good to know**\n\n- All files are in English.\n- The tools and rules mentioned change over time: check them before an important decision.\n- These guides promise no guaranteed result and do not replace legal advice.\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP file to open its contents.",
     "category": "Libraries & Collections",
     "productGroup": "Libraries & Collections",
     "productFamily": "libraries-collections",
@@ -3197,13 +3206,13 @@
     "translations": {
       "fr": {
         "title": "Bibliothèque IA · Édition guide",
-        "shortDescription": "Utilisez le guide pour relier les choix stratégiques aux procédures de votre équipe et au suivi de la rentabilité.",
-        "description": "Utilisez le guide pour relier les choix stratégiques aux procédures de votre équipe et au suivi de la rentabilité.\n\nAnglais · ZIP\n\nAprès le paiement, vous recevrez par e-mail un lien de téléchargement privé valable 24 heures. Décompressez l’archive ZIP pour accéder à son contenu."
+        "shortDescription": "Quatre PDF et un calculateur Excel, en anglais : l’édition la plus complète des trois.",
+        "description": "Quatre PDF et un calculateur Excel, en anglais : l’édition la plus complète des trois.\n\n**Ce que vous recevez**\n\n- **Executive Briefing** (43 pages) : une lecture stratégique en 10 sections, avec un plan d’action.\n- **Operational Handbook** (105 pages) : 17 chapitres et 6 annexes, de la recherche à la mesure des résultats, avec une feuille de route de 90 jours.\n- **Operations Manual** (196 pages) : 11 chapitres et 4 annexes, dont une évaluation de maturité, une grille pour comparer les fournisseurs et une liste de contrôle réglementaire.\n- **Practitioner’s Guidebook** (26 pages) : 9 étapes, de l’état des lieux à la pratique, avec des exercices et un glossaire.\n- **Calculateur Excel** : 4 modules à remplir (trafic, e-mail, publicité, contenu).\n\n**Quelle édition choisir**\n\nCette édition reprend tous les fichiers des éditions « 147 pages » et « 343 pages » et ajoute le Practitioner’s Guidebook. Si vous avez déjà l’une des deux, une grande partie du contenu sera la même.\n\n**Bon à savoir**\n\n- Tous les fichiers sont en anglais.\n- Les outils et les règles cités évoluent : vérifiez-les avant une décision importante.\n- Ces guides n’annoncent aucun résultat garanti et ne remplacent pas un conseil juridique.\n\nAprès le paiement, vous recevrez par e-mail un lien de téléchargement privé valable 24 heures. Décompressez le fichier ZIP pour ouvrir son contenu."
       },
       "en": {
         "title": "AI Marketing Library · Guidebook",
-        "shortDescription": "Use the guidebook to connect strategic choices with team procedures and return estimates.",
-        "description": "Use the guidebook to connect strategic choices with team procedures and return estimates.\n\nEnglish · ZIP\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP archive before opening its contents."
+        "shortDescription": "Four PDFs and an Excel calculator: the most complete of the three editions.",
+        "description": "Four PDFs and an Excel calculator: the most complete of the three editions.\n\n**What you receive**\n\n- **Executive Briefing** (43 pages): a strategic read in 10 sections, with an action plan.\n- **Operational Handbook** (105 pages): 17 chapters and 6 appendices, from search to measurement, with a 90-day roadmap.\n- **Operations Manual** (196 pages): 11 chapters and 4 appendices, including a maturity assessment, a vendor scorecard, and a compliance checklist.\n- **Practitioner’s Guidebook** (26 pages): 9 stages, from assessment to practice, with exercises and a glossary.\n- **Excel calculator**: 4 modules to fill in (traffic, email, advertising, content).\n\n**Which edition to choose**\n\nThis edition includes every file in the “147” and “343” editions and adds the Practitioner’s Guidebook. If you already own one of them, much of the content will be the same.\n\n**Good to know**\n\n- All files are in English.\n- The tools and rules mentioned change over time: check them before an important decision.\n- These guides promise no guaranteed result and do not replace legal advice.\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP file to open its contents."
       }
     }
   },
