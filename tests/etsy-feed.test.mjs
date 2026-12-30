@@ -143,6 +143,19 @@ test('the old Kituba guide leads to the new book, but past buyers keep their own
   assert.match(read('_redirects'), new RegExp('/fr/produits/etsy-' + id + '/? /fr/produits/learning-kituba/ 301!'));
 });
 
+test('the Online Business Startup Guide leads to the new edition, but past buyers keep their own files', async () => {
+  const id = '4569454342', read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  etsy({ids: ['1000', id]});
+  assert.deepEqual((await run(memory())).products.map(p => p.etsyListingId), ['1000']);
+  for (const file of ['js/store-links.js', 'data/categories.json', 'scripts/stripe-catalog-links.mjs']) assert(!read(file).includes(id), file);
+  const products = JSON.parse(read('data/products.json'));
+  assert.equal(products.find(p => p.aliasIds?.includes('etsy-' + id))?.id, 'the-first-revenue-stream');
+  const { resolveCatalogId } = await import('../netlify/functions/_shared/commerce.mjs');
+  assert.equal(resolveCatalogId('etsy-' + id, products), 'etsy-' + id);
+  assert(JSON.parse(read('netlify/functions/_shared/delivery-assets.json'))['etsy-' + id].every(file => file.path.includes('Online_Business_Startup_Guide')));
+  assert.match(read('_redirects'), new RegExp('/fr/produits/etsy-' + id + '/ /fr/produits/the-first-revenue-stream/ 301!'));
+});
+
 test('listings sold through Stripe show the amount Stripe charges, even if the Etsy price changes', async () => {
   const source = readFileSync(new URL('../js/store-links.js', import.meta.url), 'utf8');
   const linked = [...source.matchAll(/^    "etsy-(\d+)": "https/gm)].map(match => match[1]);
@@ -198,7 +211,7 @@ test('every English listing text is complete, in English and short enough for a 
   }
 });
 
-for (const [id, name] of [['4626092201', 'business-startup-kit'], ['4617045137', 'ai-marketing-desk-guide-portrait'], ['4479121975', 'ai-marketing-seo-four-guides'], ['4569454342', 'online-business-startup-guide'], ['4623387359', 'beauty-studio-welcome-guide'],
+for (const [id, name] of [['4626092201', 'business-startup-kit'], ['4617045137', 'ai-marketing-desk-guide-portrait'], ['4479121975', 'ai-marketing-seo-four-guides'], ['4623387359', 'beauty-studio-welcome-guide'],
   ['4649449763', 'kids-flash-cards-routine'], ['4649437358', 'beauty-gift-loyalty-cards'], ['4649403230', 'six-printable-posters']]) {
   test(`${name} shows its own cover in each language`, async () => {
     etsy({ids: [id]});

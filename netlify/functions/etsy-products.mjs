@@ -12,10 +12,6 @@ const COVER_OVERRIDES = {
     fr: '/assets/images/ai-marketing-seo-four-guides-cover-fr.jpg',
     en: '/assets/images/ai-marketing-seo-four-guides-cover-en.jpg'
   },
-  '4569454342': {
-    fr: '/assets/images/online-business-startup-guide-cover-fr.jpg',
-    en: '/assets/images/online-business-startup-guide-cover-en.jpg'
-  },
   '4649449763': {
     fr: '/assets/images/kids-flash-cards-routine-cover-fr.jpg',
     en: '/assets/images/kids-flash-cards-routine-cover-en.jpg'
@@ -64,7 +60,9 @@ const HIDDEN_LISTING_IDS = new Set(['4475628519', '4475159726', '4516622469', '4
   // Speaking Yoruba: withdrawn, its greetings and tones are wrong. Files stay available to past buyers.
   '4573859880',
   // Maîtriser le kituba: replaced by Apprendre le kituba, its old address leads there. Files stay available to past buyers.
-  '4556937409']);
+  '4556937409',
+  // Online Business Startup Guide: older edition of The First Revenue Stream, its old address leads there. Files stay available to past buyers.
+  '4569454342']);
 // Sold through Stripe: the page must show the amount Stripe charges, whatever the Etsy price becomes.
 export const STRIPE_PRICES = {
   '4633981573': 9.60,
@@ -96,7 +94,6 @@ export const STRIPE_PRICES = {
   '4479121975': 1.19,
   '4569411589': 9.59,
   '4517829497': 3.43,
-  '4569454342': 8.39,
   '4561114970': 11.99,
   '4561108822': 9.59,
   '4561070649': 5.99,

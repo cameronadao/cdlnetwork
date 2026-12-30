@@ -269,13 +269,6 @@ const catalogue = [
     "txcd_10503000"
   ],
   [
-    "etsy-4569454342",
-    "Online Business Startup Guide PDF, Email Marketing System for Beginners, Digital Product Planner",
-    839,
-    "eur",
-    "txcd_10503000"
-  ],
-  [
     "apple-books-6838908579",
     "Noël, simplifié : un plan de 30 jours pour les dépenses de vacances, l'hébergement et les traditions",
     899,
