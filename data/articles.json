@@ -2714,22 +2714,29 @@
     "id": "lingala-ou-kituba-lequel-apprendre",
     "audience": "lifestyle-hobbyist",
     "title": {
-      "fr": "Lingala ou kituba : lequel apprendre en premier ?"
+      "fr": "Lingala ou kituba : lequel apprendre en premier ?",
+      "en": "Lingala or Kituba: Which Should You Learn First?"
     },
     "seoTitle": {
-      "fr": "Lingala ou kituba : lequel apprendre ? | CDB Projects"
+      "fr": "Lingala ou kituba : lequel apprendre ? | CDB Projects",
+      "en": "Lingala or Kituba: Which to Learn First? | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Lingala ou kituba ? Un tableau pour choisir selon le lieu et la famille, quatre questions à envoyer ce soir et deux cours gratuits."
+      "fr": "Lingala ou kituba ? Un tableau pour choisir selon le lieu et la famille, quatre questions à envoyer ce soir et deux cours gratuits.",
+      "en": "Lingala or Kituba? A table to choose by place and family, four questions to text a relative tonight, and two free courses in English."
     },
     "summary": {
-      "fr": "Deux langues, deux pays, et une seule bonne question à poser avant d’ouvrir un livre."
+      "fr": "Deux langues, deux pays, et une seule bonne question à poser avant d’ouvrir un livre.",
+      "en": "Two languages, two countries, and one question to ask before you open a book."
     },
     "category": {
       "fr": "Apprendre une langue · Méthode",
       "en": "Learning a language · How-to"
     },
-    "publishedAt": "2026-12-30",
+    "publishedAt": {
+      "fr": "2026-12-30",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/lingala-ou-kituba-lequel-apprendre-photo.webp",
     "imageAlt": {
       "fr": "Deux chaises vides côte à côte devant une maison ocre, à côté d’une porte ouverte",
@@ -2737,14 +2744,16 @@
     },
     "url": {
       "fr": "/article-lingala-ou-kituba-lequel-apprendre.html?lang=fr",
-      "en": "/article-lingala-ou-kituba-lequel-apprendre.html?lang=fr"
+      "en": "/article-lingala-or-kituba-which-to-learn-first.html?lang=en"
     },
     "productUrl": {
-      "fr": "/product.html?id=learning-kituba&lang=fr"
+      "fr": "/product.html?id=learning-kituba&lang=fr",
+      "en": "/product.html?id=learning-kituba&lang=en"
     },
     "status": "published",
     "productLabel": {
-      "fr": "Voir « Apprendre le kituba »"
+      "fr": "Voir « Apprendre le kituba »",
+      "en": "See “Learning Kituba”"
     },
     "sections": {
       "fr": [
@@ -3047,6 +3056,296 @@
         {
           "type": "p",
           "text": "Les conseils pour choisir et le mois d’attente sont des repères pratiques. Ils ne viennent pas d’une étude."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "Between Lingala and Kituba, learn the language of the person you want to talk to. If you don’t have anyone in mind yet, go by place: Lingala for Kinshasa and the north of the Republic of the Congo, Kituba for Pointe-Noire, the south of the Republic of the Congo, and Kongo Central."
+        },
+        {
+          "type": "p",
+          "text": "Lingala has more speakers. That won’t help you much if your mother-in-law tells her stories in Kituba."
+        },
+        {
+          "type": "h2",
+          "text": "The Example: Maya and Arsène’s Family"
+        },
+        {
+          "type": "p",
+          "text": "Maya and Arsène are made up. They live in Des Moines. He was born in Dolisie, in the south of the Republic of the Congo, and they’re flying over in July to see his family. Maya searched for “learn Congolese,” found songs in Lingala, and memorized two choruses."
+        },
+        {
+          "type": "p",
+          "text": "Arsène listened to her sing in the car. “That’s really good,” he said. “My mother’s going to think you’re from Kinshasa.”"
+        },
+        {
+          "type": "h2",
+          "text": "Where Is Lingala Spoken, and Where Is Kituba Spoken?"
+        },
+        {
+          "type": "table",
+          "label": "Where Lingala and Kituba are spoken",
+          "headers": {
+            "en": [
+              "Where are you going, or where is your family from?",
+              "Start with"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Kinshasa",
+                "Lingala"
+              ],
+              [
+                "North and center of the Republic of the Congo",
+                "Lingala"
+              ],
+              [
+                "Northwest of the DRC",
+                "Lingala"
+              ],
+              [
+                "Pointe-Noire, Dolisie, south of the Republic of the Congo",
+                "Kituba"
+              ],
+              [
+                "Kongo Central, Kwilu, Kwango",
+                "Kituba, often called “Kikongo”"
+              ],
+              [
+                "Brazzaville",
+                "Ask. You’ll hear both"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "This is a map drawn with a thick marker. A family from Pointe-Noire may speak Lingala at the table, and a family in Kinshasa may keep Kituba for the grandparents."
+        },
+        {
+          "type": "p",
+          "text": "If the two Congos are new to you: the Republic of the Congo has Brazzaville as its capital, and the Democratic Republic of the Congo, or DRC, has Kinshasa. The two cities face each other across the river."
+        },
+        {
+          "type": "h2",
+          "text": "Lingala and Kituba Side by Side"
+        },
+        {
+          "type": "table",
+          "label": "Lingala and Kituba side by side",
+          "headers": {
+            "en": [
+              "",
+              "Lingala",
+              "Kituba"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "In the Republic of the Congo",
+                "National language",
+                "National language"
+              ],
+              [
+                "In the DRC",
+                "National language",
+                "National language, under the name Kikongo"
+              ],
+              [
+                "Speakers, according to Indiana University",
+                "About 40 million",
+                "About 18 million"
+              ],
+              [
+                "Other names",
+                "Ngala",
+                "Munukutuba, Kikongo ya leta, Kikongo"
+              ],
+              [
+                "Pitch of the voice",
+                "It can change what a word means",
+                "It usually rises on the next-to-last syllable"
+              ],
+              [
+                "Free course from the Foreign Service Institute (FSI)",
+                "1 book and 24 recordings",
+                "1 book and 38 recordings"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "In Lingala, sango means “news” or “priest,” depending on the pitch. Some words in Kituba depend on melody too, but the general rule is easier for a beginner to follow."
+        },
+        {
+          "type": "p",
+          "text": "Be careful with the number of speakers. For Lingala, a linguists’ atlas called APiCS gives about 25 million instead of 40. Estimates for Kituba vary a lot as well."
+        },
+        {
+          "type": "p",
+          "text": "Then there’s music. Many of the big Congolese songs are in Lingala. If that’s what drew you in, you already have your answer, and hours of listening ahead."
+        },
+        {
+          "type": "h2",
+          "text": "The Trouble with the Word “Kikongo”"
+        },
+        {
+          "type": "p",
+          "text": "In the DRC, many people call Kituba “Kikongo.” But that name also covers a group of older languages, such as Kiyombe and Kintandu. They aren’t accents of Kituba."
+        },
+        {
+          "type": "p",
+          "text": "If someone tells you, “We speak Kikongo at home,” ask which one. Otherwise, you could buy a serious, well-made course for a different language."
+        },
+        {
+          "type": "h2",
+          "text": "Four Questions to Text Tonight"
+        },
+        {
+          "type": "p",
+          "text": "Copy this and send it to a relative:"
+        },
+        {
+          "type": "p",
+          "text": "“Hi! I’d like to learn a few sentences before I see the family. Can you help me with four questions?”"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "What language do you speak at home, and what do you call it?",
+              "Is it the same with the older people?",
+              "What about at the market?",
+              "Could you send me a voice message saying hello, the way you’d say it to your mom?"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The second question is often the most useful. People say “Lingala” because of the cousins, and then they add, “Oh, but with Grandma, no.”"
+        },
+        {
+          "type": "p",
+          "text": "The fourth gives you something to imitate, in the right voice."
+        },
+        {
+          "type": "h2",
+          "text": "What If the Answers Don’t Match?"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "The young people speak Lingala and the older ones Kituba. Start with the people who speak the least English or French. That’s where you’ll need your sentences most.",
+              "The family speaks Kituba, but you’ll be working in Kinshasa. Learn Lingala for work, and about ten sentences of Kituba for the family.",
+              "Everybody answers you in English. Pick the language they laugh in when they aren’t talking to you. It’s probably that one.",
+              "No family and no trip yet. Lingala gives you more songs and more people to talk to."
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Can You Learn Both at Once?"
+        },
+        {
+          "type": "p",
+          "text": "You can, but we’d wait. In the beginning, the words get mixed up, and you forget which one you learned where."
+        },
+        {
+          "type": "p",
+          "text": "Stay with one language for a month. Once you can say hello, ask someone to repeat, and ask three questions without your notes, add the other. Use a separate notebook for each one, or at least a different color."
+        },
+        {
+          "type": "h2",
+          "text": "The Answer from Dolisie"
+        },
+        {
+          "type": "p",
+          "text": "Still made up: Arsène sent the four questions to his sister. She answered in three minutes. Munukutuba at home, Munukutuba at the market, and Lingala when the cousins play their music too loud."
+        },
+        {
+          "type": "p",
+          "text": "Then a second message came in. It was Arsène’s mother, saying hello. She’d started over twice, because a rooster kept talking at the same time."
+        },
+        {
+          "type": "p",
+          "text": "Maya kept her two choruses for the cousins. For everything else, she started with the hello, rooster included."
+        },
+        {
+          "type": "h2",
+          "text": "Before You Choose"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "I know who I want to talk to first",
+              "I know what that person calls the language",
+              "If they said “Kikongo,” I asked which one",
+              "I have a voice message to imitate",
+              "My book or course is really for that language"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Send the four questions tonight. Wait for the answer before you buy anything, including from us."
+        },
+        {
+          "type": "p",
+          "text": "If the answer is “Lingala,” our book isn’t for you. Start with the free FSI course, the one the US government made for its diplomats."
+        },
+        {
+          "type": "p",
+          "text": "If it’s “Kituba” or “Munukutuba,” the FSI has a free course for that too. It dates from 1963, but you’ll hear voices. We also wrote “Learning Kituba” for beginners: 18 short chapters, 20 translated dialogues, and 10 worksheets, built around family, the market, and the phone. It has no audio. It was drafted with an AI tool from published sources, and no Kituba speaker has reviewed it, so if your family says it differently, go with your family. It’s our product: we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "Is the answer “Kituba”? The ebook starts with the most useful sentence of all: the one that asks someone to say it again.",
+          "button": "See Learning Kituba"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Meeuwis, M., Lingala, Atlas of Pidgin and Creole Language Structures Online, read December 30, 2026, opened December 30, 2026",
+              "url": "https://apics-online.info/surveys/60"
+            },
+            {
+              "label": "Mufwene, S. S., Kikongo-Kituba, same atlas, read December 30, 2026, opened December 30, 2026",
+              "url": "https://apics-online.info/surveys/58"
+            },
+            {
+              "label": "Indiana University, Center for Language Technology, Lingala, opened December 30, 2026",
+              "url": "https://celt.indiana.edu/portal/Lingala/index.html"
+            },
+            {
+              "label": "Indiana University, Center for Language Technology, Kituba, opened December 30, 2026",
+              "url": "https://celt.indiana.edu/portal/Kituba/index.html"
+            },
+            {
+              "label": "Live Lingua, free FSI Lingala course, opened December 30, 2026",
+              "url": "https://www.livelingua.com/project/fsi/lingala"
+            },
+            {
+              "label": "Live Lingua, free FSI Kituba course, opened December 30, 2026",
+              "url": "https://www.livelingua.com/project/fsi/kituba"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The tips on choosing and the one-month wait are practical suggestions. They don’t come from a study."
         }
       ]
     }
@@ -3837,37 +4136,46 @@
     "id": "cours-particulier-annule-faire-payer",
     "audience": "business-builder",
     "title": {
-      "fr": "Cours particulier annulé au dernier moment : faut-il le faire payer ?"
+      "fr": "Cours particulier annulé au dernier moment : faut-il le faire payer ?",
+      "en": "A Student Canceled at the Last Minute: Should You Charge for the Lesson?"
     },
     "seoTitle": {
-      "fr": "Cours particulier annulé : faut-il faire payer ? | CDB Projects"
+      "fr": "Cours particulier annulé : faut-il faire payer ? | CDB Projects",
+      "en": "Lesson Canceled Last Minute: Should You Charge? | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Un élève annule une heure avant ? Un tableau pour décider ce soir, une règle d’annulation en quatre lignes et trois messages à copier."
+      "fr": "Un élève annule une heure avant ? Un tableau pour décider ce soir, une règle d’annulation en quatre lignes et trois messages à copier.",
+      "en": "A student cancels an hour before the lesson. A table to decide tonight, a four-line cancellation policy, and three messages to copy."
     },
     "summary": {
-      "fr": "Il est 17 h 10, le cours est à 18 h 30, et votre téléphone vibre. Une règle en quatre lignes, un tableau pour décider ce soir et trois messages à copier."
+      "fr": "Il est 17 h 10, le cours est à 18 h 30, et votre téléphone vibre. Une règle en quatre lignes, un tableau pour décider ce soir et trois messages à copier.",
+      "en": "It’s 5:10, the lesson is at 6:30, and your phone buzzes. Here’s how to decide tonight, and a four-line policy for next time."
     },
     "category": {
       "fr": "Cours particuliers · Méthode",
       "en": "Private lessons · How-to"
     },
-    "publishedAt": "2026-12-29",
+    "publishedAt": {
+      "fr": "2026-12-29",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/cours-particulier-annule-faire-payer-photo.webp",
     "imageAlt": {
       "fr": "Un cahier fermé, un crayon et une tasse de thé sur une table, devant une chaise vide",
-      "en": "A closed notebook, a pencil and a cup of tea on a table, in front of an empty chair"
+      "en": "A closed notebook, a pencil, and a cup of tea on a table, in front of an empty chair"
     },
     "url": {
       "fr": "/article-cours-particulier-annule-faire-payer.html?lang=fr",
-      "en": "/article-cours-particulier-annule-faire-payer.html?lang=fr"
+      "en": "/article-private-lesson-canceled-last-minute.html?lang=en"
     },
     "productUrl": {
-      "fr": "/product.html?id=where-were-we&lang=fr"
+      "fr": "/product.html?id=where-were-we&lang=fr",
+      "en": "/product.html?id=where-were-we&lang=en"
     },
     "status": "published",
     "productLabel": {
-      "fr": "Voir « On en était où ? »"
+      "fr": "Voir « On en était où ? »",
+      "en": "See “Where Were We?”"
     },
     "sections": {
       "fr": [
@@ -4116,6 +4424,246 @@
         {
           "type": "p",
           "text": "Information générale, sans valeur de conseil juridique. Pour des conditions de vente complètes, faites relire votre texte par un professionnel."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "When a student cancels a lesson at the last minute, charge what you agreed on, if you gave them a clear cutoff time. If you never mentioned one, let it go this time and set the policy before the next lesson."
+        },
+        {
+          "type": "p",
+          "text": "Your policy needs an actual hour. “Please give me enough notice” doesn’t work, because no two people mean the same thing by it. It should also cover real emergencies, and say what happens when you’re the one who cancels."
+        },
+        {
+          "type": "h2",
+          "text": "The Example: Joanne and Marek"
+        },
+        {
+          "type": "p",
+          "text": "They’re made up, and so are the prices. Joanne teaches English in Toledo, Ohio. Marek is a line cook. They meet on Thursdays at 6:30, for $30. This Thursday, at 5:10, he texts, “Sorry, can’t tonight.”"
+        },
+        {
+          "type": "p",
+          "text": "Joanne has planned the hour. She also turned down another student for that time. She starts typing “No problem!” and stops. It’s the second time, and it’s starting to be a problem."
+        },
+        {
+          "type": "p",
+          "text": "But she has never said a word to Marek about canceling. So tonight she won’t ask him for anything. She won’t write “no problem,” either."
+        },
+        {
+          "type": "h2",
+          "text": "What to Do Tonight"
+        },
+        {
+          "type": "table",
+          "label": "What to do tonight",
+          "headers": {
+            "en": [
+              "What happened",
+              "Did you have a policy?",
+              "What we suggest"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "They cancel before the cutoff",
+                "Yes",
+                "Nothing to pay"
+              ],
+              [
+                "They cancel after the cutoff",
+                "Yes",
+                "Charge what you agreed on, without a speech"
+              ],
+              [
+                "An accident, the hospital, a sick child to pick up",
+                "Yes or no",
+                "Nothing to pay. Ask how they are, not for proof"
+              ],
+              [
+                "They cancel late",
+                "No",
+                "Nothing to pay this time. Send the policy tonight or tomorrow"
+              ],
+              [
+                "They don’t show up and don’t write",
+                "No",
+                "Nothing to pay this time, but talk before you book another lesson"
+              ],
+              [
+                "You cancel",
+                "Yes or no",
+                "Nothing to pay, and you offer another date"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If you teach through a platform or a school, look at its terms first. It may have its own cutoff."
+        },
+        {
+          "type": "h2",
+          "text": "A Policy in Four Lines"
+        },
+        {
+          "type": "p",
+          "text": "Here’s the one Joanne wrote. Put in your own times and amount:"
+        },
+        {
+          "type": "h3",
+          "text": "If you can’t make it"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Until 7 p.m. the day before: nothing to pay.",
+              "After 7 p.m.: half the lesson, $15.",
+              "In an emergency: nothing to pay. Just text me.",
+              "If I cancel: nothing to pay, and I’ll offer you another time."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Half is her choice. She thought about charging the full price, and then she counted. She didn’t have to drive anywhere, and she can use the plan next week. What she lost was the hour."
+        },
+        {
+          "type": "h2",
+          "text": "How to Choose the Amount"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Could I have given that time to someone else?",
+              "Is my preparation wasted, or only postponed?",
+              "Was I already on my way?"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If it’s no, postponed, and no, moving the lesson for free may be enough."
+        },
+        {
+          "type": "p",
+          "text": "Keep the amount close to what the cancellation costs you. In some states, that’s more than good manners. California, for example, limits charges for breaking a contract when the customer is buying a personal service, and a fee that has nothing to do with your real loss is hard to defend. If you plan to charge the full price every time, check your own state’s rules."
+        },
+        {
+          "type": "p",
+          "text": "And if students pay for several lessons in advance, write down what happens to a canceled one: moved, counted in full, or counted as half."
+        },
+        {
+          "type": "h2",
+          "text": "Three Messages to Copy"
+        },
+        {
+          "type": "h3",
+          "text": "Tonight, if you had no policy"
+        },
+        {
+          "type": "p",
+          "text": "“Hi Marek, thanks for letting me know. Nothing to pay for tonight. I’d saved that time for you and couldn’t offer it to anyone else, so I’d like us to agree on something simple from now on. I’ll send it tomorrow, and we can talk about it Thursday.”"
+        },
+        {
+          "type": "h3",
+          "text": "The day it applies"
+        },
+        {
+          "type": "p",
+          "text": "“Hi Marek, got it for tonight. As we agreed, after 7 p.m. the day before, it’s half the lesson: $15, and you can add it to Thursday’s. See you then, 6:30.”"
+        },
+        {
+          "type": "h3",
+          "text": "The third time"
+        },
+        {
+          "type": "p",
+          "text": "“Hi Marek, that’s three times this month. I’m starting to think Thursdays don’t work for you. Would you like another day, a lesson every two weeks, or a break?”"
+        },
+        {
+          "type": "p",
+          "text": "That last one doesn’t mention money. By the third time, the price is rarely the problem. It’s the schedule, or being tired, or wanting to stop and not knowing how to say so."
+        },
+        {
+          "type": "h2",
+          "text": "If Your Student Is Learning English"
+        },
+        {
+          "type": "p",
+          "text": "A cancellation policy is hard to read. “Half the lesson” and “the day before” can slip by."
+        },
+        {
+          "type": "p",
+          "text": "Read it together, and then try a case: “The lesson is Thursday at 6:30. You text me on Wednesday at 9 p.m. How much do you pay?” If the answer is $15, you’re done. If the answer is “yes,” try another example."
+        },
+        {
+          "type": "p",
+          "text": "Leave the policy in a text message, so you can both find it."
+        },
+        {
+          "type": "h2",
+          "text": "What Happened Next"
+        },
+        {
+          "type": "p",
+          "text": "Still made up: Marek read the four lines and pulled out his work schedule. The restaurant posts it on Wednesday nights, around ten. With a 7 p.m. cutoff, he could never have known in time."
+        },
+        {
+          "type": "p",
+          "text": "They moved the lesson to Monday, his day off. Joanne kept her policy. She hasn’t needed it yet."
+        },
+        {
+          "type": "h2",
+          "text": "Before the Next Lesson"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "My policy gives an hour, not “enough notice”",
+              "The amount is in dollars",
+              "Emergencies are covered",
+              "It says what happens if I cancel",
+              "My student has answered a practice question",
+              "We both have it in writing"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Write your cutoff and your amount on a scrap of paper. Say them out loud. If you can’t do it without apologizing, change one of them."
+        },
+        {
+          "type": "p",
+          "text": "If canceled lessons were your only question, you’re all set. “Where Were We?” is mostly about the other days, when the student does show up. It helps you plan the hour on one page, correct without interrupting, and pick up where you left off, with 12 tools. It’s for people who speak English well and are starting to teach an adult. It’s our book: it was drafted with an AI tool, its characters are fictional, and it promises no language level and no income."
+        },
+        {
+          "type": "cta",
+          "text": "And when the student does show up? The ebook helps you plan the hour on one page and pick up where you left off.",
+          "button": "See Where Were We?"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "California Civil Code § 1671, read December 30, 2026, opened December 30, 2026",
+              "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1671"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information about the United States, not legal advice. Rules change from state to state."
         }
       ]
     }
@@ -4476,22 +5024,29 @@
     "id": "prestataire-mariage-annule-que-recuperer",
     "audience": "family-niches-market",
     "title": {
-      "fr": "Votre prestataire de mariage annule : que pouvez-vous récupérer ?"
+      "fr": "Votre prestataire de mariage annule : que pouvez-vous récupérer ?",
+      "en": "Your Wedding Vendor Canceled: Can You Get Your Money Back?"
     },
     "seoTitle": {
-      "fr": "Prestataire mariage qui annule : que récupérer ? | CDB Projects"
+      "fr": "Prestataire mariage qui annule : que récupérer ? | CDB Projects",
+      "en": "Wedding Vendor Canceled? Get Your Money Back | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Votre photographe ou votre traiteur annule ? Arrhes, acompte, ce qu’il vous doit, un message à adapter et la marche à suivre s’il ne répond pas."
+      "fr": "Votre photographe ou votre traiteur annule ? Arrhes, acompte, ce qu’il vous doit, un message à adapter et la marche à suivre s’il ne répond pas.",
+      "en": "Your photographer or caterer canceled. What to do first, what to ask for, an email to copy, and where to turn if they don’t answer."
     },
     "summary": {
-      "fr": "Onze semaines avant la date, la photographe renonce. Arrhes ou acompte, ce qu’elle vous doit, le message à envoyer et la suite sans réponse."
+      "fr": "Onze semaines avant la date, la photographe renonce. Arrhes ou acompte, ce qu’elle vous doit, le message à envoyer et la suite sans réponse.",
+      "en": "Eleven weeks out, the photographer backs out. What to do on day one, what you can ask for, and the email to send."
     },
     "category": {
       "fr": "Mariage · Méthode",
       "en": "Weddings · How-to"
     },
-    "publishedAt": "2026-12-29",
+    "publishedAt": {
+      "fr": "2026-12-29",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/prestataire-mariage-annule-photo.webp",
     "imageAlt": {
       "fr": "Des chaises pliantes en bois rangées contre le mur d’une pièce vide",
@@ -4499,14 +5054,16 @@
     },
     "url": {
       "fr": "/article-prestataire-mariage-annule-que-recuperer.html?lang=fr",
-      "en": "/article-prestataire-mariage-annule-que-recuperer.html?lang=fr"
+      "en": "/article-wedding-vendor-canceled-money-back.html?lang=en"
     },
     "productUrl": {
-      "fr": "/product.html?id=the-wedding-one-decision-at-a-time&lang=fr"
+      "fr": "/product.html?id=the-wedding-one-decision-at-a-time&lang=fr",
+      "en": "/product.html?id=the-wedding-one-decision-at-a-time&lang=en"
     },
     "status": "published",
     "productLabel": {
-      "fr": "Voir « Le Mariage, décision par décision »"
+      "fr": "Voir « Le Mariage, décision par décision »",
+      "en": "See “The Wedding, One Decision at a Time”"
     },
     "sections": {
       "fr": [
@@ -4741,45 +5298,531 @@
           "type": "p",
           "text": "Information générale sur les règles françaises, sans valeur de conseil juridique."
         }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "When a wedding vendor cancels on you, start by asking for everything you paid, in writing. Whether you can get more depends on your contract and your state: if a replacement costs extra, you may be able to ask for the difference. There’s no single national rule, so the first thing to open is the contract."
+        },
+        {
+          "type": "p",
+          "text": "Actually, make that the second thing. The first is finding someone else."
+        },
+        {
+          "type": "h2",
+          "text": "The Example: Tasha, Ben, and the Photographer"
+        },
+        {
+          "type": "p",
+          "text": "They’re made up, along with the numbers. Tasha and Ben are getting married in June, near Asheville, North Carolina. Their photographer charges $2,800, and they paid $840 in October. In March, eleven weeks out, an email: “I’m so sorry, I won’t be able to do your wedding.” She’d been offered a longer job that same week."
+        },
+        {
+          "type": "p",
+          "text": "Their contract has one line about money: “30% nonrefundable retainer.”"
+        },
+        {
+          "type": "h2",
+          "text": "Does “Nonrefundable” Mean It’s Gone?"
+        },
+        {
+          "type": "p",
+          "text": "Not necessarily. Read who the sentence is about. Often it covers what happens if you change your mind. Look for another paragraph about what happens if the vendor does. It may be called “cancellation,” “substitution,” or “failure to perform.”"
+        },
+        {
+          "type": "table",
+          "label": "What to look for in the contract",
+          "headers": {
+            "en": [
+              "What the contract says",
+              "What to do"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "The vendor refunds you if they cancel",
+                "Quote that line and ask for the amount"
+              ],
+              [
+                "The vendor may send a replacement",
+                "Ask who, see their work, and find out if you can say no"
+              ],
+              [
+                "The vendor’s liability is limited to what you paid",
+                "Ask for your money. The extra cost will be harder to get"
+              ],
+              [
+                "Only what happens if you cancel",
+                "Ask for a full refund, and get advice if they refuse"
+              ],
+              [
+                "Nothing, or no contract",
+                "Gather your messages and receipts. They can still show what was agreed"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Day One: Save, Ask, Search"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Save everything: the email, the contract, proof of payment. If you got the news by phone, write back: “Just to confirm, you won’t be there on June 12?”",
+              "Ask for a name. Vendors know other vendors. You can take the referral without giving up your refund.",
+              "Send four or five people one message with the date, the town, the hours, and your budget."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Watch out for “I’ll send back your $840 and we’ll call it even.” You can say yes. Just know what you’re giving up first, especially if you haven’t found a replacement yet."
+        },
+        {
+          "type": "h2",
+          "text": "How Much Can You Ask For?"
+        },
+        {
+          "type": "p",
+          "text": "Start with what you paid: $840. Then look at what the cancellation costs you. If the new photographer charges $3,200 for the same hours, that’s $400 more, and two quotes prove it."
+        },
+        {
+          "type": "p",
+          "text": "The same hours is the important part. If you upgrade to a second photographer and an album, that’s your choice, not their bill."
+        },
+        {
+          "type": "h2",
+          "text": "What If They’re Sick?"
+        },
+        {
+          "type": "p",
+          "text": "A hospital stay isn’t the same as a better offer. Many contracts have a paragraph for events nobody could control, sometimes called “force majeure” or “act of God.” Read what it says about money already paid. Ask for your refund and a name, kindly, and get advice before you ask for more."
+        },
+        {
+          "type": "h2",
+          "text": "The Email to Send"
+        },
+        {
+          "type": "p",
+          "text": "This is the one Tasha and Ben sent the next evening:"
+        },
+        {
+          "type": "p",
+          "text": "“Hello, On March 23, you told us you won’t be photographing our wedding on June 12. We paid you $840 on October 8 under our contract of the same date."
+        },
+        {
+          "type": "p",
+          "text": "Since you’re the one canceling, please refund the full $840 by April 10. The replacement we found charges $400 more for the same hours. Both quotes are attached, and we’re asking you to cover that difference."
+        },
+        {
+          "type": "p",
+          "text": "We’d also be glad to have the name of anyone you’d recommend who’s free that day. Thank you, Tasha and Ben”"
+        },
+        {
+          "type": "p",
+          "text": "Dates, amounts, a deadline. No adjectives. You may need someone else to read it later."
+        },
+        {
+          "type": "h2",
+          "text": "If You Paid by Credit Card"
+        },
+        {
+          "type": "p",
+          "text": "The Federal Trade Commission says you can dispute charges for things that weren’t delivered as agreed. Watch the calendar: your written dispute has to reach the card company within 60 days after the first bill with the charge was sent."
+        },
+        {
+          "type": "p",
+          "text": "For a deposit you paid months ago, that date may have passed. Call anyway and ask what the card company offers. The FTC page also describes a separate right for problems with a purchase, with conditions about distance and an unpaid balance."
+        },
+        {
+          "type": "h2",
+          "text": "If They Don’t Answer"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Send one more message, with a new deadline, by email and by certified mail.",
+              "Contact your state’s consumer protection office. USA.gov has the list.",
+              "Look at small claims court. In California, for example, a person can generally sue for up to $12,500, filing costs $30 to $100, and no lawyer comes with you to court. Limits and fees are different in your state."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "For a large amount, like a venue or a caterer, show the contract to a lawyer before you sign anything the vendor sends you."
+        },
+        {
+          "type": "h2",
+          "text": "What Happened to Tasha and Ben"
+        },
+        {
+          "type": "p",
+          "text": "Still made up: the photographer sent back the $840 that week. For the $400, she offered two payments. They said yes, in writing, with both dates."
+        },
+        {
+          "type": "p",
+          "text": "She gave them a name, too. The new photographer showed up early and spent ten minutes taking pictures of the dog."
+        },
+        {
+          "type": "h2",
+          "text": "Before You Hit Send"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "I’ve read what the contract says if the vendor cancels",
+              "I have the cancellation in writing",
+              "I have proof of payment, with the date",
+              "I’m asking for an exact amount, and I show how I got there",
+              "I’ve set a deadline",
+              "I haven’t texted “it’s fine, don’t worry about it”"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Open your contracts tonight, even if everything’s going well. In each one, find the sentence that says what happens if the vendor cancels. If it isn’t there, ask by email. It’s an easier question while everyone’s still happy."
+        },
+        {
+          "type": "p",
+          "text": "If a cancellation was your only worry, this article is enough. For the contracts you haven’t signed yet, “The Wedding, One Decision at a Time” has a Contract Read-Through to fill in before you say yes. It’s one of 12 tools, from the budget to the day sheet. The book promises no savings. It was drafted with an AI tool, and its examples are fictional. It’s our product: we get paid if you buy it."
+        },
+        {
+          "type": "cta",
+          "text": "Read the next contract before you sign it. The ebook gives you a page to fill in for each one.",
+          "button": "See The Wedding, One Decision at a Time"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Federal Trade Commission, Using Credit Cards and Disputing Charges, read December 30, 2026, opened December 30, 2026",
+              "url": "https://consumer.ftc.gov/articles/using-credit-cards-and-disputing-charges"
+            },
+            {
+              "label": "USA.gov, State consumer protection offices, opened December 30, 2026",
+              "url": "https://www.usa.gov/state-consumer"
+            },
+            {
+              "label": "California Courts, Small claims in California, read December 30, 2026, opened December 30, 2026",
+              "url": "https://selfhelp.courts.ca.gov/small-claims-california"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information about the United States, not legal advice. Rules change from state to state."
+        }
       ]
     }
   },
   {
-    "id": "small-business-raffle-free-drawing",
+    "id": "tirage-au-sort-stand-garder-adresses",
     "audience": "business-builder",
     "title": {
+      "fr": "Tirage au sort sur un stand : pouvez-vous garder les adresses ?",
       "en": "Can a Small Business Hold a Raffle? Try a Free Drawing Instead"
     },
     "seoTitle": {
+      "fr": "Tirage au sort au marché : garder les adresses ? | CDB Projects",
       "en": "Can a Small Business Hold a Raffle? | CDB Projects"
     },
     "metaDescription": {
+      "fr": "Vous faites gagner un panier au marché ? Ce que vous pouvez faire des adresses, un bulletin à recopier et une version sans aucune adresse.",
       "en": "Selling raffle tickets is usually off-limits for a business. How a free drawing works instead, with a table sign and an entry slip you can copy."
     },
     "summary": {
+      "fr": "Soixante bulletins dans l’urne, soixante e-mails. À qui pouvez-vous écrire ? Un bulletin à recopier, ce que l’on garde, et une version sans aucune adresse.",
       "en": "Two dollars a ticket sounds harmless. Here’s why it usually isn’t, plus a sign and an entry slip you can copy for a drawing that costs nothing to enter."
     },
     "category": {
       "fr": "Vente sur les marchés · Méthode",
       "en": "Selling at markets · How-to"
     },
-    "publishedAt": "2026-12-29",
-    "image": "/assets/images/editorial/small-business-raffle-free-drawing-photo.webp",
+    "publishedAt": {
+      "fr": "2026-12-26",
+      "en": "2026-12-29"
+    },
+    "image": {
+      "fr": "/assets/images/editorial/tirage-au-sort-stand-garder-adresses-photo.webp",
+      "en": "/assets/images/editorial/small-business-raffle-free-drawing-photo.webp"
+    },
     "imageAlt": {
-      "en": "A pile of green paper raffle tickets in a bowl",
-      "fr": "Un bol rempli de tickets de tombola en papier vert"
+      "fr": "Un panier en osier rempli de raisins, de pommes, de figues et de poires, vu de dessus",
+      "en": "A pile of green paper raffle tickets in a bowl"
     },
     "url": {
+      "fr": "/article-tirage-au-sort-stand-garder-adresses.html?lang=fr",
       "en": "/article-small-business-raffle-free-drawing.html?lang=en"
     },
     "productUrl": {
+      "fr": "/product.html?id=we-met-on-saturday&lang=fr",
       "en": "/product.html?id=we-met-on-saturday&lang=en"
     },
     "status": "published",
     "productLabel": {
+      "fr": "Acheter « On s’est croisés samedi »",
       "en": "See “We Met on Saturday”"
     },
     "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Le panier garni est sur la table, l’urne à côté. Le soir, vous rentrez avec soixante bulletins et soixante adresses e-mail. Il serait dommage de ne pas leur envoyer votre lettre d’information."
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : ces adresses servent à prévenir le gagnant, puis à rien d’autre. Pour écrire aux participants, il faut leur accord, donné à part, sur le bulletin. Et une personne qui refuse vos nouvelles garde exactement les mêmes chances de gagner."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : Corentin et le panier à café"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif. Corentin torréfie du café près de Vannes. En mai, au marché, il fait gagner un panier : trois paquets de café et deux tasses. Son bulletin demande le nom, l’e-mail, le téléphone et l’adresse postale. En bas, une ligne : « En participant, j’accepte de recevoir les offres de la brûlerie. »"
+        },
+        {
+          "type": "p",
+          "text": "Cette ligne pose problème. Elle mélange deux choses : jouer, et recevoir de la publicité."
+        },
+        {
+          "type": "h2",
+          "text": "Jouer d’un côté, recevoir des nouvelles de l’autre"
+        },
+        {
+          "type": "p",
+          "text": "La CNIL demande que l’on puisse participer à un jeu concours sans être obligé de recevoir de la prospection. Elle écarte aussi l’idée de donner des chances supplémentaires à ceux qui acceptent (CNIL, jeux concours, 2016)."
+        },
+        {
+          "type": "p",
+          "text": "Cette fiche a dix ans, et ses formalités de déclaration ne sont pas à reprendre telles quelles. Mais la règle de l’accord n’a pas faibli. Une page datée du 10 juin 2026 le répète : pour écrire à un particulier par e-mail ou par SMS, il faut son consentement préalable, par une action claire, par exemple une case qui lui est réservée. Une case déjà cochée est interdite (CNIL, prospection par courrier électronique)."
+        },
+        {
+          "type": "p",
+          "text": "La même page prévoit une exception pour vos clients, quand vous leur parlez de produits semblables à ceux qu’ils ont achetés. Un participant qui n’a rien acheté n’entre pas dedans."
+        },
+        {
+          "type": "h2",
+          "text": "Le bulletin, refait"
+        },
+        {
+          "type": "p",
+          "text": "Corentin a gardé une feuille de la taille d’une carte postale. Voici ses lignes, à recopier :"
+        },
+        {
+          "type": "table",
+          "label": "Le bulletin, refait",
+          "headers": {
+            "fr": [
+              "La ligne",
+              "Ce qui est écrit"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Le titre",
+                "« Gagnez le panier à café. Tirage samedi à midi, ici. »"
+              ],
+              [
+                "À remplir",
+                "Prénom, puis téléphone ou e-mail, « pour vous prévenir si vous gagnez »"
+              ],
+              [
+                "La case, vide",
+                "☐ « Je veux aussi recevoir la lettre de la brûlerie, une fois par mois, à cet e-mail : … »"
+              ],
+              [
+                "Juste dessous",
+                "« Cocher ou non ne change rien au tirage. Vous pouvez vous désinscrire à tout moment. »"
+              ],
+              [
+                "La date",
+                "Écrite par la personne"
+              ],
+              [
+                "En bas",
+                "Nom et adresse de la brûlerie. « Vos coordonnées servent à prévenir le gagnant. Les bulletins sans case cochée sont détruits le 30 juin. » Où lire le règlement et ses droits"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "L’adresse postale a disparu. Le gagnant viendra chercher son panier, ou la donnera à ce moment-là."
+        },
+        {
+          "type": "p",
+          "text": "Relisez la case. Elle dit quoi, à quel rythme et par quel moyen. « J’accepte de recevoir des informations » ne dit rien de tout cela."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que l’on garde, et jusqu’à quand"
+        },
+        {
+          "type": "table",
+          "label": "Ce que l’on garde, et jusqu’à quand",
+          "headers": {
+            "fr": [
+              "Sur le bulletin",
+              "À quoi il sert",
+              "Corentin le garde"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Prénom, téléphone ou e-mail",
+                "Prévenir le gagnant",
+                "Jusqu’au 30 juin, puis destruction"
+              ],
+              [
+                "Case vide",
+                "À rien : c’est un non",
+                "Jamais recopié ailleurs"
+              ],
+              [
+                "Case cochée et e-mail",
+                "Envoyer la lettre",
+                "Jusqu’à la désinscription"
+              ],
+              [
+                "Bulletin coché, avec sa date",
+                "Montrer que l’accord a été donné",
+                "Aussi longtemps que l’adresse sert"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La date du 30 juin est son choix : le temps de joindre le gagnant et d’en tirer un autre s’il ne répond pas. Choisissez la vôtre avant le marché et écrivez-la sur le bulletin."
+        },
+        {
+          "type": "h2",
+          "text": "Et le tirage lui-même, est-il permis ?"
+        },
+        {
+          "type": "p",
+          "text": "En France, les loteries sont interdites par principe. Il existe une exception pour les loteries publicitaires, à condition qu’elles ne soient pas déloyales. Elles doivent être gratuites ; une obligation d’achat est possible, mais l’achat doit porter sur le produit, pas sur le droit de jouer (DGCCRF, fiche du 11 mars 2026)."
+        },
+        {
+          "type": "p",
+          "text": "En clair, pour un stand :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Bulletin gratuit : le cas le plus simple.",
+              "Un bulletin par paquet acheté, au prix habituel : possible selon la même fiche.",
+              "Un ticket à deux euros pour tenter le panier : ce n’est plus une loterie publicitaire. Les tombolas payantes suivent d’autres règles, réservées à certains buts et soumises à une autorisation."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Écrivez un petit règlement : qui organise, ce que l’on gagne, la date, la façon de tirer, comment le gagnant est prévenu. Une page suffit pour un panier. Demandez aussi à l’organisateur du marché s’il a ses propres règles."
+        },
+        {
+          "type": "h2",
+          "text": "La version sans aucune adresse"
+        },
+        {
+          "type": "p",
+          "text": "Prenez un carnet de tickets à deux numéros. Une moitié pour la personne, l’autre dans l’urne. À midi, vous tirez, vous annoncez le numéro au micro ou sur l’ardoise, et vous l’affichez sur votre page jusqu’au samedi suivant."
+        },
+        {
+          "type": "p",
+          "text": "Il n’y a ni bulletin à détruire ni liste à protéger. Et le gagnant revient au stand. Si vous vouliez surtout que les gens s’arrêtent, c’est sans doute la meilleure version."
+        },
+        {
+          "type": "h2",
+          "text": "Vous avez déjà une boîte de vieux bulletins ?"
+        },
+        {
+          "type": "p",
+          "text": "Regardez ce qui était écrit dessus. S’il n’y avait pas de case séparée, vous n’avez pas d’accord. N’écrivez pas à tout le monde pour le demander : ce message ressemblerait déjà à de la prospection. Détruisez les bulletins et recommencez avec le nouveau modèle."
+        },
+        {
+          "type": "h2",
+          "text": "Ce qui s’est passé en mai"
+        },
+        {
+          "type": "p",
+          "text": "Suite de l’exemple fictif. Corentin a compté cinquante-deux bulletins et neuf cases cochées. Il a d’abord trouvé cela maigre. Puis il a relu les neuf. Deux personnes avaient ajouté un mot : « moulu, pas en grains » et « vous serez là en août ? »"
+        },
+        {
+          "type": "p",
+          "text": "Le panier est parti chez quelqu’un qui boit du thé."
+        },
+        {
+          "type": "h2",
+          "text": "À vérifier avant le marché"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "La participation est gratuite, ou l’achat porte sur un produit à son prix habituel",
+              "Le bulletin ne demande que ce qui sert à prévenir le gagnant",
+              "La case pour ma lettre est séparée et vide",
+              "J’ai écrit que la cocher ne change rien au tirage",
+              "Mon nom, la date de destruction et l’endroit où lire le règlement sont sur le bulletin",
+              "L’urne ferme, et personne ne peut lire les bulletins des autres"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Reprenez votre dernier bulletin et rayez tout ce qui ne sert pas à prévenir une seule personne. Ce qui reste tient souvent en deux lignes. Si vous ne faites qu’un tirage par an, cet article vous suffit."
+        },
+        {
+          "type": "p",
+          "text": "Un tirage attire des gens qui aiment les paniers. Pour garder le contact avec ceux qui s’intéressent à votre travail, une conversation et un papier bien fait vont plus loin. C’est le sujet de « On s’est croisés samedi » : 18 chapitres et 12 outils, dont un carton d’accord sans aucun lot à gagner, dans un fichier EPUB en français. Il ne promet ni ventes ni revenu. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle et ses exemples sont fictifs. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Ils promettent de repasser, puis ils perdent votre nom. L’ebook vous aide à rester trouvable, sans panier garni.",
+          "button": "Acheter On s’est croisés samedi"
+        },
+        {
+          "type": "sources",
+          "title": "Sources et références",
+          "items": [
+            {
+              "label": "CNIL, La prospection commerciale par courrier électronique, SMS-MMS et automate d’appel, 10 juin 2026, consulté le 26 décembre 2026",
+              "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
+            },
+            {
+              "label": "CNIL, Parrainage et jeux concours (PDF), octobre 2016, consulté le 26 décembre 2026",
+              "url": "https://www.cnil.fr/sites/cnil/files/atoms/files/commerce-donnees_perso_parrainage_jeux_concours.pdf"
+            },
+            {
+              "label": "DGCCRF, Loterie : des pratiques commerciales réglementées, 11 mars 2026, consulté le 26 décembre 2026",
+              "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/loterie-des-pratiques-commerciales-reglementees"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale, sans valeur de conseil juridique."
+        }
+      ],
       "en": [
         {
           "type": "lead",
@@ -5121,294 +6164,6 @@
         {
           "type": "p",
           "text": "General information about the United States, not legal advice."
-        }
-      ]
-    }
-  },
-  {
-    "id": "tirage-au-sort-stand-garder-adresses",
-    "audience": "business-builder",
-    "title": {
-      "fr": "Tirage au sort sur un stand : pouvez-vous garder les adresses ?"
-    },
-    "seoTitle": {
-      "fr": "Tirage au sort au marché : garder les adresses ? | CDB Projects"
-    },
-    "metaDescription": {
-      "fr": "Vous faites gagner un panier au marché ? Ce que vous pouvez faire des adresses, un bulletin à recopier et une version sans aucune adresse."
-    },
-    "summary": {
-      "fr": "Soixante bulletins dans l’urne, soixante e-mails. À qui pouvez-vous écrire ? Un bulletin à recopier, ce que l’on garde, et une version sans aucune adresse."
-    },
-    "category": {
-      "fr": "Vente sur les marchés · Méthode",
-      "en": "Selling at markets · How-to"
-    },
-    "publishedAt": "2026-12-26",
-    "image": "/assets/images/editorial/tirage-au-sort-stand-garder-adresses-photo.webp",
-    "imageAlt": {
-      "fr": "Un panier en osier rempli de raisins, de pommes, de figues et de poires, vu de dessus",
-      "en": "A wicker basket of grapes, apples, figs, and pears seen from above"
-    },
-    "url": {
-      "fr": "/article-tirage-au-sort-stand-garder-adresses.html?lang=fr",
-      "en": "/article-tirage-au-sort-stand-garder-adresses.html?lang=fr"
-    },
-    "productUrl": {
-      "fr": "/product.html?id=we-met-on-saturday&lang=fr"
-    },
-    "status": "published",
-    "productLabel": {
-      "fr": "Acheter « On s’est croisés samedi »"
-    },
-    "sections": {
-      "fr": [
-        {
-          "type": "lead",
-          "text": "Le panier garni est sur la table, l’urne à côté. Le soir, vous rentrez avec soixante bulletins et soixante adresses e-mail. Il serait dommage de ne pas leur envoyer votre lettre d’information."
-        },
-        {
-          "type": "p",
-          "text": "La réponse courte : ces adresses servent à prévenir le gagnant, puis à rien d’autre. Pour écrire aux participants, il faut leur accord, donné à part, sur le bulletin. Et une personne qui refuse vos nouvelles garde exactement les mêmes chances de gagner."
-        },
-        {
-          "type": "h2",
-          "text": "L’exemple suivi : Corentin et le panier à café"
-        },
-        {
-          "type": "p",
-          "text": "Exemple fictif. Corentin torréfie du café près de Vannes. En mai, au marché, il fait gagner un panier : trois paquets de café et deux tasses. Son bulletin demande le nom, l’e-mail, le téléphone et l’adresse postale. En bas, une ligne : « En participant, j’accepte de recevoir les offres de la brûlerie. »"
-        },
-        {
-          "type": "p",
-          "text": "Cette ligne pose problème. Elle mélange deux choses : jouer, et recevoir de la publicité."
-        },
-        {
-          "type": "h2",
-          "text": "Jouer d’un côté, recevoir des nouvelles de l’autre"
-        },
-        {
-          "type": "p",
-          "text": "La CNIL demande que l’on puisse participer à un jeu concours sans être obligé de recevoir de la prospection. Elle écarte aussi l’idée de donner des chances supplémentaires à ceux qui acceptent (CNIL, jeux concours, 2016)."
-        },
-        {
-          "type": "p",
-          "text": "Cette fiche a dix ans, et ses formalités de déclaration ne sont pas à reprendre telles quelles. Mais la règle de l’accord n’a pas faibli. Une page datée du 10 juin 2026 le répète : pour écrire à un particulier par e-mail ou par SMS, il faut son consentement préalable, par une action claire, par exemple une case qui lui est réservée. Une case déjà cochée est interdite (CNIL, prospection par courrier électronique)."
-        },
-        {
-          "type": "p",
-          "text": "La même page prévoit une exception pour vos clients, quand vous leur parlez de produits semblables à ceux qu’ils ont achetés. Un participant qui n’a rien acheté n’entre pas dedans."
-        },
-        {
-          "type": "h2",
-          "text": "Le bulletin, refait"
-        },
-        {
-          "type": "p",
-          "text": "Corentin a gardé une feuille de la taille d’une carte postale. Voici ses lignes, à recopier :"
-        },
-        {
-          "type": "table",
-          "label": "Le bulletin, refait",
-          "headers": {
-            "fr": [
-              "La ligne",
-              "Ce qui est écrit"
-            ]
-          },
-          "rows": {
-            "fr": [
-              [
-                "Le titre",
-                "« Gagnez le panier à café. Tirage samedi à midi, ici. »"
-              ],
-              [
-                "À remplir",
-                "Prénom, puis téléphone ou e-mail, « pour vous prévenir si vous gagnez »"
-              ],
-              [
-                "La case, vide",
-                "☐ « Je veux aussi recevoir la lettre de la brûlerie, une fois par mois, à cet e-mail : … »"
-              ],
-              [
-                "Juste dessous",
-                "« Cocher ou non ne change rien au tirage. Vous pouvez vous désinscrire à tout moment. »"
-              ],
-              [
-                "La date",
-                "Écrite par la personne"
-              ],
-              [
-                "En bas",
-                "Nom et adresse de la brûlerie. « Vos coordonnées servent à prévenir le gagnant. Les bulletins sans case cochée sont détruits le 30 juin. » Où lire le règlement et ses droits"
-              ]
-            ]
-          }
-        },
-        {
-          "type": "p",
-          "text": "L’adresse postale a disparu. Le gagnant viendra chercher son panier, ou la donnera à ce moment-là."
-        },
-        {
-          "type": "p",
-          "text": "Relisez la case. Elle dit quoi, à quel rythme et par quel moyen. « J’accepte de recevoir des informations » ne dit rien de tout cela."
-        },
-        {
-          "type": "h2",
-          "text": "Ce que l’on garde, et jusqu’à quand"
-        },
-        {
-          "type": "table",
-          "label": "Ce que l’on garde, et jusqu’à quand",
-          "headers": {
-            "fr": [
-              "Sur le bulletin",
-              "À quoi il sert",
-              "Corentin le garde"
-            ]
-          },
-          "rows": {
-            "fr": [
-              [
-                "Prénom, téléphone ou e-mail",
-                "Prévenir le gagnant",
-                "Jusqu’au 30 juin, puis destruction"
-              ],
-              [
-                "Case vide",
-                "À rien : c’est un non",
-                "Jamais recopié ailleurs"
-              ],
-              [
-                "Case cochée et e-mail",
-                "Envoyer la lettre",
-                "Jusqu’à la désinscription"
-              ],
-              [
-                "Bulletin coché, avec sa date",
-                "Montrer que l’accord a été donné",
-                "Aussi longtemps que l’adresse sert"
-              ]
-            ]
-          }
-        },
-        {
-          "type": "p",
-          "text": "La date du 30 juin est son choix : le temps de joindre le gagnant et d’en tirer un autre s’il ne répond pas. Choisissez la vôtre avant le marché et écrivez-la sur le bulletin."
-        },
-        {
-          "type": "h2",
-          "text": "Et le tirage lui-même, est-il permis ?"
-        },
-        {
-          "type": "p",
-          "text": "En France, les loteries sont interdites par principe. Il existe une exception pour les loteries publicitaires, à condition qu’elles ne soient pas déloyales. Elles doivent être gratuites ; une obligation d’achat est possible, mais l’achat doit porter sur le produit, pas sur le droit de jouer (DGCCRF, fiche du 11 mars 2026)."
-        },
-        {
-          "type": "p",
-          "text": "En clair, pour un stand :"
-        },
-        {
-          "type": "list",
-          "items": {
-            "fr": [
-              "Bulletin gratuit : le cas le plus simple.",
-              "Un bulletin par paquet acheté, au prix habituel : possible selon la même fiche.",
-              "Un ticket à deux euros pour tenter le panier : ce n’est plus une loterie publicitaire. Les tombolas payantes suivent d’autres règles, réservées à certains buts et soumises à une autorisation."
-            ]
-          }
-        },
-        {
-          "type": "p",
-          "text": "Écrivez un petit règlement : qui organise, ce que l’on gagne, la date, la façon de tirer, comment le gagnant est prévenu. Une page suffit pour un panier. Demandez aussi à l’organisateur du marché s’il a ses propres règles."
-        },
-        {
-          "type": "h2",
-          "text": "La version sans aucune adresse"
-        },
-        {
-          "type": "p",
-          "text": "Prenez un carnet de tickets à deux numéros. Une moitié pour la personne, l’autre dans l’urne. À midi, vous tirez, vous annoncez le numéro au micro ou sur l’ardoise, et vous l’affichez sur votre page jusqu’au samedi suivant."
-        },
-        {
-          "type": "p",
-          "text": "Il n’y a ni bulletin à détruire ni liste à protéger. Et le gagnant revient au stand. Si vous vouliez surtout que les gens s’arrêtent, c’est sans doute la meilleure version."
-        },
-        {
-          "type": "h2",
-          "text": "Vous avez déjà une boîte de vieux bulletins ?"
-        },
-        {
-          "type": "p",
-          "text": "Regardez ce qui était écrit dessus. S’il n’y avait pas de case séparée, vous n’avez pas d’accord. N’écrivez pas à tout le monde pour le demander : ce message ressemblerait déjà à de la prospection. Détruisez les bulletins et recommencez avec le nouveau modèle."
-        },
-        {
-          "type": "h2",
-          "text": "Ce qui s’est passé en mai"
-        },
-        {
-          "type": "p",
-          "text": "Suite de l’exemple fictif. Corentin a compté cinquante-deux bulletins et neuf cases cochées. Il a d’abord trouvé cela maigre. Puis il a relu les neuf. Deux personnes avaient ajouté un mot : « moulu, pas en grains » et « vous serez là en août ? »"
-        },
-        {
-          "type": "p",
-          "text": "Le panier est parti chez quelqu’un qui boit du thé."
-        },
-        {
-          "type": "h2",
-          "text": "À vérifier avant le marché"
-        },
-        {
-          "type": "list",
-          "items": {
-            "fr": [
-              "La participation est gratuite, ou l’achat porte sur un produit à son prix habituel",
-              "Le bulletin ne demande que ce qui sert à prévenir le gagnant",
-              "La case pour ma lettre est séparée et vide",
-              "J’ai écrit que la cocher ne change rien au tirage",
-              "Mon nom, la date de destruction et l’endroit où lire le règlement sont sur le bulletin",
-              "L’urne ferme, et personne ne peut lire les bulletins des autres"
-            ]
-          }
-        },
-        {
-          "type": "h2",
-          "text": "Par quoi commencer"
-        },
-        {
-          "type": "p",
-          "text": "Reprenez votre dernier bulletin et rayez tout ce qui ne sert pas à prévenir une seule personne. Ce qui reste tient souvent en deux lignes. Si vous ne faites qu’un tirage par an, cet article vous suffit."
-        },
-        {
-          "type": "p",
-          "text": "Un tirage attire des gens qui aiment les paniers. Pour garder le contact avec ceux qui s’intéressent à votre travail, une conversation et un papier bien fait vont plus loin. C’est le sujet de « On s’est croisés samedi » : 18 chapitres et 12 outils, dont un carton d’accord sans aucun lot à gagner, dans un fichier EPUB en français. Il ne promet ni ventes ni revenu. Il a été rédigé avec l’aide d’un outil d’intelligence artificielle et ses exemples sont fictifs. C’est notre produit : nous sommes payés si vous l’achetez."
-        },
-        {
-          "type": "cta",
-          "text": "Ils promettent de repasser, puis ils perdent votre nom. L’ebook vous aide à rester trouvable, sans panier garni.",
-          "button": "Acheter On s’est croisés samedi"
-        },
-        {
-          "type": "sources",
-          "title": "Sources et références",
-          "items": [
-            {
-              "label": "CNIL, La prospection commerciale par courrier électronique, SMS-MMS et automate d’appel, 10 juin 2026, consulté le 26 décembre 2026",
-              "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
-            },
-            {
-              "label": "CNIL, Parrainage et jeux concours (PDF), octobre 2016, consulté le 26 décembre 2026",
-              "url": "https://www.cnil.fr/sites/cnil/files/atoms/files/commerce-donnees_perso_parrainage_jeux_concours.pdf"
-            },
-            {
-              "label": "DGCCRF, Loterie : des pratiques commerciales réglementées, 11 mars 2026, consulté le 26 décembre 2026",
-              "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/loterie-des-pratiques-commerciales-reglementees"
-            }
-          ]
-        },
-        {
-          "type": "p",
-          "text": "Information générale, sans valeur de conseil juridique."
         }
       ]
     }
@@ -24800,22 +25555,275 @@
     "image": "/assets/images/cartes-conseils-apres-soin-beaute.jpg",
     "audience": "lifestyle-hobbyist",
     "title": {
-      "fr": "Conseils après-soin en beauté : remettre un support clair sans remplacer le praticien"
+      "fr": "Conseils après-soin en beauté : remettre un support clair sans remplacer le praticien",
+      "en": "What to Write on a Beauty Aftercare Card"
     },
     "summary": {
-      "fr": "Comment préparer une carte après-soin, l’adapter à chaque prestation et l’utiliser pour assurer le suivi des clientes et clients."
+      "fr": "Comment préparer une carte après-soin, l’adapter à chaque prestation et l’utiliser pour assurer le suivi des clientes et clients.",
+      "en": "Your client nodded at everything you said, and forgot half of it in the parking lot. Here’s what to put on the card you hand them."
     },
     "category": {
-      "fr": "Mode de vie"
+      "fr": "Mode de vie",
+      "en": "Beauty studios · How-to"
     },
-    "publishedAt": "2026-11-22",
-    "url": "/conseils-apres-soin-beaute-support-ecrit.html",
+    "publishedAt": {
+      "fr": "2026-11-22",
+      "en": "2026-12-30"
+    },
+    "url": {
+      "fr": "/conseils-apres-soin-beaute-support-ecrit.html",
+      "en": "/article-beauty-aftercare-card-what-to-write.html?lang=en"
+    },
     "status": "published",
     "seoTitle": {
-      "fr": "Conseils après-soin beauté : le support écrit | CDB Projects"
+      "fr": "Conseils après-soin beauté : le support écrit | CDB Projects",
+      "en": "Beauty Aftercare Cards: What to Write on Them | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Un conseil oral s’oublie. Voici comment construire un support après-soin clair, adapté au protocole du praticien, sans se substituer à son jugement."
+      "fr": "Un conseil oral s’oublie. Voici comment construire un support après-soin clair, adapté au protocole du praticien, sans se substituer à son jugement.",
+      "en": "Five things to put on an aftercare card, a blank one to copy, and how to tell clients when to text you and when to call a doctor."
+    },
+    "imageAlt": {
+      "en": "An aftercare card on a wooden stand, near a mirror and a small bottle",
+      "fr": "Carte de conseils après-soin sur un support en bois, près d’un miroir et d’un flacon"
+    },
+    "productLabel": {
+      "en": "See our consultation forms",
+      "fr": "Voir les fiches de consultation (en anglais)"
+    },
+    "productUrl": {
+      "en": "/product.html?id=etsy-4624733718&lang=en"
+    },
+    "sections": {
+      "en": [
+        {
+          "type": "lead",
+          "text": "On a beauty aftercare card, write five things: what you did today, what to do and for how long, what to avoid and until when, how to reach you, and when to call a doctor instead. Copy the times from your own protocol and the products you used, not from a card you found online."
+        },
+        {
+          "type": "h2",
+          "text": "The Example: Keisha’s Lash Studio"
+        },
+        {
+          "type": "p",
+          "text": "Keisha is made up. She does lash extensions in Chattanooga, Tennessee. She explains everything at the end of the appointment: when to wash, what to skip, how to brush. Her client nods, pays, and leaves."
+        },
+        {
+          "type": "p",
+          "text": "Three days later, a text: “Can I use my regular makeup remover?” Keisha had answered that one. She’d answered it while the client was looking for her keys."
+        },
+        {
+          "type": "h2",
+          "text": "Five Things to Put on the Card"
+        },
+        {
+          "type": "table",
+          "label": "Five things to put on an aftercare card",
+          "headers": {
+            "en": [
+              "On the card",
+              "Why it’s there"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Today’s service and the date",
+                "“My lashes” isn’t enough when someone calls two weeks later"
+              ],
+              [
+                "What to do, and for how long",
+                "A client can follow “until Thursday.” “For a while” is a guess"
+              ],
+              [
+                "What to avoid, and until when",
+                "Name the thing: the pool, the sauna, makeup remover with oil"
+              ],
+              [
+                "How to reach you, and when you answer",
+                "So they ask you before they ask the internet"
+              ],
+              [
+                "When to call a doctor",
+                "So nobody waits for you to text back"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "A Blank Card to Copy"
+        },
+        {
+          "type": "p",
+          "text": "Fill in the blanks from your protocol. We’ve left out the times on purpose. They depend on your products and your training."
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Today: ______ on ______ (date), with ______ (your name)",
+              "Until ______: please don’t ______",
+              "Every day: ______, with ______",
+              "It’s normal to notice ______ for about ______",
+              "Text me at ______ if ______. I answer from ______ to ______",
+              "Call a doctor if ______",
+              "Next visit: around ______"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If you can’t fill in a line, that’s good to know. The gap was in your protocol before it was on the card."
+        },
+        {
+          "type": "h2",
+          "text": "One Card for Each Service"
+        },
+        {
+          "type": "h3",
+          "text": "Lash extensions"
+        },
+        {
+          "type": "p",
+          "text": "How to clean them, which products work with your glue, and what to do if one is bothering them. The American Academy of Ophthalmology tells people who have an allergic reaction not to remove the extensions or treat the reaction themselves, and to see an ophthalmologist right away. Put that on the card. “Come back and I’ll take a look” isn’t enough."
+        },
+        {
+          "type": "h3",
+          "text": "Microblading and permanent makeup"
+        },
+        {
+          "type": "p",
+          "text": "The FDA counts permanent makeup as a kind of tattoo. Some redness, swelling, or warmth can follow. But if the area doesn’t seem to be healing, or there’s a rash, it says to contact both the person who did the work and a health care professional, especially with a fever. High fever, shaking, chills, or sweats can point to a more serious infection."
+        },
+        {
+          "type": "h3",
+          "text": "Gel polish"
+        },
+        {
+          "type": "p",
+          "text": "How to protect the finish, when to come back, and a plain “please don’t peel it off.”"
+        },
+        {
+          "type": "h2",
+          "text": "Two Lists, Not One"
+        },
+        {
+          "type": "p",
+          "text": "The most useful line on the card separates two situations: “text me” and “call a doctor.” Don’t mix them under “if you have a problem.”"
+        },
+        {
+          "type": "table",
+          "label": "Text me or call a doctor",
+          "headers": {
+            "en": [
+              "Text me",
+              "Call a doctor"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "“One lash is poking me”",
+                "Pain, swelling, or itching around the eye"
+              ],
+              [
+                "“Can I go swimming on Saturday?”",
+                "A rash, or an area that isn’t healing"
+              ],
+              [
+                "“When should I come back?”",
+                "Fever or chills after permanent makeup"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "These are examples. Ask a health care professional to read your own list, and follow your state board’s rules. You’re not diagnosing anything. You’re telling people not to wait."
+        },
+        {
+          "type": "h2",
+          "text": "Three Checks Before You Print Fifty"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Does it say the same thing as my protocol, today?",
+              "Do the phone number and the email work? Try them.",
+              "Can someone who’s never had this service tell me when to call a doctor?"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Hand it to a friend for the last one. If they have to look for the answer, make that line bigger."
+        },
+        {
+          "type": "h2",
+          "text": "Use It Again at the Next Visit"
+        },
+        {
+          "type": "p",
+          "text": "Ask, “How did the first few days go?” and write down the answer. If three clients in a row didn’t understand the same line, the line is the problem. Change it, put a date on the new version, and throw out the old stack."
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Can I send it by text instead?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. Some people lose paper, and some people lose texts. If you can, do both, with the same words."
+        },
+        {
+          "type": "h3",
+          "text": "Does the card protect me legally?"
+        },
+        {
+          "type": "p",
+          "text": "Don’t count on it. A card helps your client. It doesn’t replace a consent form, your training, your insurance, or your state board’s rules."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Pick the service you do most. Open your protocol, fill in the blank card, and try it with your next client."
+        },
+        {
+          "type": "p",
+          "text": "Good aftercare starts before the service, with what you ask. Our consultation forms are for that part: 30 pages in English, in one PowerPoint file you can edit, including a session record and a follow-up page. They’re made for facialists and estheticians, and they don’t include ready-made aftercare cards. They’re our product: we get paid if you buy them."
+        },
+        {
+          "type": "cta",
+          "text": "The card covers what happens after. These forms cover the first visit, the session, and the follow-up.",
+          "button": "See our consultation forms"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "FDA, Think Before You Ink: Tattoo Safety, read December 30, 2026, opened December 30, 2026",
+              "url": "https://www.fda.gov/consumers/consumer-updates/think-you-ink-tattoo-safety"
+            },
+            {
+              "label": "American Academy of Ophthalmology, Eyelash Extension Facts and Safety, read December 30, 2026, opened December 30, 2026",
+              "url": "https://www.aao.org/eye-health/tips-prevention/eyelash-extension-facts-safety"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not medical or legal advice."
+        }
+      ]
     }
   },
   {
