@@ -9,8 +9,8 @@ const SNAPSHOT_KEY = 'catalogue';
 const SNAPSHOT_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 const COVER_OVERRIDES = {
   '4479121975': {
-    fr: '/assets/images/ai-marketing-seo-mastery-cover-fr.jpg',
-    en: '/assets/images/ai-marketing-seo-mastery-cover-en.jpg'
+    fr: '/assets/images/ai-marketing-seo-four-guides-cover-fr.jpg',
+    en: '/assets/images/ai-marketing-seo-four-guides-cover-en.jpg'
   },
   '4569454342': {
     fr: '/assets/images/online-business-startup-guide-cover-fr.jpg',
@@ -133,7 +133,8 @@ const FILE_LANGUAGES = {
   '4624733718': 'en',
   '4623387359': 'en',
   '4623098079': 'en',
-  '4617045137': 'en'
+  '4617045137': 'en',
+  '4479121975': 'en'
 };
 // Listing texts that announced something else than the files.
 const TEXT_CORRECTIONS = {
@@ -229,6 +230,31 @@ const TEXT_CORRECTIONS = {
     ['Un guide de 19 pages', 'Un guide de 24 pages'],
     ['PDF, 19 pages, ratio A4', 'PDF, 24 pages, format paysage 16:9']
   ]
+};
+// Whole French text, when the listing describes other files than the ones delivered. English: ENGLISH_LISTINGS.
+const REWRITTEN_LISTINGS = {
+  // The listing announces 10 guides, the archive holds 4.
+  '4479121975': {
+    title: 'Marketing IA et SEO : 4 guides PDF en anglais',
+    description: `4 guides PDF courts, en anglais, pour comprendre ce que l’IA change dans le référencement et la publicité en ligne.
+
+**Les 4 guides**
+
+- **Why Intent Matters for SEO and AI** (12 pages) : les quatre intentions de recherche, l’analyse des résultats Google et l’adaptation de vos pages.
+- **How AI Is Already Changing the Face of the Internet** (14 pages) : les contenus générés par l’IA, les deepfakes et la confiance de vos lecteurs.
+- **How Machine Learning is Transforming Internet Marketing** (10 pages) : les recommandations, le reciblage, le tri des prospects et les données à collecter.
+- **How Programmatic Advertising Uses AI to Make Smarter Campaigns** (7 pages) : les enchères en temps réel, le ciblage, la fraude et la fin des cookies.
+
+**Ce que vous recevez**
+
+1 fichier ZIP avec 4 PDF en anglais, soit 43 pages. Après le paiement, vous recevez le lien de téléchargement par e-mail. Aucun article physique n’est envoyé.
+
+**À savoir avant d’acheter**
+
+- Ces 4 guides sont déjà dans le pack « L’avantage du marketing par l’IA », qui en contient 10. Si vous avez ce pack, n’achetez pas celui-ci.
+- Ce sont des guides d’introduction. Ils ne garantissent ni position sur Google, ni ventes.
+- Les outils et les règles cités évoluent : vérifiez-les avant de les appliquer.`
+  }
 };
 // Old listing ID -> the listing that replaces it.
 const REPLACED_LISTING_IDS = { '4555880902': '4556210697' };
@@ -402,8 +428,9 @@ function normalizeListing(listing) {
   if (!/^\d+$/.test(listingId) || !price || !listing.title || !cover || listing.listing_type !== 'download') return null;
   const languageCode = String(listing.language || 'en').toLowerCase().slice(0, 2);
   const language = ['en', 'fr'].includes(languageCode) ? languageCode : 'en';
-  const titleText = plainText(correctText(listingId, String(listing.title).trim()));
-  const originalDescription = plainText(correctText(listingId, String(listing.description || '').trim())).slice(0, 3000);
+  const rewritten = REWRITTEN_LISTINGS[listingId];
+  const titleText = rewritten?.title || plainText(correctText(listingId, String(listing.title).trim()));
+  const originalDescription = rewritten?.description || plainText(correctText(listingId, String(listing.description || '').trim())).slice(0, 3000);
   const description = Object.hasOwn(STRIPE_PRICES, listingId) ? forStripe(originalDescription) : originalDescription;
   const shortDescription = (description.split(/\n\s*\n|[.!?]\s/)[0] || titleText).slice(0, 220);
   const english = ENGLISH_LISTINGS[listingId];
