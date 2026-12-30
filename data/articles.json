@@ -20986,1372 +20986,2374 @@
     "id": "trouver-templates-canva-professionnels",
     "audience": "digital-creators",
     "title": {
-      "fr": "Où trouver des templates Canva professionnels ?"
+      "fr": "Où trouver des templates Canva professionnels ?",
+      "en": "Where to Find Professional Canva Templates, and What to Check First"
     },
     "seoTitle": {
-      "fr": "Où trouver des templates Canva pro ? | CDB Projects"
+      "fr": "Où trouver des templates Canva pro ? | CDB Projects",
+      "en": "Where to Find Good Canva Templates | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Bibliothèque Canva ou vendeur identifié : où chercher un modèle, et comment vérifier le format, la licence et les éléments modifiables avant achat."
+      "fr": "Bibliothèque Canva ou vendeur identifié : où chercher un modèle, et comment vérifier le format, la licence et les éléments modifiables avant achat.",
+      "en": "Two places to look, five questions to ask before you pay, and what Canva says about reselling a template you bought or made."
     },
     "summary": {
-      "fr": "Cherchez un modèle dans la bibliothèque Canva ou auprès d’un vendeur identifié. Vérifiez le format, la licence et la possibilité de modifier les éléments avant achat."
+      "fr": "Cherchez un modèle dans la bibliothèque Canva ou auprès d’un vendeur identifié. Vérifiez le format, la licence et la possibilité de modifier les éléments avant achat.",
+      "en": "Look in Canva first, then at sellers who tell you exactly what you’ll get. Here are the questions to ask before you pay."
     },
     "category": {
       "fr": "Produits numériques",
       "en": "Digital Products"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/trouver-templates-canva-professionnels-photo.webp",
     "imageAlt": {
       "fr": "Une designer prépare des modèles de présentation",
-      "en": "A designer prepares presentation templates"
+      "en": "A designer preparing presentation templates"
     },
     "url": {
       "fr": "/article-trouver-templates-canva-professionnels.html?lang=fr",
-      "en": "/article-trouver-templates-canva-professionnels.html?lang=fr"
+      "en": "/article-where-to-find-canva-templates.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/templates-canva?lang=fr"
+      "fr": "https://cdbprojects.com/templates-canva?lang=fr",
+      "en": "/en/canva-templates/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Cherchez un modèle dans la bibliothèque Canva ou auprès d’un vendeur identifié. Vérifiez le format, la licence et la possibilité de modifier les éléments avant achat."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une indépendante prépare un calendrier éditorial. Elle compare un modèle de planner et un document vierge, puis vérifie que les pages utiles peuvent être adaptées à son activité."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Choisir le bon format"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Définissez le support final, ses dimensions et les champs à modifier. Pour un lot, vérifiez la liste des modèles et les formats livrés."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Examiner la licence"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Consultez les règles Canva concernant les éléments intégrés et la revente. Un lien de modèle peut dépendre de l’offre Canva et des éléments utilisés."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Tester une copie"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Ouvrez le lien depuis votre compte, créez une copie et modifiez un titre. Exportez un essai pour vérifier la lisibilité et les éventuels éléments payants."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "La bibliothèque Canva permet de chercher par type de support. Pour une ressource vendue ailleurs, vérifiez qui fournit le lien, quels éléments sont modifiables et si des contenus payants sont présents. Les conditions peuvent évoluer."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Vérifier un modèle avant achat"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Ouvrez la fiche et cherchez le nombre de pages, le format livré et la méthode d’accès. Demandez si les éléments sont modifiables dans votre compte et si certains nécessitent un abonnement. Après réception, créez une copie, remplacez un titre et exportez un exemple avant d’adapter tout le lot."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Chercher selon le support final"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Dans Canva, commencez par le type de document que vous souhaitez produire, par exemple une présentation ou une publication. Comparez les modèles selon leur structure, leur lisibilité et leur adaptation à votre contenu. Un modèle séduisant peut demander une refonte si les zones de texte ne correspondent pas à votre usage."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Évaluer un lot vendu ailleurs"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Lisez le détail des fichiers livrés, des dimensions et de la méthode d’accès. Vérifiez si vous recevez un lien de modèle Canva ou un simple PDF. Demandez si les éléments sont modifiables et si des ressources payantes sont utilisées. Conservez la fiche et les conditions au moment de l’achat."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Vérifier la licence"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Canva précise les conditions d’utilisation de ses contenus dans les produits vendus. Les éléments intégrés et le type de distribution peuvent changer les conditions. Consultez la documentation officielle et la licence du vendeur avant de revendre ou partager un modèle. Une licence d’utilisation ne donne pas automatiquement tous les droits de redistribution."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Adapter sans perdre la cohérence"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Créez une copie, remplacez les couleurs et les textes, puis contrôlez les marges. Testez le modèle avec votre titre le plus long. Exportez un exemplaire dans le format prévu et vérifiez-le sur téléphone. Gardez une version originale pour pouvoir repartir d’une base propre."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple de sélection"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour un planner hebdomadaire, vérifiez que les jours et tâches sont modifiables et que le format correspond à votre écran ou à votre impression. Le catalogue CDB Projects présente un lot de plus de trente planners et journaux numériques Canva. Consultez la fiche pour vérifier format, accès et conditions."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Un PDF est-il modifiable dans Canva ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un PDF et un lien de modèle sont des livrables différents. Vérifiez la méthode de livraison et les possibilités d’édition avant achat."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Puis-je revendre un modèle ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Cela dépend des droits sur le modèle et des conditions applicables aux éléments utilisés. Consultez la licence du vendeur et les règles Canva."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un fichier PDF de présentation ne contient pas forcément un lien modifiable. Lisez la fiche avant de commander."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Format adapté au canal ?",
-            "Licence et accès vérifiés ?",
-            "Export de test réalisé ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Cherchez un modèle dans la bibliothèque Canva ou auprès d’un vendeur identifié. Vérifiez le format, la licence et la possibilité de modifier les éléments avant achat."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une indépendante prépare un calendrier éditorial. Elle compare un modèle de planner et un document vierge, puis vérifie que les pages utiles peuvent être adaptées à son activité."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Choisir le bon format"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Définissez le support final, ses dimensions et les champs à modifier. Pour un lot, vérifiez la liste des modèles et les formats livrés."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Examiner la licence"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Consultez les règles Canva concernant les éléments intégrés et la revente. Un lien de modèle peut dépendre de l’offre Canva et des éléments utilisés."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Tester une copie"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Ouvrez le lien depuis votre compte, créez une copie et modifiez un titre. Exportez un essai pour vérifier la lisibilité et les éventuels éléments payants."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "La bibliothèque Canva permet de chercher par type de support. Pour une ressource vendue ailleurs, vérifiez qui fournit le lien, quels éléments sont modifiables et si des contenus payants sont présents. Les conditions peuvent évoluer."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Vérifier un modèle avant achat"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Ouvrez la fiche et cherchez le nombre de pages, le format livré et la méthode d’accès. Demandez si les éléments sont modifiables dans votre compte et si certains nécessitent un abonnement. Après réception, créez une copie, remplacez un titre et exportez un exemple avant d’adapter tout le lot."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Chercher selon le support final"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Dans Canva, commencez par le type de document que vous souhaitez produire, par exemple une présentation ou une publication. Comparez les modèles selon leur structure, leur lisibilité et leur adaptation à votre contenu. Un modèle séduisant peut demander une refonte si les zones de texte ne correspondent pas à votre usage."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Évaluer un lot vendu ailleurs"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Lisez le détail des fichiers livrés, des dimensions et de la méthode d’accès. Vérifiez si vous recevez un lien de modèle Canva ou un simple PDF. Demandez si les éléments sont modifiables et si des ressources payantes sont utilisées. Conservez la fiche et les conditions au moment de l’achat."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Vérifier la licence"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Canva précise les conditions d’utilisation de ses contenus dans les produits vendus. Les éléments intégrés et le type de distribution peuvent changer les conditions. Consultez la documentation officielle et la licence du vendeur avant de revendre ou partager un modèle. Une licence d’utilisation ne donne pas automatiquement tous les droits de redistribution."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Adapter sans perdre la cohérence"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Créez une copie, remplacez les couleurs et les textes, puis contrôlez les marges. Testez le modèle avec votre titre le plus long. Exportez un exemplaire dans le format prévu et vérifiez-le sur téléphone. Gardez une version originale pour pouvoir repartir d’une base propre."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple de sélection"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour un planner hebdomadaire, vérifiez que les jours et tâches sont modifiables et que le format correspond à votre écran ou à votre impression. Le catalogue CDB Projects présente un lot de plus de trente planners et journaux numériques Canva. Consultez la fiche pour vérifier format, accès et conditions."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Un PDF est-il modifiable dans Canva ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un PDF et un lien de modèle sont des livrables différents. Vérifiez la méthode de livraison et les possibilités d’édition avant achat."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Puis-je revendre un modèle ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Cela dépend des droits sur le modèle et des conditions applicables aux éléments utilisés. Consultez la licence du vendeur et les règles Canva."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un fichier PDF de présentation ne contient pas forcément un lien modifiable. Lisez la fiche avant de commander."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Format adapté au canal ?",
+              "Licence et accès vérifiés ?",
+              "Export de test réalisé ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Voir les templates Canva CDB Projects"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Canva — partager un lien de modèle"
+              },
+              "url": "https://www.canva.com/help/share-template-link/"
+            },
+            {
+              "label": {
+                "fr": "Canva — créer des produits destinés à la vente"
+              },
+              "url": "https://www.canva.com/help/using-canva-to-create-products-for-sale/"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/templates-canva?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "Look for professional Canva templates in Canva’s own library first, since you may find what you need without buying anything else. If you don’t, buy from a seller whose page tells you three things: what files you’ll get, whether you can edit them, and what you’re allowed to do with them. If one of those is missing, ask before you pay."
         },
-        "button": {
-          "fr": "Voir les templates Canva CDB Projects"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "h2",
+          "text": "Library or Seller?"
         },
-        "items": [
-          {
-            "label": {
-              "fr": "Canva — partager un lien de modèle"
-            },
-            "url": "https://www.canva.com/help/share-template-link/"
+        {
+          "type": "table",
+          "label": "Canva’s library or an outside seller",
+          "headers": {
+            "en": [
+              "Where",
+              "Good for",
+              "Watch out for"
+            ]
           },
-          {
-            "label": {
-              "fr": "Canva — créer des produits destinés à la vente"
-            },
-            "url": "https://www.canva.com/help/using-canva-to-create-products-for-sale/"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/templates-canva?lang=fr"
+          "rows": {
+            "en": [
+              [
+                "Canva’s library",
+                "One flyer, one post, one presentation",
+                "Some elements need a paid plan, and other people use the same designs"
+              ],
+              [
+                "An outside seller",
+                "A matching set, or something for your trade",
+                "You need to know what’s in the file before you buy it"
+              ]
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "h2",
+          "text": "Judge the Bones, Not the Photo"
+        },
+        {
+          "type": "p",
+          "text": "Templates are sold with beautiful pictures and four-word headlines. Yours has nine words and a photo of your garage."
+        },
+        {
+          "type": "p",
+          "text": "So look at the layout. Is there room for your longest title? Would it still work with a plain picture? Can you read it on a phone? If you’d have to move everything, you’re buying a color palette."
+        },
+        {
+          "type": "h2",
+          "text": "Five Questions Before You Pay"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Do I get a Canva template link, a PDF, or both?",
+              "How many pages, and in what size?",
+              "Can I change the text, the colors, and the pictures?",
+              "Do any elements need a paid Canva plan?",
+              "Can I use it for my business, for clients, or only for myself?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "A PDF Isn’t a Template Link"
+        },
+        {
+          "type": "p",
+          "text": "A template link opens in Canva, and you can use the design as a starting point. A PDF is usually a finished file. Sometimes there’s a link inside the PDF. Read the page until you’re sure which one you’re buying."
+        },
+        {
+          "type": "p",
+          "text": "Our own collection is a good example of why to check. It has more than 30 planners and journals, in English, mostly on faith, gratitude, and personal growth. They come as PDF files, and some of them, not all, give you access to templates you can edit in Canva. If you need every page to be editable, ask us before you order."
+        },
+        {
+          "type": "h2",
+          "text": "Try It in Ten Minutes"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Open the link and make your copy",
+              "Put in your longest headline",
+              "Swap one photo for one of yours",
+              "Change the main color",
+              "Export it and look at it on your phone"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Do this the day you buy it, not the night before you need it. And keep one clean copy you never touch."
+        },
+        {
+          "type": "h2",
+          "text": "Can You Resell a Template?"
+        },
+        {
+          "type": "p",
+          "text": "These are two different questions, and people mix them up."
+        },
+        {
+          "type": "h3",
+          "text": "One you bought"
+        },
+        {
+          "type": "p",
+          "text": "That depends on the seller’s license. Being allowed to use something doesn’t mean you’re allowed to sell it. If the page doesn’t say, the safe answer is no until you ask."
+        },
+        {
+          "type": "h3",
+          "text": "One you made in Canva"
+        },
+        {
+          "type": "p",
+          "text": "Canva allows it under certain conditions. The design has to be original, not one of their elements with a new color. If it includes Pro content, you can only sell it as a Canva template link, not as a PDF. And creating a template link takes one of Canva’s paid, education, or nonprofit plans. Read the current rules before you list anything, because they can change."
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Can I edit a PDF in Canva?"
+        },
+        {
+          "type": "p",
+          "text": "You can bring some PDFs into Canva, but don’t count on every font and layout surviving. If editing is the point, buy a template link."
+        },
+        {
+          "type": "h3",
+          "text": "Do I need Canva Pro?"
+        },
+        {
+          "type": "p",
+          "text": "Not always. Ask the seller whether the design uses Pro elements. If it does, you may have to pay for them or replace them."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Write down the one thing you need this month: a price list, a post, a planner. Search for that, not for “aesthetic bundle.” You’ll buy less and use more of it."
+        },
+        {
+          "type": "cta",
+          "text": "Looking for planners and journals? See what’s in our collection, and check the format before you buy.",
+          "button": "See our Canva templates"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Canva Help Center, Use Canva to design digital and physical products for sale, opened December 30, 2026",
+              "url": "https://www.canva.com/help/using-canva-to-create-products-for-sale/"
+            },
+            {
+              "label": "Canva Help Center, Share your design as a template link, opened December 30, 2026",
+              "url": "https://www.canva.com/help/share-template-link/"
+            }
+          ]
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See our Canva templates",
+      "fr": "Voir les templates Canva CDB Projects"
+    }
   },
   {
     "id": "outils-numeriques-lancer-entreprise",
     "audience": "digital-creators",
     "title": {
-      "fr": "Quels outils numériques utiliser pour lancer son entreprise ?"
+      "fr": "Quels outils numériques utiliser pour lancer son entreprise ?",
+      "en": "What Digital Tools Do You Need to Start a Business?"
     },
     "seoTitle": {
-      "fr": "Outils numériques pour lancer son entreprise | CDB Projects"
+      "fr": "Outils numériques pour lancer son entreprise | CDB Projects",
+      "en": "Digital Tools You Need to Start a Business | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Présenter l’offre, suivre les demandes, créer les supports, organiser les tâches : choisissez un outil par besoin avant d’ajouter des abonnements."
+      "fr": "Présenter l’offre, suivre les demandes, créer les supports, organiser les tâches : choisissez un outil par besoin avant d’ajouter des abonnements.",
+      "en": "Four jobs to cover in your first month, a simple customer tracker to copy, and how to stop paying for tools you don’t use."
     },
     "summary": {
-      "fr": "Choisissez un outil par besoin immédiat : présenter l’offre, suivre les demandes, créer les supports et organiser les tâches. Testez le parcours complet avant d’ajouter des abonnements."
+      "fr": "Choisissez un outil par besoin immédiat : présenter l’offre, suivre les demandes, créer les supports et organiser les tâches. Testez le parcours complet avant d’ajouter des abonnements.",
+      "en": "Four jobs, four tools at most. Cover those first, test them with a friend, and leave the rest for when a real task asks for it."
     },
     "category": {
       "fr": "Produits numériques",
       "en": "Digital Products"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/outils-numeriques-lancer-entreprise-photo.webp",
     "imageAlt": {
       "fr": "Un fondateur organise les outils de son entreprise",
-      "en": "A founder organizes business tools"
+      "en": "A business owner organizing work tools at a desk"
     },
     "url": {
       "fr": "/article-outils-numeriques-lancer-entreprise.html?lang=fr",
-      "en": "/article-outils-numeriques-lancer-entreprise.html?lang=fr"
+      "en": "/article-digital-tools-to-start-a-business.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/ressources-entrepreneurs?lang=fr"
+      "fr": "https://cdbprojects.com/ressources-entrepreneurs?lang=fr",
+      "en": "/en/entrepreneur-resources/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Choisissez un outil par besoin immédiat : présenter l’offre, suivre les demandes, créer les supports et organiser les tâches. Testez le parcours complet avant d’ajouter des abonnements."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une consultante lance une vitrine, un formulaire et un tableau de suivi. Elle garde une liste des demandes avec leur date et leur prochaine action."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Cartographier les besoins"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Notez les tâches hebdomadaires et les informations nécessaires. Identifiez les outils que vous possédez déjà et les données personnelles qu’ils traitent."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Assembler une boîte à outils simple"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Associez un site de présentation, un outil de suivi et un support de création visuelle. Vérifiez les coûts récurrents et les possibilités d’export."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Tester le parcours"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Demandez à une personne de trouver une offre et d’envoyer une demande. Vérifiez la réception, le suivi et les informations légales du site."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour chaque outil, notez son propriétaire, son coût et la manière de récupérer vos données. Commencez avec un ensemble réduit et ajoutez un outil lorsqu’une tâche récurrente le justifie."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Construire une liste de départ"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Dans votre tableau, créez les colonnes tâche, outil, responsable, coût et date de revue. Par exemple, le formulaire appartient à la personne chargée des demandes et doit être testé avant chaque campagne. Ajoutez une ligne pour les exports afin de savoir comment récupérer les données en cas de changement."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Lister les tâches du premier mois"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Décrivez comment un prospect découvrira votre offre, vous contactera et recevra une réponse. Associez chaque tâche à un outil et à une personne responsable. Ajoutez le coût mensuel et les données utilisées. Cette liste révèle les outils manquants et ceux qui font double emploi."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Choisir un site et un suivi"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une vitrine présente les offres et un formulaire collecte les demandes. Un tableau de suivi peut suffire au départ si le volume reste modeste. Prévoyez des colonnes date, besoin, statut et prochaine action. Limitez les accès aux personnes qui en ont besoin."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Créer les supports de lancement"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Préparez une présentation courte, une image et un lien de destination. Un modèle visuel peut accélérer les adaptations. Vérifiez les droits sur les images et les conditions des outils. N’ajoutez un abonnement qu’après avoir identifié la tâche qu’il remplace."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Vérifier les obligations"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "En France, Service Public détaille les mentions obligatoires des sites professionnels. Vérifiez les informations de l’éditeur et de l’hébergeur ainsi que les règles applicables aux données et traceurs. Si vous vendez directement, examinez aussi les obligations propres au commerce en ligne."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Faire un test de bout en bout"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Demandez à une personne de trouver une offre, remplir le formulaire et vérifier la réponse. Notez le temps, les erreurs et les questions. Testez ensuite l’export de votre tableau de suivi. Attribuez une date à chaque correction et prévoyez une revue après le lancement."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Faut-il plusieurs outils pour commencer ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Choisissez d’abord un outil pour chaque tâche indispensable. Une vitrine, un formulaire et un suivi simple peuvent constituer une première base."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Comment réduire les abonnements ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Notez leur coût, leur fréquence d’usage et leur responsable. Supprimez les doublons après avoir vérifié l’export des données nécessaires."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Évitez d’empiler des abonnements avant de connaître vos besoins. Vérifiez les conditions de traitement des données."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Un outil par besoin prioritaire ?",
-            "Coûts mensuels recensés ?",
-            "Demande de contact testée ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Choisissez un outil par besoin immédiat : présenter l’offre, suivre les demandes, créer les supports et organiser les tâches. Testez le parcours complet avant d’ajouter des abonnements."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une consultante lance une vitrine, un formulaire et un tableau de suivi. Elle garde une liste des demandes avec leur date et leur prochaine action."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Cartographier les besoins"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Notez les tâches hebdomadaires et les informations nécessaires. Identifiez les outils que vous possédez déjà et les données personnelles qu’ils traitent."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Assembler une boîte à outils simple"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Associez un site de présentation, un outil de suivi et un support de création visuelle. Vérifiez les coûts récurrents et les possibilités d’export."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Tester le parcours"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Demandez à une personne de trouver une offre et d’envoyer une demande. Vérifiez la réception, le suivi et les informations légales du site."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour chaque outil, notez son propriétaire, son coût et la manière de récupérer vos données. Commencez avec un ensemble réduit et ajoutez un outil lorsqu’une tâche récurrente le justifie."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Construire une liste de départ"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Dans votre tableau, créez les colonnes tâche, outil, responsable, coût et date de revue. Par exemple, le formulaire appartient à la personne chargée des demandes et doit être testé avant chaque campagne. Ajoutez une ligne pour les exports afin de savoir comment récupérer les données en cas de changement."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Lister les tâches du premier mois"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Décrivez comment un prospect découvrira votre offre, vous contactera et recevra une réponse. Associez chaque tâche à un outil et à une personne responsable. Ajoutez le coût mensuel et les données utilisées. Cette liste révèle les outils manquants et ceux qui font double emploi."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Choisir un site et un suivi"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une vitrine présente les offres et un formulaire collecte les demandes. Un tableau de suivi peut suffire au départ si le volume reste modeste. Prévoyez des colonnes date, besoin, statut et prochaine action. Limitez les accès aux personnes qui en ont besoin."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Créer les supports de lancement"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Préparez une présentation courte, une image et un lien de destination. Un modèle visuel peut accélérer les adaptations. Vérifiez les droits sur les images et les conditions des outils. N’ajoutez un abonnement qu’après avoir identifié la tâche qu’il remplace."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Vérifier les obligations"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "En France, Service Public détaille les mentions obligatoires des sites professionnels. Vérifiez les informations de l’éditeur et de l’hébergeur ainsi que les règles applicables aux données et traceurs. Si vous vendez directement, examinez aussi les obligations propres au commerce en ligne."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Faire un test de bout en bout"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Demandez à une personne de trouver une offre, remplir le formulaire et vérifier la réponse. Notez le temps, les erreurs et les questions. Testez ensuite l’export de votre tableau de suivi. Attribuez une date à chaque correction et prévoyez une revue après le lancement."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Faut-il plusieurs outils pour commencer ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Choisissez d’abord un outil pour chaque tâche indispensable. Une vitrine, un formulaire et un suivi simple peuvent constituer une première base."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Comment réduire les abonnements ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Notez leur coût, leur fréquence d’usage et leur responsable. Supprimez les doublons après avoir vérifié l’export des données nécessaires."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Évitez d’empiler des abonnements avant de connaître vos besoins. Vérifiez les conditions de traitement des données."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Un outil par besoin prioritaire ?",
+              "Coûts mensuels recensés ?",
+              "Demande de contact testée ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Explorer les ressources pour entrepreneurs"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CNIL — règles de prospection électronique"
+              },
+              "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
+            },
+            {
+              "label": {
+                "fr": "Service Public — mentions obligatoires sur un site professionnel"
+              },
+              "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F37351"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/ressources-entrepreneurs?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "To start a business, you need digital tools for four jobs: showing what you sell, hearing from customers, keeping track of them, and getting paid. That can be a small website, an email address, a spreadsheet, and a way to send invoices. Add another tool only when a real task keeps asking for it."
         },
-        "button": {
-          "fr": "Explorer les ressources pour entrepreneurs"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "h2",
+          "text": "Four Jobs to Cover"
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CNIL — règles de prospection électronique"
-            },
-            "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
+        {
+          "type": "table",
+          "label": "Four jobs to cover in the first month",
+          "headers": {
+            "en": [
+              "Job",
+              "A simple way to do it",
+              "When to upgrade"
+            ]
           },
-          {
-            "label": {
-              "fr": "Service Public — mentions obligatoires sur un site professionnel"
-            },
-            "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F37351"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/ressources-entrepreneurs?lang=fr"
+          "rows": {
+            "en": [
+              [
+                "Show what you sell",
+                "A few pages, or even one",
+                "People keep asking what the page doesn’t say"
+              ],
+              [
+                "Hear from customers",
+                "A form and an email address with your business name",
+                "You miss messages"
+              ],
+              [
+                "Keep track",
+                "A spreadsheet",
+                "Two people need to change it at the same time"
+              ],
+              [
+                "Get paid",
+                "Invoices or a payment link",
+                "You’re chasing payments every week"
+              ]
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "p",
+          "text": "You may already own half of this. Check before you subscribe to anything."
+        },
+        {
+          "type": "h2",
+          "text": "The Example: Priya’s First Month"
+        },
+        {
+          "type": "p",
+          "text": "Priya is made up. She’s starting a bookkeeping service in Tulsa, Oklahoma. In one weekend, she signs up for nine free trials: a project board, a scheduler, a newsletter tool, two note apps."
+        },
+        {
+          "type": "p",
+          "text": "On Monday, her first customer writes to her personal email, and she forgets to answer until Thursday."
+        },
+        {
+          "type": "p",
+          "text": "She cancels seven of them. She keeps a one-page site, a business email, and a spreadsheet she opens every morning."
+        },
+        {
+          "type": "h2",
+          "text": "A Tracker You Can Copy"
+        },
+        {
+          "type": "table",
+          "label": "A simple customer tracker",
+          "headers": {
+            "en": [
+              "Date",
+              "Name",
+              "What they need",
+              "Next step",
+              "By when"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Mar 3",
+                "A. Lopez",
+                "Monthly books, 1 restaurant",
+                "Send price",
+                "Mar 5"
+              ],
+              [
+                "Mar 4",
+                "J. Kim",
+                "Help before tax season",
+                "Call back",
+                "Mar 4"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The column that matters is “Next step.” If it’s empty, either the work is done or you’ve forgotten someone."
+        },
+        {
+          "type": "h2",
+          "text": "Make a List of What You Pay For"
+        },
+        {
+          "type": "p",
+          "text": "Open another tab with five columns: the tool, what it’s for, what it costs a month, when it renews, and how to get your data out. Once a month, read it. Anything you didn’t open in four weeks has to explain itself."
+        },
+        {
+          "type": "p",
+          "text": "Test the export before you cancel. Some tools make it easy to put your customers in and harder to take them out."
+        },
+        {
+          "type": "h2",
+          "text": "Take Care of Customer Information"
+        },
+        {
+          "type": "p",
+          "text": "The Federal Trade Commission’s advice to businesses starts with two simple ideas: know what personal information you have, and keep only what you need. For a new business, that means one place for customer details, a strong password on it, and nothing you don’t have a use for."
+        },
+        {
+          "type": "p",
+          "text": "If your website collects names or emails from people in California, its law also calls for a privacy policy that’s easy to find."
+        },
+        {
+          "type": "h2",
+          "text": "Test It with a Friend"
+        },
+        {
+          "type": "p",
+          "text": "Ask someone who doesn’t know your business well to find your offer, ask for a price, and wait for your answer. Don’t help. Watch where they stop."
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Did they understand what you sell?",
+              "Did their message reach you?",
+              "Did it get into your tracker?",
+              "How long did you take to answer?",
+              "Could they have paid you?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Do I need special software for customers?"
+        },
+        {
+          "type": "p",
+          "text": "Probably not in the first month. If you can read your whole list without scrolling much, a spreadsheet is fine."
+        },
+        {
+          "type": "h3",
+          "text": "Are free tools good enough?"
+        },
+        {
+          "type": "p",
+          "text": "Often, to start. Check what happens when you reach the free limit, and whether you can take your data with you."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Take a sheet of paper and write the four jobs. Next to each one, write what you use today. The empty line is the only tool you need to look for this week."
+        },
+        {
+          "type": "cta",
+          "text": "Once the basics are covered, see our guides and templates for preparing your offer and your marketing.",
+          "button": "See resources for entrepreneurs"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Federal Trade Commission, Protecting Personal Information: A Guide for Business, opened December 30, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+            },
+            {
+              "label": "California Business and Professions Code § 22575, opened December 30, 2026",
+              "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22575"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal or tax advice. Rules change from state to state."
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See resources for entrepreneurs",
+      "fr": "Explorer les ressources pour entrepreneurs"
+    }
   },
   {
     "id": "creer-vendre-premier-produit-digital",
     "audience": "digital-creators",
     "title": {
-      "fr": "Créer et vendre son premier produit digital"
+      "fr": "Créer et vendre son premier produit digital",
+      "en": "How to Create and Sell Your First Digital Product"
     },
     "seoTitle": {
-      "fr": "Créer et vendre son premier produit digital | CDB Projects"
+      "fr": "Créer et vendre son premier produit digital | CDB Projects",
+      "en": "Create and Sell Your First Digital Product | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Choisissez un problème précis, créez un premier fichier utile et testez son achat de bout en bout, avec un contenu et un prix clairement présentés."
+      "fr": "Choisissez un problème précis, créez un premier fichier utile et testez son achat de bout en bout, avec un contenu et un prix clairement présentés.",
+      "en": "Pick a small problem, make one sample page, work out how many sales you need, and test the purchase yourself before you announce it."
     },
     "summary": {
-      "fr": "Choisissez un problème précis, créez un premier fichier utile et testez son achat de bout en bout. Présentez clairement le contenu, le prix et les conditions de livraison."
+      "fr": "Choisissez un problème précis, créez un premier fichier utile et testez son achat de bout en bout. Présentez clairement le contenu, le prix et les conditions de livraison.",
+      "en": "One small problem, one sample page, one honest sum, and one test purchase. That’s the whole method, and here’s how to do each part."
     },
     "category": {
       "fr": "Produits numériques",
       "en": "Digital Products"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/creer-vendre-premier-produit-digital-photo.webp",
     "imageAlt": {
       "fr": "Une créatrice relit son premier ebook",
-      "en": "A creator reviews a first ebook"
+      "en": "A creator proofreading a first ebook"
     },
     "url": {
       "fr": "/article-creer-vendre-premier-produit-digital.html?lang=fr",
-      "en": "/article-creer-vendre-premier-produit-digital.html?lang=fr"
+      "en": "/article-create-and-sell-your-first-digital-product.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/kits-marketing?lang=fr"
+      "fr": "https://cdbprojects.com/kits-marketing?lang=fr",
+      "en": "/en/ecommerce-website/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Choisissez un problème précis, créez un premier fichier utile et testez son achat de bout en bout. Présentez clairement le contenu, le prix et les conditions de livraison."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une formatrice crée un guide PDF avec une checklist. Elle le fait relire, prépare une fiche et vérifie que le lien de téléchargement fonctionne après une commande de test."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Valider le besoin"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Interrogez quelques personnes de votre public sur une tâche précise. Décrivez le résultat attendu et délimitez ce que votre fichier couvre."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Fabriquer et vérifier"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Créez un prototype, relisez chaque page et contrôlez les droits des images. Testez le fichier sur ordinateur et téléphone."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer la vente"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Rédigez une fiche avec format, contenu et prix. Vérifiez les obligations applicables à la vente en ligne et simulez la commande et la livraison."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Fixez un prix en tenant compte du temps de création, des frais de paiement et du support. Calculez combien de ventes couvriraient ces coûts selon plusieurs hypothèses. Les ventes réelles peuvent différer de vos prévisions."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Vérifier la rentabilité d’un prototype"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Exemple fictif, hors taxes et autres frais. Avec 120 € de création et 3 € de marge par vente après frais variables, il faut 40 ventes pour couvrir la création. Si le support réduit la marge à 2 €, il en faut 60. Remplacez ces hypothèses par vos coûts et gardez une marge pour les corrections."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Valider la demande avant de produire"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Décrivez votre lecteur, sa tâche et le résultat qu’il veut obtenir. Parlez à quelques personnes concernées et demandez comment elles résolvent le problème aujourd’hui. Relevez les obstacles récurrents. Une promesse précise aide à délimiter le fichier et à éviter un guide trop général."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Définir un premier livrable"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Écrivez le sommaire et créez une page d’exemple. Pour un guide, ajoutez une procédure et une checklist utilisable. Pour un modèle, fournissez un exemple rempli et une version vierge. Vérifiez les droits sur les textes, images et polices avant de diffuser le fichier."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Calculer un prix de départ"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Estimez le temps de création, les frais fixes, les frais par vente et le support. Exemple fictif, 120 € de création et 3 € de marge par vente donnent 40 ventes pour couvrir la création. Si la marge descend à 2 €, il en faut 60. Les ventes futures restent incertaines."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer une fiche claire"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Indiquez le contenu, le format, la langue, les prérequis et les modalités d’accès. Montrez un aperçu représentatif. Vérifiez les obligations de vente à distance applicables, notamment les informations précontractuelles et les règles concernant le contenu numérique. Faites valider vos conditions selon votre situation."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Tester avant ouverture"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Effectuez une commande de test sur votre plateforme. Vérifiez le paiement, le message reçu, le téléchargement et la lisibilité du fichier. Préparez une réponse aux problèmes d’accès. Après lancement, suivez les visites et ventes par canal pour identifier les questions à clarifier."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Comment choisir le premier sujet ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Choisissez une tâche précise que votre public réalise régulièrement. Vérifiez le besoin par des échanges avant de produire un catalogue entier."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Comment calculer le seuil de couverture ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Divisez le coût fixe par la marge par vente après frais variables, puis arrondissez au nombre entier supérieur. Réévaluez les frais et le support."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un téléchargement public peut être partagé sans contrôle. Choisissez une méthode de livraison adaptée et expliquez les conditions au client."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Résultat du produit défini ?",
-            "Fichier testé et droits vérifiés ?",
-            "Commande de test réussie ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Choisissez un problème précis, créez un premier fichier utile et testez son achat de bout en bout. Présentez clairement le contenu, le prix et les conditions de livraison."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une formatrice crée un guide PDF avec une checklist. Elle le fait relire, prépare une fiche et vérifie que le lien de téléchargement fonctionne après une commande de test."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Valider le besoin"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Interrogez quelques personnes de votre public sur une tâche précise. Décrivez le résultat attendu et délimitez ce que votre fichier couvre."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Fabriquer et vérifier"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Créez un prototype, relisez chaque page et contrôlez les droits des images. Testez le fichier sur ordinateur et téléphone."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer la vente"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Rédigez une fiche avec format, contenu et prix. Vérifiez les obligations applicables à la vente en ligne et simulez la commande et la livraison."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Fixez un prix en tenant compte du temps de création, des frais de paiement et du support. Calculez combien de ventes couvriraient ces coûts selon plusieurs hypothèses. Les ventes réelles peuvent différer de vos prévisions."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Vérifier la rentabilité d’un prototype"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Exemple fictif, hors taxes et autres frais. Avec 120 € de création et 3 € de marge par vente après frais variables, il faut 40 ventes pour couvrir la création. Si le support réduit la marge à 2 €, il en faut 60. Remplacez ces hypothèses par vos coûts et gardez une marge pour les corrections."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Valider la demande avant de produire"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Décrivez votre lecteur, sa tâche et le résultat qu’il veut obtenir. Parlez à quelques personnes concernées et demandez comment elles résolvent le problème aujourd’hui. Relevez les obstacles récurrents. Une promesse précise aide à délimiter le fichier et à éviter un guide trop général."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Définir un premier livrable"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Écrivez le sommaire et créez une page d’exemple. Pour un guide, ajoutez une procédure et une checklist utilisable. Pour un modèle, fournissez un exemple rempli et une version vierge. Vérifiez les droits sur les textes, images et polices avant de diffuser le fichier."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Calculer un prix de départ"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Estimez le temps de création, les frais fixes, les frais par vente et le support. Exemple fictif, 120 € de création et 3 € de marge par vente donnent 40 ventes pour couvrir la création. Si la marge descend à 2 €, il en faut 60. Les ventes futures restent incertaines."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer une fiche claire"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Indiquez le contenu, le format, la langue, les prérequis et les modalités d’accès. Montrez un aperçu représentatif. Vérifiez les obligations de vente à distance applicables, notamment les informations précontractuelles et les règles concernant le contenu numérique. Faites valider vos conditions selon votre situation."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Tester avant ouverture"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Effectuez une commande de test sur votre plateforme. Vérifiez le paiement, le message reçu, le téléchargement et la lisibilité du fichier. Préparez une réponse aux problèmes d’accès. Après lancement, suivez les visites et ventes par canal pour identifier les questions à clarifier."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Comment choisir le premier sujet ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Choisissez une tâche précise que votre public réalise régulièrement. Vérifiez le besoin par des échanges avant de produire un catalogue entier."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Comment calculer le seuil de couverture ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Divisez le coût fixe par la marge par vente après frais variables, puis arrondissez au nombre entier supérieur. Réévaluez les frais et le support."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un téléchargement public peut être partagé sans contrôle. Choisissez une méthode de livraison adaptée et expliquez les conditions au client."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Résultat du produit défini ?",
+              "Fichier testé et droits vérifiés ?",
+              "Commande de test réussie ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Découvrir les kits marketing"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CDB Projects — grille tarifaire 03"
+              },
+              "url": "https://cdbprojects.com/pricing/CDL-03-E-commerce-FR.pdf"
+            },
+            {
+              "label": {
+                "fr": "Service Public — règles du commerce en ligne"
+              },
+              "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23455"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/kits-marketing?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "To create and sell your first digital product, pick one small problem that people already ask you about, make a single sample page, and show it to a few of them before you build the rest. Then work out how many sales would cover your costs, put it on a page, and buy it yourself once to check that it arrives."
         },
-        "button": {
-          "fr": "Découvrir les kits marketing"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "h2",
+          "text": "Start from a Question You Already Get"
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CDB Projects — grille tarifaire 03"
-            },
-            "url": "https://cdbprojects.com/pricing/CDL-03-E-commerce-FR.pdf"
+        {
+          "type": "p",
+          "text": "Here’s a made-up example. Curtis fixes lawn mowers in Dayton, Ohio. He was going to write “The Complete Guide to Small Engines.” It would have taken him a year."
+        },
+        {
+          "type": "p",
+          "text": "But every April, twenty people ask him the same thing: “It won’t start. What do I check first?” So his first product is a two-page checklist, with photos, called exactly that."
+        },
+        {
+          "type": "p",
+          "text": "Ask three or four people how they handle the problem now. If they shrug, pick another question. If they pull out a crumpled piece of paper, you’re onto something."
+        },
+        {
+          "type": "h2",
+          "text": "Make One Page First"
+        },
+        {
+          "type": "p",
+          "text": "Not the cover. The most useful page. Give it to someone who has the problem, and watch them use it. If they ask you a question, the page is missing something."
+        },
+        {
+          "type": "p",
+          "text": "Then finish the rest, and check your rights to every photo, font, and template in it. Did you use Canva? It has its own rules about what you can sell."
+        },
+        {
+          "type": "h2",
+          "text": "How Many Sales Would Cover It?"
+        },
+        {
+          "type": "p",
+          "text": "Take what you spent to make it. Divide by what’s left from each sale after payment fees and other costs. Round up."
+        },
+        {
+          "type": "table",
+          "label": "Sales needed to cover your costs (made-up numbers)",
+          "headers": {
+            "en": [
+              "What you spent",
+              "Left from each sale",
+              "Sales needed"
+            ]
           },
-          {
-            "label": {
-              "fr": "Service Public — règles du commerce en ligne"
-            },
-            "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23455"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/kits-marketing?lang=fr"
+          "rows": {
+            "en": [
+              [
+                "$120",
+                "$3",
+                "40"
+              ],
+              [
+                "$120",
+                "$2",
+                "60"
+              ]
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "p",
+          "text": "One dollar less per sale, and you need twenty more buyers. That’s worth knowing before you choose a low price “to start.” And count your own time somewhere, even if you decide not to charge for it."
+        },
+        {
+          "type": "p",
+          "text": "This tells you what you’d need. It doesn’t tell you what you’ll sell."
+        },
+        {
+          "type": "h2",
+          "text": "Write a Page That Leaves No Surprises"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "What it helps someone do, in one sentence",
+              "The format, the number of pages, and the language",
+              "What they need to open or use it",
+              "What’s inside, with one real page to look at",
+              "What it doesn’t cover",
+              "The price, and what happens if there’s a problem"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Buy It Yourself"
+        },
+        {
+          "type": "p",
+          "text": "Use your own card and another email address. Did the message arrive? Is it in spam? Does the file open on a phone? Then refund yourself, so you’ve tested that too."
+        },
+        {
+          "type": "p",
+          "text": "Do it again whenever you change the file."
+        },
+        {
+          "type": "h2",
+          "text": "Think About Taxes Early"
+        },
+        {
+          "type": "p",
+          "text": "If you’re in the US and your net earnings from self-employment reach $400, the IRS says you have to file a return. Sales tax is separate, and it depends on the state. Pennsylvania, for one, taxes digital products. Look at your own state’s rules before you launch, and find out what your sales platform handles for you."
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "What should my first product be?"
+        },
+        {
+          "type": "p",
+          "text": "Something short that people can use the same day. A checklist, a template with an example filled in, a short guide."
+        },
+        {
+          "type": "h3",
+          "text": "Won’t people just share the file?"
+        },
+        {
+          "type": "p",
+          "text": "Some might. Say clearly what buyers can do with it, and send it through a private link instead of leaving it on a public page. Don’t make it so hard to open that honest customers give up."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Look through your messages from the last three months. Copy every question that came up more than twice. Your first product is probably on that list."
+        },
+        {
+          "type": "p",
+          "text": "If you have a file but nowhere to sell it, we can set that up: €390 for up to three files, with a tested purchase and download and a 30-minute walkthrough. We can also turn your finished text into a designed 12- to 18-page PDF for €490. We’re based in France, so prices are in euros."
+        },
+        {
+          "type": "cta",
+          "text": "Is your file ready? We’ll set up the page, the payment, and the download, and test them with you.",
+          "button": "See digital sales setup"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "IRS, Self-employed individuals tax center, opened December 30, 2026",
+              "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center"
+            },
+            {
+              "label": "Pennsylvania Department of Revenue, Sales, Use and Hotel Occupancy Tax, opened December 30, 2026",
+              "url": "https://www.revenue.pa.gov/TaxTypes/SUT/Pages/default.aspx"
+            },
+            {
+              "label": "Canva Help Center, Use Canva to design digital and physical products for sale, opened December 30, 2026",
+              "url": "https://www.canva.com/help/using-canva-to-create-products-for-sale/"
+            },
+            {
+              "label": "CDB Projects, e-commerce rate card (PDF), opened December 30, 2026",
+              "url": "https://cdbprojects.com/pricing/CDL-03-E-commerce-EN.pdf"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal or tax advice. Rules change from state to state."
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See digital sales setup",
+      "fr": "Découvrir les kits marketing"
+    }
   },
   {
     "id": "automatiser-vente-livraison-ebooks",
     "audience": "digital-creators",
     "title": {
-      "fr": "Automatiser la vente et la livraison de ses ebooks"
+      "fr": "Automatiser la vente et la livraison de ses ebooks",
+      "en": "How to Automate Ebook Sales and Delivery"
     },
     "seoTitle": {
-      "fr": "Automatiser la vente d’ebooks | CDB Projects"
+      "fr": "Automatiser la vente d’ebooks | CDB Projects",
+      "en": "How to Automate Ebook Sales and Delivery | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Reliez le paiement confirmé à la livraison du fichier, prévoyez le traitement des échecs et testez l’accès à l’ebook depuis l’e-mail reçu."
+      "fr": "Reliez le paiement confirmé à la livraison du fichier, prévoyez le traitement des échecs et testez l’accès à l’ebook depuis l’e-mail reçu.",
+      "en": "Send the file when the payment is confirmed, not when a page loads. What to set up, five things to test, and a reply for lost emails."
     },
     "summary": {
-      "fr": "Reliez le paiement confirmé à un système de livraison et prévoyez le traitement des échecs. Testez aussi les paiements différés et l’accès au fichier depuis un email."
+      "fr": "Reliez le paiement confirmé à un système de livraison et prévoyez le traitement des échecs. Testez aussi les paiements différés et l’accès au fichier depuis un email.",
+      "en": "The file should leave when the payment is confirmed, and only once. How to set that up, what to test, and what to say when an email goes missing."
     },
     "category": {
       "fr": "Produits numériques",
       "en": "Digital Products"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/automatiser-vente-livraison-ebooks-photo.webp",
     "imageAlt": {
       "fr": "Un vendeur suit les commandes de ses ebooks",
-      "en": "An ebook seller manages digital orders"
+      "en": "An ebook seller checking digital orders"
     },
     "url": {
       "fr": "/article-automatiser-vente-livraison-ebooks.html?lang=fr",
-      "en": "/article-automatiser-vente-livraison-ebooks.html?lang=fr"
+      "en": "/article-automate-ebook-sales-and-delivery.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/creation-site-ecommerce?lang=fr"
+      "fr": "https://cdbprojects.com/creation-site-ecommerce?lang=fr",
+      "en": "/en/ecommerce-website/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Reliez le paiement confirmé à un système de livraison et prévoyez le traitement des échecs. Testez aussi les paiements différés et l’accès au fichier depuis un email."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une boutique vend un EPUB. Après confirmation du paiement, elle envoie un lien sécurisé et conserve une référence de commande pour aider le client en cas de problème."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer le fichier et la fiche"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Vérifiez l’EPUB sur plusieurs lecteurs, nommez clairement l’édition et précisez la langue. Choisissez la plateforme de vente et ses conditions de livraison."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Déclencher la livraison au bon moment"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Avec Stripe Checkout, utilisez les événements serveur adaptés à l’état du paiement. Un retour sur la page de confirmation seul ne suffit pas à garantir la livraison."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Tester les incidents"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Simulez paiement réussi, paiement différé et email non reçu. Prévoyez une procédure de renvoi et évitez d’envoyer deux fois le même accès si un événement est répété."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un paiement peut être confirmé après la fermeture du navigateur. Conservez l’identifiant de commande et traitez les notifications de façon à éviter les doublons. Protégez les liens et limitez l’accès aux données nécessaires au support."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prévoir les états de commande"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Consignez pour chaque commande les états « en attente », « payée », « livrée » et « incident ». Une notification répétée doit retrouver la commande déjà livrée. Pour un paiement différé, attendez la confirmation appropriée avant l’envoi. Testez le renvoi du lien avec une commande de test."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Cartographier la commande"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Dessinez les étapes depuis la fiche jusqu’au fichier reçu. Identifiez la plateforme de paiement, le système d’envoi et l’endroit où les fichiers sont stockés. Notez qui peut accéder aux fichiers et aux données clients. Décidez comment traiter un lien expiré ou une adresse erronée."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Attendre la confirmation appropriée"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Stripe indique que la page de retour ne suffit pas à garantir la livraison. Avec Checkout, traitez les événements serveur correspondant au paiement, y compris les confirmations différées si votre configuration les accepte. Vérifiez l’état avant de donner accès au fichier et associez l’accès à une référence de commande."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Éviter les doublons"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une notification peut être reçue plusieurs fois. Conservez l’identifiant de commande et l’état de livraison. Avant un nouvel envoi, vérifiez si l’accès a déjà été créé. Journalisez les incidents utiles au support sans conserver de données superflues. Préparez une procédure de renvoi contrôlée."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Tester les cas d’échec"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Simulez un paiement réussi, refusé et différé. Testez un email non reçu, un lien expiré et un fichier inaccessible sur téléphone. Pour chaque cas, notez le message affiché et la personne chargée du support. Vérifiez que le client peut retrouver les informations de sa commande."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer le cadre de vente"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Décrivez l’édition, le format et les conditions d’accès avant paiement. En France, les règles de rétractation du contenu numérique dépendent notamment des conditions de commencement de fourniture. Consultez Service Public et faites adapter le parcours et les confirmations à votre situation."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Que faire si le client ne reçoit rien ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Retrouvez la commande et vérifiez son paiement et son adresse. Renvoyez un accès selon votre procédure après contrôle, puis consignez l’incident."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Quand livrer après un paiement différé ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Attendez la confirmation appropriée de l’état du paiement. Configurez les notifications serveur et testez ce scénario avant ouverture."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Ne livrez pas sur la seule visite de la page de succès. Vérifiez l’état réel du paiement avant de donner accès au fichier."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Paiement confirmé côté serveur ?",
-            "Lien et email testés ?",
-            "Procédure de renvoi documentée ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Reliez le paiement confirmé à un système de livraison et prévoyez le traitement des échecs. Testez aussi les paiements différés et l’accès au fichier depuis un email."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une boutique vend un EPUB. Après confirmation du paiement, elle envoie un lien sécurisé et conserve une référence de commande pour aider le client en cas de problème."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer le fichier et la fiche"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Vérifiez l’EPUB sur plusieurs lecteurs, nommez clairement l’édition et précisez la langue. Choisissez la plateforme de vente et ses conditions de livraison."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Déclencher la livraison au bon moment"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Avec Stripe Checkout, utilisez les événements serveur adaptés à l’état du paiement. Un retour sur la page de confirmation seul ne suffit pas à garantir la livraison."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Tester les incidents"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Simulez paiement réussi, paiement différé et email non reçu. Prévoyez une procédure de renvoi et évitez d’envoyer deux fois le même accès si un événement est répété."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un paiement peut être confirmé après la fermeture du navigateur. Conservez l’identifiant de commande et traitez les notifications de façon à éviter les doublons. Protégez les liens et limitez l’accès aux données nécessaires au support."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prévoir les états de commande"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Consignez pour chaque commande les états « en attente », « payée », « livrée » et « incident ». Une notification répétée doit retrouver la commande déjà livrée. Pour un paiement différé, attendez la confirmation appropriée avant l’envoi. Testez le renvoi du lien avec une commande de test."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Cartographier la commande"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Dessinez les étapes depuis la fiche jusqu’au fichier reçu. Identifiez la plateforme de paiement, le système d’envoi et l’endroit où les fichiers sont stockés. Notez qui peut accéder aux fichiers et aux données clients. Décidez comment traiter un lien expiré ou une adresse erronée."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Attendre la confirmation appropriée"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Stripe indique que la page de retour ne suffit pas à garantir la livraison. Avec Checkout, traitez les événements serveur correspondant au paiement, y compris les confirmations différées si votre configuration les accepte. Vérifiez l’état avant de donner accès au fichier et associez l’accès à une référence de commande."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Éviter les doublons"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une notification peut être reçue plusieurs fois. Conservez l’identifiant de commande et l’état de livraison. Avant un nouvel envoi, vérifiez si l’accès a déjà été créé. Journalisez les incidents utiles au support sans conserver de données superflues. Préparez une procédure de renvoi contrôlée."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Tester les cas d’échec"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Simulez un paiement réussi, refusé et différé. Testez un email non reçu, un lien expiré et un fichier inaccessible sur téléphone. Pour chaque cas, notez le message affiché et la personne chargée du support. Vérifiez que le client peut retrouver les informations de sa commande."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer le cadre de vente"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Décrivez l’édition, le format et les conditions d’accès avant paiement. En France, les règles de rétractation du contenu numérique dépendent notamment des conditions de commencement de fourniture. Consultez Service Public et faites adapter le parcours et les confirmations à votre situation."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Que faire si le client ne reçoit rien ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Retrouvez la commande et vérifiez son paiement et son adresse. Renvoyez un accès selon votre procédure après contrôle, puis consignez l’incident."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Quand livrer après un paiement différé ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Attendez la confirmation appropriée de l’état du paiement. Configurez les notifications serveur et testez ce scénario avant ouverture."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Ne livrez pas sur la seule visite de la page de succès. Vérifiez l’état réel du paiement avant de donner accès au fichier."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Paiement confirmé côté serveur ?",
+              "Lien et email testés ?",
+              "Procédure de renvoi documentée ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Découvrir les solutions de vente numérique"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Service Public — commerce en ligne"
+              },
+              "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23455"
+            },
+            {
+              "label": {
+                "fr": "Stripe — événements de paiement Checkout"
+              },
+              "url": "https://docs.stripe.com/payments/existing-customers?platform=web&ui=stripe-hosted"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/creation-site-ecommerce?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "To automate ebook sales, connect three things: a payment page, a confirmation that the money really went through, and an email that sends the file. The mistake to avoid is sending the book when the “thank you” page opens. Some buyers never reach that page, and some payments take days to clear."
         },
-        "button": {
-          "fr": "Découvrir les solutions de vente numérique"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "h2",
+          "text": "What Happens Between “Buy” and “Here’s Your Book”"
         },
-        "items": [
-          {
-            "label": {
-              "fr": "Service Public — commerce en ligne"
-            },
-            "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23455"
+        {
+          "type": "table",
+          "label": "The path of an ebook order",
+          "headers": {
+            "en": [
+              "Step",
+              "What should happen",
+              "What can go wrong"
+            ]
           },
-          {
-            "label": {
-              "fr": "Stripe — événements de paiement Checkout"
-            },
-            "url": "https://docs.stripe.com/payments/existing-customers?platform=web&ui=stripe-hosted"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/creation-site-ecommerce?lang=fr"
+          "rows": {
+            "en": [
+              [
+                "Payment",
+                "The buyer pays",
+                "It’s declined, or it takes a few days"
+              ],
+              [
+                "Confirmation",
+                "Your payment service tells your system",
+                "The same message arrives twice"
+              ],
+              [
+                "Delivery",
+                "An email goes out with a private link",
+                "It lands in spam, or the address has a typo"
+              ],
+              [
+                "Support",
+                "The buyer can reach you",
+                "You can’t find the order"
+              ]
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "h2",
+          "text": "A Ready-Made Platform or Your Own Setup?"
+        },
+        {
+          "type": "p",
+          "text": "Many sales platforms handle all of this for you. They take a fee, and you upload a file. For a first ebook, that’s often the sensible choice."
+        },
+        {
+          "type": "p",
+          "text": "Your own setup makes sense when you sell from your own site and want to control the emails, the prices, and the customer’s experience. Then someone has to build the steps above, and look after them."
+        },
+        {
+          "type": "h2",
+          "text": "Wait for the Real Confirmation"
+        },
+        {
+          "type": "p",
+          "text": "Stripe, the payment service, is clear about this: don’t rely on your landing page to deliver an order, because customers aren’t guaranteed to see it. Someone can pay and lose their connection a second later."
+        },
+        {
+          "type": "p",
+          "text": "Instead, your system should listen for Stripe’s own message, called a webhook. Some payment methods confirm later, and there’s a separate message for that. If your developer tells you “it’s sent from the success page,” ask them to read Stripe’s guide, linked below."
+        },
+        {
+          "type": "p",
+          "text": "We sell our own ebooks from this site. The email goes out after Stripe confirms the payment, and the download link expires after 24 hours."
+        },
+        {
+          "type": "h2",
+          "text": "Send It Once"
+        },
+        {
+          "type": "p",
+          "text": "The same confirmation can arrive more than once. Your system should check whether that order was already delivered before it sends anything. Two identical emails won’t ruin anyone’s day, but they make people wonder whether they’ve paid twice."
+        },
+        {
+          "type": "h2",
+          "text": "Five Things to Test"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "A normal purchase, from a phone",
+              "A declined card",
+              "A payment that clears later, if you accept that kind",
+              "An expired download link",
+              "An email address with a typo"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "For each one, write down what the customer sees. If the answer is “nothing,” fix that first."
+        },
+        {
+          "type": "p",
+          "text": "Check the book too. EPUBCheck is a free tool that finds technical errors in an EPUB file. Then open it in two different reading apps."
+        },
+        {
+          "type": "h2",
+          "text": "When Someone Writes, “I Didn’t Get It”"
+        },
+        {
+          "type": "p",
+          "text": "It will happen. Find the order first, then reply:"
+        },
+        {
+          "type": "p",
+          "text": "“Hi [name], sorry about that. I found your order from [date]. Could you check your spam folder for an email from [address]? In the meantime, here’s a new link, good until [day]: [link]. If it still doesn’t open, tell me what device you’re using, and I’ll sort it out.”"
+        },
+        {
+          "type": "p",
+          "text": "Send the new link to the address on the order. If they give you another one, check that the order is really theirs."
+        },
+        {
+          "type": "h2",
+          "text": "Say What They’re Buying"
+        },
+        {
+          "type": "p",
+          "text": "Before payment, show the format, the language, what’s needed to read it, and your refund policy. If you have two editions, make it hard to pick the wrong one. Digital products are taxed in some states, so find out whether your platform collects sales tax or leaves it to you."
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Do I need to lock the file?"
+        },
+        {
+          "type": "p",
+          "text": "Not necessarily. Locks can keep honest readers from opening the book on their own device. A private link that expires is a lighter option."
+        },
+        {
+          "type": "h3",
+          "text": "Can I just send each book by hand?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, if you sell a few a month and nobody minds waiting. It’s a good way to learn what buyers ask before you automate it."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Buy your own ebook today, on your phone, with an email address you don’t normally use. Time it from “Pay” to page one."
+        },
+        {
+          "type": "p",
+          "text": "If you’d like us to set it up: digital file sales start at €390, for up to three files, with a tested purchase and download and a 30-minute walkthrough. Platform and payment fees are separate. We’re based in France, so prices are in euros."
+        },
+        {
+          "type": "cta",
+          "text": "Have a book ready to sell? We’ll connect the payment and the delivery, and test both with you.",
+          "button": "See digital sales setup"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Stripe Docs, Fulfill orders, opened December 30, 2026",
+              "url": "https://docs.stripe.com/checkout/fulfillment"
+            },
+            {
+              "label": "EPUBCheck, the conformance checker for EPUB publications, opened December 30, 2026",
+              "url": "https://www.w3.org/publishing/epubcheck/"
+            },
+            {
+              "label": "Pennsylvania Department of Revenue, Sales, Use and Hotel Occupancy Tax, opened December 30, 2026",
+              "url": "https://www.revenue.pa.gov/TaxTypes/SUT/Pages/default.aspx"
+            },
+            {
+              "label": "CDB Projects, e-commerce rate card (PDF), opened December 30, 2026",
+              "url": "https://cdbprojects.com/pricing/CDL-03-E-commerce-EN.pdf"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal or tax advice. Rules change from state to state."
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See digital sales setup",
+      "fr": "Découvrir les solutions de vente numérique"
+    }
   },
   {
     "id": "supports-marketing-lancer-marque",
     "audience": "digital-creators",
     "title": {
-      "fr": "Quels supports marketing préparer pour lancer sa marque ?"
+      "fr": "Quels supports marketing préparer pour lancer sa marque ?",
+      "en": "What Marketing Materials Do You Need to Launch a Brand?"
     },
     "seoTitle": {
-      "fr": "Supports marketing pour lancer sa marque | CDB Projects"
+      "fr": "Supports marketing pour lancer sa marque | CDB Projects",
+      "en": "Marketing Materials to Launch a Brand | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Présentation de l’offre, page de destination, premiers contenus : les supports à préparer d’abord, puis ceux à ajouter selon le parcours de vos clients."
+      "fr": "Présentation de l’offre, page de destination, premiers contenus : les supports à préparer d’abord, puis ceux à ajouter selon le parcours de vos clients.",
+      "en": "Three things to have on launch day, five that can wait, and a one-page fact sheet that keeps your price and your story the same everywhere."
     },
     "summary": {
-      "fr": "Préparez d’abord une présentation cohérente de l’offre, une page de destination et quelques contenus adaptés aux canaux choisis. Ajoutez les supports selon le parcours réel de vos clients."
+      "fr": "Préparez d’abord une présentation cohérente de l’offre, une page de destination et quelques contenus adaptés aux canaux choisis. Ajoutez les supports selon le parcours réel de vos clients.",
+      "en": "A page to send people to, one good picture, and a way to reach you. The rest can wait, and here’s how to decide what comes next."
     },
     "category": {
       "fr": "Produits numériques",
       "en": "Digital Products"
     },
-    "publishedAt": "2026-12-16",
+    "publishedAt": {
+      "fr": "2026-12-16",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/supports-marketing-lancer-marque-photo.webp",
     "imageAlt": {
       "fr": "Des supports de lancement de marque sur une table",
-      "en": "Brand launch materials arranged on a table"
+      "en": "Brand launch materials laid out on a table"
     },
     "url": {
       "fr": "/article-supports-marketing-lancer-marque.html?lang=fr",
-      "en": "/article-supports-marketing-lancer-marque.html?lang=fr"
+      "en": "/article-marketing-materials-to-launch-a-brand.html?lang=en"
     },
     "productUrl": {
-      "fr": "https://cdbprojects.com/kits-marketing?lang=fr"
+      "fr": "https://cdbprojects.com/kits-marketing?lang=fr",
+      "en": "/en/marketing-kits/"
     },
     "status": "published",
-    "sections": [
-      {
-        "type": "lead",
-        "text": {
-          "fr": "Préparez d’abord une présentation cohérente de l’offre, une page de destination et quelques contenus adaptés aux canaux choisis. Ajoutez les supports selon le parcours réel de vos clients."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Exemple fictif"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Une petite marque de bougies prépare une fiche produit, une publication sociale et un email. Les trois supports reprennent le même nom, la même photo validée et un lien vers la commande."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Établir le message de référence"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Rédigez une phrase qui décrit le produit, son public et son bénéfice vérifiable. Fixez une palette, une typographie et une règle d’utilisation des images."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Décliner les supports"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Préparez la page de vente, une publication et un email si vous disposez d’une liste utilisable. Adaptez la longueur et le format à chaque canal."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Vérifier avant diffusion"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Ouvrez chaque lien sur téléphone, vérifiez les prix et les dates et faites relire les textes. Notez le responsable et la date de chaque publication."
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Sur la fiche, montrez le produit et les informations utiles à la décision. Sur les réseaux, adaptez le cadrage au téléphone. Dans l’email, donnez un seul lien principal et vérifiez les conditions d’envoi à votre liste."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer une fiche de lancement"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Pour chaque support, indiquez le public, le message, le format, la date et le lien final. Dans l’exemple de la bougie, l’email présente la senteur et renvoie vers la fiche produit. La publication sociale utilise une image verticale adaptée au téléphone. Vérifiez que prix et disponibilité restent identiques."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Choisir les supports prioritaires"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Identifiez le parcours de votre client, de la découverte à la commande. Préparez une fiche ou page de destination, un visuel de présentation et un moyen de contact. Ajoutez un email ou une publication sociale si ce canal correspond à votre public. Chaque support doit avoir un objectif clair."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Écrire le message central"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Résumez le produit, son public et une caractéristique vérifiable. Par exemple, une bougie de 180 g parfumée au cèdre peut être présentée avec son poids et ses notes réellement annoncées. Évitez les promesses non documentées. Réutilisez les mêmes informations sur tous les supports."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Préparer les déclinaisons"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Créez une fiche de référence avec couleurs, typographies, images et ton. Pour le téléphone, vérifiez le cadrage d’une publication verticale. Dans l’email, utilisez un lien principal vers la fiche. Pour une présentation, privilégiez une idée par diapositive et vérifiez la lecture à petite taille."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Planifier les validations"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Dans un tableau, associez à chaque support un responsable, une date et un statut. Vérifiez prix, disponibilité, orthographe et destination des liens avant publication. Pour la prospection électronique, consultez les règles de la CNIL selon votre public et prévoyez les mécanismes requis."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Choisir un kit et mesurer"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un kit peut fournir des bases à personnaliser. Vérifiez les formats et les éléments inclus avant achat. La grille CDB Projects décrit aussi une campagne IA dès 590 €, avec trois visuels et deux vidéos courtes. Après diffusion, comparez les visites et actions à votre objectif initial."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Questions fréquentes"
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Quel support préparer en premier ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Commencez par la destination de l’offre et les informations nécessaires à la décision. Les publications et emails doivent renvoyer vers cette destination."
-        }
-      },
-      {
-        "type": "h3",
-        "text": {
-          "fr": "Comment réutiliser un visuel ?"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Adaptez son cadrage au canal et vérifiez que le texte reste lisible sur téléphone. Contrôlez les droits et la cohérence du message."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Erreur à éviter"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Un grand nombre de visuels ne compense pas une offre imprécise. Commencez par les supports qui conduisent réellement à la commande."
-        }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Checklist de décision"
-        }
-      },
-      {
-        "type": "list",
-        "items": {
-          "fr": [
-            "Message et identité validés ?",
-            "Liens et prix vérifiés ?",
-            "Calendrier et responsables définis ?"
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": {
+            "fr": "Préparez d’abord une présentation cohérente de l’offre, une page de destination et quelques contenus adaptés aux canaux choisis. Ajoutez les supports selon le parcours réel de vos clients."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Exemple fictif"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Une petite marque de bougies prépare une fiche produit, une publication sociale et un email. Les trois supports reprennent le même nom, la même photo validée et un lien vers la commande."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Établir le message de référence"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Rédigez une phrase qui décrit le produit, son public et son bénéfice vérifiable. Fixez une palette, une typographie et une règle d’utilisation des images."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Décliner les supports"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Préparez la page de vente, une publication et un email si vous disposez d’une liste utilisable. Adaptez la longueur et le format à chaque canal."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Vérifier avant diffusion"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Ouvrez chaque lien sur téléphone, vérifiez les prix et les dates et faites relire les textes. Notez le responsable et la date de chaque publication."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Sur la fiche, montrez le produit et les informations utiles à la décision. Sur les réseaux, adaptez le cadrage au téléphone. Dans l’email, donnez un seul lien principal et vérifiez les conditions d’envoi à votre liste."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer une fiche de lancement"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Pour chaque support, indiquez le public, le message, le format, la date et le lien final. Dans l’exemple de la bougie, l’email présente la senteur et renvoie vers la fiche produit. La publication sociale utilise une image verticale adaptée au téléphone. Vérifiez que prix et disponibilité restent identiques."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Choisir les supports prioritaires"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Identifiez le parcours de votre client, de la découverte à la commande. Préparez une fiche ou page de destination, un visuel de présentation et un moyen de contact. Ajoutez un email ou une publication sociale si ce canal correspond à votre public. Chaque support doit avoir un objectif clair."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Écrire le message central"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Résumez le produit, son public et une caractéristique vérifiable. Par exemple, une bougie de 180 g parfumée au cèdre peut être présentée avec son poids et ses notes réellement annoncées. Évitez les promesses non documentées. Réutilisez les mêmes informations sur tous les supports."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Préparer les déclinaisons"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Créez une fiche de référence avec couleurs, typographies, images et ton. Pour le téléphone, vérifiez le cadrage d’une publication verticale. Dans l’email, utilisez un lien principal vers la fiche. Pour une présentation, privilégiez une idée par diapositive et vérifiez la lecture à petite taille."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Planifier les validations"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Dans un tableau, associez à chaque support un responsable, une date et un statut. Vérifiez prix, disponibilité, orthographe et destination des liens avant publication. Pour la prospection électronique, consultez les règles de la CNIL selon votre public et prévoyez les mécanismes requis."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Choisir un kit et mesurer"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un kit peut fournir des bases à personnaliser. Vérifiez les formats et les éléments inclus avant achat. La grille CDB Projects décrit aussi une campagne IA dès 590 €, avec trois visuels et deux vidéos courtes. Après diffusion, comparez les visites et actions à votre objectif initial."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Questions fréquentes"
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Quel support préparer en premier ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Commencez par la destination de l’offre et les informations nécessaires à la décision. Les publications et emails doivent renvoyer vers cette destination."
+          }
+        },
+        {
+          "type": "h3",
+          "text": {
+            "fr": "Comment réutiliser un visuel ?"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Adaptez son cadrage au canal et vérifiez que le texte reste lisible sur téléphone. Contrôlez les droits et la cohérence du message."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Erreur à éviter"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Un grand nombre de visuels ne compense pas une offre imprécise. Commencez par les supports qui conduisent réellement à la commande."
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Checklist de décision"
+          }
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Message et identité validés ?",
+              "Liens et prix vérifiés ?",
+              "Calendrier et responsables définis ?"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": {
+            "fr": "Prochaine étape"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
+          }
+        },
+        {
+          "type": "cta",
+          "text": {
+            "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+          },
+          "button": {
+            "fr": "Voir les kits marketing CDB Projects"
+          }
+        },
+        {
+          "type": "sources",
+          "title": {
+            "fr": "Sources et références"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "CDB Projects — grille tarifaire 07"
+              },
+              "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+            },
+            {
+              "label": {
+                "fr": "CNIL — règles de prospection électronique"
+              },
+              "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
+            },
+            {
+              "label": {
+                "fr": "Canva Design School — créer des modèles réutilisables"
+              },
+              "url": "https://www.canva.com/design-school/resources/turn-designs-into-templates/"
+            },
+            {
+              "label": {
+                "fr": "CDB Projects — offre associée"
+              },
+              "url": "https://cdbprojects.com/kits-marketing?lang=fr"
+            }
           ]
         }
-      },
-      {
-        "type": "h2",
-        "text": {
-          "fr": "Prochaine étape"
-        }
-      },
-      {
-        "type": "p",
-        "text": {
-          "fr": "Remplissez votre checklist et utilisez les réponses pour préparer votre prochain échange ou votre prochaine commande."
-        }
-      },
-      {
-        "type": "cta",
-        "text": {
-          "fr": "Pour poursuivre votre projet, consultez l’offre CDB Projects adaptée à cette étape."
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "To launch a brand, you need three marketing materials on day one: a page where people can buy or get in touch, one good picture of what you sell, and a short text that says what it is, who it’s for, and what it costs. Posts, emails, and cards all point back to those three. Everything else can come after your first customers."
         },
-        "button": {
-          "fr": "Voir les kits marketing CDB Projects"
-        }
-      },
-      {
-        "type": "sources",
-        "title": {
-          "fr": "Sources et références"
+        {
+          "type": "h2",
+          "text": "Day One, and Later"
         },
-        "items": [
-          {
-            "label": {
-              "fr": "CDB Projects — grille tarifaire 07"
-            },
-            "url": "https://cdbprojects.com/pricing/CDL-07-Creation-contenu-IA-FR.pdf"
+        {
+          "type": "table",
+          "label": "What to prepare first and what can wait",
+          "headers": {
+            "en": [
+              "Have it on day one",
+              "It can wait"
+            ]
           },
-          {
-            "label": {
-              "fr": "CNIL — règles de prospection électronique"
-            },
-            "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel"
-          },
-          {
-            "label": {
-              "fr": "Canva Design School — créer des modèles réutilisables"
-            },
-            "url": "https://www.canva.com/design-school/resources/turn-designs-into-templates/"
-          },
-          {
-            "label": {
-              "fr": "CDB Projects — offre associée"
-            },
-            "url": "https://cdbprojects.com/kits-marketing?lang=fr"
+          "rows": {
+            "en": [
+              [
+                "A page with the price and a way to order",
+                "A brochure"
+              ],
+              [
+                "One good photo",
+                "A brand film"
+              ],
+              [
+                "A three-line description",
+                "A 40-page brand guide"
+              ],
+              [
+                "An email address or phone number you answer",
+                "Accounts on five social networks"
+              ],
+              [
+                "One post, or one email if you have a list",
+                "Branded pens"
+              ]
+            ]
           }
-        ]
-      }
-    ]
+        },
+        {
+          "type": "p",
+          "text": "Nobody has ever failed to buy a candle because the pens weren’t ready."
+        },
+        {
+          "type": "h2",
+          "text": "Write the Fact Sheet First"
+        },
+        {
+          "type": "p",
+          "text": "One page, for you, not for customers. Here’s a made-up one for a small candle brand in Marquette, Michigan:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Name: North Window, Cedar",
+              "What it is: a 6 oz soy candle, in a glass jar",
+              "Who it’s for: people who find most candles too sweet",
+              "What’s true: poured by hand, burns about 30 hours in our own tests",
+              "Price: $22, shipping extra",
+              "Where to send people: the product page",
+              "What we don’t say: “non-toxic,” “calming,” or anything we can’t prove"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Copy from this sheet every time. It’s how you avoid $22 on the website, $24 on the card, and “about 40 hours” on Instagram. In the US, you need to be able to back up what your ads claim, so test the burn time before you print it."
+        },
+        {
+          "type": "h2",
+          "text": "One Message, Four Places"
+        },
+        {
+          "type": "table",
+          "label": "One message in four places",
+          "headers": {
+            "en": [
+              "Where",
+              "What to say",
+              "What to leave out"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Product page",
+                "Everything someone needs to decide",
+                "The story of your logo"
+              ],
+              [
+                "Social post",
+                "One picture, one sentence, one link",
+                "The full list of features"
+              ],
+              [
+                "Email",
+                "Why you made it, and one link",
+                "Three other offers"
+              ],
+              [
+                "Card in the box",
+                "Thank you, how to use it, how to reach you",
+                "A long discount offer"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "About that email: write to people who asked to hear from you. In the US, a marketing email also needs an honest subject line, your postal address, and a way to opt out that’s easy to see."
+        },
+        {
+          "type": "h2",
+          "text": "Pick Two Colors and Move On"
+        },
+        {
+          "type": "p",
+          "text": "You need one or two colors, one font for titles, one for text, and one rule for photos, such as “daylight, plain background.” Write them on the fact sheet. You can hire a designer when you know what sells."
+        },
+        {
+          "type": "h2",
+          "text": "Check It the Day Before"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "Open every link on a phone",
+              "Read the price in each place, out loud",
+              "Ask someone to find the product and tell you what it costs",
+              "Send yourself a message through the page",
+              "Write down who posts what, and when"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Should You Buy a Kit?"
+        },
+        {
+          "type": "p",
+          "text": "A kit or a set of templates saves you from starting with a blank page. It doesn’t write your fact sheet. Before you buy one, check the file format, whether you can edit it, and how many of the pieces you’ll use this month. If the answer is two out of 160, you may only need two."
+        },
+        {
+          "type": "h2",
+          "text": "Two Questions People Ask"
+        },
+        {
+          "type": "h3",
+          "text": "Which one should I make first?"
+        },
+        {
+          "type": "p",
+          "text": "The page. Posts and emails need somewhere to send people."
+        },
+        {
+          "type": "h3",
+          "text": "Can I use the same picture everywhere?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, and it helps people recognize you. Crop it for each place, and check that any words on it can still be read on a phone."
+        },
+        {
+          "type": "h2",
+          "text": "Where to Start"
+        },
+        {
+          "type": "p",
+          "text": "Write the fact sheet tonight. Seven lines. If you get stuck on “Who it’s for,” stay there. That’s the one your launch depends on."
+        },
+        {
+          "type": "cta",
+          "text": "Fact sheet done? Look through our kits, and pick only what you’ll use for this launch.",
+          "button": "See our marketing kits"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Federal Trade Commission, Advertising FAQ’s: A Guide for Small Business, opened December 30, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business"
+            },
+            {
+              "label": "Federal Trade Commission, CAN-SPAM Act: A Compliance Guide for Business, opened December 30, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal or tax advice. Rules change from state to state."
+        }
+      ]
+    },
+    "productLabel": {
+      "en": "See our marketing kits",
+      "fr": "Voir les kits marketing CDB Projects"
+    }
   },
   {
     "id": "etiquette-bougie-noel-impression",

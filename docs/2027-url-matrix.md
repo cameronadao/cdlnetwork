@@ -103,11 +103,11 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/ia-promouvoir-sa-marque/` | `/en/articles/how-to-use-ai-to-promote-your-product-a-one-week-plan/` | `article-ia-promouvoir-sa-marque.html, article-use-ai-to-promote-a-product.html` |
 | article | `/fr/articles/mannequin-virtuel-boutique/` | `/en/articles/how-to-use-an-ai-model-in-your-online-clothing-store/` | `article-mannequin-virtuel-boutique.html, article-ai-model-for-online-clothing-store.html` |
 | article | `/fr/articles/avantages-limites-publicite-ia/` | `/en/articles/ai-generated-ads-what-they-do-well-and-where-they-go-wrong/` | `article-avantages-limites-publicite-ia.html, article-ai-generated-ads-pros-and-cons.html` |
-| article | `/fr/articles/trouver-templates-canva-professionnels/` | — | `article-trouver-templates-canva-professionnels.html` |
-| article | `/fr/articles/outils-numeriques-lancer-entreprise/` | — | `article-outils-numeriques-lancer-entreprise.html` |
-| article | `/fr/articles/creer-vendre-premier-produit-digital/` | — | `article-creer-vendre-premier-produit-digital.html` |
-| article | `/fr/articles/automatiser-vente-livraison-ebooks/` | — | `article-automatiser-vente-livraison-ebooks.html` |
-| article | `/fr/articles/supports-marketing-lancer-marque/` | — | `article-supports-marketing-lancer-marque.html` |
+| article | `/fr/articles/trouver-templates-canva-professionnels/` | `/en/articles/where-to-find-professional-canva-templates-and-what-to-check-first/` | `article-trouver-templates-canva-professionnels.html, article-where-to-find-canva-templates.html` |
+| article | `/fr/articles/outils-numeriques-lancer-entreprise/` | `/en/articles/what-digital-tools-do-you-need-to-start-a-business/` | `article-outils-numeriques-lancer-entreprise.html, article-digital-tools-to-start-a-business.html` |
+| article | `/fr/articles/creer-vendre-premier-produit-digital/` | `/en/articles/how-to-create-and-sell-your-first-digital-product/` | `article-creer-vendre-premier-produit-digital.html, article-create-and-sell-your-first-digital-product.html` |
+| article | `/fr/articles/automatiser-vente-livraison-ebooks/` | `/en/articles/how-to-automate-ebook-sales-and-delivery/` | `article-automatiser-vente-livraison-ebooks.html, article-automate-ebook-sales-and-delivery.html` |
+| article | `/fr/articles/supports-marketing-lancer-marque/` | `/en/articles/what-marketing-materials-do-you-need-to-launch-a-brand/` | `article-supports-marketing-lancer-marque.html, article-marketing-materials-to-launch-a-brand.html` |
 | article | `/fr/articles/etiquette-bougie-noel-impression/` | `/en/articles/how-to-create-a-christmas-candle-label-that-s-ready-to-print/` | `article-etiquette-bougie-noel-impression.html` |
 | article | `/fr/articles/noel-sans-stress-methode-organisation/` | `/en/articles/a-stress-free-christmas-a-practical-plan-to-focus-on-what-matters/` | `noel-sans-stress-methode-organisation.html` |
 | article | `/fr/articles/valider-idee-entreprise-methode-fondations/` | `/en/articles/how-to-validate-a-business-idea-and-build-strong-foundations/` | `valider-idee-entreprise-methode-fondations.html` |
