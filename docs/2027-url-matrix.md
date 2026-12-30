@@ -67,14 +67,13 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/demande-produit-gratuit-que-repondre/` | — | `article-demande-produit-gratuit-que-repondre.html` |
 | article | `/fr/articles/photo-client-site-autorisation/` | `/en/articles/can-you-use-a-customer-s-photo-on-your-website/` | `article-photo-client-site-autorisation.html, article-use-a-customers-photo-on-your-website.html` |
 | article | — | `/en/articles/how-to-record-your-grandparents-language-on-your-phone/` | `article-record-your-grandparents-language.html` |
-| article | `/fr/articles/lingala-ou-kituba-lequel-apprendre/` | — | `article-lingala-ou-kituba-lequel-apprendre.html` |
+| article | `/fr/articles/lingala-ou-kituba-lequel-apprendre/` | `/en/articles/lingala-or-kituba-which-should-you-learn-first/` | `article-lingala-ou-kituba-lequel-apprendre.html, article-lingala-or-kituba-which-to-learn-first.html` |
 | article | `/fr/articles/saint-valentin-savoir-ce-que-veut-son-partenaire/` | `/en/articles/what-does-your-partner-want-for-valentine-s-day-how-to-ask/` | `article-saint-valentin-savoir-ce-que-veut-son-partenaire.html, article-what-does-your-partner-want-for-valentines-day.html` |
 | article | — | `/en/articles/how-to-teach-your-spouse-english-without-turning-dinner-into-a-class/` | `article-teach-your-spouse-english.html` |
-| article | `/fr/articles/cours-particulier-annule-faire-payer/` | — | `article-cours-particulier-annule-faire-payer.html` |
+| article | `/fr/articles/cours-particulier-annule-faire-payer/` | `/en/articles/a-student-canceled-at-the-last-minute-should-you-charge-for-the-lesson/` | `article-cours-particulier-annule-faire-payer.html, article-private-lesson-canceled-last-minute.html` |
 | article | — | `/en/articles/what-does-plus-plus-mean-on-a-catering-quote/` | `article-plus-plus-catering-quote.html` |
-| article | `/fr/articles/prestataire-mariage-annule-que-recuperer/` | — | `article-prestataire-mariage-annule-que-recuperer.html` |
-| article | — | `/en/articles/can-a-small-business-hold-a-raffle-try-a-free-drawing-instead/` | `article-small-business-raffle-free-drawing.html` |
-| article | `/fr/articles/tirage-au-sort-stand-garder-adresses/` | — | `article-tirage-au-sort-stand-garder-adresses.html` |
+| article | `/fr/articles/prestataire-mariage-annule-que-recuperer/` | `/en/articles/your-wedding-vendor-canceled-can-you-get-your-money-back/` | `article-prestataire-mariage-annule-que-recuperer.html, article-wedding-vendor-canceled-money-back.html` |
+| article | `/fr/articles/tirage-au-sort-stand-garder-adresses/` | `/en/articles/can-a-small-business-hold-a-raffle-try-a-free-drawing-instead/` | `article-tirage-au-sort-stand-garder-adresses.html, article-small-business-raffle-free-drawing.html` |
 | article | `/fr/articles/client-demande-exclusivite-que-repondre/` | `/en/articles/your-biggest-customer-wants-60-days-to-pay-what-should-you-say/` | `article-client-demande-exclusivite-que-repondre.html, article-biggest-customer-wants-60-days-to-pay.html` |
 | article | `/fr/articles/client-raconte-sa-vie-message-que-repondre/` | `/en/articles/what-did-my-wife-buy-what-to-say-when-someone-asks-about-a-customer-s-order/` | `article-client-raconte-sa-vie-message-que-repondre.html, article-someone-asks-about-a-customers-order.html` |
 | article | `/fr/articles/trop-complique-remboursement-que-repondre/` | `/en/articles/it-doesn-t-work-four-questions-to-ask-before-you-refund-replace-or-explain/` | `article-trop-complique-remboursement-que-repondre.html, article-it-doesnt-work-what-to-ask.html` |
@@ -113,7 +112,7 @@ Générée par `node scripts/write-url-matrix.mjs`. Les identifiants historiques
 | article | `/fr/articles/valider-idee-entreprise-methode-fondations/` | `/en/articles/how-to-validate-a-business-idea-and-build-strong-foundations/` | `valider-idee-entreprise-methode-fondations.html` |
 | article | `/fr/articles/consultation-client-facialiste-methode-structurer/` | `/en/articles/how-to-structure-a-professional-client-consultation-in-a-facial-studio/` | `consultation-client-facialiste-methode-structurer.html` |
 | article | `/fr/articles/livret-accueil-client-institut-beaute/` | `/en/articles/beauty-client-welcome-guide-set-expectations-before-the-first-visit/` | `article-livret-accueil-client-institut-beaute.html` |
-| article | `/fr/articles/conseils-apres-soin-beaute-support-ecrit/` | — | `conseils-apres-soin-beaute-support-ecrit.html` |
+| article | `/fr/articles/conseils-apres-soin-beaute-support-ecrit/` | `/en/articles/what-to-write-on-a-beauty-aftercare-card/` | `conseils-apres-soin-beaute-support-ecrit.html, article-beauty-aftercare-card-what-to-write.html` |
 | article | `/fr/articles/carte-tarifs-beaute-reference-unique/` | `/en/articles/beauty-price-lists-one-source-of-truth-for-every-channel/` | `article-carte-tarifs-beaute-reference-unique.html` |
 | article | `/fr/articles/identite-visuelle-institut-beaute/` | `/en/articles/build-a-consistent-visual-identity-for-your-beauty-business-a-practical-guide/` | `identite-visuelle-institut-beaute.html, visual-identity-beauty-salon.html` |
 | article | `/fr/articles/routine-developpement-personnel-durable/` | `/en/articles/how-to-build-a-personal-growth-routine-that-lasts-a-practical-guide/` | `article-routine-developpement-personnel.html` |
