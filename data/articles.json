@@ -1,5 +1,1239 @@
 [
   {
+    "id": "par-ou-commencer-la-bible",
+    "audience": "lifestyle-hobbyist",
+    "title": {
+      "fr": "Par où commencer la Bible ? Cinq points de départ",
+      "en": "Where to Start Reading the Bible: Five Good Places"
+    },
+    "seoTitle": {
+      "fr": "Par où commencer la Bible ? 5 points de départ | CDB Projects",
+      "en": "Where to Start Reading the Bible: 5 Places | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Marc, Ruth, Jonas ou les Psaumes ? Choisissez selon ce que vous cherchez, puis essayez sept jours de lecture avec trois questions simples.",
+      "en": "Mark, Ruth, Jonah, or the Psalms? Pick a starting point that fits what you’re after, then try seven days of reading with three simple questions."
+    },
+    "summary": {
+      "fr": "La première page n’est pas toujours la bonne. Choisissez selon ce que vous cherchez, puis essayez pendant sept jours.",
+      "en": "Page one isn’t always the best place. Pick a book that fits what you’re after, then give it seven days."
+    },
+    "category": {
+      "fr": "Lecture · Méthode",
+      "en": "Reading · How-to"
+    },
+    "publishedAt": "2026-12-30",
+    "image": "/assets/images/editorial/par-ou-commencer-la-bible-photo.webp",
+    "imageAlt": {
+      "fr": "Un livre épais rempli de marque-pages, posé près d’un carnet et d’un crayon",
+      "en": "A thick book full of bookmarks beside a notebook and a pencil"
+    },
+    "url": {
+      "fr": "/article-par-ou-commencer-la-bible.html?lang=fr",
+      "en": "/article-where-to-start-reading-the-bible.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=etsy-4554772054&lang=fr",
+      "en": "/product.html?id=etsy-4554772054&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir La boussole biblique",
+      "en": "See The Scripture Compass"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Commencez par l’évangile de Marc si vous voulez découvrir Jésus, par le livre de Ruth si vous aimez les histoires, par les Psaumes si vous traversez une période difficile. Évitez de partir de la première page avec l’idée d’aller jusqu’à la dernière : la Bible est une bibliothèque, pas un roman."
+        },
+        {
+          "type": "p",
+          "text": "Voici cinq points de départ, un essai de sept jours et trois questions pour lire un passage. Ce guide convient que vous soyez croyant, en recherche ou simplement curieux."
+        },
+        {
+          "type": "h2",
+          "text": "Choisir son point de départ"
+        },
+        {
+          "type": "table",
+          "label": "Choisir son point de départ",
+          "headers": {
+            "fr": [
+              "Ce que vous cherchez",
+              "Commencez par",
+              "Longueur"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Découvrir Jésus",
+                "L’évangile de Marc",
+                "16 chapitres"
+              ],
+              [
+                "Une belle histoire courte",
+                "Ruth",
+                "4 chapitres"
+              ],
+              [
+                "Un récit surprenant, avec de l’humour",
+                "Jonas",
+                "4 chapitres"
+              ],
+              [
+                "Des mots pour ce que vous ressentez",
+                "Psaumes 13, 23, 42 et 130",
+                "4 poèmes"
+              ],
+              [
+                "Comprendre les grandes références culturelles",
+                "Genèse 1 à 3, puis Exode 1 à 20",
+                "23 chapitres"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Beaucoup de guides conseillent un évangile en premier, souvent Marc. Le site catholique Aleteia rappelle qu’il est le plus court, tout en jugeant qu’il n’est « peut-être pas le plus facile ». C’est juste : Marc va vite et explique peu. Prenez une édition avec des notes."
+        },
+        {
+          "type": "h2",
+          "text": "Pourquoi la première page n’est pas toujours la bonne"
+        },
+        {
+          "type": "p",
+          "text": "La Genèse se lit bien. L’Exode aussi, jusqu’au chapitre 20 environ. Ensuite viennent la description détaillée d’un sanctuaire, puis le Lévitique et ses règles de sacrifice. C’est un endroit où il est facile de décrocher."
+        },
+        {
+          "type": "p",
+          "text": "Ces chapitres ont leur intérêt, mais ils demandent du contexte. Gardez-les pour plus tard. Vous ne trichez pas en changeant l’ordre : les livres de la Bible n’ont pas été écrits dans l’ordre où ils sont rangés."
+        },
+        {
+          "type": "h2",
+          "text": "Quelle Bible prendre ?"
+        },
+        {
+          "type": "p",
+          "text": "La meilleure traduction pour débuter est celle que vous comprenez."
+        },
+        {
+          "type": "table",
+          "label": "Quelle Bible prendre ?",
+          "headers": {
+            "fr": [
+              "Votre besoin",
+              "Traductions à essayer"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Lire facilement",
+                "Nouvelle Français courant ou Bible du Semeur"
+              ],
+              [
+                "Comprendre le contexte",
+                "Traduction œcuménique de la Bible (TOB) ou Bible de Jérusalem, dans une édition avec notes"
+              ],
+              [
+                "Une langue plus classique",
+                "Louis Segond 1910, que l’on trouve gratuitement en ligne"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Lisez le même passage, par exemple le psaume 23, dans deux traductions. Gardez celle qui vous donne envie de continuer."
+        },
+        {
+          "type": "h3",
+          "text": "Bible catholique ou protestante ?"
+        },
+        {
+          "type": "p",
+          "text": "Les Bibles protestantes contiennent 66 livres. Les Bibles catholiques en ajoutent sept, dont Tobie et la Sagesse. Les cinq points de départ ci-dessus se trouvent dans les deux."
+        },
+        {
+          "type": "p",
+          "text": "Un détail peut surprendre : les Bibles liturgiques, comme celle de l’AELF, numérotent la plupart des psaumes avec un chiffre de moins. Le psaume 23 y porte le numéro 22."
+        },
+        {
+          "type": "h2",
+          "text": "Trois questions pour lire un passage"
+        },
+        {
+          "type": "p",
+          "text": "Prenez un carnet et répondez en une phrase à chaque question."
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Que se passe-t-il ? Qui parle, à qui, et que change ce moment ?",
+              "Qu’est-ce qui me surprend ? Un geste, un mot, un silence. Notez aussi ce qui vous choque.",
+              "Qu’est-ce que je garde ? Une idée, une question ou rien du tout. Les trois réponses sont bonnes."
+            ]
+          }
+        },
+        {
+          "type": "h3",
+          "text": "Un exemple avec Ruth 1"
+        },
+        {
+          "type": "p",
+          "text": "Noémi a perdu son mari et ses deux fils en terre étrangère. Elle rentre chez elle et demande à ses belles-filles de ne pas la suivre. Ruth refuse : « Où tu iras j’irai, où tu demeureras je demeurerai » (Ruth 1:16, Segond 1910)."
+        },
+        {
+          "type": "table",
+          "label": "Un exemple avec Ruth 1",
+          "headers": {
+            "fr": [
+              "La question",
+              "Une réponse possible"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Que se passe-t-il ?",
+                "Une veuve choisit de rester avec une autre veuve, alors que rien ne l’y oblige."
+              ],
+              [
+                "Qu’est-ce qui me surprend ?",
+                "Cette phrase, parfois lue aux mariages, s’adresse à une belle-mère."
+              ],
+              [
+                "Qu’est-ce que je garde ?",
+                "Une question : à qui ai-je été fidèle quand cela ne me rapportait rien ?"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Un essai de sept jours"
+        },
+        {
+          "type": "p",
+          "text": "Comptez dix à quinze minutes par jour."
+        },
+        {
+          "type": "table",
+          "label": "Un essai de sept jours",
+          "headers": {
+            "fr": [
+              "Jour",
+              "Lecture",
+              "À noter"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "1",
+                "Ruth 1",
+                "Qu’est-ce que Ruth abandonne ?"
+              ],
+              [
+                "2",
+                "Ruth 2",
+                "Qui se montre généreux, et comment ?"
+              ],
+              [
+                "3",
+                "Ruth 3 et 4",
+                "Qu’est-ce qui a changé pour Noémi ?"
+              ],
+              [
+                "4",
+                "Psaume 13",
+                "À quel moment le ton bascule-t-il ?"
+              ],
+              [
+                "5",
+                "Jonas 1 et 2",
+                "Pourquoi Jonas s’enfuit-il ?"
+              ],
+              [
+                "6",
+                "Jonas 3 et 4",
+                "Que répondriez-vous à la dernière question ?"
+              ],
+              [
+                "7",
+                "Marc 1",
+                "Quel est le rythme de ce récit ?"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Si le septième jour vous plaît, continuez Marc à raison d’un chapitre par jour. Vous aurez terminé quinze jours plus tard."
+        },
+        {
+          "type": "p",
+          "text": "Vous avez sauté un jour ? Reprenez là où vous étiez."
+        },
+        {
+          "type": "h2",
+          "text": "Que faire d’un passage qui choque ?"
+        },
+        {
+          "type": "p",
+          "text": "La Bible contient des guerres, des injustices et des lois très éloignées de nous. Vous n’avez pas à les trouver belles."
+        },
+        {
+          "type": "p",
+          "text": "Demandez-vous d’abord si le texte approuve ce qu’il raconte ou s’il le montre seulement. Lisez ensuite la note de votre édition. Si la question reste ouverte, écrivez-la et passez à la suite. Un doute noté vaut mieux qu’une explication inventée."
+        },
+        {
+          "type": "h2",
+          "text": "Et après les sept jours ?"
+        },
+        {
+          "type": "p",
+          "text": "Pour continuer avec un fil à suivre, La boussole biblique propose un parcours de douze semaines. Chaque semaine réunit quelques livres, leur contexte, des passages à lire, une question et un exercice à remplir. Le cahier est un PDF en français, à imprimer. Il ne suppose aucune croyance et suit les 66 livres des Bibles protestantes."
+        },
+        {
+          "type": "cta",
+          "text": "Douze semaines, 66 livres, un crayon : le cahier vous dit quoi lire et vous laisse la place d’écrire.",
+          "button": "Voir La boussole biblique"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Aleteia, Par où commencer la lecture de la Bible ?, 2 août 2024, consulté le 30 décembre 2026",
+              "url": "https://fr.aleteia.org/2024/08/02/par-ou-commencer-la-lecture-de-la-bible/"
+            },
+            {
+              "label": "AELF, La Bible, liste des livres et numérotation des psaumes, consulté le 30 décembre 2026",
+              "url": "https://www.aelf.org/bible"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cet article donne des repères de lecture. Il ne remplace pas l’enseignement d’une communauté religieuse ni un cours d’histoire. Il a été préparé avec l’aide d’un outil d’IA et publié par CDB Projects, qui en répond. Le cahier cité est le nôtre."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "Start with the Gospel of Mark if you want to meet Jesus, with Ruth if you like a good story, or with a few Psalms if you’re having a hard time. Don’t open to page one and plan to read straight through. The Bible is a library, not a novel, and you’re allowed to pick the shelf."
+        },
+        {
+          "type": "p",
+          "text": "Here are five places to begin, a seven-day trial, and three questions to ask any passage. It works whether you believe, you’re not sure, or you’re just curious."
+        },
+        {
+          "type": "h2",
+          "text": "Pick Your Starting Point"
+        },
+        {
+          "type": "table",
+          "label": "Pick your starting point",
+          "headers": {
+            "en": [
+              "What you’re after",
+              "Start with",
+              "Length"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Who Jesus is",
+                "The Gospel of Mark",
+                "16 chapters"
+              ],
+              [
+                "A short, beautiful story",
+                "Ruth",
+                "4 chapters"
+              ],
+              [
+                "Something strange and a little funny",
+                "Jonah",
+                "4 chapters"
+              ],
+              [
+                "Words for how you feel",
+                "Psalms 13, 23, 42, and 130",
+                "4 poems"
+              ],
+              [
+                "The stories everyone refers to",
+                "Genesis 1–3, then Exodus 1–20",
+                "23 chapters"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h3",
+          "text": "Mark or John?"
+        },
+        {
+          "type": "p",
+          "text": "You’ll hear both. Bible Study Tools calls John one of the most popular starting points suggested by pastors. Bart Ehrman, who studies the New Testament as a historian, suggests Mark, because scholars think it was written first."
+        },
+        {
+          "type": "p",
+          "text": "Mark is the shortest Gospel, and it moves fast. John slows down and explains more. If you have a free evening, read the first chapter of each and go with the one you want to keep reading."
+        },
+        {
+          "type": "h2",
+          "text": "Why Page One Is Where Many Plans Stall"
+        },
+        {
+          "type": "p",
+          "text": "Genesis reads well. So does Exodus, up to about chapter 20. Then you get detailed building instructions for a sanctuary, followed by Leviticus and its rules for sacrifices. It’s an easy place to quit."
+        },
+        {
+          "type": "p",
+          "text": "Those chapters matter, but they need background. Save them. You aren’t cheating by skipping around: the books weren’t written in the order they’re printed."
+        },
+        {
+          "type": "h2",
+          "text": "Which Bible Should You Get?"
+        },
+        {
+          "type": "p",
+          "text": "The best one to start with is the one you understand."
+        },
+        {
+          "type": "table",
+          "label": "Which Bible should you get?",
+          "headers": {
+            "en": [
+              "What you need",
+              "Translations to try"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Easy reading",
+                "New Living Translation (NLT) or Common English Bible (CEB)"
+              ],
+              [
+                "Notes and background",
+                "A study edition of the NIV or NRSV, or the New American Bible (NABRE), which prints notes with the text"
+              ],
+              [
+                "The classic sound",
+                "King James Version (KJV)"
+              ],
+              [
+                "Free and in modern English",
+                "World English Bible (WEB), which is in the public domain"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Before you buy, read Psalm 23 in two of them. Keep the one that makes you want to turn the page."
+        },
+        {
+          "type": "h3",
+          "text": "Catholic or Protestant?"
+        },
+        {
+          "type": "p",
+          "text": "Protestant Bibles have 66 books. Catholic Bibles have seven more, including Tobit and Wisdom, along with longer versions of Esther and Daniel. All five starting points above are in both."
+        },
+        {
+          "type": "h2",
+          "text": "Three Questions for Any Passage"
+        },
+        {
+          "type": "p",
+          "text": "Grab a notebook and give each one a single sentence."
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "What’s happening? Who’s talking, who’s listening, and what changes?",
+              "What surprises me? A gesture, a word, a silence. Write down what bothers you, too.",
+              "What am I taking with me? An idea, a question, or nothing at all. All three count."
+            ]
+          }
+        },
+        {
+          "type": "h3",
+          "text": "Try it on Ruth 1"
+        },
+        {
+          "type": "p",
+          "text": "Naomi has lost her husband and both sons in a foreign country. She’s going home, and she tells her daughters-in-law not to come with her. Ruth won’t hear it: “Where you go, I will go; and where you stay, I will stay” (Ruth 1:16, World English Bible)."
+        },
+        {
+          "type": "table",
+          "label": "Try it on Ruth 1",
+          "headers": {
+            "en": [
+              "The question",
+              "One possible answer"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "What’s happening?",
+                "One widow decides to stay with another, when nothing says she has to."
+              ],
+              [
+                "What surprises me?",
+                "People read this line at weddings. Ruth is saying it to her mother-in-law."
+              ],
+              [
+                "What am I taking with me?",
+                "A question: who have I stood by when there was nothing in it for me?"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "A Seven-Day Trial"
+        },
+        {
+          "type": "p",
+          "text": "Set aside ten to fifteen minutes a day."
+        },
+        {
+          "type": "table",
+          "label": "A seven-day trial",
+          "headers": {
+            "en": [
+              "Day",
+              "Read",
+              "Write down"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "1",
+                "Ruth 1",
+                "What is Ruth giving up?"
+              ],
+              [
+                "2",
+                "Ruth 2",
+                "Who’s generous here, and how?"
+              ],
+              [
+                "3",
+                "Ruth 3–4",
+                "What has changed for Naomi?"
+              ],
+              [
+                "4",
+                "Psalm 13",
+                "Where does the mood turn?"
+              ],
+              [
+                "5",
+                "Jonah 1–2",
+                "Why does Jonah run?"
+              ],
+              [
+                "6",
+                "Jonah 3–4",
+                "The book ends on a question. What’s your answer?"
+              ],
+              [
+                "7",
+                "Mark 1",
+                "How fast does this story move?"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If day seven goes well, stay with Mark, one chapter a day. You’ll finish it fifteen days later."
+        },
+        {
+          "type": "p",
+          "text": "Missed a day? Pick up where you stopped. There’s nothing to catch up on."
+        },
+        {
+          "type": "h2",
+          "text": "What If a Passage Upsets You?"
+        },
+        {
+          "type": "p",
+          "text": "There are wars in the Bible, and injustice, and laws that belong to a very different world. You don’t have to like them."
+        },
+        {
+          "type": "p",
+          "text": "Ask first whether the text approves of what it’s describing or is only showing it to you. Then read the note in your edition. Still stuck? Write the question down and keep going. An honest question beats an answer you made up."
+        },
+        {
+          "type": "h2",
+          "text": "After the Seven Days"
+        },
+        {
+          "type": "p",
+          "text": "If you’d like a path to follow, The Scripture Compass is a twelve-week workbook. Each week puts a few books together, gives you the background, suggests passages to read, and leaves you a question and an exercise to fill in. It’s a PDF to print, and you read from your own Bible beside it. It doesn’t assume you believe anything, and it follows the 66 books of Protestant Bibles."
+        },
+        {
+          "type": "cta",
+          "text": "Twelve weeks, 66 books, one pencil. The workbook tells you what to read and leaves you room to write.",
+          "button": "See The Scripture Compass"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Bible Study Tools, 10 Best Places to Start Reading the Bible, opened December 30, 2026",
+              "url": "https://www.biblestudytools.com/bible-study/explore-the-bible/10-best-places-to-start-reading-the-bible.html"
+            },
+            {
+              "label": "Bart Ehrman, How to Read the Bible, opened December 30, 2026",
+              "url": "https://www.bartehrman.com/how-to-read-the-bible/"
+            },
+            {
+              "label": "United States Conference of Catholic Bishops, Books of the Bible, opened December 30, 2026",
+              "url": "https://bible.usccb.org/bible"
+            },
+            {
+              "label": "World English Bible, public domain text, opened December 30, 2026",
+              "url": "https://ebible.org/web/"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "This is a reading guide. It doesn’t replace the teaching of a faith community or a history course. It was prepared with the help of an AI tool and published by CDB Projects, which stands behind it. The workbook mentioned is ours."
+        }
+      ]
+    }
+  },
+  {
+    "id": "ai-said-you-were-open",
+    "audience": "business-builder",
+    "title": {
+      "en": "“But the AI Said You Were Open.” What to Do When a Chatbot Gets Your Business Wrong"
+    },
+    "seoTitle": {
+      "en": "AI Got Your Business Hours Wrong? What to Do | CDB Projects"
+    },
+    "metaDescription": {
+      "en": "A customer shows up because a chatbot said you were open. What to say, where to look for the mistake, and how to report it. Includes a log to copy."
+    },
+    "summary": {
+      "en": "It’s Monday, you’re closed, and a customer is at the door with a phone that says otherwise. What to say, where to look, and what to fix."
+    },
+    "category": {
+      "fr": "Informations en ligne · Méthode",
+      "en": "Your business online · How-to"
+    },
+    "publishedAt": "2026-12-30",
+    "image": "/assets/images/editorial/ai-said-you-were-open-photo.webp",
+    "imageAlt": {
+      "en": "A man holding a lamp and a phone stands at the closed door of a lamp repair shop",
+      "fr": "Un homme avec une lampe et un téléphone devant la porte fermée d’un réparateur de lampes"
+    },
+    "url": {
+      "en": "/article-ai-said-you-were-open.html?lang=en"
+    },
+    "productUrl": {
+      "en": "/product.html?id=questions-you-keep-getting&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "en": "See “Answering the Questions You Keep Getting”"
+    },
+    "sections": {
+      "en": [
+        {
+          "type": "lead",
+          "text": "The man on the porch has a lamp under one arm and a phone in his other hand. It’s Monday. You’re closed on Mondays. You’ve been closed on Mondays for six years."
+        },
+        {
+          "type": "p",
+          "text": "“It said you were open,” he tells you, and turns the phone around. It did say that. It said it very politely."
+        },
+        {
+          "type": "p",
+          "text": "The short answer: help the person first, and take a picture of the answer, including the exact question. Then look for where the mistake came from, starting with places you control: your own website, your Google Business Profile, your old posts. Fix those, then send feedback on the answer itself. You can’t edit what an AI tool says. You can stop feeding it something wrong."
+        },
+        {
+          "type": "h2",
+          "text": "The example: Gloria’s lamp shop"
+        },
+        {
+          "type": "p",
+          "text": "This example is fictional, numbers included. Gloria rewires lamps in Duluth, Minnesota. She’s open Tuesday through Saturday. In one month, three people show up on a Monday. The third one is Mr. Haas, with the phone."
+        },
+        {
+          "type": "p",
+          "text": "His question was “lamp repair duluth open monday.” The answer named her shop, gave her correct address, and added, “open Monday through Saturday.”"
+        },
+        {
+          "type": "p",
+          "text": "Two facts right, one wrong. That’s what makes it believable."
+        },
+        {
+          "type": "h2",
+          "text": "Why does this happen?"
+        },
+        {
+          "type": "p",
+          "text": "The companies that make these tools say so themselves. Google’s help page for AI Overviews, the summaries at the top of some searches, says they “can and will make mistakes” (Google Search Help). OpenAI explains that ChatGPT may sound confident when it’s wrong, and that without search turned on, its answers rest on what it learned in training. It may also fail to reach a given website (OpenAI Help Center)."
+        },
+        {
+          "type": "p",
+          "text": "So a wrong answer can come from an old page, a mix-up with another business, a site it couldn’t read, or nowhere you’ll ever find. You can only fix some of those. Start there."
+        },
+        {
+          "type": "h2",
+          "text": "At the door: what to say"
+        },
+        {
+          "type": "p",
+          "text": "“I’m sorry you made the drive. That answer’s wrong; we’re closed Mondays. Since you’re here, let me take the lamp and write you a ticket. And could I get a picture of that screen?”"
+        },
+        {
+          "type": "p",
+          "text": "If you can’t help on the spot, offer a time. Don’t explain how chatbots work. He came about a lamp."
+        },
+        {
+          "type": "p",
+          "text": "By message:"
+        },
+        {
+          "type": "p",
+          "text": "Hi [name], I’m sorry about that. The answer you saw is out of date or mistaken. Here’s what’s right: [one line]. The page I keep current is here: [link]. If you still have it, would you send me a screenshot with your question showing? [Your name]"
+        },
+        {
+          "type": "p",
+          "text": "What about a price or a promise the AI made up? Say plainly that it didn’t come from you, give the real one, and decide whether you’d like to meet them partway. If money or a contract is really at stake, ask a lawyer."
+        },
+        {
+          "type": "h2",
+          "text": "Then find the source, in this order"
+        },
+        {
+          "type": "table",
+          "label": "Then find the source, in this order",
+          "headers": {
+            "en": [
+              "Where to look",
+              "What to check",
+              "Can you fix it?"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "The links next to the answer",
+                "Does one of them say the wrong thing?",
+                "If it’s yours, today"
+              ],
+              [
+                "Your own website",
+                "Old pages, footers, PDFs, photos of signs",
+                "Yes"
+              ],
+              [
+                "Your Google Business Profile",
+                "Hours, holiday hours, address, services",
+                "Yes"
+              ],
+              [
+                "Your social pages",
+                "The “About” section, pinned posts",
+                "Yes"
+              ],
+              [
+                "Directories and local blogs",
+                "Old listings, a business with a similar name",
+                "Ask them"
+              ],
+              [
+                "None of the above",
+                "Nothing to find",
+                "Send feedback, check again later"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "For the third row, Google lets you edit a verified profile right from Search or Maps: open your profile, choose “Edit profile,” make the change, and save. Changes are reviewed before they appear (Google Business Profile Help)."
+        },
+        {
+          "type": "p",
+          "text": "Gloria found it on her own site. A 2019 page about a holiday sale said, “Now open Monday through Saturday!” It had been true for five weeks."
+        },
+        {
+          "type": "p",
+          "text": "She can’t prove that’s where the answer came from. It was wrong either way."
+        },
+        {
+          "type": "h2",
+          "text": "Write the fact so nobody can misread it"
+        },
+        {
+          "type": "p",
+          "text": "“Open six days for the holidays!” needs a year attached. “Come see us all week” needs a map. Compare:"
+        },
+        {
+          "type": "p",
+          "text": "Hours. Tuesday to Saturday, 10 a.m. to 5 p.m. Closed Sunday and Monday. Checked December 2026."
+        },
+        {
+          "type": "p",
+          "text": "One place on your site, in real text and not only in a photo of the door. Everywhere else, link to it. This won’t guarantee a correct answer from any AI tool. It does mean that a person who clicks through sees the truth, with a date on it."
+        },
+        {
+          "type": "h2",
+          "text": "Send feedback, and keep it dull"
+        },
+        {
+          "type": "p",
+          "text": "Google asks people to send feedback when something in an AI Overview doesn’t look right. On other tools, look for the feedback buttons near the answer. Three lines will do:"
+        },
+        {
+          "type": "p",
+          "text": "This answer says [business] is open on Mondays. It isn’t. Correct hours: Tuesday to Saturday, 10 to 5. Source: [link to your page]."
+        },
+        {
+          "type": "p",
+          "text": "Nobody promises you a reply or a date. Leave out customers’ names and anything private."
+        },
+        {
+          "type": "h2",
+          "text": "The log to copy"
+        },
+        {
+          "type": "table",
+          "label": "The log to copy",
+          "headers": {
+            "en": [
+              "",
+              "First time",
+              "A month later"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Date",
+                "",
+                ""
+              ],
+              [
+                "Tool",
+                "",
+                ""
+              ],
+              [
+                "Exact question",
+                "",
+                ""
+              ],
+              [
+                "What it said",
+                "",
+                ""
+              ],
+              [
+                "Links it showed",
+                "",
+                ""
+              ],
+              [
+                "What I fixed, and where",
+                "",
+                ""
+              ],
+              [
+                "Feedback sent",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Ask the exact same question a month later, from a phone that isn’t yours if you can. Answers may change from one time to the next, so a single good one doesn’t prove much. Don’t check every day. That way lies madness."
+        },
+        {
+          "type": "h2",
+          "text": "What Gloria did"
+        },
+        {
+          "type": "p",
+          "text": "She took the lamp. She pulled the 2019 page down, wrote her hours on one page, and sent the feedback. Then she taped a card inside the glass, at eye level: “Closed Mondays. Leave a note in the box, and I’ll call Tuesday.”"
+        },
+        {
+          "type": "p",
+          "text": "The next month, two people came on a Monday. Both left notes."
+        },
+        {
+          "type": "h2",
+          "text": "Where to start"
+        },
+        {
+          "type": "p",
+          "text": "Tonight, search your own site for your old hours, your old address, your old price. That’s twenty minutes, and it helps whether or not a chatbot is listening."
+        },
+        {
+          "type": "p",
+          "text": "The longer habit is rereading what you publish. Answering the Questions You Keep Getting helps you separate what holds from what moves, give each moving fact one home, and reread your pages on a set date. It has 18 chapters and 12 tools. It makes no promises about search engines or AI answers."
+        },
+        {
+          "type": "p",
+          "text": "Is it your prices that don’t match from one place to the next? Our article on beauty price lists, linked at the bottom of this page, works through that one."
+        },
+        {
+          "type": "cta",
+          "text": "Do your pages go out of date without telling you? The ebook helps you give each answer one home and reread it on a set date.",
+          "button": "See the book"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Google Search Help. Find information in faster & easier ways with AI Overviews in Google Search, opened December 30, 2026",
+              "url": "https://support.google.com/websearch/answer/14901683?hl=en"
+            },
+            {
+              "label": "Google Business Profile Help. Edit your Business Profile, opened December 30, 2026",
+              "url": "https://support.google.com/business/answer/3039617?hl=en"
+            },
+            {
+              "label": "OpenAI Help Center. Does ChatGPT tell the truth? Opened December 30, 2026",
+              "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information, not legal advice. These tools change often; check the current pages. Prepared with the help of an AI tool and published by CDB Projects, which answers for it. The book mentioned is ours."
+        }
+      ]
+    }
+  },
+  {
+    "id": "ancien-prix-affiche-sur-votre-site-que-faire",
+    "audience": "business-builder",
+    "title": {
+      "fr": "« Votre site affiche 45 € » : devez-vous respecter un ancien prix oublié en ligne ?"
+    },
+    "seoTitle": {
+      "fr": "Ancien prix affiché sur votre site : que faire ? | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Un client vous montre un prix que vous aviez oublié en ligne. Ce qui vous engage en principe, trois réponses à copier et une fiche à garder."
+    },
+    "summary": {
+      "fr": "Votre tarif a changé, mais une vieille page dit encore l’ancien. Quatre situations, trois réponses à copier et une recherche d’un quart d’heure."
+    },
+    "category": {
+      "fr": "Prix et clients · Méthode",
+      "en": "Prices and customers · How-to"
+    },
+    "publishedAt": "2026-12-30",
+    "image": "/assets/images/editorial/ancien-prix-affiche-sur-votre-site-que-faire-photo.webp",
+    "imageAlt": {
+      "fr": "Une main tend un téléphone au-dessus du comptoir d’un salon de toilettage, près d’un petit caniche",
+      "en": "A hand holds out a phone over the counter of a dog grooming salon, next to a small poodle"
+    },
+    "url": {
+      "fr": "/article-ancien-prix-affiche-sur-votre-site-que-faire.html?lang=fr",
+      "en": "/article-ancien-prix-affiche-sur-votre-site-que-faire.html?lang=fr"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=questions-you-keep-getting&lang=fr"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Répondre aux questions qui reviennent »"
+    },
+    "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "La cliente vous montre son téléphone. C’est bien votre site, votre logo, votre photo. Et c’est bien 45 euros. Vous êtes à 52 depuis le mois de mars."
+        },
+        {
+          "type": "p",
+          "text": "Vous aviez changé la page des tarifs. Vous aviez oublié l’autre."
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : si la page est à vous, encore en ligne, et que le prix paraît normal, partez du principe qu’il vous engage. Appliquez-le pour cette personne et corrigez la page le jour même. Si l’ancien prix se trouve sur un site que vous ne gérez pas, ou s’il est visiblement absurde, la situation est différente. Dans tous les cas, ne discutez pas la bonne foi de quelqu’un qui a lu ce que vous aviez écrit."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple suivi : Maud et le caniche"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif, chiffres compris. Maud toilette des chiens à Saint-Étienne. Le toilettage d’un petit chien coûtait 45 euros. Il en coûte 52. Une cliente, Mme Roche, vient chercher son caniche et sort son téléphone au moment de payer :"
+        },
+        {
+          "type": "p",
+          "text": "« Sur votre site, c’est marqué 45. »"
+        },
+        {
+          "type": "p",
+          "text": "Maud regarde. La page s’appelle « Préparer son chien au toilettage ». Elle l’a écrite il y a trois ans. Le prix est dans la dernière phrase."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que dit la règle"
+        },
+        {
+          "type": "p",
+          "text": "En France, tout vendeur ou prestataire doit informer le consommateur de ses prix, y compris pour un service et y compris sur Internet. La personne doit pouvoir connaître le prix avant de s’engager, sans avoir à le demander (DDPP des Hauts-de-Seine, L’information sur les prix)."
+        },
+        {
+          "type": "p",
+          "text": "Un cabinet d’avocats qui a fait le point en novembre 2026 résume la suite ainsi : le prix affiché en magasin ou sur un site est en principe une offre, et cette offre engage le vendeur. En ligne, l’auteur d’une offre reste engagé tant qu’elle est accessible de son fait. C’est l’article 1127-1 du Code civil (Cabinet Victoris, Erreur de prix sur un site ou en boutique)."
+        },
+        {
+          "type": "p",
+          "text": "« De son fait » : votre vieille page est là parce que vous l’y avez laissée."
+        },
+        {
+          "type": "p",
+          "text": "La grande exception est le prix dérisoire ou manifestement faux, celui qu’un acheteur ne pouvait pas raisonnablement prendre pour le vrai. Un toilettage à 0,45 euro, oui. Un toilettage à 45 euros au lieu de 52, non. Que cela rogne votre marge ne suffit pas."
+        },
+        {
+          "type": "p",
+          "text": "Le cabinet indique avoir vérifié ces textes sur Légifrance, dans leur version du 2 novembre 2026. Si la somme est importante, lisez-les vous-même, ou demandez à un professionnel du droit."
+        },
+        {
+          "type": "h2",
+          "text": "Quatre situations, quatre réponses"
+        },
+        {
+          "type": "table",
+          "label": "Quatre situations, quatre réponses",
+          "headers": {
+            "fr": [
+              "Où est l’ancien prix ?",
+              "Ce que cela change",
+              "Que faire"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Sur votre site, encore visible",
+                "C’est votre affichage",
+                "Appliquer ce prix, corriger aujourd’hui"
+              ],
+              [
+                "Sur un vieux message, avec une date",
+                "La personne voit qu’il est ancien, ou pas",
+                "Montrer le tarif actuel ; un geste évite une dispute"
+              ],
+              [
+                "Sur un annuaire ou un blog que vous ne gérez pas",
+                "Vous ne l’avez pas écrit",
+                "Expliquer, puis demander la correction au site"
+              ],
+              [
+                "Partout, mais la virgule a sauté",
+                "L’erreur saute aux yeux",
+                "Expliquer tout de suite, proposer le vrai prix"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La deuxième ligne est la plus floue. Une publication de 2022 qui dit « 45 euros, offre du mois » n’a pas le même poids qu’une phrase au présent, sans date. Ce tableau est un repère de travail, pas un jugement."
+        },
+        {
+          "type": "p",
+          "text": "Et si la personne a déjà commandé ou payé ? Alors ne changez rien de votre côté sans son accord. Une commande passée au prix affiché forme en principe la vente."
+        },
+        {
+          "type": "h2",
+          "text": "Les réponses à copier"
+        },
+        {
+          "type": "p",
+          "text": "Sur place, quand la page est à vous :"
+        },
+        {
+          "type": "p",
+          "text": "« Vous avez raison, c’est ma page et je ne l’ai pas mise à jour. Je vous le fais à 45. Le tarif est maintenant de 52 euros : ce sera le prix la prochaine fois. »"
+        },
+        {
+          "type": "p",
+          "text": "Trois phrases. Pas de soupir. La dernière évite que la discussion recommence dans deux mois."
+        },
+        {
+          "type": "p",
+          "text": "Par message, avant le rendez-vous :"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour [nom]. Merci de me l’avoir signalé. Cette page n’était plus à jour. Je vous garde le prix de [ancien prix] pour ce rendez-vous. Notre tarif est de [nouveau prix] depuis [mois]. Je corrige la page aujourd’hui. [Votre prénom] »"
+        },
+        {
+          "type": "p",
+          "text": "Quand le prix vient d’un autre site :"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour [nom]. Je comprends la confusion. Ce site n’est pas le mien et son tarif date. Voici le nôtre : [lien]. Je leur demande de corriger. Souhaitez-vous garder le rendez-vous ? [Votre prénom] »"
+        },
+        {
+          "type": "p",
+          "text": "Évitez « il fallait regarder la bonne page ». Elle en a regardé une. C’était la vôtre."
+        },
+        {
+          "type": "h2",
+          "text": "Trouver les autres, en un quart d’heure"
+        },
+        {
+          "type": "p",
+          "text": "Un ancien prix est rarement seul. Avant de fermer l’ordinateur :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Dans un moteur de recherche, tapez site:votresite.fr 45 et regardez chaque résultat.",
+              "Ouvrez votre message d’accueil, vos réponses enregistrées et votre fiche d’établissement.",
+              "Relisez les photos. Un tarif écrit sur une ardoise ne se cherche pas avec un mot.",
+              "Vérifiez les PDF : menu, brochure, devis type.",
+              "Demandez à une personne extérieure de chercher votre prix. Ne l’aidez pas."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Puis choisissez l’endroit unique où le prix a le droit d’exister. Partout ailleurs, mettez un lien : « Voir le tarif du moment. »"
+        },
+        {
+          "type": "h2",
+          "text": "Ce que Maud a fait"
+        },
+        {
+          "type": "p",
+          "text": "Elle a encaissé 45 euros. Mme Roche a eu l’air presque déçue de ne pas avoir à se battre."
+        },
+        {
+          "type": "p",
+          "text": "Le soir, Maud a cherché « 45 » sur son site. Il y en avait trois : la page du caniche, une vieille promotion, et une photo de l’ardoise de 2023. Elle a remplacé les deux premiers par un lien vers la page des tarifs. Elle a enlevé la photo."
+        },
+        {
+          "type": "p",
+          "text": "Elle a perdu sept euros. Elle en aurait perdu davantage à les défendre devant la salle d’attente."
+        },
+        {
+          "type": "h2",
+          "text": "La fiche à garder"
+        },
+        {
+          "type": "table",
+          "label": "La fiche à garder",
+          "headers": {
+            "fr": [
+              "",
+              "Cette fois"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Le prix cité, et où",
+                ""
+              ],
+              [
+                "Est-ce une page à moi ?",
+                ""
+              ],
+              [
+                "La date est-elle visible ?",
+                ""
+              ],
+              [
+                "Déjà commandé ou payé ?",
+                ""
+              ],
+              [
+                "Ce que j’ai appliqué",
+                ""
+              ],
+              [
+                "Corrigé le",
+                ""
+              ],
+              [
+                "Les autres endroits trouvés",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Faites la recherche site: ce soir, avec votre ancien prix. Si vous trouvez une seule page, vous venez d’éviter la scène du téléphone."
+        },
+        {
+          "type": "p",
+          "text": "Le reste est une affaire d’entretien. Répondre aux questions qui reviennent vous aide à séparer ce qui tient de ce qui bouge, à donner un seul endroit à vos prix et à relire vos pages à date fixe. L’ebook réunit 18 chapitres et 12 outils. Il ne promet ni visiteurs ni revenu."
+        },
+        {
+          "type": "p",
+          "text": "La personne ne cite pas un ancien prix, elle en demande un plus doux ? Notre article « Je viens de la part d’un ami, vous me faites un prix ? » est proposé en bas de page."
+        },
+        {
+          "type": "cta",
+          "text": "Vos pages vieillissent sans vous prévenir ? L’ebook vous aide à donner un seul endroit à chaque réponse et à la relire à date fixe.",
+          "button": "Voir le livre"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Direction départementale de la protection des populations des Hauts-de-Seine, L’information sur les prix, consulté le 30 décembre 2026",
+              "url": "https://www.hauts-de-seine.gouv.fr/sites/default/files/contenu/telechargement/23864/169784/file/L%27information%20sur%20les%20prix.pdf"
+            },
+            {
+              "label": "Cabinet Victoris, Erreur de prix sur un site ou en boutique : le vendeur peut-il annuler la commande ? Mise à jour de novembre 2026, consulté le 30 décembre 2026",
+              "url": "https://www.victorisavocat.com/blog/erreur-de-prix-site-boutique-vendeur-annuler-commande"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale sur les ventes à des consommateurs en France, sans valeur de conseil juridique. Article préparé avec l’aide d’un outil d’IA et publié par CDB Projects, qui en répond. Le livre cité est le nôtre."
+        }
+      ]
+    }
+  },
+  {
     "id": "consignment-or-wholesale",
     "audience": "business-builder",
     "title": {
