@@ -18,8 +18,8 @@ test('Identifiants et configuration incomplète',()=>{
 })
 test('TVA conditionnelle et date de référence',()=>{
  assert.doesNotMatch(vatNotice('2026-12-20',false,false),/non applicable/)
- assert.match(vatNotice('2026-08-31',false,true),/293 B/)
- assert.match(vatNotice('2026-09-01',false,true),/223-3/)
+ for(const date of ['2026-08-31','2026-09-01','2026-12-31'])assert.equal(vatNotice(date,false,true),'TVA non applicable, article 293 B du Code général des impôts.')
+ assert.match(vatNotice('2027-01-01',false,true),/article L\. 233-3 .*ancien article 293 B/)
 })
 test('Professionnel, échéance inchangée malgré émission tardive',()=>{
  const b=blank(),d=change(b,{...base,billingAddress:'Autre adresse'},job,now,contract)

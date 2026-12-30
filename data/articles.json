@@ -623,41 +623,322 @@
     }
   },
   {
-    "id": "ai-said-you-were-open",
+    "id": "ia-dit-que-vous-etiez-ouvert-que-faire",
     "audience": "business-builder",
     "title": {
+      "fr": "« L’IA a dit que vous étiez ouvert » : que faire quand un robot se trompe sur votre commerce ?",
       "en": "“But the AI Said You Were Open.” What to Do When a Chatbot Gets Your Business Wrong"
     },
     "seoTitle": {
+      "fr": "L’IA se trompe sur vos horaires : que faire ? | CDB Projects",
       "en": "AI Got Your Business Hours Wrong? What to Do | CDB Projects"
     },
     "metaDescription": {
+      "fr": "Un client arrive un lundi parce qu’une IA vous a dit ouvert. Quoi lui répondre, où chercher l’erreur, comment la signaler, et une fiche à copier.",
       "en": "A customer shows up because a chatbot said you were open. What to say, where to look for the mistake, and how to report it. Includes a log to copy."
     },
     "summary": {
+      "fr": "C’est lundi, vous êtes fermé, et un client attend devant la porte avec un téléphone qui dit le contraire. Quoi répondre, où chercher, quoi corriger.",
       "en": "It’s Monday, you’re closed, and a customer is at the door with a phone that says otherwise. What to say, where to look, and what to fix."
     },
     "category": {
       "fr": "Informations en ligne · Méthode",
       "en": "Your business online · How-to"
     },
-    "publishedAt": "2026-12-30",
-    "image": "/assets/images/editorial/ai-said-you-were-open-photo.webp",
+    "publishedAt": {
+      "fr": "2026-12-30",
+      "en": "2026-12-30"
+    },
+    "image": {
+      "fr": "/assets/images/editorial/ia-dit-que-vous-etiez-ouvert-que-faire-photo.webp",
+      "en": "/assets/images/editorial/ai-said-you-were-open-photo.webp"
+    },
     "imageAlt": {
       "en": "A man holding a lamp and a phone stands at the closed door of a lamp repair shop",
       "fr": "Un homme avec une lampe et un téléphone devant la porte fermée d’un réparateur de lampes"
     },
     "url": {
+      "fr": "/article-ia-dit-que-vous-etiez-ouvert-que-faire.html?lang=fr",
       "en": "/article-ai-said-you-were-open.html?lang=en"
     },
     "productUrl": {
+      "fr": "/product.html?id=questions-you-keep-getting&lang=fr",
       "en": "/product.html?id=questions-you-keep-getting&lang=en"
     },
     "status": "published",
     "productLabel": {
+      "fr": "Voir « Répondre aux questions qui reviennent »",
       "en": "See “Answering the Questions You Keep Getting”"
     },
     "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "L’homme devant la porte a une lampe sous un bras et un téléphone dans l’autre main. C’est lundi. Vous êtes fermé le lundi, depuis six ans."
+        },
+        {
+          "type": "p",
+          "text": "« Ça disait que vous étiez ouvert. » Il vous montre l’écran. C’est vrai, ça le disait. Très poliment."
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : aidez d’abord la personne, puis photographiez la réponse de l’IA avec la question exacte. Cherchez ensuite d’où vient l’erreur, en commençant par ce qui est à vous : votre site, votre fiche d’établissement Google, vos anciennes publications. Corrigez, puis signalez la réponse. Vous ne pouvez pas modifier ce que dit une IA. Vous pouvez cesser de lui donner une information fausse."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple : la boutique de Gisèle"
+        },
+        {
+          "type": "p",
+          "text": "Exemple fictif, chiffres compris. Gisèle répare des lampes à Limoges. Elle ouvre du mardi au samedi. En un mois, trois personnes se présentent un lundi. La troisième est M. Aubert, avec son téléphone."
+        },
+        {
+          "type": "p",
+          "text": "Il avait demandé : « réparation lampe limoges ouvert lundi ». La réponse citait la boutique, donnait la bonne adresse et ajoutait : « ouvert du lundi au samedi »."
+        },
+        {
+          "type": "p",
+          "text": "Deux informations justes, une fausse. C’est pour cela qu’on y croit."
+        },
+        {
+          "type": "h2",
+          "text": "Pourquoi cela arrive"
+        },
+        {
+          "type": "p",
+          "text": "Google le dit lui-même. Sa page d’aide sur les Aperçus IA, ces résumés placés en haut de certaines recherches, prévient qu’ils peuvent faire des erreurs, et conseille de vérifier les informations importantes à plusieurs endroits (Aide Recherche Google)."
+        },
+        {
+          "type": "p",
+          "text": "Une réponse fausse peut venir d’une vieille page, d’une confusion avec un autre commerce, ou d’un endroit que vous ne trouverez jamais. Vous ne pouvez agir que sur une partie. Commencez par celle-là."
+        },
+        {
+          "type": "h2",
+          "text": "Devant la porte : quoi dire"
+        },
+        {
+          "type": "p",
+          "text": "« Je suis désolée pour le trajet. Cette réponse est fausse, nous sommes fermés le lundi. Puisque vous êtes là, laissez-moi la lampe, je vous fais un reçu. Et je veux bien une photo de votre écran. »"
+        },
+        {
+          "type": "p",
+          "text": "Si vous ne pouvez pas aider tout de suite, proposez une heure. N’expliquez pas comment fonctionne un robot. Il est venu pour une lampe."
+        },
+        {
+          "type": "p",
+          "text": "Par message :"
+        },
+        {
+          "type": "p",
+          "text": "« Bonjour [nom]. Je suis désolé pour ce déplacement. La réponse que vous avez lue est ancienne ou erronée. Voici la bonne information : [une ligne]. La page que je tiens à jour est ici : [lien]. Si vous l’avez encore, pouvez-vous m’envoyer une capture où l’on voit votre question ? [Votre prénom] »"
+        },
+        {
+          "type": "p",
+          "text": "Et si l’IA a inventé un prix ou une promesse ? Dites simplement que cela ne vient pas de vous, donnez le vrai prix, et décidez si vous voulez faire un geste. Si une somme importante ou un contrat est en jeu, demandez conseil à un professionnel du droit."
+        },
+        {
+          "type": "h2",
+          "text": "Chercher la source, dans cet ordre"
+        },
+        {
+          "type": "table",
+          "label": "Chercher la source, dans cet ordre",
+          "headers": {
+            "fr": [
+              "Où regarder",
+              "Quoi vérifier",
+              "Pouvez-vous corriger ?"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Les liens à côté de la réponse",
+                "L’un d’eux dit-il la chose fausse ?",
+                "S’il est à vous, aujourd’hui"
+              ],
+              [
+                "Votre site",
+                "Vieilles pages, bas de page, PDF, photos de la porte",
+                "Oui"
+              ],
+              [
+                "Votre fiche d’établissement Google",
+                "Horaires, jours fériés, adresse, services",
+                "Oui"
+              ],
+              [
+                "Vos réseaux sociaux",
+                "La présentation, les publications épinglées",
+                "Oui"
+              ],
+              [
+                "Les annuaires et les blogs locaux",
+                "Vieilles fiches, commerce au nom proche",
+                "Il faut le leur demander"
+              ],
+              [
+                "Rien de tout cela",
+                "Rien à trouver",
+                "Signaler, puis vérifier plus tard"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Pour la troisième ligne, Google vous laisse modifier l’adresse, les horaires, les coordonnées et les photos d’une fiche validée (Aide Fiche d’établissement Google)."
+        },
+        {
+          "type": "p",
+          "text": "Gisèle a trouvé l’erreur chez elle. Une page de Noël 2019 disait : « Désormais ouvert du lundi au samedi ! » Cela avait été vrai pendant cinq semaines."
+        },
+        {
+          "type": "p",
+          "text": "Rien ne prouve que la réponse venait de là. La page était fausse quand même."
+        },
+        {
+          "type": "h2",
+          "text": "Écrire l’information pour qu’on ne puisse pas se tromper"
+        },
+        {
+          "type": "p",
+          "text": "« Ouvert six jours pour les fêtes ! » a besoin d’une année. « Passez nous voir toute la semaine » a besoin d’un calendrier. Comparez :"
+        },
+        {
+          "type": "p",
+          "text": "Horaires. Du mardi au samedi, de 10 h à 17 h. Fermé le dimanche et le lundi. Vérifié en décembre 2026."
+        },
+        {
+          "type": "p",
+          "text": "Un seul endroit sur votre site, en vrai texte et pas seulement sur une photo de la porte. Partout ailleurs, un lien. Cela ne garantit pas qu’une IA répondra juste. Mais la personne qui ouvre votre page lit la vérité, avec une date."
+        },
+        {
+          "type": "h2",
+          "text": "Signaler, sans s’énerver"
+        },
+        {
+          "type": "p",
+          "text": "Cherchez les boutons d’avis près de la réponse. Trois lignes suffisent :"
+        },
+        {
+          "type": "p",
+          "text": "« Cette réponse dit que [commerce] est ouvert le lundi. C’est faux. Horaires exacts : du mardi au samedi, de 10 h à 17 h. Source : [lien vers votre page]. »"
+        },
+        {
+          "type": "p",
+          "text": "Personne ne vous promet une réponse ni une date. N’y mettez pas de nom de client, ni rien de privé."
+        },
+        {
+          "type": "h2",
+          "text": "La fiche à copier"
+        },
+        {
+          "type": "table",
+          "label": "La fiche à copier",
+          "headers": {
+            "fr": [
+              "",
+              "La première fois",
+              "Un mois plus tard"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Date",
+                "",
+                ""
+              ],
+              [
+                "Outil",
+                "",
+                ""
+              ],
+              [
+                "Question exacte",
+                "",
+                ""
+              ],
+              [
+                "Ce qu’il a répondu",
+                "",
+                ""
+              ],
+              [
+                "Liens affichés",
+                "",
+                ""
+              ],
+              [
+                "Ce que j’ai corrigé, et où",
+                "",
+                ""
+              ],
+              [
+                "Signalement envoyé",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Reposez la même question un mois plus tard, si possible depuis un téléphone qui n’est pas le vôtre. Les réponses peuvent changer d’une fois à l’autre : une bonne réponse isolée ne prouve pas grand-chose. Ne vérifiez pas tous les jours. Vous y perdriez le sommeil."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que Gisèle a fait"
+        },
+        {
+          "type": "p",
+          "text": "Elle a pris la lampe. Elle a retiré la page de 2019, écrit ses horaires à un seul endroit et envoyé le signalement. Puis elle a collé une carte derrière la vitre, à hauteur des yeux : « Fermé le lundi. Laissez un mot dans la boîte, j’appelle mardi. »"
+        },
+        {
+          "type": "p",
+          "text": "Le mois suivant, deux personnes sont venues un lundi. Toutes les deux ont laissé un mot."
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Ce soir, cherchez dans votre propre site vos anciens horaires, votre ancienne adresse, votre ancien prix. Comptez vingt minutes. Cela sert, qu’un robot vous lise ou non."
+        },
+        {
+          "type": "p",
+          "text": "Ensuite vient l’habitude de relire ce que l’on publie. Répondre aux questions qui reviennent vous aide à séparer ce qui tient de ce qui bouge, à donner un seul endroit à chaque information et à relire vos pages à date fixe. L’ebook réunit 18 chapitres et 12 outils. Il ne promet rien sur les moteurs de recherche ni sur les réponses des IA."
+        },
+        {
+          "type": "p",
+          "text": "Ce sont vos prix qui ne concordent pas d’un endroit à l’autre ? Notre article sur la carte de tarifs, proposé en bas de page, traite ce cas."
+        },
+        {
+          "type": "cta",
+          "text": "Vos pages vieillissent sans vous prévenir ? L’ebook vous aide à donner un seul endroit à chaque réponse et à la relire à date fixe.",
+          "button": "Voir le livre"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Aide Recherche Google, page sur les Aperçus IA, consultée le 30 décembre 2026",
+              "url": "https://support.google.com/websearch/answer/14901683?hl=fr"
+            },
+            {
+              "label": "Aide Fiche d’établissement Google, Modifier votre fiche d’établissement, consultée le 30 décembre 2026",
+              "url": "https://support.google.com/business/answer/3039617?hl=fr"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale, sans valeur de conseil juridique. Ces outils changent souvent : vérifiez les pages du moment. Article préparé avec l’aide d’un outil d’IA et publié par CDB Projects, qui en répond. Le livre cité est le nôtre."
+        }
+      ],
       "en": [
         {
           "type": "lead",
@@ -936,22 +1217,29 @@
     "id": "ancien-prix-affiche-sur-votre-site-que-faire",
     "audience": "business-builder",
     "title": {
-      "fr": "« Votre site affiche 45 € » : devez-vous respecter un ancien prix oublié en ligne ?"
+      "fr": "« Votre site affiche 45 € » : devez-vous respecter un ancien prix oublié en ligne ?",
+      "en": "“Your Website Says $45.” Do You Have to Honor an Old Price?"
     },
     "seoTitle": {
-      "fr": "Ancien prix affiché sur votre site : que faire ? | CDB Projects"
+      "fr": "Ancien prix affiché sur votre site : que faire ? | CDB Projects",
+      "en": "Do You Have to Honor an Old Price Online? | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Un client vous montre un prix que vous aviez oublié en ligne. Ce qui vous engage en principe, trois réponses à copier et une fiche à garder."
+      "fr": "Un client vous montre un prix que vous aviez oublié en ligne. Ce qui vous engage en principe, trois réponses à copier et une fiche à garder.",
+      "en": "A customer shows you a price you forgot online. When it may bind you, what to say at the counter, three replies to copy, and a 15-minute search."
     },
     "summary": {
-      "fr": "Votre tarif a changé, mais une vieille page dit encore l’ancien. Quatre situations, trois réponses à copier et une recherche d’un quart d’heure."
+      "fr": "Votre tarif a changé, mais une vieille page dit encore l’ancien. Quatre situations, trois réponses à copier et une recherche d’un quart d’heure.",
+      "en": "You raised your price, but an old page never heard about it. Four situations, three replies to copy, and a fifteen-minute search."
     },
     "category": {
       "fr": "Prix et clients · Méthode",
       "en": "Prices and customers · How-to"
     },
-    "publishedAt": "2026-12-30",
+    "publishedAt": {
+      "fr": "2026-12-30",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/ancien-prix-affiche-sur-votre-site-que-faire-photo.webp",
     "imageAlt": {
       "fr": "Une main tend un téléphone au-dessus du comptoir d’un salon de toilettage, près d’un petit caniche",
@@ -959,14 +1247,16 @@
     },
     "url": {
       "fr": "/article-ancien-prix-affiche-sur-votre-site-que-faire.html?lang=fr",
-      "en": "/article-ancien-prix-affiche-sur-votre-site-que-faire.html?lang=fr"
+      "en": "/article-honor-an-old-price-on-your-website.html?lang=en"
     },
     "productUrl": {
-      "fr": "/product.html?id=questions-you-keep-getting&lang=fr"
+      "fr": "/product.html?id=questions-you-keep-getting&lang=fr",
+      "en": "/product.html?id=questions-you-keep-getting&lang=en"
     },
     "status": "published",
     "productLabel": {
-      "fr": "Voir « Répondre aux questions qui reviennent »"
+      "fr": "Voir « Répondre aux questions qui reviennent »",
+      "en": "See “Answering the Questions You Keep Getting”"
     },
     "sections": {
       "fr": [
@@ -1230,45 +1520,625 @@
           "type": "p",
           "text": "Information générale sur les ventes à des consommateurs en France, sans valeur de conseil juridique. Article préparé avec l’aide d’un outil d’IA et publié par CDB Projects, qui en répond. Le livre cité est le nôtre."
         }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "The customer holds out her phone. That’s your website, all right. Your logo, your photo. And it says $45. You’ve been charging $52 since March."
+        },
+        {
+          "type": "p",
+          "text": "You changed the price page. You forgot the other one."
+        },
+        {
+          "type": "p",
+          "text": "The short answer: in the United States, an advertised price usually isn’t a binding offer, but there are exceptions, and some states are stricter about what you can charge at the register. If the page is yours, it’s still up, and the price looks normal, the simplest thing is to honor it for this person and fix the page today. If the old price is on a site you don’t run, or it’s an obvious typo, you have more room. Either way, don’t argue with someone for believing what you wrote."
+        },
+        {
+          "type": "h2",
+          "text": "The example: June and the poodle"
+        },
+        {
+          "type": "p",
+          "text": "This example is made up, numbers included. June grooms dogs in Dayton, Ohio. A small-dog groom used to be $45. It’s $52 now. Mrs. Keller comes to pick up her poodle, and when it’s time to pay, she gets out her phone."
+        },
+        {
+          "type": "p",
+          "text": "“Your website says $45.”"
+        },
+        {
+          "type": "p",
+          "text": "June looks. The page is called “Getting Your Dog Ready for a Groom.” She wrote it three years ago. The price is in the last sentence."
+        },
+        {
+          "type": "h2",
+          "text": "What the law generally says"
+        },
+        {
+          "type": "p",
+          "text": "The usual rule is that an ad isn’t an offer. It’s an invitation to come in and make a deal. But when an ad is “clear, definite, and explicit, and leaves nothing open for negotiation,” a court can treat it as an offer. That line comes from a 1957 Minnesota case about a fur stole advertised for a dollar, and law students still read it (Lefkowitz v. Great Minneapolis Surplus Store)."
+        },
+        {
+          "type": "p",
+          "text": "States add their own rules. In California, for instance, a store can’t charge more for a commodity than the price that’s advertised, posted, or quoted at the time of sale, and if there are two prices, the lower one wins (Business and Professions Code, section 12024.2). That law is about goods, and it’s only one state."
+        },
+        {
+          "type": "p",
+          "text": "So “I don’t have to” may be true, and it may not. For $7, it isn’t worth finding out in front of the poodle. For $700, ask a lawyer in your state."
+        },
+        {
+          "type": "h2",
+          "text": "Four situations, four answers"
+        },
+        {
+          "type": "table",
+          "label": "Four situations, four answers",
+          "headers": {
+            "en": [
+              "Where’s the old price?",
+              "What that changes",
+              "What to do"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "On your website, still up",
+                "It’s your page",
+                "Honor it, fix it today"
+              ],
+              [
+                "On an old post with a date",
+                "They may or may not have seen the date",
+                "Show the current price; a small gesture saves an argument"
+              ],
+              [
+                "On a directory or blog you don’t run",
+                "You didn’t write it",
+                "Explain, then ask the site to correct it"
+              ],
+              [
+                "Anywhere, with a slipped decimal point",
+                "The mistake is obvious",
+                "Say so right away and give the real price"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The second row is the blurry one. A 2022 post that says “$45, this month only” isn’t the same as a sentence in the present tense with no date on it. Use the table to decide what to do. It isn’t a legal ruling."
+        },
+        {
+          "type": "p",
+          "text": "What if the person has already ordered or paid? Then don’t change the price on your own. Write to them first."
+        },
+        {
+          "type": "h2",
+          "text": "Replies to copy"
+        },
+        {
+          "type": "p",
+          "text": "In person, when the page is yours:"
+        },
+        {
+          "type": "p",
+          "text": "“You’re right, that’s my page, and I never updated it. I’ll do $45 today. The price is $52 now, so that’s what it’ll be next time.”"
+        },
+        {
+          "type": "p",
+          "text": "Three sentences, no sigh. The last one keeps you from having the same conversation in two months."
+        },
+        {
+          "type": "p",
+          "text": "By message, before the appointment:"
+        },
+        {
+          "type": "p",
+          "text": "“Hi [name], thanks for pointing that out. That page was out of date. I’ll keep the [old price] for this appointment. Our price has been [new price] since [month]. I’m fixing the page today. [Your name]”"
+        },
+        {
+          "type": "p",
+          "text": "When the price came from another site:"
+        },
+        {
+          "type": "p",
+          "text": "“Hi [name], I can see why that’s confusing. That site isn’t mine, and its price is old. Here’s our current list: [link]. I’m asking them to fix it. Would you still like to keep your appointment? [Your name]”"
+        },
+        {
+          "type": "p",
+          "text": "Skip “You should have looked at the right page.” She looked at a page. It was yours."
+        },
+        {
+          "type": "h2",
+          "text": "Find the others in fifteen minutes"
+        },
+        {
+          "type": "p",
+          "text": "Old prices rarely live alone. Before you close the laptop:"
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "In a search engine, type site:yourwebsite.com 45 and open every result.",
+              "Check your voicemail greeting, your saved replies, and your business profile.",
+              "Look at your photos. You can’t search for a price written on a chalkboard.",
+              "Open your PDFs: menus, brochures, estimate templates.",
+              "Ask someone who doesn’t work with you to find your price. Don’t help."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Then pick the one place where the price is allowed to live. Everywhere else, put a link: “See current prices.”"
+        },
+        {
+          "type": "h2",
+          "text": "What June did"
+        },
+        {
+          "type": "p",
+          "text": "She charged $45. Mrs. Keller looked almost disappointed that there wasn’t going to be a fight."
+        },
+        {
+          "type": "p",
+          "text": "That night, June searched her site for “45.” It turned up three times: the poodle page, an old special, and a photo of the 2023 chalkboard. She replaced the first two with a link to her price page. She took the photo down."
+        },
+        {
+          "type": "p",
+          "text": "It cost her seven dollars. Defending them in front of a full waiting room would have cost more."
+        },
+        {
+          "type": "h2",
+          "text": "The page to keep"
+        },
+        {
+          "type": "table",
+          "label": "The page to keep",
+          "headers": {
+            "en": [
+              "",
+              "This time"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "The price they quoted, and where",
+                ""
+              ],
+              [
+                "Is the page mine?",
+                ""
+              ],
+              [
+                "Can you see a date?",
+                ""
+              ],
+              [
+                "Already ordered or paid?",
+                ""
+              ],
+              [
+                "What I charged",
+                ""
+              ],
+              [
+                "Fixed on",
+                ""
+              ],
+              [
+                "Other places I found it",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Where to start"
+        },
+        {
+          "type": "p",
+          "text": "Run the site: search tonight with your old price. If you find even one page, you’ve just skipped the scene with the phone."
+        },
+        {
+          "type": "p",
+          "text": "After that, it’s upkeep. Answering the Questions You Keep Getting helps you separate what holds from what moves, give your prices one home, and reread your pages on a set date. It has 18 chapters and 12 tools. It doesn’t promise visitors or income."
+        },
+        {
+          "type": "p",
+          "text": "Is the customer asking for a lower price, not quoting an old one? Our article on “A friend sent me, can I get a deal?” is linked at the bottom of this page."
+        },
+        {
+          "type": "cta",
+          "text": "Do your pages go out of date without telling you? The ebook helps you give each answer one home and reread it on a set date.",
+          "button": "See the book"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Lefkowitz v. Great Minneapolis Surplus Store, Inc., Supreme Court of Minnesota, 1957. Excerpt in Law for Entrepreneurs, Saylor Academy, opened December 30, 2026",
+              "url": "https://saylordotorg.github.io/text_law-for-entrepreneurs/s12-04-cases.html"
+            },
+            {
+              "label": "California Legislative Information. Business and Professions Code, section 12024.2, opened December 30, 2026",
+              "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=12024.2"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information about the United States, not legal advice. Rules change from state to state. Prepared with the help of an AI tool and published by CDB Projects, which answers for it. The book mentioned is ours."
+        }
       ]
     }
   },
   {
-    "id": "consignment-or-wholesale",
+    "id": "depot-vente-ou-achat-ferme-createur",
     "audience": "business-builder",
     "title": {
+      "fr": "Une boutique veut vos créations : dépôt-vente ou achat ferme ?",
       "en": "A Shop Wants to Carry Your Product: Consignment or Wholesale?"
     },
     "seoTitle": {
+      "fr": "Dépôt-vente ou achat ferme : que choisir ? | CDB Projects",
       "en": "Consignment or Wholesale? How Makers Can Decide | CDB Projects"
     },
     "metaDescription": {
+      "fr": "Une boutique veut vendre vos créations ? Comparez ce que rapportent le dépôt-vente et l’achat ferme, quoi répondre et quoi mettre par écrit.",
       "en": "A shop wants to carry your product. Compare what wholesale and consignment really pay, what to say at the counter, and what to put in writing."
     },
     "summary": {
+      "fr": "« J’adorerais les avoir ici. Vous faites du dépôt-vente ? » Le calcul, trois façons de répondre et la page à signer.",
       "en": "“I’d love to carry these. Do you do consignment?” Here’s the math, three ways to answer, and the one page to sign."
     },
     "category": {
       "fr": "Vendre en boutique · Méthode",
       "en": "Selling to shops · How-to"
     },
-    "publishedAt": "2026-12-30",
+    "publishedAt": {
+      "fr": "2026-12-30",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/consignment-or-wholesale-photo.webp",
     "imageAlt": {
       "en": "Beeswax pillar candles on a wooden shelf in a small gift shop",
       "fr": "Des bougies en cire d’abeille sur une étagère en bois, dans une petite boutique"
     },
     "url": {
+      "fr": "/article-depot-vente-ou-achat-ferme-createur.html?lang=fr",
       "en": "/article-consignment-or-wholesale.html?lang=en"
     },
     "productUrl": {
+      "fr": "/product.html?id=small-affiliate-program&lang=fr",
       "en": "/product.html?id=small-affiliate-program&lang=en"
     },
     "status": "published",
     "productLabel": {
+      "fr": "Voir « Créer un petit programme d’affiliation »",
       "en": "See “Starting a Small Affiliate Program”"
     },
     "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "La gérante prend votre bougie, la sent, la retourne pour lire l’étiquette et dit la phrase que vous attendez depuis deux ans : « J’adorerais les avoir ici. » Puis elle demande : « Vous faites du dépôt-vente ? »"
+        },
+        {
+          "type": "p",
+          "text": "La réponse courte : en achat ferme, la boutique vous achète les pièces maintenant, moins cher, et les invendus sont pour elle. En dépôt-vente, vous touchez une plus grande part de chaque vente, mais seulement après la vente, et les invendus restent à vous. Si vous avez besoin de l’argent, ou si la boutique est trop loin pour y passer, demandez l’achat ferme. Pour essayer ensemble un produit nouveau, tentez le dépôt avec peu de pièces et une date de fin."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple : les douze bougies de Nora"
+        },
+        {
+          "type": "p",
+          "text": "Nora est un personnage inventé, et ses chiffres aussi. Elle fabrique des bougies en cire d’abeille à Annecy. Elles sont vendues 24 €. Chacune lui coûte 8 €, son temps compris."
+        },
+        {
+          "type": "p",
+          "text": "Une boutique en veut douze. Nora peut les vendre à la moitié du prix public, ou les laisser en dépôt et garder 60 % de chaque vente."
+        },
+        {
+          "type": "table",
+          "label": "L’exemple : les douze bougies de Nora",
+          "headers": {
+            "fr": [
+              "",
+              "Achat ferme",
+              "Dépôt-vente"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Nora reçoit, par bougie",
+                "12,00 €",
+                "14,40 €"
+              ],
+              [
+                "Quand ?",
+                "À la livraison, ou à la date convenue",
+                "Après chaque vente"
+              ],
+              [
+                "Si les 12 se vendent",
+                "144,00 €",
+                "172,80 €"
+              ],
+              [
+                "Si 10 se vendent",
+                "144,00 €",
+                "144,00 €, et 2 bougies rendues"
+              ],
+              [
+                "Si 5 se vendent",
+                "144,00 €",
+                "72,00 €, et 7 bougies rendues"
+              ],
+              [
+                "À qui sont les invendus ?",
+                "À la boutique",
+                "À Nora"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Regardez la ligne des dix. La boutique doit vendre dix bougies sur douze pour que le dépôt rapporte autant. Au-delà, Nora y gagne. En dessous, elle attend, avec sa cire sur l’étagère de quelqu’un d’autre."
+        },
+        {
+          "type": "h2",
+          "text": "60 % de quoi ?"
+        },
+        {
+          "type": "p",
+          "text": "Posez la question avant de dire oui. Si la boutique facture la TVA à 20 %, une bougie à 24 € en rayon ne représente que 20 € hors taxe. Soixante pour cent de 24 € font 14,40 €. Soixante pour cent de 20 € font 12 €, exactement le prix de l’achat ferme, sans l’avantage d’être payée tout de suite."
+        },
+        {
+          "type": "p",
+          "text": "Aucune des deux façons n’est anormale. Il faut seulement que le papier dise laquelle."
+        },
+        {
+          "type": "h2",
+          "text": "Laquelle vous convient ?"
+        },
+        {
+          "type": "p",
+          "text": "Penchez vers l’achat ferme si :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "vous avez besoin d’argent pour la prochaine série ;",
+              "la boutique est trop loin pour y passer ;",
+              "votre produit passe, fond, s’abîme ou se démode ;",
+              "la moitié du prix public couvre vos coûts et laisse quelque chose."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Penchez vers le dépôt-vente si :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "le produit est nouveau et personne ne sait s’il se vendra ;",
+              "vous pouvez passer une fois par mois et compter ;",
+              "la boutique paie déjà d’autres créateurs à l’heure, et ils vous le confirment ;",
+              "vous pouvez vous passer de ces pièces pendant trois mois."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Si la moitié du prix public ne couvre pas ce que la pièce vous coûte, arrêtez-vous là. Aucun arrangement ne répare cela. Il faut d’abord revoir le prix, ou vendre autrement qu’en boutique."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que vous pouvez dire au comptoir"
+        },
+        {
+          "type": "p",
+          "text": "Pour l’achat ferme :"
+        },
+        {
+          "type": "p",
+          "text": "« Avec plaisir. Je les vends 12 € pièce aux boutiques, par douze. Si vous voulez voir comment elles partent, commencez par un carton et on en reparle au printemps. »"
+        },
+        {
+          "type": "p",
+          "text": "Pour un essai :"
+        },
+        {
+          "type": "p",
+          "text": "« Je peux vous en laisser douze en dépôt, pour quatre-vingt-dix jours. Je garde 60 % du prix affiché, payés avant le 10 de chaque mois. Si elles se vendent bien, on passe à l’achat ferme. Cela vous irait ? »"
+        },
+        {
+          "type": "p",
+          "text": "Pour réfléchir :"
+        },
+        {
+          "type": "p",
+          "text": "« Je fais mes calculs ce soir. Je peux vous écrire demain matin ? »"
+        },
+        {
+          "type": "p",
+          "text": "Cette dernière réponse est très bien. Personne ne vous en voudra d’avoir compté."
+        },
+        {
+          "type": "h2",
+          "text": "Mettez le dépôt par écrit"
+        },
+        {
+          "type": "p",
+          "text": "La loi n’impose pas d’écrit, mais les juristes le recommandent fortement : sans lui, comment prouver ce que vous avez laissé ? (Cabinet Victoris). Une page et deux signatures suffisent pour commencer :"
+        },
+        {
+          "type": "table",
+          "label": "Mettez le dépôt par écrit",
+          "headers": {
+            "fr": [
+              "Point",
+              "Ce que Nora a écrit"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Ce qui est déposé",
+                "12 bougies en cire d’abeille, listées par parfum, 24 € pièce"
+              ],
+              [
+                "À qui elles sont",
+                "À Nora, jusqu’à la vente"
+              ],
+              [
+                "Le partage",
+                "60 % pour Nora, 40 % pour la boutique, sur le prix affiché de 24 €"
+              ],
+              [
+                "Les remises",
+                "Aucune sans son accord"
+              ],
+              [
+                "Le paiement",
+                "Avant le 10, avec la liste des ventes"
+              ],
+              [
+                "Le vol et la casse",
+                "La boutique paie la part de Nora"
+              ],
+              [
+                "L’assurance",
+                "Le contrat de la boutique couvre les pièces déposées"
+              ],
+              [
+                "La fin",
+                "Quatre-vingt-dix jours, puis on compte ensemble"
+              ],
+              [
+                "Le retour",
+                "Dans la semaine, si l’une des deux le demande"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Deux lignes causent beaucoup d’ennuis, et on les oublie : les remises et la casse. Si la boutique fait un week-end à moins 30 %, sur la part de qui prend-on les 30 % ? Décidez-le un mardi calme."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que dit la règle en France"
+        },
+        {
+          "type": "p",
+          "text": "Le dépôt-vente associe deux choses : la boutique garde vos pièces, et elle les vend pour votre compte contre une commission. Vous en restez propriétaire jusqu’à la vente. La boutique doit en prendre soin, vous rendre compte et vous reverser votre part (Cabinet Victoris)."
+        },
+        {
+          "type": "p",
+          "text": "Il n’existe pas de taux officiel. Un site juridique parle de 20 à 50 % en moyenne pour la commission, parfois davantage (Legalstart). Les 40 % de la boutique de Nora sont donc un exemple, pas une norme."
+        },
+        {
+          "type": "p",
+          "text": "Pour les factures, la TVA et le moment où déclarer la vente, posez la question à votre comptable ou au service des impôts : la réponse dépend de votre statut. Et gardez toujours la liste de ce qui dort chez les autres."
+        },
+        {
+          "type": "h2",
+          "text": "Avant de laisser les bougies"
+        },
+        {
+          "type": "table",
+          "label": "Avant de laisser les bougies",
+          "headers": {
+            "fr": [
+              "À vérifier",
+              "Votre note"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Ce qu’une pièce me coûte, avec mon temps",
+                ""
+              ],
+              [
+                "Ce que je reçois par pièce, achat ferme et dépôt",
+                ""
+              ],
+              [
+                "Le partage se calcule sur quel prix ?",
+                ""
+              ],
+              [
+                "Combien de ventes avant que le dépôt rapporte plus",
+                ""
+              ],
+              [
+                "Un autre créateur interrogé sur cette boutique",
+                ""
+              ],
+              [
+                "La date de fin, déjà dans mon agenda",
+                ""
+              ],
+              [
+                "Une photo de l’étagère le premier jour",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Pour la quatrième ligne, divisez ce que rapporte l’achat ferme de tout le lot par ce que vous recevez pour une pièce en dépôt. Pour Nora : 144 divisé par 14,40. Dix."
+        },
+        {
+          "type": "h2",
+          "text": "Quand c’est une personne, pas une boutique"
+        },
+        {
+          "type": "p",
+          "text": "Parfois, celle qui veut vous aider n’a pas d’étagère. Elle a une lettre d’information, un atelier, beaucoup d’amis, et elle vous enverrait des clients contre une part de chaque vente. Rien n’est déposé nulle part. Les questions changent : combien, comment compter, quand payer ?"
+        },
+        {
+          "type": "p",
+          "text": "C’est le sujet de Créer un petit programme d’affiliation, notre guide pour créer un petit programme de partenaires, de l’accord au premier versement. Il contient 12 outils remplis avec un exemple fictif. Il ne promet ni partenaires, ni ventes."
+        },
+        {
+          "type": "cta",
+          "text": "Quelqu’un veut plutôt vous envoyer des clients ? L’ebook vous aide à calculer une part avant de la promettre.",
+          "button": "Voir le livre"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Cabinet Victoris, Le contrat de dépôt-vente : guide complet, mise à jour de novembre 2026, consulté le 30 décembre 2026",
+              "url": "https://www.victorisavocat.com/blog/le-contrat-de-depot-vente-guide-complet"
+            },
+            {
+              "label": "Legalstart, Contrat de dépôt-vente, consulté le 30 décembre 2026",
+              "url": "https://www.legalstart.fr/fiches-pratiques/relations-commerciales/contrat-depot-vente/"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale, sans valeur de conseil juridique ou fiscal. Article préparé avec l’aide d’un outil d’IA et publié par CDB Projects, qui en répond. Le livre cité est le nôtre."
+        }
+      ],
       "en": [
         {
           "type": "lead",
@@ -1583,22 +2453,29 @@
     "id": "demande-produit-gratuit-que-repondre",
     "audience": "business-builder",
     "title": {
-      "fr": "Une créatrice de contenu vous demande un produit gratuit : que répondre ?"
+      "fr": "Une créatrice de contenu vous demande un produit gratuit : que répondre ?",
+      "en": "An Influencer Asks for a Free Product: What Should You Say?"
     },
     "seoTitle": {
-      "fr": "Demande de produit gratuit : que répondre ? | CDB Projects"
+      "fr": "Demande de produit gratuit : que répondre ? | CDB Projects",
+      "en": "Influencer Asks for a Free Product: What to Say | CDB Projects"
     },
     "metaDescription": {
-      "fr": "Une créatrice de contenu vous demande un produit contre une story ? Calculez le vrai coût, regardez son compte et copiez l’une des trois réponses."
+      "fr": "Une créatrice de contenu vous demande un produit contre une story ? Calculez le vrai coût, regardez son compte et copiez l’une des trois réponses.",
+      "en": "A creator wants a free product in exchange for a story? Work out what it really costs you, read their account, and copy one of three replies."
     },
     "summary": {
-      "fr": "Un message gentil, un dimanche soir : « une tasse contre une story ? » Un petit calcul, dix minutes de lecture et trois réponses à copier."
+      "fr": "Un message gentil, un dimanche soir : « une tasse contre une story ? » Un petit calcul, dix minutes de lecture et trois réponses à copier.",
+      "en": "A sweet message on a Sunday night: “A mug for a story?” One small calculation, ten minutes of reading, and three replies to copy."
     },
     "category": {
       "fr": "Vendre ses créations · Méthode",
       "en": "Selling what you make · How-to"
     },
-    "publishedAt": "2026-12-30",
+    "publishedAt": {
+      "fr": "2026-12-30",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/demande-produit-gratuit-que-repondre-photo.webp",
     "imageAlt": {
       "fr": "Une tasse en grès vert dans un carton ouvert, sur l’établi d’un atelier de poterie",
@@ -1606,14 +2483,16 @@
     },
     "url": {
       "fr": "/article-demande-produit-gratuit-que-repondre.html?lang=fr",
-      "en": "/article-demande-produit-gratuit-que-repondre.html?lang=fr"
+      "en": "/article-influencer-asks-for-a-free-product.html?lang=en"
     },
     "productUrl": {
-      "fr": "/product.html?id=small-affiliate-program&lang=fr"
+      "fr": "/product.html?id=small-affiliate-program&lang=fr",
+      "en": "/product.html?id=small-affiliate-program&lang=en"
     },
     "status": "published",
     "productLabel": {
-      "fr": "Voir « Créer un petit programme d’affiliation »"
+      "fr": "Voir « Créer un petit programme d’affiliation »",
+      "en": "See “Starting a Small Affiliate Program”"
     },
     "sections": {
       "fr": [
@@ -1869,6 +2748,257 @@
         {
           "type": "p",
           "text": "Informations générales, sans valeur de conseil juridique. Article préparé avec l’aide d’un outil d’IA et publié par CDB Projects, qui en répond. Le livre cité est le nôtre."
+        }
+      ],
+      "en": [
+        {
+          "type": "lead",
+          "text": "“Hi! I love your work. Could I get a mug in exchange for a story?” It arrives on a Sunday night. It’s a nice message. You can’t tell whether it’s an opportunity or a mug you’ll never see again."
+        },
+        {
+          "type": "p",
+          "text": "The short answer: don’t say yes or no right away. Spend ten minutes on their account, work out what the gift really costs you, and then answer in writing, saying what you expect, or that you don’t expect anything. If you say yes, the person needs to tell their followers that the product was free."
+        },
+        {
+          "type": "p",
+          "text": "Here’s how to decide, with three replies to copy."
+        },
+        {
+          "type": "h2",
+          "text": "The example: Hannah, a potter"
+        },
+        {
+          "type": "p",
+          "text": "Hannah is made up, and so are her numbers. She sells mugs for $34 in Asheville, North Carolina. She gets about two of these requests a month. Last year, she said yes four times and didn’t ask for anything. Two people posted a photo. One never wrote back. The fourth sold the mug."
+        },
+        {
+          "type": "p",
+          "text": "She doesn’t want to become suspicious of everyone. She wants to know what she’s agreeing to."
+        },
+        {
+          "type": "h2",
+          "text": "What a free mug costs"
+        },
+        {
+          "type": "p",
+          "text": "Not $34. Not nothing, either."
+        },
+        {
+          "type": "table",
+          "label": "What a free mug costs",
+          "headers": {
+            "en": [
+              "What Hannah counts",
+              "Amount"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "Clay, glaze, firing, and her time",
+                "$13"
+              ],
+              [
+                "The box and the postage",
+                "$8"
+              ],
+              [
+                "What the gift costs her",
+                "$21"
+              ],
+              [
+                "What she keeps when she sells a mug, after everything",
+                "$12"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "So she needs two extra sales to pay for one free mug. That isn’t huge. It isn’t trivial, either, and two requests a month would come to about $500 a year."
+        },
+        {
+          "type": "p",
+          "text": "Do this once and keep it near your inbox. It’ll answer for you on the nights you’re tired."
+        },
+        {
+          "type": "h2",
+          "text": "Ten minutes on their account"
+        },
+        {
+          "type": "p",
+          "text": "Don’t start with the follower count. Read."
+        },
+        {
+          "type": "list",
+          "items": {
+            "en": [
+              "What do they usually talk about? A mug disappears in a week of twenty unboxings.",
+              "What do the comments say? Specific questions beat a row of hearts.",
+              "Do they say when something was free or paid for? If they never have, they probably won’t start with you.",
+              "Can their audience buy from you? If you only ship within the U.S. and their readers live elsewhere, that settles it.",
+              "Is the message about your work? “I love your work” can go out to a hundred shops."
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Yes, no, or something else"
+        },
+        {
+          "type": "table",
+          "label": "Yes, no, or something else",
+          "headers": {
+            "en": [
+              "What you see",
+              "Your answer"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "They cover your subject, people ask real questions, and they disclose",
+                "Yes, with a clear message"
+              ],
+              [
+                "You like the account, but the gift costs too much",
+                "A loan, a studio visit, or a piece with a small flaw"
+              ],
+              [
+                "Nothing to do with what you make",
+                "No, politely"
+              ],
+              [
+                "They promise a good review in return",
+                "No. A review isn’t for sale"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "h3",
+          "text": "To say yes"
+        },
+        {
+          "type": "p",
+          "text": "“Hi Ines, thanks for writing. I read your breakfast series, and I’d be happy to send you a mug, free. If you talk about it, please say what you really think, including anything that bugs you, and put ‘Hannah’s studio sent me this mug for free’ at the start of the post. Could you tell me where you’d share it, and about when? I’d also like to know if I can use your photo on my website, with your name.”"
+        },
+        {
+          "type": "h3",
+          "text": "To say no"
+        },
+        {
+          "type": "p",
+          "text": "“Hi Ines, thanks for thinking of me. I make everything myself, so I only give away a few pieces a year, and I can’t do it this time. Good luck with the series!”"
+        },
+        {
+          "type": "p",
+          "text": "You don’t owe anyone a longer explanation."
+        },
+        {
+          "type": "h3",
+          "text": "To suggest something else"
+        },
+        {
+          "type": "p",
+          "text": "“Hi Ines, I can’t give away a mug right now. But if you’re ever nearby, come by the studio on a Friday. You can film the wheel and ask me anything. Would you like that?”"
+        },
+        {
+          "type": "h2",
+          "text": "What the rules say in the United States"
+        },
+        {
+          "type": "p",
+          "text": "The Federal Trade Commission’s advice is that people should say so when they recommend something they got for free from the company that makes it. It holds even if nobody required them to post, because what matters is whether the gift might change how the audience sees the recommendation (FTC, Endorsement Guides: What People Are Asking)."
+        },
+        {
+          "type": "p",
+          "text": "There’s no dollar amount below which it never matters. The FTC says it’s always safer to disclose, that “#ad” works for free products too, and that the disclosure should be hard to miss. At the start is better than buried at the end."
+        },
+        {
+          "type": "p",
+          "text": "It’s your business as well as theirs. When the FTC steps in, it says its focus is usually on the advertiser. That’s you. So put the wording in your message and look at the post when it goes up. Our article on affiliate disclosures, linked at the bottom of this page, has more examples."
+        },
+        {
+          "type": "h2",
+          "text": "The page to keep"
+        },
+        {
+          "type": "table",
+          "label": "The page to keep",
+          "headers": {
+            "en": [
+              "Before you answer",
+              "Your note"
+            ]
+          },
+          "rows": {
+            "en": [
+              [
+                "What the gift costs me, postage included",
+                ""
+              ],
+              [
+                "How many sales pay for it",
+                ""
+              ],
+              [
+                "One specific thing I read on their account",
+                ""
+              ],
+              [
+                "Where and when they’ll post",
+                ""
+              ],
+              [
+                "The sentence that says it was free",
+                ""
+              ],
+              [
+                "Can I use their photo?",
+                ""
+              ],
+              [
+                "How many gifts I can afford this year",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "The last line does the most work. Hannah wrote “six.” When the seventh message comes, she doesn’t go back and forth. She sends the polite no and goes back to the wheel."
+        },
+        {
+          "type": "h2",
+          "text": "What if it works?"
+        },
+        {
+          "type": "p",
+          "text": "Sometimes the photo goes up, the questions come in, and three mugs sell that week. Then you may want to go further than a gift and pay a share of each sale. That’s a different calculation, and you do it before you promise anything."
+        },
+        {
+          "type": "p",
+          "text": "That’s the subject of Starting a Small Affiliate Program, our guide to building a small partner program, from first agreement to first payout. It has 12 tools, filled in for a fictional maker. It doesn’t promise partners or sales."
+        },
+        {
+          "type": "cta",
+          "text": "Did the photo work, and are orders coming in? The ebook helps you work out a share before you promise it.",
+          "button": "See the book"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Federal Trade Commission. FTC’s Endorsement Guides: What People Are Asking, opened December 30, 2026",
+              "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "General information about the United States, not legal advice. Prepared with the help of an AI tool and published by CDB Projects, which answers for it. The book mentioned is ours."
         }
       ]
     }
@@ -2387,41 +3517,341 @@
     }
   },
   {
-    "id": "record-your-grandparents-language",
+    "id": "enregistrer-langue-grands-parents-telephone",
     "audience": "family-niches-market",
     "title": {
+      "fr": "Enregistrer la langue de ses grands-parents avec un téléphone",
       "en": "How to Record Your Grandparents’ Language on Your Phone"
     },
     "seoTitle": {
+      "fr": "Enregistrer la langue de ses grands-parents | CDB Projects",
       "en": "Record Your Grandparents’ Language on a Phone | CDB Projects"
     },
     "metaDescription": {
+      "fr": "Où poser le téléphone, quoi demander, une séance de 12 minutes et trois gestes à faire le jour même pour retrouver les mots plus tard.",
       "en": "Where to put the phone, what to ask, a 12-minute session, and three things to do the same day so you can find the words again later."
     },
     "summary": {
+      "fr": "Douze bonnes minutes valent mieux que deux heures de bruit de repas. Quoi demander, où poser le téléphone, et que faire du fichier ensuite.",
       "en": "Twelve good minutes beat two hours of lunch noise. Here’s what to ask, where to put the phone, and what to do with the file afterward."
     },
     "category": {
       "fr": "Langue et famille · Méthode",
       "en": "Family languages · How-to"
     },
-    "publishedAt": "2026-12-30",
+    "publishedAt": {
+      "fr": "2026-12-30",
+      "en": "2026-12-30"
+    },
     "image": "/assets/images/editorial/record-your-grandparents-language-photo.webp",
     "imageAlt": {
       "en": "A phone, a pencil, and an open blank notebook on a sunlit wooden table",
       "fr": "Un téléphone, un crayon et un carnet ouvert sur une table en bois au soleil"
     },
     "url": {
+      "fr": "/article-enregistrer-langue-grands-parents-telephone.html?lang=fr",
       "en": "/article-record-your-grandparents-language.html?lang=en"
     },
     "productUrl": {
+      "fr": "/product.html?id=learning-kituba&lang=fr",
       "en": "/product.html?id=learning-kituba&lang=en"
     },
     "status": "published",
     "productLabel": {
+      "fr": "Voir « Apprendre le kituba »",
       "en": "See “Learning Kituba”"
     },
     "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Pour enregistrer la langue de vos grands-parents, demandez la permission, éteignez la télévision, posez le téléphone près de la personne qui parle et demandez-lui de montrer ou de raconter une chose qu’elle connaît bien. Dix minutes environ suffisent. Le jour même, donnez un nom au fichier et notez cinq mots entendus."
+        },
+        {
+          "type": "p",
+          "text": "Vous n’avez pas besoin de parler la langue. Ni d’acheter un micro. Il vous faut surtout une meilleure question que « Dis quelque chose en kituba ! », qui a fait taire plus d’un grand-père bavard."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple : Corinne et son grand-père"
+        },
+        {
+          "type": "p",
+          "text": "Corinne et Alphonse sont des personnages inventés. Elle vit à Rouen. Il a grandi près de Kikwit, en République démocratique du Congo, et il parle kituba quand il cuisine, quand il prie et quand il perd aux cartes."
+        },
+        {
+          "type": "p",
+          "text": "La première fois, Corinne a laissé son téléphone au milieu de la table, un dimanche midi. Elle a obtenu une heure quarante de fourchettes, un ventilateur et une dispute sur une place de parking. Son grand-père était quelque part là-dedans."
+        },
+        {
+          "type": "p",
+          "text": "La deuxième fois, elle lui a posé une seule question : « Comment tu laves les feuilles ? »"
+        },
+        {
+          "type": "h2",
+          "text": "Demander d’abord, et demander aussi pour le partage"
+        },
+        {
+          "type": "p",
+          "text": "Accepter d’être enregistré, ce n’est pas accepter d’être publié. Demandez les deux, dans la langue que vous partagez :"
+        },
+        {
+          "type": "p",
+          "text": "« Je voudrais t’enregistrer pendant que tu cuisines, pour apprendre les mots. Tu es d’accord ? Ce serait seulement pour moi. Si un jour je veux l’envoyer aux cousins, je te redemanderai. »"
+        },
+        {
+          "type": "p",
+          "text": "Respectez ensuite la réponse, même un non qui arrive au milieu. S’il y a quelqu’un d’autre dans la pièce, demandez-lui aussi. Ce n’est pas que de la politesse : en France, enregistrer une conversation privée sans l’accord de la personne est puni par l’article 226-1 du Code pénal (MACSF)."
+        },
+        {
+          "type": "p",
+          "text": "Si votre parent a des troubles de la mémoire, parlez d’abord avec la personne qui s’occupe de lui, choisissez un bon moment de la journée et arrêtez au premier signe de fatigue."
+        },
+        {
+          "type": "h2",
+          "text": "S’installer en deux minutes"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Éteignez ce qui ronronne : la radio, la télévision, le ventilateur. Un guide du Smithsonian prévient que même une horloge ou des bruits de vaisselle peuvent gêner l’écoute.",
+              "Rapprochez le téléphone. Posez-le sur un torchon plié, à moins d’un bras de la personne qui parle, plus près d’elle que de vous.",
+              "Coupez les notifications. Vérifiez la batterie et la place libre.",
+              "Dites l’étiquette à voix haute : « 30 décembre, papi Alphonse, dans la cuisine, il parle des feuilles. » Le nom du fichier peut se perdre. Votre voix restera.",
+              "Faites un essai de dix secondes et écoutez-le avant de commencer."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Sur un iPhone, l’application Dictaphone suffit. Sur Android, cherchez une application d’enregistrement déjà installée."
+        },
+        {
+          "type": "h2",
+          "text": "Demander une histoire, pas un échantillon"
+        },
+        {
+          "type": "p",
+          "text": "On se fige quand il faut réciter une langue. On se détend quand il faut expliquer comment une chose se fait, surtout si l’autre la fait mal."
+        },
+        {
+          "type": "table",
+          "label": "Demander une histoire, pas un échantillon",
+          "headers": {
+            "fr": [
+              "Au lieu de",
+              "Essayez"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "« Dis quelque chose dans ta langue »",
+                "« Montre-moi comment tu fais, et dis-moi chaque étape »"
+              ],
+              [
+                "« Comment dit-on “marché” ? »",
+                "« Qu’est-ce que tu achetais quand ta mère t’envoyait au marché ? »"
+              ],
+              [
+                "« Tu te souviens de chansons ? »",
+                "« Qu’est-ce que les gens chantaient en travaillant ? »"
+              ],
+              [
+                "« Raconte ton enfance »",
+                "« Qui habitait la maison d’à côté ? »"
+              ],
+              [
+                "« L’école, c’était dur ? »",
+                "« Qu’est-ce qui se passait quand quelqu’un arrivait en retard ? »"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Posez la question en français si vous n’avez que lui, puis ajoutez : « Tu peux le raconter comme tu le dirais à ta sœur ? » Si la personne revient au français, laissez faire. Vous redemanderez dans une minute."
+        },
+        {
+          "type": "p",
+          "text": "Et attendez. Comptez jusqu’à cinq dans votre tête avant de remplir un silence. Les bonnes histoires commencent souvent juste après « Non, c’est tout »."
+        },
+        {
+          "type": "h2",
+          "text": "Une séance de 12 minutes"
+        },
+        {
+          "type": "p",
+          "text": "De 0 à 1 minute : l’étiquette. La date, le nom, le lieu, le sujet."
+        },
+        {
+          "type": "p",
+          "text": "De 1 à 8 minutes : un seul sujet. Posez votre question et taisez-vous. Hochez la tête au lieu de dire « mm-hm », sinon on n’entendra que vous."
+        },
+        {
+          "type": "p",
+          "text": "De 8 à 11 minutes : revenez aux mots. Prenez un objet, ou répétez un son que vous avez attrapé : « Tu as appelé ça comment ? » Demandez-le deux fois, d’abord lentement, puis à la vitesse normale."
+        },
+        {
+          "type": "p",
+          "text": "De 11 à 12 minutes : l’au revoir. Demandez comment on termine un appel avec quelqu’un qu’on aime. Enregistrez-le. C’est peut-être le passage que vous réécouterez le plus."
+        },
+        {
+          "type": "h2",
+          "text": "Trois gestes à faire le jour même"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Renommez le fichier. 2026-12-30_Alphonse_feuilles_kituba sera encore clair dans dix ans. « Nouvel enregistrement 14 », non.",
+              "Écrivez cinq mots comme vous les entendez. Ne cherchez pas encore la bonne orthographe. Notez la minute et la seconde à côté, pour les retrouver.",
+              "Faites une deuxième copie ailleurs. Un seul fichier sur le téléphone n’est pas une copie. Envoyez-le vers votre ordinateur, ou à un proche autorisé à l’avoir."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Voici une page à recopier :"
+        },
+        {
+          "type": "table",
+          "label": "Trois gestes à faire le jour même",
+          "headers": {
+            "fr": [
+              "Moment",
+              "Ce que j’ai entendu",
+              "Ce que cela veut dire, d’après lui ou elle",
+              "À demander la prochaine fois"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "03:12",
+                "",
+                "",
+                ""
+              ],
+              [
+                "05:40",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Laissez des trous. Une ligne vide avec une heure à côté est une bonne raison de rappeler."
+        },
+        {
+          "type": "h2",
+          "text": "Quand ils vivent loin"
+        },
+        {
+          "type": "p",
+          "text": "Demandez des messages vocaux, une question à la fois : « Qu’est-ce que tu as mangé aujourd’hui ? Raconte dans ta langue. » La personne répond quand elle veut, et vous gardez le fichier sans enregistrer d’appel."
+        },
+        {
+          "type": "p",
+          "text": "Si vous voulez quand même enregistrer un appel, demandez d’abord un oui clair à toutes les personnes en ligne. Dans un autre pays, la règle peut être différente."
+        },
+        {
+          "type": "h2",
+          "text": "Noter de quelle langue il s’agit"
+        },
+        {
+          "type": "p",
+          "text": "Une famille a souvent un nom pour sa langue, et les livres en ont un autre. En RDC, par exemple, beaucoup de gens appellent le kituba « kikongo », un nom qui désigne aussi plusieurs langues plus anciennes et différentes."
+        },
+        {
+          "type": "p",
+          "text": "Posez donc trois questions et enregistrez les réponses : comment appelles-tu cette langue ? Où l’as-tu apprise ? Dans la ville d’à côté, on parle pareil ? Vos cousins vous remercieront. La personne qui cherchera un jour un cours aussi."
+        },
+        {
+          "type": "h2",
+          "text": "Retour dans la cuisine d’Alphonse"
+        },
+        {
+          "type": "p",
+          "text": "L’exemple continue, toujours fictif. Alphonse a expliqué les feuilles pendant sept minutes. Il a corrigé la façon dont Corinne tenait le couteau. Il a dit un mot quatre fois, et elle l’a écrit de quatre façons."
+        },
+        {
+          "type": "p",
+          "text": "À la fin, elle lui a demandé comment il disait au revoir à sa mère. Il le lui a dit. Puis il a pris le téléphone, l’a regardé et a demandé : « Ça tourne encore ? »"
+        },
+        {
+          "type": "p",
+          "text": "Elle a répondu oui. Alors il l’a redit, comme il faut cette fois, à sa mère."
+        },
+        {
+          "type": "h2",
+          "text": "Avant d’appuyer sur le bouton"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "La personne a dit oui à l’enregistrement",
+              "Nous savons qui pourra l’écouter",
+              "La télévision, la radio et le ventilateur sont éteints",
+              "J’ai un sujet, pas dix",
+              "J’ai testé dix secondes",
+              "Je sais où ira la deuxième copie"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Choisissez une chose que votre grand-parent fait mieux que vous. C’est votre première question. Douze minutes cette semaine suffiront."
+        },
+        {
+          "type": "p",
+          "text": "Vous n’avez rien à acheter pour cela. Si la langue enregistrée est le kituba, appelé aussi munukutuba ou kikongo ya leta, deux ressources peuvent vous aider à répondre. Le cours de 1963 du Foreign Service Institute américain est gratuit, avec 38 enregistrements sur Live Lingua, mais il est en anglais. Et Apprendre le kituba est notre ebook pour débutants : 18 chapitres courts, 20 dialogues traduits et 10 fiches, dont une pour noter comment on dit les choses dans votre famille. Il ne contient pas d’audio. Il a été rédigé avec un outil d’IA à partir de sources publiées, et aucun locuteur du kituba ne l’a relu : si votre grand-père et le livre ne sont pas d’accord, suivez votre grand-père. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "La langue de votre enregistrement est le kituba ? L’ebook vous aide à répondre, avec de petites phrases.",
+          "button": "Voir Apprendre le kituba"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Hunt, M. Smithsonian Folklife and Oral History Interview Guide, édition Museum on Main Street, PDF en anglais",
+              "url": "https://museumonmainstreet.org/sites/default/files/Smithsonian%20oral%20history%20guide.pdf"
+            },
+            {
+              "label": "Apple, Effectuer un enregistrement dans Dictaphone sur l’iPhone, consulté le 30 décembre 2026",
+              "url": "https://support.apple.com/fr-fr/guide/iphone/iph4d2a39a3b/ios"
+            },
+            {
+              "label": "MACSF, page sur l’enregistrement clandestin et l’article 226-1 du Code pénal, consultée le 30 décembre 2026",
+              "url": "https://www.macsf.fr/responsabilite-professionnelle/cadre-juridique/un-enregistrement-clandestin-peut-il-etre-une-preuve-lors-d-un-proces"
+            },
+            {
+              "label": "Mufwene, S. S. Kikongo-Kituba. Atlas of Pidgin and Creole Language Structures Online, en anglais",
+              "url": "https://apics-online.info/surveys/58"
+            },
+            {
+              "label": "Live Lingua, cours FSI de kituba, 38 enregistrements gratuits, en anglais, consulté le 30 décembre 2026",
+              "url": "https://www.livelingua.com/project/fsi/kituba"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La séance de 12 minutes et la page de notes sont des propositions pratiques. Elles ne viennent pas d’une étude. Cet article n’est pas un conseil juridique."
+        }
+      ],
       "en": [
         {
           "type": "lead",
@@ -3744,41 +5174,394 @@
     }
   },
   {
-    "id": "teach-your-spouse-english",
+    "id": "apprendre-francais-a-son-conjoint",
     "audience": "family-niches-market",
     "title": {
+      "fr": "Apprendre le français à son conjoint sans transformer le dîner en cours",
       "en": "How to Teach Your Spouse English Without Turning Dinner into a Class"
     },
     "seoTitle": {
+      "fr": "Apprendre le français à son conjoint | CDB Projects",
       "en": "How to Teach Your Spouse English at Home | CDB Projects"
     },
     "metaDescription": {
+      "fr": "Une première séance de 20 minutes, des règles pour corriger sans se fâcher, deux semaines d’essai, et où trouver des cours pour le reste.",
       "en": "A 20-minute first session, rules for correcting without a fight, a two-week plan, and free classes for the parts you shouldn’t teach."
     },
     "summary": {
+      "fr": "Vingt minutes, deux fois par semaine, et une vraie fin. Une première séance à essayer ce soir, et quoi faire quand ce n’est plus agréable.",
       "en": "Twenty minutes, twice a week, and a clear end. Here’s a first session you can use tonight, plus what to do when it stops being fun."
     },
     "category": {
       "fr": "Apprendre une langue · Méthode",
       "en": "Learning English · How-to"
     },
-    "publishedAt": "2026-12-29",
+    "publishedAt": {
+      "fr": "2026-12-30",
+      "en": "2026-12-29"
+    },
     "image": "/assets/images/editorial/teach-your-spouse-english-photo.webp",
     "imageAlt": {
       "en": "Sliced ham on paper, a notepad, a pencil, and a kitchen timer on a counter",
       "fr": "Des tranches de jambon sur du papier, un carnet, un crayon et un minuteur sur un plan de travail"
     },
     "url": {
+      "fr": "/article-apprendre-francais-a-son-conjoint.html?lang=fr",
       "en": "/article-teach-your-spouse-english.html?lang=en"
     },
     "productUrl": {
+      "fr": "/product.html?id=where-were-we&lang=fr",
       "en": "/product.html?id=where-were-we&lang=en"
     },
     "status": "published",
     "productLabel": {
+      "fr": "Voir « On en était où ? »",
       "en": "See “Where Were We?”"
     },
     "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Pour apprendre le français à votre conjoint, gardez des séances courtes, séparées du reste de la vie. Choisissez une chose que l’autre veut faire sans vous, travaillez-la vingt minutes, deux fois par semaine, et ne corrigez que pendant ces vingt minutes. Quand le minuteur sonne, vous redevenez un couple."
+        },
+        {
+          "type": "p",
+          "text": "Vous n’avez pas à tout enseigner. Un cours s’occupera de la grammaire et de la lecture. Vous pouvez faire ce qu’un cours ne fait pas : répéter la conversation exacte que l’autre aura samedi."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple : Diane, Teo et le jambon"
+        },
+        {
+          "type": "p",
+          "text": "Diane et Teo sont des personnages inventés. Il l’a rejointe à Nantes au printemps. Il comprend mieux le français qu’il ne le parle, et au marché, c’est elle qui parle."
+        },
+        {
+          "type": "p",
+          "text": "Leur première leçon a duré une heure dix. Diane a expliqué « le » et « du ». Teo a demandé pourquoi. Diane a répondu « parce que ça se dit comme ça », avec la voix qu’elle garde pour son opérateur téléphonique. Ils ont mangé en silence."
+        },
+        {
+          "type": "p",
+          "text": "La deuxième fois, elle a posé une autre question : « Qu’est-ce que tu voudrais faire sans moi ? »"
+        },
+        {
+          "type": "p",
+          "text": "Il n’a pas répondu « parler français ». Il a répondu : « Le jambon. »"
+        },
+        {
+          "type": "h2",
+          "text": "Commencer par une chose à faire seul"
+        },
+        {
+          "type": "p",
+          "text": "Demandez, et laissez l’autre choisir. Cherchez une petite scène qui arrivera vraiment dans la semaine ou les deux semaines qui viennent :"
+        },
+        {
+          "type": "table",
+          "label": "Commencer par une chose à faire seul",
+          "headers": {
+            "fr": [
+              "Trop grand pour ce soir",
+              "Assez petit"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Mieux parler",
+                "Acheter quatre tranches de jambon à la charcuterie"
+              ],
+              [
+                "Se faire des amis",
+                "Demander au voisin le nom de son chien"
+              ],
+              [
+                "Comprendre ta famille",
+                "Poser une question à ton père dimanche, puis une autre après sa réponse"
+              ],
+              [
+                "Gérer les papiers",
+                "Épeler notre nom et notre adresse au téléphone"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Si vos deux réponses diffèrent, c’est la sienne qui compte. Vous en avez peut-être assez de passer les appels. L’autre en a peut-être assez de ne pas comprendre les blagues de votre sœur."
+        },
+        {
+          "type": "h2",
+          "text": "Une première séance de 20 minutes"
+        },
+        {
+          "type": "p",
+          "text": "Voici la charcuterie, minute par minute. Remplacez par votre scène."
+        },
+        {
+          "type": "p",
+          "text": "De 0 à 3 minutes : installer le comptoir. Diane se met derrière le plan de travail. Teo dit ce qu’il veut acheter, dans n’importe quelle langue."
+        },
+        {
+          "type": "p",
+          "text": "De 3 à 8 minutes : premier essai. Elle joue la vendeuse. Il commande. Elle n’aide que s’il le demande, et elle note ce qu’il dit."
+        },
+        {
+          "type": "p",
+          "text": "De 8 à 13 minutes : corriger deux choses. Pas trois. Elle choisit celles qui pourraient lui valoir le mauvais jambon :"
+        },
+        {
+          "type": "table",
+          "label": "Deux choses à corriger",
+          "headers": {
+            "fr": [
+              "Ce qui s’est passé",
+              "Ce qu’on répète"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Teo a dit : « Je veux jambon, quatre. »",
+                "« Je voudrais quatre tranches de jambon, bien fines, s’il vous plaît. »"
+              ],
+              [
+                "La vendeuse dit : « Et avec ceci ? »",
+                "Teo peut répondre : « Ce sera tout, merci. »"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "De 13 à 18 minutes : deuxième essai, avec une surprise. Il n’y a plus du jambon qu’il voulait. Et maintenant ?"
+        },
+        {
+          "type": "p",
+          "text": "De 18 à 20 minutes : arrêter. Il redit les deux phrases sans regarder. Il prend le papier en photo. Le minuteur sonne."
+        },
+        {
+          "type": "p",
+          "text": "Arrêtez même si tout va bien. Surtout si tout va bien. On recommence plus facilement jeudi."
+        },
+        {
+          "type": "h2",
+          "text": "Se mettre d’accord sur les corrections, avant d’en avoir besoin"
+        },
+        {
+          "type": "p",
+          "text": "Votre conjoint vous entend toute la journée. Si chaque phrase peut devenir une leçon, se taire finit par sembler plus sûr."
+        },
+        {
+          "type": "p",
+          "text": "Lisez ces règles à voix haute et changez ce qui ne vous va pas :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Pendant les vingt minutes, tu peux me corriger sur ce que nous travaillons.",
+              "Le reste du temps, tu ne me corriges pas, sauf si je le demande.",
+              "Devant les autres, tu ne me corriges jamais.",
+              "Si je me touche l’oreille, j’ai besoin d’un mot. Sinon, laisse-moi chercher."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Une exception mérite un accord : dites tout de suite quand une erreur peut causer un vrai problème, comme un mauvais jour, une mauvaise dose ou une mauvaise somme."
+        },
+        {
+          "type": "p",
+          "text": "La quatrième règle est pour vous. Quand l’autre cherche ses mots devant une vendeuse, vous aurez envie de finir la phrase. Cela paraît gentil. Mais ensuite, c’est à vous que la vendeuse parlera."
+        },
+        {
+          "type": "h2",
+          "text": "« Pourquoi on dit ça ? »"
+        },
+        {
+          "type": "p",
+          "text": "Vous parlez français depuis toujours, donc vous entendez ce qui sonne faux. Cela ne veut pas dire que vous savez l’expliquer. Personne ne vous le demande, sauf peut-être vous."
+        },
+        {
+          "type": "p",
+          "text": "Essayez ceci :"
+        },
+        {
+          "type": "p",
+          "text": "« Je sais qu’on le dit comme ça. Je ne sais pas pourquoi. On le note et on cherche. »"
+        },
+        {
+          "type": "p",
+          "text": "Puis collez la question sur le réfrigérateur. Si vous trouvez, tant mieux. Sinon, portez-la à un cours. N’inventez pas une règle pour finir la conversation. L’autre pourrait la croire pendant des années."
+        },
+        {
+          "type": "h2",
+          "text": "Deux semaines pour essayer"
+        },
+        {
+          "type": "table",
+          "label": "Deux semaines pour essayer",
+          "headers": {
+            "fr": [
+              "Jour",
+              "Ce que vous faites",
+              "Durée"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Mardi",
+                "Première séance : la charcuterie",
+                "20 min"
+              ],
+              [
+                "Jeudi",
+                "Même scène, nouvelle surprise : la vendeuse parle vite",
+                "20 min"
+              ],
+              [
+                "Samedi",
+                "Votre conjoint commande. Vous allez regarder le pain",
+                "En vrai"
+              ],
+              [
+                "Mardi",
+                "Qu’a dit la vendeuse que nous n’avions pas prévu ?",
+                "20 min"
+              ],
+              [
+                "Jeudi",
+                "Répéter ce passage",
+                "20 min"
+              ],
+              [
+                "Samedi",
+                "Recommencer, ou choisir ensemble autre chose",
+                "En vrai"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Le pain compte. Si vous restez là, la vendeuse vous regardera."
+        },
+        {
+          "type": "h2",
+          "text": "Laisser un cours faire le reste"
+        },
+        {
+          "type": "p",
+          "text": "Vous ne devriez pas être la seule personne avec qui votre conjoint parle français. Les autres ont d’autres accents, et ils ne devinent pas déjà ce qu’il veut dire. Trois portes où frapper :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Votre mairie. À Paris, par exemple, la Ville tient une page qui réunit les cours et les formations de français pour adultes.",
+              "Réfugiés.info, un service public pensé d’abord pour les personnes réfugiées, dont le menu a une rubrique « Cours de français ».",
+              "L’Office français de l’immigration et de l’intégration (OFII), qui propose des parcours de français à certaines personnes étrangères. Demandez-lui si votre conjoint y a droit."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Posez toujours la question du prix et des conditions : elles changent d’un endroit à l’autre. Si votre conjoint a du mal à lire dans toutes les langues, cherchez un cours d’alphabétisation. C’est un vrai métier."
+        },
+        {
+          "type": "h2",
+          "text": "Quand cesser d’être le professeur"
+        },
+        {
+          "type": "p",
+          "text": "Regardez l’ensemble, pas un seul mauvais mardi :"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "L’un de vous trouve toujours une raison de ne pas commencer.",
+              "Vous quittez la table agacé plus souvent que content.",
+              "Votre conjoint parle moins français quand vous êtes là.",
+              "Vous êtes le seul à vouloir ces séances."
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Dites-le simplement : « J’aime t’aider, mais je n’aime pas ce que ces leçons font à nos soirées. On te trouve un professeur, et moi, je serai la personne avec qui tu t’entraînes ? » Ce n’est pas abandonner. Vous confiez à quelqu’un d’autre la partie qui vous fait disputer."
+        },
+        {
+          "type": "h2",
+          "text": "Samedi, à la charcuterie"
+        },
+        {
+          "type": "p",
+          "text": "L’exemple continue, toujours fictif. Teo a commandé le jambon. La vendeuse a levé une tranche : « Comme ça, ça vous va ? » Ils ne l’avaient pas répété."
+        },
+        {
+          "type": "p",
+          "text": "Il a cherché Diane, qui étudiait le pain avec beaucoup d’attention. Alors il a regardé la tranche et il a dit : « Plus fin, s’il vous plaît. »"
+        },
+        {
+          "type": "p",
+          "text": "Ce n’était pas sur le papier. Il a eu exactement le jambon qu’il voulait."
+        },
+        {
+          "type": "h2",
+          "text": "Avant la première séance"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Mon conjoint a choisi la scène",
+              "Elle arrivera vraiment dans les deux semaines",
+              "Nous savons quand je peux corriger",
+              "Je corrigerai deux choses, pas dix",
+              "Le minuteur est réglé sur 20 minutes",
+              "Nous savons ce que nous ferons après, et ce n’est pas du français"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Ce soir, posez la question de Diane : « Qu’est-ce que tu voudrais faire sans moi ? » Écrivez la réponse avec ses mots. C’est votre première leçon."
+        },
+        {
+          "type": "p",
+          "text": "Pour vous deux, cette page suffit peut-être. Si vous voulez aller plus loin, ou si l’ami d’un ami commence aussi à vous demander de l’aide, On en était où ? est notre ebook pour les personnes qui parlent bien français et commencent à donner des cours à un adulte, en tête à tête. On y apprend à préparer une heure sur une page, à corriger sans couper la parole et à garder le fil d’une semaine à l’autre, avec 12 outils et six séances prêtes à donner. Il n’est pas écrit pour les couples et n’enseigne pas la grammaire. Il a été rédigé avec un outil d’IA, ses personnages sont fictifs et il ne promet aucun niveau. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Quelqu’un d’autre commence à vous demander de l’aide ? L’ebook vous montre comment préparer une heure entière sur une page.",
+          "button": "Voir On en était où ?"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Ville de Paris, Apprendre le français à Paris, consulté le 30 décembre 2026",
+              "url": "https://www.paris.fr/pages/apprendre-le-francais-a-paris-7915"
+            },
+            {
+              "label": "Réfugiés.info, service public d’information pour les personnes réfugiées, consulté le 30 décembre 2026",
+              "url": "https://refugies.info/fr"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le format de vingt minutes, les deux semaines d’essai et les règles de correction sont des propositions pratiques. Ils ne viennent pas d’une étude."
+        }
+      ],
       "en": [
         {
           "type": "lead",
@@ -4669,41 +6452,329 @@
     }
   },
   {
-    "id": "plus-plus-catering-quote",
+    "id": "devis-traiteur-mariage-prix-par-personne",
     "audience": "family-niches-market",
     "title": {
+      "fr": "Devis de traiteur pour un mariage : quel est le vrai prix par personne ?",
       "en": "What Does “Plus Plus” Mean on a Catering Quote?"
     },
     "seoTitle": {
+      "fr": "Devis traiteur mariage : le vrai prix | CDB Projects",
       "en": "What Does “Plus Plus” Mean on a Catering Quote? | CDB Projects"
     },
     "metaDescription": {
+      "fr": "62 € HT par personne peuvent devenir 93,60 €. HT, boissons, personnel : comment calculer le vrai prix, et un message à envoyer à chaque traiteur.",
       "en": "A $70++ plate can cost $92. What the plus signs add, how to work out the real price per guest, and a message to send to every caterer."
     },
     "summary": {
+      "fr": "Un traiteur annonce 62 €. L’autre, 92 €. Une fois tout payé, ils coûtent presque la même chose.",
       "en": "One caterer says $70. The other says $86. By the time you’ve paid, they may cost the same."
     },
     "category": {
       "fr": "Mariage · Méthode",
       "en": "Weddings · How-to"
     },
-    "publishedAt": "2026-12-29",
+    "publishedAt": {
+      "fr": "2026-12-30",
+      "en": "2026-12-29"
+    },
     "image": "/assets/images/editorial/plus-plus-catering-quote-photo.webp",
     "imageAlt": {
       "en": "White plates and linen napkins on a long wedding table with candles and small flowers",
       "fr": "Des assiettes blanches et des serviettes en lin sur une longue table de mariage, avec des bougies et de petites fleurs"
     },
     "url": {
+      "fr": "/article-devis-traiteur-mariage-prix-par-personne.html?lang=fr",
       "en": "/article-plus-plus-catering-quote.html?lang=en"
     },
     "productUrl": {
+      "fr": "/product.html?id=the-wedding-one-decision-at-a-time&lang=fr",
       "en": "/product.html?id=the-wedding-one-decision-at-a-time&lang=en"
     },
     "status": "published",
     "productLabel": {
+      "fr": "Voir « Le Mariage, décision par décision »",
       "en": "See “The Wedding, One Decision at a Time”"
     },
     "sections": {
+      "fr": [
+        {
+          "type": "lead",
+          "text": "Sur un devis de traiteur, « 62 € par personne » n’est pas toujours ce que vous paierez. Si ce prix est hors taxe et que les boissons et le personnel sont comptés à part, le même repas peut revenir à 93,60 € par invité."
+        },
+        {
+          "type": "p",
+          "text": "Pour trouver votre vrai prix, il vous faut quatre réponses : est-ce HT ou TTC, les boissons sont-elles comprises, le personnel est-il compris, et la vaisselle ? Le calcul prend cinq minutes. Le message pour obtenir les réponses est plus bas, prêt à copier."
+        },
+        {
+          "type": "h2",
+          "text": "L’exemple : Renata, Colin et deux devis"
+        },
+        {
+          "type": "p",
+          "text": "Renata et Colin sont des personnages inventés, et leurs chiffres aussi. Ils se marient en septembre avec 90 invités. Deux devis sont posés sur la table de la cuisine."
+        },
+        {
+          "type": "p",
+          "text": "Traiteur A : « 62 € HT par personne »"
+        },
+        {
+          "type": "p",
+          "text": "Traiteur B : « 92 € TTC par personne, boissons, service et vaisselle compris »"
+        },
+        {
+          "type": "p",
+          "text": "Colin a déjà entouré le 62. Trente euros de moins, multipliés par 90 invités, cela fait 2 700 €. Il a des projets pour cette somme."
+        },
+        {
+          "type": "h2",
+          "text": "Les deux mêmes devis, côte à côte"
+        },
+        {
+          "type": "p",
+          "text": "Le devis du traiteur A a une deuxième page. Les boissons, vin compris, y sont à 12 € HT par personne. Le personnel est un forfait de 900 € HT, soit 10 € par invité à 90."
+        },
+        {
+          "type": "table",
+          "label": "Les deux mêmes devis, côte à côte",
+          "headers": {
+            "fr": [
+              "Par invité, TTC",
+              "Traiteur A",
+              "Traiteur B"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Le repas",
+                "62 € HT + 10 % = 68,20 €",
+                "Compris"
+              ],
+              [
+                "Les boissons, vin compris",
+                "12 € HT + 20 % = 14,40 €",
+                "Comprises"
+              ],
+              [
+                "Le personnel",
+                "10 € HT + 10 % = 11,00 €",
+                "Compris"
+              ],
+              [
+                "Ce que vous payez",
+                "93,60 €",
+                "92,00 €"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "L’écart de 30 € a disparu. Le traiteur A coûte même 1,60 € de plus par invité, soit 144 € pour 90 personnes. Et la vaisselle n’y est pas encore."
+        },
+        {
+          "type": "p",
+          "text": "Cela ne dit pas lequel choisir. Le prix a seulement cessé d’être la raison, et ils peuvent reparler de la nourriture."
+        },
+        {
+          "type": "h2",
+          "text": "HT, TTC : quel taux s’applique ?"
+        },
+        {
+          "type": "p",
+          "text": "Un professionnel doit informer un consommateur de ses prix toutes taxes comprises. Si votre devis ne montre qu’un prix HT, demandez le total TTC : c’est lui que vous paierez (DDPP des Hauts-de-Seine)."
+        },
+        {
+          "type": "p",
+          "text": "Pour un traiteur qui sert un mariage, les produits servis sont en principe facturés avec une TVA de 10 %. Les boissons alcoolisées sont à 20 % (Justice.fr). C’est pour cela qu’un devis clair sépare le vin du reste."
+        },
+        {
+          "type": "p",
+          "text": "Un devis peut donc porter plusieurs taux sans que ce soit une erreur. Notre exemple applique 10 % au personnel et 20 % à toutes les boissons, pour rester simple. Sur le vôtre, prenez les taux écrits en face de chaque ligne."
+        },
+        {
+          "type": "p",
+          "text": "Pour passer du HT au TTC, multipliez par 1,10 ou par 1,20. Rien de plus."
+        },
+        {
+          "type": "h2",
+          "text": "Ce qui ne baisse pas quand la liste raccourcit"
+        },
+        {
+          "type": "p",
+          "text": "Voici le devis du traiteur A pour deux nombres d’invités, si le forfait du personnel reste le même :"
+        },
+        {
+          "type": "table",
+          "label": "Le devis du traiteur A selon le nombre d’invités",
+          "headers": {
+            "fr": [
+              "",
+              "90 invités",
+              "75 invités"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Repas et boissons, 82,60 € TTC chacun",
+                "7 434 €",
+                "6 195 €"
+              ],
+              [
+                "Personnel, forfait TTC",
+                "990 €",
+                "990 €"
+              ],
+              [
+                "Total",
+                "8 424 €",
+                "7 185 €"
+              ],
+              [
+                "Par invité",
+                "93,60 €",
+                "95,80 €"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "Quinze invités de moins font économiser 1 239 €, pas quinze fois 93,60 €. Le prix par personne, lui, monte. Demandez toujours deux totaux."
+        },
+        {
+          "type": "h2",
+          "text": "Service et pourboire"
+        },
+        {
+          "type": "p",
+          "text": "« Service compris » peut vouloir dire deux choses : le prix comprend le personnel, ou il comprend une rémunération du service. Demandez laquelle, et combien de personnes seront là, jusqu’à quelle heure."
+        },
+        {
+          "type": "p",
+          "text": "Un pourboire est un geste que vous choisissez. Si vous voulez en laisser un, décidez-le maintenant et donnez-lui une ligne dans le budget. C’est plus doux que de chercher des billets à vingt-trois heures, chaussures à la main."
+        },
+        {
+          "type": "h2",
+          "text": "Le message à envoyer"
+        },
+        {
+          "type": "p",
+          "text": "Envoyez le même à chaque traiteur, pour que les réponses se comparent :"
+        },
+        {
+          "type": "table",
+          "label": "Le message à envoyer",
+          "headers": {
+            "fr": [
+              "Dans le message",
+              "Ce qu’il dit"
+            ]
+          },
+          "rows": {
+            "fr": [
+              [
+                "Ouverture",
+                "« Bonjour, merci pour votre devis du 18 septembre, pour 90 invités. Avant de comparer, pouvez-vous nous aider à calculer le prix final ? »"
+              ],
+              [
+                "Question 1",
+                "« Vos prix sont-ils HT ou TTC ? Quel taux s’applique à chaque ligne ? »"
+              ],
+              [
+                "Question 2",
+                "« Les boissons sont-elles comprises ? Lesquelles, et en quelle quantité ? Y a-t-il un droit de bouchon si nous apportons le vin ? »"
+              ],
+              [
+                "Question 3",
+                "« Combien de personnes assurent le service, jusqu’à quelle heure, et combien coûte une heure de plus ? »"
+              ],
+              [
+                "Question 4",
+                "« Qu’est-ce qui n’est pas dans le prix ? Par exemple : vaisselle, nappes, livraison, installation, découpe du gâteau, repas des prestataires. »"
+              ],
+              [
+                "Question 5",
+                "« Y a-t-il un nombre minimum d’invités, et jusqu’à quand pouvons-nous changer le nôtre ? »"
+              ],
+              [
+                "Fin",
+                "« Pouvez-vous nous envoyer un total TTC tout compris pour 90 invités, et le même pour 75 ? Merci, Renata et Colin »"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "La dernière demande fait presque tout le travail."
+        },
+        {
+          "type": "h2",
+          "text": "Ce qu’est devenu le devis à 62 €"
+        },
+        {
+          "type": "p",
+          "text": "L’exemple continue, toujours fictif. Le traiteur A a répondu l’après-midi même. La vaisselle était une location à part. Celle du traiteur B était comprise."
+        },
+        {
+          "type": "p",
+          "text": "Renata et Colin ont quand même choisi A. Ils avaient goûté son agneau. Mais ils l’ont choisi à son vrai prix, et ils ont invité 84 personnes."
+        },
+        {
+          "type": "h2",
+          "text": "Avant de comparer deux devis"
+        },
+        {
+          "type": "list",
+          "items": {
+            "fr": [
+              "Les deux prix sont pour le même nombre d’invités",
+              "Les deux totaux sont TTC",
+              "Je sais quelles boissons sont comprises",
+              "Je sais combien de personnes servent, et jusqu’à quelle heure",
+              "J’ai la liste de ce qui n’est pas compris",
+              "J’ai un total écrit, pas seulement un prix par personne"
+            ]
+          }
+        },
+        {
+          "type": "h2",
+          "text": "Par quoi commencer"
+        },
+        {
+          "type": "p",
+          "text": "Prenez le devis que vous avez déjà et cherchez les deux lettres « HT ». Faites la multiplication au dos. Si vous n’avez qu’un traiteur à vérifier, cet article suffit."
+        },
+        {
+          "type": "p",
+          "text": "Si le résultat change le nombre de personnes que vous pouvez inviter, la conversation devient plus difficile. Le Mariage, décision par décision commence là : son calcul à l’envers va de la somme que vous avez au nombre de chaises, et sa relecture du contrat dit quoi vérifier avant de signer. L’ebook contient 12 outils en tout. Il ne promet pas d’économies. Il a été rédigé avec l’aide d’un outil d’IA et ses exemples sont fictifs. C’est notre produit : nous sommes payés si vous l’achetez."
+        },
+        {
+          "type": "cta",
+          "text": "Vous savez ce que coûte une assiette ? L’ebook vous mène de la somme que vous avez au nombre de chaises.",
+          "button": "Voir Le Mariage, décision par décision"
+        },
+        {
+          "type": "sources",
+          "title": "Sources",
+          "items": [
+            {
+              "label": "Justice.fr, Taux de TVA sur les produits alimentaires et les boissons, mise à jour du 3 décembre 2025, consulté le 30 décembre 2026",
+              "url": "https://www.justice.fr/fiche/taux-tva-produits-alimentaires-boissons"
+            },
+            {
+              "label": "Direction départementale de la protection des populations des Hauts-de-Seine, L’information sur les prix, consulté le 30 décembre 2026",
+              "url": "https://www.hauts-de-seine.gouv.fr/sites/default/files/contenu/telechargement/23864/169784/file/L%27information%20sur%20les%20prix.pdf"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Information générale sur les règles françaises, sans valeur de conseil juridique ou fiscal."
+        }
+      ],
       "en": [
         {
           "type": "lead",
