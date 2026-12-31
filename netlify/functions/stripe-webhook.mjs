@@ -383,7 +383,7 @@ const stripeDeliveryProducts = {
     "title": "The AI Marketing Edge Playbook"
   },
   "etsy-4556199127": {
-    "title": "Bible Study Card Deck: The Scripture Compass, Volume I"
+    "title": "Cartes d’étude de l’Ancien Testament / Old Testament Study Cards"
   }
 };
 

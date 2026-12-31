@@ -973,8 +973,28 @@
   ],
   "etsy-4556199127": [
     {
-      "name": "Bible_Study_Card_Deck.pdf",
-      "path": "etsy-4556199127_Bible_Study_Card_Deck.pdf"
+      "name": "Cartes_Ancien_Testament_FR_A4.pdf",
+      "path": "Cartes_Ancien_Testament_FR_A4.pdf"
+    },
+    {
+      "name": "Cartes_Ancien_Testament_FR_Letter.pdf",
+      "path": "Cartes_Ancien_Testament_FR_Letter.pdf"
+    },
+    {
+      "name": "Cartes_Ancien_Testament_FR_Ecran.pdf",
+      "path": "Cartes_Ancien_Testament_FR_Ecran.pdf"
+    },
+    {
+      "name": "Old_Testament_Study_Cards_EN_Letter.pdf",
+      "path": "Old_Testament_Study_Cards_EN_Letter.pdf"
+    },
+    {
+      "name": "Old_Testament_Study_Cards_EN_A4.pdf",
+      "path": "Old_Testament_Study_Cards_EN_A4.pdf"
+    },
+    {
+      "name": "Old_Testament_Study_Cards_EN_Screen.pdf",
+      "path": "Old_Testament_Study_Cards_EN_Screen.pdf"
     }
   ],
   "apple-books-6843052713": [
@@ -1286,4 +1306,3 @@
     }
   ]
 }
-
