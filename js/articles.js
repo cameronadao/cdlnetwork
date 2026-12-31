@@ -5,7 +5,12 @@
   const filterHeading = document.querySelector('#articles-audiences-heading');
   const filterEyebrow = document.querySelector('#article-filter-eyebrow');
   const pagination = document.querySelector('#articles-pagination');
-  if (!grid || !state || !filterNav) return;
+  const searchForm = document.querySelector('#articles-search');
+  const searchInput = document.querySelector('#articles-search-input');
+  const searchLabel = document.querySelector('#articles-search-label');
+  const searchClear = document.querySelector('#articles-search-clear');
+  const searchStatus = document.querySelector('#articles-search-status');
+  if (!grid || !state || !filterNav || !searchForm || !window.CDBArticleSearch) return;
 
   const audienceFilters = [
     { id: 'business-builder', en: 'For Business Builder', fr: 'Pour les entrepreneurs' },
@@ -19,6 +24,7 @@
   const slug = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   let allArticles = [];
   let selectedAudience = '';
+  let searchQuery = '';
   const pageSize = 15;
   let currentPage = 1;
 
@@ -41,6 +47,9 @@
   }
 
   function renderFilters(language) {
+    searchLabel.textContent = language === 'fr' ? 'Rechercher des articles' : 'Search articles';
+    searchInput.placeholder = language === 'fr' ? 'Mot-clé, sujet ou titre…' : 'Keyword, topic or title…';
+    searchClear.textContent = language === 'fr' ? 'Effacer' : 'Clear';
     filterHeading.textContent = language === 'fr' ? 'Parcourir les articles par public' : 'Browse articles by audience';
     filterEyebrow.textContent = language === 'fr' ? 'FILTRES DES ARTICLES' : 'ARTICLE FILTERS';
     filterNav.setAttribute('aria-label', language === 'fr' ? 'Filtrer les articles par public' : 'Filter articles by audience');
@@ -75,7 +84,15 @@
       // An article written in one language only stays off the other language's list.
       .filter((article) => typeof article.title === 'string' || article.title[language === 'fr' ? 'fr' : 'en'])
       .sort((a, b) => localized(b.publishedAt, language).localeCompare(localized(a.publishedAt, language)));
-    const visible = published.filter(articleMatchesAudience);
+    const visible = published.filter(articleMatchesAudience).filter(article => {
+      const audience = audienceFilters.find(option => option.id === slug(article.audience));
+      return window.CDBArticleSearch.matches(article, searchQuery, language, audience?.[language] || '');
+    });
+    searchClear.hidden = !searchQuery;
+    const count = visible.length;
+    searchStatus.textContent = language === 'fr'
+      ? `${count} article${count === 1 ? '' : 's'} trouvé${count === 1 ? '' : 's'}.`
+      : `${count} article${count === 1 ? '' : 's'} found.`;
 
     if (!published.length) {
       if (pagination) { pagination.hidden = true; pagination.replaceChildren(); }
@@ -84,6 +101,12 @@
     }
     if (!visible.length) {
       if (pagination) { pagination.hidden = true; pagination.replaceChildren(); }
+      if (searchQuery) {
+        setState(language === 'fr' ? 'Aucun résultat' : 'No results', language === 'fr'
+          ? 'Essayez un autre mot-clé ou effacez la recherche et les filtres.'
+          : 'Try another keyword or clear the search and filters.');
+        return;
+      }
       setState(language === 'fr' ? 'Aucun article dans cette catégorie pour le moment' : 'No articles in this audience yet', language === 'fr' ? 'Choisissez un autre filtre pour parcourir les articles disponibles.' : 'Choose another filter to browse the available articles.');
       return;
     }
@@ -183,6 +206,20 @@
     }
   }
 
+  searchForm.addEventListener('submit', event => { event.preventDefault(); });
+  searchInput.addEventListener('input', () => {
+    searchQuery = searchInput.value.trim();
+    currentPage = 1;
+    renderArticles();
+  });
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    searchQuery = '';
+    currentPage = 1;
+    renderArticles();
+    searchInput.focus();
+  });
+
   fetch('/data/articles.json', { headers: { Accept: 'application/json' } })
     .then((response) => {
       if (!response.ok) throw new Error(`Articles returned ${response.status}`);
@@ -200,6 +237,7 @@
     })
     .catch((error) => {
       console.error('Unable to load articles:', error);
-      setState('Articles could not be loaded', 'Please try again later.', true);
+      const fr = window.CDL_I18N?.language === 'fr';
+      setState(fr ? 'Impossible de charger les articles' : 'Articles could not be loaded', fr ? 'Veuillez réessayer plus tard.' : 'Please try again later.', true);
     });
 })();
