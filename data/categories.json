@@ -139,7 +139,9 @@
     "aliases": [
       "family-niche-markets"
     ],
-    "products": ["etsy-4512199632"],
+    "products": [
+      "etsy-4512199632"
+    ],
     "subcategories": [
       {
         "id": "holidays",

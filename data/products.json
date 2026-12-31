@@ -57,6 +57,167 @@
     }
   },
   {
+    "id": "ton-premier-produit-digital-en-7-jours",
+    "title": "Your First Digital Product in 7 Days",
+    "shortDescription": "From a vague idea to a finished, publishable digital product in 7 days, 1 to 3 hours a day.",
+    "description": "**You have a skill, recent experience, a problem you know how to solve — but no product yet.**\n\nThis guide takes you from a vague idea to a finished, publishable digital product in 7 days, 1 to 3 hours a day: a precise idea, validation without an audience, outline and promise, production, EPUB, cover and sales page, publishing with a full test purchase, then outreach and iteration.\n\n**What you get**\n\n- 1 EPUB file in English, US edition\n- 7 chapters, one per day: method, application, a clearly labeled fictional example, mistakes to avoid, an exercise and a checklist\n- FAQ and glossary to keep you on track\n\n**Who it is for**\n\n- Beginner creators, freelancers and small businesses starting from zero\n- You do not need an audience to begin\n\n**Good to know**\n\nHonest limit: this guide delivers a finished product; it promises neither sales nor income. You need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. The French edition, *Ton premier produit digital en 7 jours*, is sold separately on the French version of this page.",
+    "category": "Learning & Guides",
+    "productGroup": "Learning & Guides",
+    "productFamily": "learning-guides",
+    "productType": "guidebook",
+    "language": [
+      "en",
+      "fr"
+    ],
+    "price": 9.99,
+    "prices": {
+      "en": 9.99,
+      "fr": 9.99
+    },
+    "currency": "EUR",
+    "formats": [
+      "EPUB"
+    ],
+    "publishedAt": "2026-12-31T10:31:03+01:00",
+    "cover": "/assets/images/ton-premier-produit-digital-en-7-jours-en-0.svg",
+    "covers": {
+      "en": "/assets/images/ton-premier-produit-digital-en-7-jours-en-0.svg",
+      "fr": "/assets/images/ton-premier-produit-digital-en-7-jours-fr-0.svg"
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/ton-premier-produit-digital-en-7-jours-en-0.svg"
+      ],
+      "fr": [
+        "/assets/images/ton-premier-produit-digital-en-7-jours-fr-0.svg"
+      ]
+    },
+    "status": "published",
+    "translations": {
+      "fr": {
+        "title": "Ton premier produit digital en 7 jours",
+        "shortDescription": "De l'idée floue à un produit digital fini et publiable en 7 jours, 1 à 3 heures par jour.",
+        "description": "**Tu as une compétence, une expérience récente, un problème que tu sais résoudre — mais pas encore de produit.**\n\nCe guide te fait passer de l'idée floue à un produit digital fini et publiable en 7 jours, 1 à 3 heures par jour : idée précise, validation sans audience, sommaire et promesse, production, EPUB, couverture et page de vente, publication avec achat test, diffusion et itération.\n\n**Ce que tu reçois**\n\n- 1 fichier EPUB en français\n- 7 chapitres, un par jour : méthode, application, exemple fictif étiqueté, erreurs à éviter, exercice et checklist\n- FAQ et glossaire pour avancer sans te perdre\n\n**Pour qui**\n\n- Créateurs débutants, freelances et petits business qui partent de zéro\n- Tu n'as pas besoin d'une audience pour commencer\n\n**Bon à savoir**\n\nLimite honnête : ce guide livre un produit terminé ; il ne promet ni ventes ni revenus. Il te faut une application ou une liseuse qui ouvre les fichiers EPUB, comme Apple Books ou Google Play Books. L'édition anglaise, *Your First Digital Product in 7 Days*, est vendue séparément sur la version anglaise de cette page."
+      },
+      "en": {
+        "title": "Your First Digital Product in 7 Days",
+        "shortDescription": "From a vague idea to a finished, publishable digital product in 7 days, 1 to 3 hours a day.",
+        "description": "**You have a skill, recent experience, a problem you know how to solve — but no product yet.**\n\nThis guide takes you from a vague idea to a finished, publishable digital product in 7 days, 1 to 3 hours a day: a precise idea, validation without an audience, outline and promise, production, EPUB, cover and sales page, publishing with a full test purchase, then outreach and iteration.\n\n**What you get**\n\n- 1 EPUB file in English, US edition\n- 7 chapters, one per day: method, application, a clearly labeled fictional example, mistakes to avoid, an exercise and a checklist\n- FAQ and glossary to keep you on track\n\n**Who it is for**\n\n- Beginner creators, freelancers and small businesses starting from zero\n- You do not need an audience to begin\n\n**Good to know**\n\nHonest limit: this guide delivers a finished product; it promises neither sales nor income. You need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. The French edition, *Ton premier produit digital en 7 jours*, is sold separately on the French version of this page."
+      }
+    },
+    "aliasIds": [
+      "your-first-digital-product-in-7-days"
+    ]
+  },
+  {
+    "id": "30-idees-produits-digitaux-sans-audience",
+    "title": "30 Digital Product Ideas to Launch Without an Audience",
+    "shortDescription": "30 detailed digital product ideas in five families, with a method to choose and a seven-day launch plan. Free.",
+    "description": "**You do not need an audience. You need a precise problem, a precise person, and a product simple enough to finish.**\n\n30 detailed ideas in five families: ebooks and guides, templates and tools, content and social media, business and freelancing, everyday life and organization.\n\n**What you get**\n\n- 1 EPUB file in English, US edition, free\n- For each idea: audience, problem, concrete content to build, build time, difficulty, a 24-hour first step, a content angle, and competition watch-outs\n- A choosing method, a top five to start with, and a seven-day launch plan\n\n**Good to know**\n\nNo income promises; fictional examples labeled. You need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. The French edition is available for free on the French version of this page.",
+    "category": "Learning & Guides",
+    "productGroup": "Learning & Guides",
+    "productFamily": "learning-guides",
+    "productType": "guidebook",
+    "language": [
+      "en",
+      "fr"
+    ],
+    "price": 0,
+    "prices": {
+      "en": 0,
+      "fr": 0
+    },
+    "currency": "EUR",
+    "formats": [
+      "EPUB"
+    ],
+    "publishedAt": "2026-12-31T10:31:03+01:00",
+    "cover": "/assets/images/30-idees-produits-digitaux-sans-audience-en-0.svg",
+    "covers": {
+      "en": "/assets/images/30-idees-produits-digitaux-sans-audience-en-0.svg",
+      "fr": "/assets/images/30-idees-produits-digitaux-sans-audience-fr-0.svg"
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/30-idees-produits-digitaux-sans-audience-en-0.svg"
+      ],
+      "fr": [
+        "/assets/images/30-idees-produits-digitaux-sans-audience-fr-0.svg"
+      ]
+    },
+    "status": "published",
+    "translations": {
+      "fr": {
+        "title": "30 idées de produits digitaux sans audience",
+        "shortDescription": "30 idées détaillées en cinq familles, une méthode pour choisir et un plan de lancement en sept jours. Gratuit.",
+        "description": "**Tu n'as pas besoin d'une audience. Tu as besoin d'un problème précis, d'une personne précise et d'un produit assez simple pour être terminé.**\n\n30 idées détaillées en cinq familles : ebooks et guides, templates et outils, contenu et réseaux sociaux, business et freelance, vie quotidienne et organisation.\n\n**Ce que tu reçois**\n\n- 1 fichier EPUB en français, gratuit\n- Pour chaque idée : cible, problème, contenu concret à créer, délai, difficulté, premier pas en 24 heures, angle de contenu et vigilance concurrence\n- Une méthode pour choisir, un top cinq pour débuter et un plan de lancement en sept jours\n\n**Bon à savoir**\n\nAucune promesse de revenu ; exemples fictifs étiquetés. Il te faut une application ou une liseuse qui ouvre les fichiers EPUB, comme Apple Books ou Google Play Books. L'édition anglaise est disponible gratuitement sur la version anglaise de cette page."
+      },
+      "en": {
+        "title": "30 Digital Product Ideas to Launch Without an Audience",
+        "shortDescription": "30 detailed digital product ideas in five families, with a method to choose and a seven-day launch plan. Free.",
+        "description": "**You do not need an audience. You need a precise problem, a precise person, and a product simple enough to finish.**\n\n30 detailed ideas in five families: ebooks and guides, templates and tools, content and social media, business and freelancing, everyday life and organization.\n\n**What you get**\n\n- 1 EPUB file in English, US edition, free\n- For each idea: audience, problem, concrete content to build, build time, difficulty, a 24-hour first step, a content angle, and competition watch-outs\n- A choosing method, a top five to start with, and a seven-day launch plan\n\n**Good to know**\n\nNo income promises; fictional examples labeled. You need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. The French edition is available for free on the French version of this page."
+      }
+    },
+    "isFree": true,
+    "downloadUrl": {
+      "fr": "/assets/downloads/30_idees_produits_digitaux_sans_audience_FR.epub",
+      "en": "/assets/downloads/30_Digital_Product_Ideas_Without_an_Audience_EN.epub"
+    }
+  },
+  {
+    "id": "30-prompts-ia-contenu-petit-business",
+    "title": "30 AI Prompts for Your Small Business Content",
+    "shortDescription": "30 ready-to-copy AI prompts for content ideas, reel scripts, captions, sales pages and planning.",
+    "description": "**Posting alone, with no marketing team? Here are 30 prompts ready to copy, without spending your evenings on it.**\n\n30 structured prompts in 6 chapters: content ideas, reel scripts, captions and posts, sales page and offer, customer messages and gentle outreach, organization and planning.\n\n**What you get**\n\n- 1 EPUB file in English, US edition\n- For each prompt: when to use it, the ready-to-copy text, a labeled fictional example, mistakes to avoid, and a follow-up\n- Method introduction, FAQ, glossary and a weekly workflow\n\n**Good to know**\n\nNo promise of sales or followers: a preparation tool, to reread in your own voice. You need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. The French edition, *30 prompts IA pour ton contenu petit business*, is sold separately on the French version of this page.",
+    "category": "Learning & Guides",
+    "productGroup": "Learning & Guides",
+    "productFamily": "learning-guides",
+    "productType": "guidebook",
+    "language": [
+      "en",
+      "fr"
+    ],
+    "price": 7.99,
+    "prices": {
+      "en": 7.99,
+      "fr": 7.99
+    },
+    "currency": "EUR",
+    "formats": [
+      "EPUB"
+    ],
+    "publishedAt": "2026-12-31T10:31:03+01:00",
+    "cover": "/assets/images/30-prompts-ia-contenu-petit-business-en-0.svg",
+    "covers": {
+      "en": "/assets/images/30-prompts-ia-contenu-petit-business-en-0.svg",
+      "fr": "/assets/images/30-prompts-ia-contenu-petit-business-fr-0.svg"
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/30-prompts-ia-contenu-petit-business-en-0.svg"
+      ],
+      "fr": [
+        "/assets/images/30-prompts-ia-contenu-petit-business-fr-0.svg"
+      ]
+    },
+    "status": "published",
+    "translations": {
+      "fr": {
+        "title": "30 prompts IA pour ton contenu petit business",
+        "shortDescription": "30 prompts IA prêts à copier : idées de contenu, scripts de reels, légendes, page de vente et planning.",
+        "description": "**Tu publies seul, sans équipe marketing ? Voici 30 prompts prêts à copier, sans y passer tes soirées.**\n\n30 prompts structurés en 6 chapitres : idées de contenu, scripts de reels, légendes et posts, page de vente et offre, messages clients et prospection douce, organisation et planning.\n\n**Ce que tu reçois**\n\n- 1 fichier EPUB en français\n- Pour chaque prompt : quand l'utiliser, le texte prêt à copier, un exemple fictif étiqueté, les erreurs à éviter et une relance\n- Introduction méthode, FAQ, glossaire et workflow hebdomadaire\n\n**Bon à savoir**\n\nAucune promesse de ventes ou d'abonnés : un outil de préparation, à relire dans ta voix. Il te faut une application ou une liseuse qui ouvre les fichiers EPUB, comme Apple Books ou Google Play Books. L'édition anglaise, *30 AI Prompts for Your Small Business Content*, est vendue séparément sur la version anglaise de cette page."
+      },
+      "en": {
+        "title": "30 AI Prompts for Your Small Business Content",
+        "shortDescription": "30 ready-to-copy AI prompts for content ideas, reel scripts, captions, sales pages and planning.",
+        "description": "**Posting alone, with no marketing team? Here are 30 prompts ready to copy, without spending your evenings on it.**\n\n30 structured prompts in 6 chapters: content ideas, reel scripts, captions and posts, sales page and offer, customer messages and gentle outreach, organization and planning.\n\n**What you get**\n\n- 1 EPUB file in English, US edition\n- For each prompt: when to use it, the ready-to-copy text, a labeled fictional example, mistakes to avoid, and a follow-up\n- Method introduction, FAQ, glossary and a weekly workflow\n\n**Good to know**\n\nNo promise of sales or followers: a preparation tool, to reread in your own voice. You need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. The French edition, *30 prompts IA pour ton contenu petit business*, is sold separately on the French version of this page."
+      }
+    },
+    "aliasIds": [
+      "30-ai-prompts-small-business-content"
+    ]
+  },
+  {
     "id": "questions-you-keep-getting",
     "title": "Answering the Questions You Keep Getting: Still True Next Year",
     "shortDescription": "Pick the question that keeps coming back, answer it in three sentences, give it a page, and keep it true.",
