@@ -1,1308 +1,1332 @@
 {
-  "cadeaux-invites-mariage-faits-main": [
-    {
-      "name": "Cadeaux_invites_mariage_faits_main_FR.epub",
-      "path": "Cadeaux_invites_mariage_faits_main_FR.epub"
-    }
-  ],
-  "handmade-wedding-favors": [
-    {
-      "name": "Handmade_Wedding_Favors_EN.epub",
-      "path": "Handmade_Wedding_Favors_EN.epub"
-    }
-  ],
-  "the-bible-explained-a-complete-guide-to-the-66-books": [
-    {
-      "name": "The Bible Explained: A Complete Guide to the 66 Books.epub",
-      "path": "The Bible Explained: A Complete Guide to the 66 Books"
-    },
-    {
-      "name": "66 Livres de la Bible.epub",
-      "path": "La_Bible_expliquee_Guide_des_66_livres_FR"
-    }
-  ],
-  "the-ultimate-junior-explorer-collection": [
-    {
-      "name": "1. Exploring Volcanoes A Fiery Adventure.epub",
-      "path": "The Ultimate Junior Explorer Collection/1. Exploring Volcanoes A Fiery Adventure.epub"
-    },
-    {
-      "name": "2. Day & Night : The Bright and Dark of Earth's Dance.epub",
-      "path": "The Ultimate Junior Explorer Collection/2. Day & Night : The Bright and Dark of Earth's Dance.epub"
-    },
-    {
-      "name": "3. The Water Cycle Nature's Amazing Water Adventure.epub",
-      "path": "The Ultimate Junior Explorer Collection/3. The Water Cycle Nature's Amazing Water Adventure.epub"
-    },
-    {
-      "name": "4. Animal Homes Exploring Where Animals Live!.epub",
-      "path": "The Ultimate Junior Explorer Collection/4. Animal Homes Exploring Where Animals Live!.epub"
-    },
-    {
-      "name": "5. Earthquakes Exploring the Shaky World Beneath Our Feet!.epub",
-      "path": "The Ultimate Junior Explorer Collection/5. Earthquakes Exploring the Shaky World Beneath Our Feet!.epub"
-    },
-    {
-      "name": "6. Magnetic Magic Exploring the Power of Magnets.epub",
-      "path": "The Ultimate Junior Explorer Collection/6. Magnetic Magic Exploring the Power of Magnets.epub"
-    },
-    {
-      "name": "7. Incredible Inventors and Their Amazing Creations!.epub",
-      "path": "The Ultimate Junior Explorer Collection/7. Incredible Inventors and Their Amazing Creations!.epub"
-    },
-    {
-      "name": "8. The Amazing Journey of Plants Exploring the Plant Life Cycle!.epub",
-      "path": "The Ultimate Junior Explorer Collection/8. The Amazing Journey of Plants Exploring the Plant Life Cycle!.epub"
-    },
-    {
-      "name": "9. Weather Wonders Exploring the Science of Rain, Snow, and Thunderstorms!.epub",
-      "path": "The Ultimate Junior Explorer Collection/9. Weather Wonders Exploring the Science of Rain, Snow, and Thunderstorms!.epub"
-    },
-    {
-      "name": "10. Ocean Adventures Exploring the Amazing World of Sea Creatures!.epub",
-      "path": "The Ultimate Junior Explorer Collection/10. Ocean Adventures Exploring the Amazing World of Sea Creatures!.epub"
-    },
-    {
-      "name": "11. Renewable Energy Powering Our Planet with the Sun, Wind, and Water!.epub",
-      "path": "The Ultimate Junior Explorer Collection/11. Renewable Energy Powering Our Planet with the Sun, Wind, and Water!.epub"
-    },
-    {
-      "name": "12. Shooting Stars and Cosmic Visitors Exploring Meteors and Comets!.epub",
-      "path": "The Ultimate Junior Explorer Collection/12. Shooting Stars and Cosmic Visitors Exploring Meteors and Comets!.epub"
-    },
-    {
-      "name": "13. Understanding Floods Keeping Our Environment Safe.epub",
-      "path": "The Ultimate Junior Explorer Collection/13. Understanding Floods Keeping Our Environment Safe.epub"
-    },
-    {
-      "name": "14. Sink or Float Fun with Science!.epub",
-      "path": "The Ultimate Junior Explorer Collection/14. Sink or Float Fun with Science!.epub"
-    },
-    {
-      "name": "15. Moon Magic Exploring the Lunar Eclipse!.epub",
-      "path": "The Ultimate Junior Explorer Collection/15. Moon Magic Exploring the Lunar Eclipse!.epub"
-    },
-    {
-      "name": "16. Sun Secrets Exploring the Solar Eclipse!.epub",
-      "path": "The Ultimate Junior Explorer Collection/16. Sun Secrets Exploring the Solar Eclipse!.epub"
-    },
-    {
-      "name": "17. Lets Recycle Fun Facts About Recycling.epub",
-      "path": "The Ultimate Junior Explorer Collection/17. Lets Recycle Fun Facts About Recycling.epub"
-    },
-    {
-      "name": "18. The Mystery of Invisible Germs!.epub",
-      "path": "The Ultimate Junior Explorer Collection/18. The Mystery of Invisible Germs!.epub"
-    },
-    {
-      "name": "19. Let's Move Why Exercise is Important!.epub",
-      "path": "The Ultimate Junior Explorer Collection/19. Let's Move Why Exercise is Important!.epub"
-    },
-    {
-      "name": "20. Be Safe from Fire - Fun Facts About Fire Safety.epub",
-      "path": "The Ultimate Junior Explorer Collection/20. Be Safe from Fire - Fun Facts About Fire Safety.epub"
-    },
-    {
-      "name": "21. The Amazing Kaaba in Mecca!.epub",
-      "path": "The Ultimate Junior Explorer Collection/21. The Amazing Kaaba in Mecca!.epub"
-    },
-    {
-      "name": "22. Exploring the Amazing Amazon River!.epub",
-      "path": "The Ultimate Junior Explorer Collection/22. Exploring the Amazing Amazon River!.epub"
-    },
-    {
-      "name": "23. Tsunami The Giant Wave!.epub",
-      "path": "The Ultimate Junior Explorer Collection/23. Tsunami The Giant Wave!.epub"
-    },
-    {
-      "name": "24. The Awesome Pufferfish!.epub",
-      "path": "The Ultimate Junior Explorer Collection/24. The Awesome Pufferfish!.epub"
-    },
-    {
-      "name": "25. Fun with Science Making a Homemade Volcano!.epub",
-      "path": "The Ultimate Junior Explorer Collection/25. Fun with Science Making a Homemade Volcano!.epub"
-    },
-    {
-      "name": "26. Frozen Fun Ice Cube Races!.epub",
-      "path": "The Ultimate Junior Explorer Collection/26. Frozen Fun Ice Cube Races!.epub"
-    },
-    {
-      "name": "27. Blast Off! Make a Baking Soda and Vinegar Rocket!.epub",
-      "path": "The Ultimate Junior Explorer Collection/27. Blast Off! Make a Baking Soda and Vinegar Rocket!.epub"
-    },
-    {
-      "name": "28. Watch Them Grow! Seed Sprouting Experiment.epub",
-      "path": "The Ultimate Junior Explorer Collection/28. Watch Them Grow! Seed Sprouting Experiment.epub"
-    },
-    {
-      "name": "29. Zooming with Science Make Your Own Balloon Car.epub",
-      "path": "The Ultimate Junior Explorer Collection/29. Zooming with Science Make Your Own Balloon Car.epub"
-    },
-    {
-      "name": "30. The Flu Understanding a Common Sickness.epub",
-      "path": "The Ultimate Junior Explorer Collection/30. The Flu Understanding a Common Sickness.epub"
-    },
-    {
-      "name": "31. Feeling Hot All About Fever.epub",
-      "path": "The Ultimate Junior Explorer Collection/31. Feeling Hot All About Fever.epub"
-    },
-    {
-      "name": "32. Inside Our Incredible Bodies Exploring the Amazing Human Machine!.epub",
-      "path": "The Ultimate Junior Explorer Collection/32. Inside Our Incredible Bodies Exploring the Amazing Human Machine!.epub"
-    },
-    {
-      "name": "33. Healthy Habits for Happy Kids Eat, Move, Sleep!.epub",
-      "path": "The Ultimate Junior Explorer Collection/33. Healthy Habits for Happy Kids Eat, Move, Sleep!.epub"
-    },
-    {
-      "name": "34. Super Smiles Keeping Your Teeth Healthy and Happy!.epub",
-      "path": "The Ultimate Junior Explorer Collection/34. Super Smiles Keeping Your Teeth Healthy and Happy!.epub"
-    },
-    {
-      "name": "35. Feelings Factory Exploring Emotions and Mental Health.epub",
-      "path": "The Ultimate Junior Explorer Collection/35. Feelings Factory Exploring Emotions and Mental Health.epub"
-    },
-    {
-      "name": "36. Healthy Plate, Happy Tummy Discovering Nutritious Foods for Growing Bodies.epub",
-      "path": "The Ultimate Junior Explorer Collection/36. Healthy Plate, Happy Tummy Discovering Nutritious Foods for Growing Bodies.epub"
-    },
-    {
-      "name": "37. Snooze Science Exploring the Power of Sleep and Rest.epub",
-      "path": "The Ultimate Junior Explorer Collection/37. Snooze Science Exploring the Power of Sleep and Rest.epub"
-    },
-    {
-      "name": "38. The Great Pyramid of Giza A Marvel of Ancient Egypt.epub",
-      "path": "The Ultimate Junior Explorer Collection/38. The Great Pyramid of Giza A Marvel of Ancient Egypt.epub"
-    },
-    {
-      "name": "39. The Great Wall of China A Wonder of Ancient Engineering.epub",
-      "path": "The Ultimate Junior Explorer Collection/39. The Great Wall of China A Wonder of Ancient Engineering.epub"
-    },
-    {
-      "name": "40. Petra The Rose-Red City of Jordan.epub",
-      "path": "The Ultimate Junior Explorer Collection/40. Petra The Rose-Red City of Jordan.epub"
-    },
-    {
-      "name": "41. The Grand Canyon Nature_s Big, Beautiful Hole.epub",
-      "path": "The Ultimate Junior Explorer Collection/41. The Grand Canyon Nature_s Big, Beautiful Hole.epub"
-    },
-    {
-      "name": "42. The Great Blue Hole A Huge Underwater Hole in Belize.epub",
-      "path": "The Ultimate Junior Explorer Collection/42. The Great Blue Hole A Huge Underwater Hole in Belize.epub"
-    },
-    {
-      "name": "43. The Science of Sound Exploring How We Hear.epub",
-      "path": "The Ultimate Junior Explorer Collection/43. The Science of Sound Exploring How We Hear.epub"
-    },
-    {
-      "name": "44. The World of Insects Tiny Wonders All Around Us.epub",
-      "path": "The Ultimate Junior Explorer Collection/44. The World of Insects Tiny Wonders All Around Us.epub"
-    },
-    {
-      "name": "45. The Art of Coding Creating Magic with Computers.epub",
-      "path": "The Ultimate Junior Explorer Collection/45. The Art of Coding Creating Magic with Computers.epub"
-    },
-    {
-      "name": "46. Flying High The Science of Flight.epub",
-      "path": "The Ultimate Junior Explorer Collection/46. Flying High The Science of Flight.epub"
-    },
-    {
-      "name": "47. Whale Wonders Exploring the Amazing World of Big Ocean Animals.epub",
-      "path": "The Ultimate Junior Explorer Collection/47. Whale Wonders Exploring the Amazing World of Big Ocean Animals.epub"
-    },
-    {
-      "name": "48. Dirt Detectives Exploring the Secrets of Soil.epub",
-      "path": "The Ultimate Junior Explorer Collection/48. Dirt Detectives Exploring the Secrets of Soil.epub"
-    }
-  ],
-  "etsy-4633981573": [
-    {
-      "name": "Christmas_Sale_Campaign_Kit.zip",
-      "path": "Christmas_Sale_Campaign_Kit.zip"
-    }
-  ],
-  "etsy-4633927809": [
-    {
-      "name": "Christmas_Branding_Kit.zip",
-      "path": "Christmas_Branding_Kit.zip"
-    }
-  ],
-  "etsy-4633863816": [
-    {
-      "name": "Christmas_Business_Marketing_Kit_Templates.zip",
-      "path": "Christmas_Business_Marketing_Kit_Templates.zip"
-    }
-  ],
-  "etsy-4626092201": [
-    {
-      "name": "Business_Startup_Kit_EN.pptx",
-      "path": "Business_Startup_Kit_EN.pptx"
-    },
-    {
-      "name": "Business_Startup_Kit_FR.pptx",
-      "path": "Business_Startup_Kit_FR.pptx"
-    }
-  ],
-  "etsy-4624836019": [
-    {
-      "name": "Beauty_Booking_Policy_Kit_EN.pptx",
-      "path": "Beauty_Booking_Policy_Kit_EN.pptx"
-    },
-    {
-      "name": "Beauty_Booking_Policy_Kit_FR.pptx",
-      "path": "Beauty_Booking_Policy_Kit_FR.pptx"
-    }
-  ],
-  "beauty-business-templates-bundle-150": [
-    {
-      "name": "Beauty_Business_Starter_Bundle_EN.pptx",
-      "path": "Beauty_Business_Starter_Bundle_EN.pptx"
-    },
-    {
-      "name": "Beauty_Business_Starter_Bundle_FR.pptx",
-      "path": "Beauty_Business_Starter_Bundle_FR.pptx"
-    },
-    {
-      "name": "Beauty_Business_Atelier_Guide_EN_FR.pdf",
-      "path": "Beauty_Business_Atelier_Guide_EN_FR.pdf"
-    }
-  ],
-  "beauty-business-studio-complete-template-collection": [
-    {
-      "name": "Beauty Instagram Kit.zip",
-      "path": "Beauty Business Bundle/Beauty Instagram Kit.zip"
-    },
-    {
-      "name": "Beauty_Academy_Workbook_FR.pptx",
-      "path": "Beauty Business Bundle/Beauty_Academy_Workbook_FR.pptx"
-    },
-    {
-      "name": "Beauty_Aftercare_Cards_FR.pptx",
-      "path": "Beauty Business Bundle/Beauty_Aftercare_Cards_FR.pptx"
-    },
-    {
-      "name": "Beauty_Booking_Policy_Kit_FR.pptx",
-      "path": "Beauty Business Bundle/Beauty_Booking_Policy_Kit_FR.pptx"
-    },
-    {
-      "name": "Beauty_Branding_Kit_FR.pptx",
-      "path": "Beauty Business Bundle/Beauty_Branding_Kit_FR.pptx"
-    },
-    {
-      "name": "Beauty_Business_Planner_FR.pptx",
-      "path": "Beauty Business Bundle/Beauty_Business_Planner_FR.pptx"
-    },
-    {
-      "name": "Beauty_Client_Welcome_Pack_FR.pptx",
-      "path": "Beauty Business Bundle/Beauty_Client_Welcome_Pack_FR.pptx"
-    },
-    {
-      "name": "Beauty_Content_Calendar_FR.pptx",
-      "path": "Beauty Business Bundle/Beauty_Content_Calendar_FR.pptx"
-    },
-    {
-      "name": "Beauty_Instagram_Kit_FR.pptx",
-      "path": "Beauty Business Bundle/Beauty_Instagram_Kit_FR.pptx"
-    },
-    {
-      "name": "Beauty_Price_List_Bundle_FR.pptx",
-      "path": "Beauty Business Bundle/Beauty_Price_List_Bundle_FR.pptx"
-    },
-    {
-      "name": "Beauty_Academy_Workbook_EN.pptx",
-      "path": "Beauty Business Bundle/Beauty_Academy_Workbook_EN.pptx"
-    },
-    {
-      "name": "Beauty_Aftercare_Cards_EN.pptx",
-      "path": "Beauty Business Bundle/Beauty_Aftercare_Cards_EN.pptx"
-    },
-    {
-      "name": "Beauty_Booking_Policy_Kit_EN.pptx",
-      "path": "Beauty Business Bundle/Beauty_Booking_Policy_Kit_EN.pptx"
-    },
-    {
-      "name": "Beauty_Branding_Kit_EN.pptx",
-      "path": "Beauty Business Bundle/Beauty_Branding_Kit_EN.pptx"
-    },
-    {
-      "name": "Beauty_Business_Planner_EN.pptx",
-      "path": "Beauty Business Bundle/Beauty_Business_Planner_EN.pptx"
-    },
-    {
-      "name": "Beauty_Client_Welcome_Pack_EN.pptx",
-      "path": "Beauty Business Bundle/Beauty_Client_Welcome_Pack_EN.pptx"
-    },
-    {
-      "name": "Beauty_Content_Calendar_EN.pptx",
-      "path": "Beauty Business Bundle/Beauty_Content_Calendar_EN.pptx"
-    },
-    {
-      "name": "Beauty_Instagram_Kit_EN.pptx",
-      "path": "Beauty Business Bundle/Beauty_Instagram_Kit_EN.pptx"
-    },
-    {
-      "name": "Beauty_Price_List_Bundle_EN.pptx",
-      "path": "Beauty Business Bundle/Beauty_Price_List_Bundle_EN.pptx"
-    }
-  ],
-  "beauty-academy-workbook-template-bundle": [
-    {
-      "name": "Beauty_Academy_Workbook_EN.pptx",
-      "path": "Beauty_Academy_Workbook_EN.pptx"
-    },
-    {
-      "name": "Beauty_Academy_Workbook_FR.pptx",
-      "path": "Beauty_Academy_Workbook_FR.pptx"
-    }
-  ],
-  "beauty-instagram-kit-160-templates-fr-en": [
-    {
-      "name": "Beauty_Instagram_Kit_EN.pptx",
-      "path": "Beauty_Instagram_Kit_EN.pptx"
-    },
-    {
-      "name": "Beauty_Instagram_Kit_FR.pptx",
-      "path": "Beauty_Instagram_Kit_FR.pptx"
-    }
-  ],
-  "vacation-planner-pro-digital-excel": [
-    {
-      "name": "Organisateur_de_Voyage_Pro_FR_EUR.xlsx",
-      "path": "Organisateur_de_Voyage_Pro_FR_EUR.xlsx"
-    },
-    {
-      "name": "Vacation_Planner_Pro_EN_USD_GBP.xlsx",
-      "path": "Vacation_Planner_Pro_EN_USD_GBP.xlsx"
-    }
-  ],
-  "the-thanksgiving-method": [
-    {
-      "name": "The_Thanksgiving_Method_CDL_Network.epub",
-      "path": "The_Thanksgiving_Method_CDL_Network.epub"
-    },
-    {
-      "name": "La_Methode_Thanksgiving_CDL_Network.epub",
-      "path": "La_Methode_Thanksgiving_CDL_Network.epub"
-    }
-  ],
-  "the-chefs-method": [
-    {
-      "name": "La_Methode_du_Chef_CDL_Network.epub",
-      "path": "La_Methode_du_Chef_CDL_Network.epub"
-    },
-    {
-      "name": "The_Chefs_Method_CDL_Network.epub",
-      "path": "The_Chefs_Method_CDL_Network.epub"
-    }
-  ],
-  "michael-jackson-songs-context-truth": [
-    {
-      "name": "MICHAEL JACKSON : Songs, Context, Truth.epub",
-      "path": "MICHAEL JACKSON : Songs, Context, Truth.epub"
-    }
-  ],
-  "the-power-of-affirmative-prayer-complete-guide-co-creating-reality": [
-    {
-      "name": "The Power of Affirmative Prayer Complete Guide to Co-creating Reality.epub",
-      "path": "The Power of Affirmative Prayer Complete Guide to Co-creating Reality.epub"
-    },
-    {
-      "name": "La Puissance de la Priere Affirmative.epub",
-      "path": "La Puissance de la Priere Affirmative.epub"
-    }
-  ],
-  "the-resonance-blueprint": [
-    {
-      "name": "The Resonance Blueprint.epub",
-      "path": "The Resonance Blueprint.epub"
-    }
-  ],
-  "the-art-of-the-first-date-masterclass-guide": [
-    {
-      "name": "L'art du Premier Date.zip",
-      "path": "L'art du Premier Date.zip"
-    },
-    {
-      "name": "The Art of the First Date The Masterclass Guide.epub",
-      "path": "The Art of the First Date The Masterclass Guide.epub"
-    }
-  ],
-  "digitals-planners-journals-canva-templates": [
-    {
-      "name": "120 Gratitude Journal Prompts.pdf",
-      "path": "Spiritual Planners/120 Gratitude Journal Prompts.pdf"
-    },
-    {
-      "name": "2026 Gratitude Journal.pdf",
-      "path": "Spiritual Planners/2026 Gratitude Journal.pdf"
-    },
-    {
-      "name": "2026 Prayer Journal.pdf",
-      "path": "Spiritual Planners/2026 Prayer Journal.pdf"
-    },
-    {
-      "name": "5 Minute Gratitude Journal.pdf",
-      "path": "Spiritual Planners/5 Minute Gratitude Journal.pdf"
-    },
-    {
-      "name": "Abundance Journal Canva.pdf",
-      "path": "Spiritual Planners/Abundance Journal Canva.pdf"
-    },
-    {
-      "name": "Abundance Journal.pdf",
-      "path": "Spiritual Planners/Abundance Journal.pdf"
-    },
-    {
-      "name": "Abundance Mindset Journal.pdf",
-      "path": "Spiritual Planners/Abundance Mindset Journal.pdf"
-    },
-    {
-      "name": "Calming Your Mind Journal.pdf",
-      "path": "Spiritual Planners/Calming Your Mind Journal.pdf"
-    },
-    {
-      "name": "Daily Affirmation.pdf",
-      "path": "Spiritual Planners/Daily Affirmation.pdf"
-    },
-    {
-      "name": "Daily Devotional journal.pdf",
-      "path": "Spiritual Planners/Daily Devotional journal.pdf"
-    },
-    {
-      "name": "Daily gratitude.pdf",
-      "path": "Spiritual Planners/Daily gratitude.pdf"
-    },
-    {
-      "name": "Daily Manifestation Guide.pdf",
-      "path": "Spiritual Planners/Daily Manifestation Guide.pdf"
-    },
-    {
-      "name": "Devotional Planner.pdf",
-      "path": "Spiritual Planners/Devotional Planner.pdf"
-    },
-    {
-      "name": "Digitals Planners & Journals (Canva Templates).pdf",
-      "path": "Spiritual Planners/Digitals Planners & Journals (Canva Templates).pdf"
-    },
-    {
-      "name": "Digitals Planners Journals Canva Templates.pdf",
-      "path": "Spiritual Planners/Digitals Planners Journals Canva Templates.pdf"
-    },
-    {
-      "name": "Dream Journal & Diary.pdf",
-      "path": "Spiritual Planners/Dream Journal & Diary.pdf"
-    },
-    {
-      "name": "Faith Based Journal.pdf",
-      "path": "Spiritual Planners/Faith Based Journal.pdf"
-    },
-    {
-      "name": "Gratitude Journal 2.pdf",
-      "path": "Spiritual Planners/Gratitude Journal 2.pdf"
-    },
-    {
-      "name": "Gratitude Journal With Prompts .pdf",
-      "path": "Spiritual Planners/Gratitude Journal With Prompts .pdf"
-    },
-    {
-      "name": "Gratitude Journal With Prompts For Women.pdf",
-      "path": "Spiritual Planners/Gratitude Journal With Prompts For Women.pdf"
-    },
-    {
-      "name": "Gratitude Journal.pdf",
-      "path": "Spiritual Planners/Gratitude Journal.pdf"
-    },
-    {
-      "name": "Law of Attraction Planner Canva.pdf",
-      "path": "Spiritual Planners/Law of Attraction Planner Canva.pdf"
-    },
-    {
-      "name": "Law of Attraction Planner.pdf",
-      "path": "Spiritual Planners/Law of Attraction Planner.pdf"
-    },
-    {
-      "name": "Manifestation Dream Life Journal.pdf",
-      "path": "Spiritual Planners/Manifestation Dream Life Journal.pdf"
-    },
-    {
-      "name": "Manifestation Journal.pdf",
-      "path": "Spiritual Planners/Manifestation Journal.pdf"
-    },
-    {
-      "name": "Manifestation Planner.pdf",
-      "path": "Spiritual Planners/Manifestation Planner.pdf"
-    },
-    {
-      "name": "Prayer Journal 2.pdf",
-      "path": "Spiritual Planners/Prayer Journal 2.pdf"
-    },
-    {
-      "name": "Prayer Journal Bundle.pdf",
-      "path": "Spiritual Planners/Prayer Journal Bundle.pdf"
-    },
-    {
-      "name": "Prayer Journal-2.pdf",
-      "path": "Spiritual Planners/Prayer Journal-2.pdf"
-    },
-    {
-      "name": "Prayer Request Journal.pdf",
-      "path": "Spiritual Planners/Prayer Request Journal.pdf"
-    },
-    {
-      "name": "Spiritual Awakening Workbook.pdf",
-      "path": "Spiritual Planners/Spiritual Awakening Workbook.pdf"
-    },
-    {
-      "name": "Spiritual Planners & Journals Canva.pdf",
-      "path": "Spiritual Planners/Spiritual Planners & Journals Canva.pdf"
-    },
-    {
-      "name": "Spirituality & Awakening Journal.pdf",
-      "path": "Spiritual Planners/Spirituality & Awakening Journal.pdf"
-    },
-    {
-      "name": "Spirituality And Awakening Journal.pdf",
-      "path": "Spiritual Planners/Spirituality And Awakening Journal.pdf"
-    },
-    {
-      "name": "Vision Book Journal.pdf",
-      "path": "Spiritual Planners/Vision Book Journal.pdf"
-    }
-  ],
-  "walking-with-jesus-through-lent-46-day-devotional-ash-wednesday-resurrection-sunday": [
-    {
-      "name": "Lenten-Devotional-Series.zip",
-      "path": "Lenten-Devotional-Series.zip"
-    }
-  ],
-  "etsy-4542956167": [
-    {
-      "name": "Video That Converts.epub",
-      "path": "Video That Converts.epub"
-    }
-  ],
-  "etsy-4479266755": [
-    {
-      "name": "WeeklyWellnessTracker.zip",
-      "path": "WeeklyWellnessTracker.zip"
-    }
-  ],
-  "ultimate-guide-stress-free-christmas": [
-    {
-      "name": "The_Ultimate_Guide_to_a_Stress_Free_Christmas_EN.epub",
-      "path": "The_Ultimate_Guide_to_a_Stress_Free_Christmas_EN.epub"
-    },
-    {
-      "name": "Le_Guide_Ultime_Pour_Un_Noel_Sans_Stress_FR.epub",
-      "path": "Le_Guide_Ultime_Pour_Un_Noel_Sans_Stress_FR.epub"
-    }
-  ],
-  "apple-books-6838911853": [
-    {
-      "name": "Christmas_Simplified_EN.epub",
-      "path": "Christmas_Simplified_EN.epub"
-    },
-    {
-      "name": "Noel_En_Toute_Simplicite_FR.epub",
-      "path": "Noel_En_Toute_Simplicite_FR.epub"
-    }
-  ],
-  "apple-books-6838908579": [
-    {
-      "name": "Noel_En_Toute_Simplicite_FR.epub",
-      "path": "Noel_En_Toute_Simplicite_FR.epub"
-    },
-    {
-      "name": "Christmas_Simplified_EN.epub",
-      "path": "Christmas_Simplified_EN.epub"
-    }
-  ],
-  "faceless-marketing-faceless-instagram-ebook-template": [
-    {
-      "name": "Faceless Marketing.zip",
-      "path": "Faceless Marketing.zip"
-    },
-    {
-      "name": "Marketing sans visage.zip",
-      "path": "Marketing sans visage.zip"
-    }
-  ],
-  "marketing-sans-visage-faceless-instagram-ebook-template-fr": [
-    {
-      "name": "Marketing sans visage.zip",
-      "path": "Marketing sans visage.zip"
-    },
-    {
-      "name": "Faceless Marketing.zip",
-      "path": "Faceless Marketing.zip"
-    }
-  ],
-  "the-ai-marketing-edge": [
-    {
-      "name": "THE AI MARKETING EDGE.epub",
-      "path": "THE AI MARKETING EDGE.epub"
-    }
-  ],
-  "the-ai-marketing-edge-bundle": [
-    {
-      "name": "The AI MARKETING Bundle.zip",
-      "path": "The AI MARKETING Bundle.zip"
-    }
-  ],
-  "cdl-master-library-400000-digital-products": [
-    {
-      "name": "400 000 DigitalsProducts.pdf",
-      "path": "400 000 DigitalsProducts.pdf"
-    },
-    {
-      "name": "400 000 produits digitaux.pdf",
-      "path": "400 000 produits digitaux.pdf"
-    }
-  ],
-  "etsy-4556776979": [
-    {
-      "name": "AI_Marketing_Tracker_Workbook.zip",
-      "path": "etsy-4556776979_AI_Marketing_Tracker_Workbook.zip"
-    }
-  ],
-  "etsy-4556772568": [
-    {
-      "name": "EDGEWORK_Marketing_Planner_Toolkit.zip",
-      "path": "etsy-4556772568_EDGEWORK_Marketing_Planner_Toolkit.zip"
-    }
-  ],
-  "etsy-4556212319": [
-    {
-      "name": "Faith_Entrepreneur_Ideas.pdf",
-      "path": "etsy-4556212319_Faith_Entrepreneur_Ideas.pdf"
-    }
-  ],
-  "etsy-4556210697": [
-    {
-      "name": "Bible_Study_Toolkit.pdf",
-      "path": "etsy-4556210697_Bible_Study_Toolkit.pdf"
-    }
-  ],
-  "etsy-4556217542": [
-    {
-      "name": "Bible_Companion_Guide.pdf",
-      "path": "etsy-4556217542_Bible_Companion_Guide.pdf"
-    }
-  ],
-  "etsy-4556209108": [
-    {
-      "name": "Pastoral_Competency_Assessment.pdf",
-      "path": "etsy-4556209108_Pastoral_Competency_Assessment.pdf"
-    }
-  ],
-  "etsy-4556205590": [
-    {
-      "name": "Strategic_Transformation_Roadmap.pdf",
-      "path": "etsy-4556205590_Strategic_Transformation_Roadmap.pdf"
-    }
-  ],
-  "etsy-4556013869": [
-    {
-      "name": "Bible_Overview_Study_Deck.pdf",
-      "path": "etsy-4556013869_Bible_Overview_Study_Deck.pdf"
-    }
-  ],
-  "etsy-4555999487": [
-    {
-      "name": "The_Sacred_Prompt_Library.zip",
-      "path": "etsy-4555999487_The_Sacred_Prompt_Library.zip"
-    }
-  ],
-  "etsy-4555903023": [
-    {
-      "name": "Bible_Study_SOP_System.zip",
-      "path": "etsy-4555903023_Bible_Study_SOP_System.zip"
-    }
-  ],
-  "etsy-4555877747": [
-    {
-      "name": "The_Bible_The_Method_The_Skill.zip",
-      "path": "etsy-4555877747_The_Bible_The_Method_The_Skill.zip"
-    }
-  ],
-  "etsy-4555870638": [
-    {
-      "name": "Bible_Study_Operating_System.pdf",
-      "path": "etsy-4555870638_Bible_Study_Operating_System.pdf"
-    }
-  ],
-  "etsy-4555858270": [
-    {
-      "name": "Bible_Reading_Tracker_Journal.pdf",
-      "path": "etsy-4555858270_Bible_Reading_Tracker_Journal.pdf"
-    }
-  ],
-  "etsy-4575801449": [
-    {
-      "name": "Bible_Study_QA_Companion.pdf",
-      "path": "etsy-4575801449_Bible_Study_QA_Companion.pdf"
-    }
-  ],
-  "etsy-4568038770": [
-    {
-      "name": "Bible_Study_Guide_Manual.zip",
-      "path": "etsy-4568038770_Bible_Study_Guide_Manual.zip"
-    }
-  ],
-  "etsy-4567219720": [
-    {
-      "name": "Bible_Study_Guide_Bundle.zip",
-      "path": "etsy-4567219720_Bible_Study_Guide_Bundle.zip"
-    }
-  ],
-  "etsy-4561127334": [
-    {
-      "name": "AI_Marketing_Quick_Start_Guide.pdf",
-      "path": "etsy-4561127334_AI_Marketing_Quick_Start_Guide.pdf"
-    }
-  ],
-  "etsy-4561057643": [
-    {
-      "name": "AI_Marketing_Executive_Action_Plan.zip",
-      "path": "etsy-4561057643_AI_Marketing_Executive_Action_Plan.zip"
-    }
-  ],
-  "etsy-4561074930": [
-    {
-      "name": "AI_Marketing_Toolkit_260_Cards.zip",
-      "path": "etsy-4561074930_AI_Marketing_Toolkit_260_Cards.zip"
-    }
-  ],
-  "etsy-4479121975": [
-    {
-      "name": "AI_Marketing_SEO_Mastery_Bundle.zip",
-      "path": "etsy-4479121975_AI_Marketing_SEO_Mastery_Bundle.zip"
-    }
-  ],
-  "etsy-4569411589": [
-    {
-      "name": "Content_Marketing_Guide.zip",
-      "path": "etsy-4569411589_Content_Marketing_Guide.zip"
-    }
-  ],
-  "etsy-4517829497": [
-    {
-      "name": "The_Travel_Companion.zip",
-      "path": "etsy-4517829497_The_Travel_Companion.zip"
-    }
-  ],
-  "etsy-4569454342": [
-    {
-      "name": "Online_Business_Startup_Guide.zip",
-      "path": "etsy-4569454342_Online_Business_Startup_Guide.zip"
-    }
-  ],
-  "etsy-4561114970": [
-    {
-      "name": "AI_Marketing_Complete_Library_Guidebook_Edition.zip",
-      "path": "etsy-4561114970_AI_Marketing_Complete_Library_Guidebook_Edition_v2.zip"
-    }
-  ],
-  "etsy-4561108822": [
-    {
-      "name": "AI_Marketing_Complete_Library_343_Pages.zip",
-      "path": "etsy-4561108822_AI_Marketing_Complete_Library_343_Pages_v2.zip"
-    }
-  ],
-  "etsy-4561070649": [
-    {
-      "name": "AI_Marketing_Complete_Library_147_Pages.zip",
-      "path": "etsy-4561070649_AI_Marketing_Complete_Library_147_Pages_v2.zip"
-    }
-  ],
-  "etsy-4561064631": [
-    {
-      "name": "AI_Marketing_Strategy_Framework_ROI_Calculator.zip",
-      "path": "etsy-4561064631_AI_Marketing_Strategy_Framework_ROI_Calculator_v2.zip"
-    }
-  ],
-  "etsy-4556203420": [
-    {
-      "name": "The_Alabaster_Year_Planner.zip",
-      "path": "etsy-4556203420_The_Alabaster_Year_Planner.zip"
-    }
-  ],
-  "etsy-4556004965": [
-    {
-      "name": "Rituals_The_Ritual_Architecture.zip",
-      "path": "etsy-4556004965_Rituals_The_Ritual_Architecture.zip"
-    }
-  ],
-  "etsy-4617045137": [
-    {
-      "name": "AI_Marketing_Desk_Guide_2026.docx",
-      "path": "etsy-4617045137_AI_Marketing_Desk_Guide_2026.docx"
-    }
-  ],
-  "etsy-4573812695": [
-    {
-      "name": "Speaking_French_Without_Freezing.pdf",
-      "path": "etsy-4573812695_Speaking_French_Without_Freezing.pdf"
-    }
-  ],
-  "etsy-4573859880": [
-    {
-      "name": "Speaking_Yoruba.pdf",
-      "path": "etsy-4573859880_Speaking_Yoruba.pdf"
-    }
-  ],
-  "etsy-4512199632": [
-    {
-      "name": "Funeral_Memorial_Planning_Guide.pdf",
-      "path": "etsy-4512199632_Funeral_Memorial_Planning_Guide.pdf"
-    },
-    {
-      "name": "Funeral_Planning_Template.pdf",
-      "path": "etsy-4512199632_Funeral_Planning_Template.pdf"
-    }
-  ],
-  "etsy-4554772054": [
-    {
-      "name": "La_boussole_biblique_FR.pdf",
-      "path": "La_boussole_biblique_FR.pdf"
-    },
-    {
-      "name": "The_Scripture_Compass_EN.pdf",
-      "path": "The_Scripture_Compass_EN.pdf"
-    }
-  ],
-  "etsy-4555850648": [
-    {
-      "name": "The_Sacred_Canon_Workbook.pdf",
-      "path": "The_Sacred_Canon_Workbook.pdf"
-    }
-  ],
-  "etsy-4555854693": [
-    {
-      "name": "The_Bible_Compendium_Cheat_Sheet.pdf",
-      "path": "Bible Study Cheat Sheet/The_Bible_Compendium_Cheat_Sheet.pdf"
-    }
-  ],
-  "etsy-4623098079": [
-    {
-      "name": "Beauty_Price_List_Bundle_EN.pptx",
-      "path": "Beauty Business Bundle/Beauty_Price_List_Bundle_EN.pptx"
-    }
-  ],
-  "etsy-4623813287": [
-    {
-      "name": "Beauty_Branding_Kit_FR.pptx",
-      "path": "Beauty Business Bundle/Beauty_Branding_Kit_FR.pptx"
-    }
-  ],
-  "etsy-4649449763": [
-    {
-      "name": "CDB_Cartes-Educatives_FR.zip",
-      "path": "CDB_Cartes-Educatives_FR.zip"
-    },
-    {
-      "name": "CDB_Kids-Flash-Cards_EN.zip",
-      "path": "CDB_Kids-Flash-Cards_EN.zip"
-    }
-  ],
-  "etsy-4649437358": [
-    {
-      "name": "CDB_Bons-Cadeaux-Fidelite_FR.zip",
-      "path": "CDB_Bons-Cadeaux-Fidelite_FR.zip"
-    },
-    {
-      "name": "CDB_Beauty-Gift-Loyalty_EN.zip",
-      "path": "CDB_Beauty-Gift-Loyalty_EN.zip"
-    }
-  ],
-  "etsy-4649403230": [
-    {
-      "name": "CDB_Affiches-Wall-Art_2x3.zip",
-      "path": "CDB_Affiches-Wall-Art_2x3.zip"
-    },
-    {
-      "name": "CDB_Affiches-Wall-Art_3x4.zip",
-      "path": "CDB_Affiches-Wall-Art_3x4.zip"
-    },
-    {
-      "name": "CDB_Affiches-Wall-Art_4x5_11x14.zip",
-      "path": "CDB_Affiches-Wall-Art_4x5_11x14.zip"
-    },
-    {
-      "name": "CDB_Affiches-Wall-Art_5x7.zip",
-      "path": "CDB_Affiches-Wall-Art_5x7.zip"
-    },
-    {
-      "name": "CDB_Affiches-Wall-Art_ISO-A.zip",
-      "path": "CDB_Affiches-Wall-Art_ISO-A.zip"
-    }
-  ],
-  "etsy-4623375699": [
-    {
-      "name": "Beauty_Aftercare_Cards_FR.pptx",
-      "path": "Beauty Business Bundle/Beauty_Aftercare_Cards_FR.pptx"
-    }
-  ],
-  "etsy-4624733718": [
-    {
-      "name": "Maison_Eclat_Beauty_Consultation_Forms_EN.pptx",
-      "path": "Beauty Business Bundle/Maison_Eclat_Beauty_Consultation_Forms_EN.pptx"
-    }
-  ],
-  "etsy-4623387359": [
-    {
-      "name": "Beauty_Studio_Welcome_Guide.pdf",
-      "path": "etsy-4623387359_Beauty_Studio_Welcome_Guide.pdf"
-    }
-  ],
-  "etsy-4556937409": [
-    {
-      "name": "Maitriser_le_Kituba.pdf",
-      "path": "etsy-4556937409_Maitriser_le_Kituba.pdf"
-    },
-    {
-      "name": "Maitriser_le_Kituba.epub",
-      "path": "etsy-4556937409_Maitriser_le_Kituba.epub"
-    }
-  ],
-  "etsy-4535762176": [
-    {
-      "name": "AI_Marketing_Edge_Playbook.pdf",
-      "path": "etsy-4535762176_AI_Marketing_Edge_Playbook_CDB.pdf"
-    }
-  ],
-  "etsy-4556199127": [
-    {
-      "name": "Cartes_Ancien_Testament_FR_A4.pdf",
-      "path": "Cartes_Ancien_Testament_FR_A4.pdf"
-    },
-    {
-      "name": "Cartes_Ancien_Testament_FR_Letter.pdf",
-      "path": "Cartes_Ancien_Testament_FR_Letter.pdf"
-    },
-    {
-      "name": "Cartes_Ancien_Testament_FR_Ecran.pdf",
-      "path": "Cartes_Ancien_Testament_FR_Ecran.pdf"
-    },
-    {
-      "name": "Old_Testament_Study_Cards_EN_Letter.pdf",
-      "path": "Old_Testament_Study_Cards_EN_Letter.pdf"
-    },
-    {
-      "name": "Old_Testament_Study_Cards_EN_A4.pdf",
-      "path": "Old_Testament_Study_Cards_EN_A4.pdf"
-    },
-    {
-      "name": "Old_Testament_Study_Cards_EN_Screen.pdf",
-      "path": "Old_Testament_Study_Cards_EN_Screen.pdf"
-    }
-  ],
-  "apple-books-6843052713": [
-    {
-      "name": "From_Library_to_Catalog_EN.epub",
-      "path": "From_Library_to_Catalog_EN.epub"
-    },
-    {
-      "name": "De_la_Bibliotheque_au_Catalogue_FR.epub",
-      "path": "De_la_Bibliotheque_au_Catalogue_FR.epub"
-    }
-  ],
-  "apple-books-6843050582": [
-    {
-      "name": "De_la_Bibliotheque_au_Catalogue_FR.epub",
-      "path": "De_la_Bibliotheque_au_Catalogue_FR.epub"
-    },
-    {
-      "name": "From_Library_to_Catalog_EN.epub",
-      "path": "From_Library_to_Catalog_EN.epub"
-    }
-  ],
-  "apple-books-6843301285": [
-    {
-      "name": "Follow_Through_EN.epub",
-      "path": "Follow_Through_EN.epub"
-    }
-  ],
-  "one-answer-at-a-time": [
-    {
-      "name": "One_Answer_at_a_Time_EN.epub",
-      "path": "One_Answer_at_a_Time_EN.epub"
-    }
-  ],
-  "une-reponse-a-la-fois": [
-    {
-      "name": "Une_reponse_a_la_fois_FR.epub",
-      "path": "Une_reponse_a_la_fois_FR.epub"
-    }
-  ],
-  "the-shirt-they-wear-again": [
-    {
-      "name": "The_Shirt_They_Wear_Again_EN.epub",
-      "path": "The_Shirt_They_Wear_Again_EN.epub"
-    }
-  ],
-  "le-t-shirt-quon-remet": [
-    {
-      "name": "Le_t-shirt_qu_on_remet_FR.epub",
-      "path": "Le_t-shirt_qu_on_remet_FR.epub"
-    }
-  ],
-  "here-let-me-show-you": [
-    {
-      "name": "Here_Let_Me_Show_You_EN.epub",
-      "path": "Here_Let_Me_Show_You_EN.epub"
-    }
-  ],
-  "attendez-je-vous-montre": [
-    {
-      "name": "Attendez_je_vous_montre_FR.epub",
-      "path": "Attendez_je_vous_montre_FR.epub"
-    }
-  ],
-  "three-customers-first": [
-    {
-      "name": "Three_Customers_First_EN.epub",
-      "path": "Three_Customers_First_EN.epub"
-    }
-  ],
-  "trois-clients-dabord": [
-    {
-      "name": "Trois_clients_dabord_FR.epub",
-      "path": "Trois_clients_dabord_FR.epub"
-    }
-  ],
-  "the-page-missing-from-the-box": [
-    {
-      "name": "The_Page_Missing_from_the_Box_EN.epub",
-      "path": "The_Page_Missing_from_the_Box_EN.epub"
-    }
-  ],
-  "la-page-qui-manquait-dans-la-boite": [
-    {
-      "name": "La_page_qui_manquait_dans_la_boite_FR.epub",
-      "path": "La_page_qui_manquait_dans_la_boite_FR.epub"
-    }
-  ],
-  "one-more-leg-to-stand-on": [
-    {
-      "name": "One_More_Leg_to_Stand_On_EN.epub",
-      "path": "One_More_Leg_to_Stand_On_EN.epub"
-    }
-  ],
-  "un-pied-de-plus-sous-la-table": [
-    {
-      "name": "Un_pied_de_plus_sous_la_table_FR.epub",
-      "path": "Un_pied_de_plus_sous_la_table_FR.epub"
-    }
-  ],
-  "the-first-revenue-stream": [
-    {
-      "name": "The_First_Revenue_Stream_EN.epub",
-      "path": "The_First_Revenue_Stream_EN.epub"
-    }
-  ],
-  "the-wedding-one-decision-at-a-time": [
-    {
-      "name": "The_Wedding_One_Decision_at_a_Time_EN.epub",
-      "path": "The_Wedding_One_Decision_at_a_Time_EN.epub"
-    }
-  ],
-  "le-mariage-decision-par-decision": [
-    {
-      "name": "Le_Mariage_decision_par_decision_FR.epub",
-      "path": "Le_Mariage_decision_par_decision_FR.epub"
-    }
-  ],
-  "is-that-one-of-yours": [
-    {
-      "name": "Is_That_One_of_Yours_EN.epub",
-      "path": "Is_That_One_of_Yours_EN.epub"
-    }
-  ],
-  "elle-est-de-vous-cette-photo": [
-    {
-      "name": "Elle_est_de_vous_cette_photo_FR.epub",
-      "path": "Elle_est_de_vous_cette_photo_FR.epub"
-    }
-  ],
-  "the-valentines-day-blueprint": [
-    {
-      "name": "The_Valentines_Day_Blueprint_EN.epub",
-      "path": "The_Valentines_Day_Blueprint_EN.epub"
-    }
-  ],
-  "saint-valentin-mode-demploi": [
-    {
-      "name": "Saint-Valentin_mode_d_emploi_FR.epub",
-      "path": "Saint-Valentin_mode_d_emploi_FR.epub"
-    }
-  ],
-  "where-were-we": [
-    {
-      "name": "Where_Were_We_EN.epub",
-      "path": "Where_Were_We_EN.epub"
-    }
-  ],
-  "on-en-etait-ou": [
-    {
-      "name": "On_en_etait_ou_FR.epub",
-      "path": "On_en_etait_ou_FR.epub"
-    }
-  ],
-  "learning-kituba": [
-    {
-      "name": "Learning_Kituba_EN.epub",
-      "path": "Kituba_Slowly_EN.epub"
-    }
-  ],
-  "apprendre-le-kituba": [
-    {
-      "name": "Apprendre_le_kituba_FR.epub",
-      "path": "Kituba_doucement_FR.epub"
-    }
-  ],
-  "small-affiliate-program": [
-    {
-      "name": "Their_Fair_Share_EN.epub",
-      "path": "Their_Fair_Share_EN.epub"
-    }
-  ],
-  "petit-programme-affiliation": [
-    {
-      "name": "La_part_des_autres_FR.epub",
-      "path": "La_part_des_autres_FR.epub"
-    }
-  ],
-  "questions-you-keep-getting": [
-    {
-      "name": "Still_True_Next_Year_EN.epub",
-      "path": "Still_True_Next_Year_EN.epub"
-    }
-  ],
-  "repondre-questions-qui-reviennent": [
-    {
-      "name": "Encore_vrai_lan_prochain_FR.epub",
-      "path": "Encore_vrai_lan_prochain_FR.epub"
-    }
-  ],
-  "we-met-on-saturday": [
-    {
-      "name": "We_Met_on_Saturday_EN.epub",
-      "path": "We_Met_on_Saturday_EN.epub"
-    }
-  ],
-  "on-sest-croises-samedi": [
-    {
-      "name": "On_sest_croises_samedi_FR.epub",
-      "path": "On_sest_croises_samedi_FR.epub"
-    }
-  ],
-  "theyd-rather-not-say": [
-    {
-      "name": "Theyd_Rather_Not_Say_EN.epub",
-      "path": "Theyd_Rather_Not_Say_EN.epub"
-    }
-  ],
-  "sans-avoir-a-le-dire": [
-    {
-      "name": "Sans_avoir_a_le_dire_FR.epub",
-      "path": "Sans_avoir_a_le_dire_FR.epub"
-    }
-  ],
-  "a-friend-sent-me": [
-    {
-      "name": "A_Friend_Sent_Me_EN.epub",
-      "path": "A_Friend_Sent_Me_EN.epub"
-    }
-  ],
-  "de-la-part-dune-amie": [
-    {
-      "name": "De_la_part_dune_amie_FR.epub",
-      "path": "De_la_part_dune_amie_FR.epub"
-    }
-  ],
-  "who-gets-this-one": [
-    {
-      "name": "Who_Gets_This_One_EN.epub",
-      "path": "Who_Gets_This_One_EN.epub"
-    }
-  ],
-  "chacun-son-courrier": [
-    {
-      "name": "Chacun_son_courrier_FR.epub",
-      "path": "Chacun_son_courrier_FR.epub"
-    }
-  ],
-  "anything-else": [
-    {
-      "name": "Anything_Else_EN.epub",
-      "path": "Anything_Else_EN.epub"
-    }
-  ],
-  "et-avec-ceci": [
-    {
-      "name": "Et_avec_ceci_FR.epub",
-      "path": "Et_avec_ceci_FR.epub"
-    }
-  ],
-  "small-useful-finished": [
-    {
-      "name": "Small_Useful_Finished_EN.epub",
-      "path": "Small_Useful_Finished_EN.epub"
-    }
-  ],
-  "petit-utile-fini": [
-    {
-      "name": "Petit_utile_fini_FR.epub",
-      "path": "Petit_utile_fini_FR.epub"
-    }
-  ],
-  "worth-recommending": [
-    {
-      "name": "Worth_Recommending_EN.epub",
-      "path": "Worth_Recommending_EN.epub"
-    }
-  ],
-  "ce-qui-merite-detre-recommande": [
-    {
-      "name": "Ce_qui_merite_d_etre_recommande_FR.epub",
-      "path": "Ce_qui_merite_d_etre_recommande_FR.epub"
-    }
-  ],
-  "write-to-the-people-who-said-yes": [
-    {
-      "name": "Write_to_the_People_Who_Said_Yes_EN.epub",
-      "path": "Write_to_the_People_Who_Said_Yes_EN.epub"
-    }
-  ],
-  "ecrire-a-ceux-qui-ont-dit-oui": [
-    {
-      "name": "Ecrire_a_ceux_qui_ont_dit_oui_FR.epub",
-      "path": "Ecrire_a_ceux_qui_ont_dit_oui_FR.epub"
-    }
-  ],
-  "before-you-put-your-name-on-it": [
-    {
-      "name": "Before_You_Put_Your_Name_on_It_EN.epub",
-      "path": "Before_You_Put_Your_Name_on_It_EN.epub"
-    }
-  ],
-  "avant-dy-mettre-votre-nom": [
-    {
-      "name": "Avant_Dy_Mettre_Votre_Nom_FR.epub",
-      "path": "Avant_Dy_Mettre_Votre_Nom_FR.epub"
-    }
-  ],
-  "the-shop-in-their-pocket": [
-    {
-      "name": "The_Shop_in_Their_Pocket_EN.epub",
-      "path": "The_Shop_in_Their_Pocket_EN.epub"
-    }
-  ],
-  "la-boutique-dans-leur-poche": [
-    {
-      "name": "La_Boutique_Dans_Leur_Poche_FR.epub",
-      "path": "La_Boutique_Dans_Leur_Poche_FR.epub"
-    }
-  ]
+ "cadeaux-invites-mariage-faits-main": [
+  {
+   "name": "Cadeaux_invites_mariage_faits_main_FR.epub",
+   "path": "Cadeaux_invites_mariage_faits_main_FR.epub"
+  }
+ ],
+ "handmade-wedding-favors": [
+  {
+   "name": "Handmade_Wedding_Favors_EN.epub",
+   "path": "Handmade_Wedding_Favors_EN.epub"
+  }
+ ],
+ "the-bible-explained-a-complete-guide-to-the-66-books": [
+  {
+   "name": "The Bible Explained: A Complete Guide to the 66 Books.epub",
+   "path": "The Bible Explained: A Complete Guide to the 66 Books"
+  },
+  {
+   "name": "66 Livres de la Bible.epub",
+   "path": "La_Bible_expliquee_Guide_des_66_livres_FR"
+  }
+ ],
+ "the-ultimate-junior-explorer-collection": [
+  {
+   "name": "1. Exploring Volcanoes A Fiery Adventure.epub",
+   "path": "The Ultimate Junior Explorer Collection/1. Exploring Volcanoes A Fiery Adventure.epub"
+  },
+  {
+   "name": "2. Day & Night : The Bright and Dark of Earth's Dance.epub",
+   "path": "The Ultimate Junior Explorer Collection/2. Day & Night : The Bright and Dark of Earth's Dance.epub"
+  },
+  {
+   "name": "3. The Water Cycle Nature's Amazing Water Adventure.epub",
+   "path": "The Ultimate Junior Explorer Collection/3. The Water Cycle Nature's Amazing Water Adventure.epub"
+  },
+  {
+   "name": "4. Animal Homes Exploring Where Animals Live!.epub",
+   "path": "The Ultimate Junior Explorer Collection/4. Animal Homes Exploring Where Animals Live!.epub"
+  },
+  {
+   "name": "5. Earthquakes Exploring the Shaky World Beneath Our Feet!.epub",
+   "path": "The Ultimate Junior Explorer Collection/5. Earthquakes Exploring the Shaky World Beneath Our Feet!.epub"
+  },
+  {
+   "name": "6. Magnetic Magic Exploring the Power of Magnets.epub",
+   "path": "The Ultimate Junior Explorer Collection/6. Magnetic Magic Exploring the Power of Magnets.epub"
+  },
+  {
+   "name": "7. Incredible Inventors and Their Amazing Creations!.epub",
+   "path": "The Ultimate Junior Explorer Collection/7. Incredible Inventors and Their Amazing Creations!.epub"
+  },
+  {
+   "name": "8. The Amazing Journey of Plants Exploring the Plant Life Cycle!.epub",
+   "path": "The Ultimate Junior Explorer Collection/8. The Amazing Journey of Plants Exploring the Plant Life Cycle!.epub"
+  },
+  {
+   "name": "9. Weather Wonders Exploring the Science of Rain, Snow, and Thunderstorms!.epub",
+   "path": "The Ultimate Junior Explorer Collection/9. Weather Wonders Exploring the Science of Rain, Snow, and Thunderstorms!.epub"
+  },
+  {
+   "name": "10. Ocean Adventures Exploring the Amazing World of Sea Creatures!.epub",
+   "path": "The Ultimate Junior Explorer Collection/10. Ocean Adventures Exploring the Amazing World of Sea Creatures!.epub"
+  },
+  {
+   "name": "11. Renewable Energy Powering Our Planet with the Sun, Wind, and Water!.epub",
+   "path": "The Ultimate Junior Explorer Collection/11. Renewable Energy Powering Our Planet with the Sun, Wind, and Water!.epub"
+  },
+  {
+   "name": "12. Shooting Stars and Cosmic Visitors Exploring Meteors and Comets!.epub",
+   "path": "The Ultimate Junior Explorer Collection/12. Shooting Stars and Cosmic Visitors Exploring Meteors and Comets!.epub"
+  },
+  {
+   "name": "13. Understanding Floods Keeping Our Environment Safe.epub",
+   "path": "The Ultimate Junior Explorer Collection/13. Understanding Floods Keeping Our Environment Safe.epub"
+  },
+  {
+   "name": "14. Sink or Float Fun with Science!.epub",
+   "path": "The Ultimate Junior Explorer Collection/14. Sink or Float Fun with Science!.epub"
+  },
+  {
+   "name": "15. Moon Magic Exploring the Lunar Eclipse!.epub",
+   "path": "The Ultimate Junior Explorer Collection/15. Moon Magic Exploring the Lunar Eclipse!.epub"
+  },
+  {
+   "name": "16. Sun Secrets Exploring the Solar Eclipse!.epub",
+   "path": "The Ultimate Junior Explorer Collection/16. Sun Secrets Exploring the Solar Eclipse!.epub"
+  },
+  {
+   "name": "17. Lets Recycle Fun Facts About Recycling.epub",
+   "path": "The Ultimate Junior Explorer Collection/17. Lets Recycle Fun Facts About Recycling.epub"
+  },
+  {
+   "name": "18. The Mystery of Invisible Germs!.epub",
+   "path": "The Ultimate Junior Explorer Collection/18. The Mystery of Invisible Germs!.epub"
+  },
+  {
+   "name": "19. Let's Move Why Exercise is Important!.epub",
+   "path": "The Ultimate Junior Explorer Collection/19. Let's Move Why Exercise is Important!.epub"
+  },
+  {
+   "name": "20. Be Safe from Fire - Fun Facts About Fire Safety.epub",
+   "path": "The Ultimate Junior Explorer Collection/20. Be Safe from Fire - Fun Facts About Fire Safety.epub"
+  },
+  {
+   "name": "21. The Amazing Kaaba in Mecca!.epub",
+   "path": "The Ultimate Junior Explorer Collection/21. The Amazing Kaaba in Mecca!.epub"
+  },
+  {
+   "name": "22. Exploring the Amazing Amazon River!.epub",
+   "path": "The Ultimate Junior Explorer Collection/22. Exploring the Amazing Amazon River!.epub"
+  },
+  {
+   "name": "23. Tsunami The Giant Wave!.epub",
+   "path": "The Ultimate Junior Explorer Collection/23. Tsunami The Giant Wave!.epub"
+  },
+  {
+   "name": "24. The Awesome Pufferfish!.epub",
+   "path": "The Ultimate Junior Explorer Collection/24. The Awesome Pufferfish!.epub"
+  },
+  {
+   "name": "25. Fun with Science Making a Homemade Volcano!.epub",
+   "path": "The Ultimate Junior Explorer Collection/25. Fun with Science Making a Homemade Volcano!.epub"
+  },
+  {
+   "name": "26. Frozen Fun Ice Cube Races!.epub",
+   "path": "The Ultimate Junior Explorer Collection/26. Frozen Fun Ice Cube Races!.epub"
+  },
+  {
+   "name": "27. Blast Off! Make a Baking Soda and Vinegar Rocket!.epub",
+   "path": "The Ultimate Junior Explorer Collection/27. Blast Off! Make a Baking Soda and Vinegar Rocket!.epub"
+  },
+  {
+   "name": "28. Watch Them Grow! Seed Sprouting Experiment.epub",
+   "path": "The Ultimate Junior Explorer Collection/28. Watch Them Grow! Seed Sprouting Experiment.epub"
+  },
+  {
+   "name": "29. Zooming with Science Make Your Own Balloon Car.epub",
+   "path": "The Ultimate Junior Explorer Collection/29. Zooming with Science Make Your Own Balloon Car.epub"
+  },
+  {
+   "name": "30. The Flu Understanding a Common Sickness.epub",
+   "path": "The Ultimate Junior Explorer Collection/30. The Flu Understanding a Common Sickness.epub"
+  },
+  {
+   "name": "31. Feeling Hot All About Fever.epub",
+   "path": "The Ultimate Junior Explorer Collection/31. Feeling Hot All About Fever.epub"
+  },
+  {
+   "name": "32. Inside Our Incredible Bodies Exploring the Amazing Human Machine!.epub",
+   "path": "The Ultimate Junior Explorer Collection/32. Inside Our Incredible Bodies Exploring the Amazing Human Machine!.epub"
+  },
+  {
+   "name": "33. Healthy Habits for Happy Kids Eat, Move, Sleep!.epub",
+   "path": "The Ultimate Junior Explorer Collection/33. Healthy Habits for Happy Kids Eat, Move, Sleep!.epub"
+  },
+  {
+   "name": "34. Super Smiles Keeping Your Teeth Healthy and Happy!.epub",
+   "path": "The Ultimate Junior Explorer Collection/34. Super Smiles Keeping Your Teeth Healthy and Happy!.epub"
+  },
+  {
+   "name": "35. Feelings Factory Exploring Emotions and Mental Health.epub",
+   "path": "The Ultimate Junior Explorer Collection/35. Feelings Factory Exploring Emotions and Mental Health.epub"
+  },
+  {
+   "name": "36. Healthy Plate, Happy Tummy Discovering Nutritious Foods for Growing Bodies.epub",
+   "path": "The Ultimate Junior Explorer Collection/36. Healthy Plate, Happy Tummy Discovering Nutritious Foods for Growing Bodies.epub"
+  },
+  {
+   "name": "37. Snooze Science Exploring the Power of Sleep and Rest.epub",
+   "path": "The Ultimate Junior Explorer Collection/37. Snooze Science Exploring the Power of Sleep and Rest.epub"
+  },
+  {
+   "name": "38. The Great Pyramid of Giza A Marvel of Ancient Egypt.epub",
+   "path": "The Ultimate Junior Explorer Collection/38. The Great Pyramid of Giza A Marvel of Ancient Egypt.epub"
+  },
+  {
+   "name": "39. The Great Wall of China A Wonder of Ancient Engineering.epub",
+   "path": "The Ultimate Junior Explorer Collection/39. The Great Wall of China A Wonder of Ancient Engineering.epub"
+  },
+  {
+   "name": "40. Petra The Rose-Red City of Jordan.epub",
+   "path": "The Ultimate Junior Explorer Collection/40. Petra The Rose-Red City of Jordan.epub"
+  },
+  {
+   "name": "41. The Grand Canyon Nature_s Big, Beautiful Hole.epub",
+   "path": "The Ultimate Junior Explorer Collection/41. The Grand Canyon Nature_s Big, Beautiful Hole.epub"
+  },
+  {
+   "name": "42. The Great Blue Hole A Huge Underwater Hole in Belize.epub",
+   "path": "The Ultimate Junior Explorer Collection/42. The Great Blue Hole A Huge Underwater Hole in Belize.epub"
+  },
+  {
+   "name": "43. The Science of Sound Exploring How We Hear.epub",
+   "path": "The Ultimate Junior Explorer Collection/43. The Science of Sound Exploring How We Hear.epub"
+  },
+  {
+   "name": "44. The World of Insects Tiny Wonders All Around Us.epub",
+   "path": "The Ultimate Junior Explorer Collection/44. The World of Insects Tiny Wonders All Around Us.epub"
+  },
+  {
+   "name": "45. The Art of Coding Creating Magic with Computers.epub",
+   "path": "The Ultimate Junior Explorer Collection/45. The Art of Coding Creating Magic with Computers.epub"
+  },
+  {
+   "name": "46. Flying High The Science of Flight.epub",
+   "path": "The Ultimate Junior Explorer Collection/46. Flying High The Science of Flight.epub"
+  },
+  {
+   "name": "47. Whale Wonders Exploring the Amazing World of Big Ocean Animals.epub",
+   "path": "The Ultimate Junior Explorer Collection/47. Whale Wonders Exploring the Amazing World of Big Ocean Animals.epub"
+  },
+  {
+   "name": "48. Dirt Detectives Exploring the Secrets of Soil.epub",
+   "path": "The Ultimate Junior Explorer Collection/48. Dirt Detectives Exploring the Secrets of Soil.epub"
+  }
+ ],
+ "etsy-4633981573": [
+  {
+   "name": "Christmas_Sale_Campaign_Kit.zip",
+   "path": "Christmas_Sale_Campaign_Kit.zip"
+  }
+ ],
+ "etsy-4633927809": [
+  {
+   "name": "Christmas_Branding_Kit.zip",
+   "path": "Christmas_Branding_Kit.zip"
+  }
+ ],
+ "etsy-4633863816": [
+  {
+   "name": "Christmas_Business_Marketing_Kit_Templates.zip",
+   "path": "Christmas_Business_Marketing_Kit_Templates.zip"
+  }
+ ],
+ "etsy-4626092201": [
+  {
+   "name": "Business_Startup_Kit_EN.pptx",
+   "path": "Business_Startup_Kit_EN.pptx"
+  },
+  {
+   "name": "Business_Startup_Kit_FR.pptx",
+   "path": "Business_Startup_Kit_FR.pptx"
+  }
+ ],
+ "etsy-4624836019": [
+  {
+   "name": "Beauty_Booking_Policy_Kit_EN.pptx",
+   "path": "Beauty_Booking_Policy_Kit_EN.pptx"
+  },
+  {
+   "name": "Beauty_Booking_Policy_Kit_FR.pptx",
+   "path": "Beauty_Booking_Policy_Kit_FR.pptx"
+  }
+ ],
+ "beauty-business-templates-bundle-150": [
+  {
+   "name": "Beauty_Business_Starter_Bundle_EN.pptx",
+   "path": "Beauty_Business_Starter_Bundle_EN.pptx"
+  },
+  {
+   "name": "Beauty_Business_Starter_Bundle_FR.pptx",
+   "path": "Beauty_Business_Starter_Bundle_FR.pptx"
+  },
+  {
+   "name": "Beauty_Business_Atelier_Guide_EN_FR.pdf",
+   "path": "Beauty_Business_Atelier_Guide_EN_FR.pdf"
+  }
+ ],
+ "beauty-business-studio-complete-template-collection": [
+  {
+   "name": "Beauty Instagram Kit.zip",
+   "path": "Beauty Business Bundle/Beauty Instagram Kit.zip"
+  },
+  {
+   "name": "Beauty_Academy_Workbook_FR.pptx",
+   "path": "Beauty Business Bundle/Beauty_Academy_Workbook_FR.pptx"
+  },
+  {
+   "name": "Beauty_Aftercare_Cards_FR.pptx",
+   "path": "Beauty Business Bundle/Beauty_Aftercare_Cards_FR.pptx"
+  },
+  {
+   "name": "Beauty_Booking_Policy_Kit_FR.pptx",
+   "path": "Beauty Business Bundle/Beauty_Booking_Policy_Kit_FR.pptx"
+  },
+  {
+   "name": "Beauty_Branding_Kit_FR.pptx",
+   "path": "Beauty Business Bundle/Beauty_Branding_Kit_FR.pptx"
+  },
+  {
+   "name": "Beauty_Business_Planner_FR.pptx",
+   "path": "Beauty Business Bundle/Beauty_Business_Planner_FR.pptx"
+  },
+  {
+   "name": "Beauty_Client_Welcome_Pack_FR.pptx",
+   "path": "Beauty Business Bundle/Beauty_Client_Welcome_Pack_FR.pptx"
+  },
+  {
+   "name": "Beauty_Content_Calendar_FR.pptx",
+   "path": "Beauty Business Bundle/Beauty_Content_Calendar_FR.pptx"
+  },
+  {
+   "name": "Beauty_Instagram_Kit_FR.pptx",
+   "path": "Beauty Business Bundle/Beauty_Instagram_Kit_FR.pptx"
+  },
+  {
+   "name": "Beauty_Price_List_Bundle_FR.pptx",
+   "path": "Beauty Business Bundle/Beauty_Price_List_Bundle_FR.pptx"
+  },
+  {
+   "name": "Beauty_Academy_Workbook_EN.pptx",
+   "path": "Beauty Business Bundle/Beauty_Academy_Workbook_EN.pptx"
+  },
+  {
+   "name": "Beauty_Aftercare_Cards_EN.pptx",
+   "path": "Beauty Business Bundle/Beauty_Aftercare_Cards_EN.pptx"
+  },
+  {
+   "name": "Beauty_Booking_Policy_Kit_EN.pptx",
+   "path": "Beauty Business Bundle/Beauty_Booking_Policy_Kit_EN.pptx"
+  },
+  {
+   "name": "Beauty_Branding_Kit_EN.pptx",
+   "path": "Beauty Business Bundle/Beauty_Branding_Kit_EN.pptx"
+  },
+  {
+   "name": "Beauty_Business_Planner_EN.pptx",
+   "path": "Beauty Business Bundle/Beauty_Business_Planner_EN.pptx"
+  },
+  {
+   "name": "Beauty_Client_Welcome_Pack_EN.pptx",
+   "path": "Beauty Business Bundle/Beauty_Client_Welcome_Pack_EN.pptx"
+  },
+  {
+   "name": "Beauty_Content_Calendar_EN.pptx",
+   "path": "Beauty Business Bundle/Beauty_Content_Calendar_EN.pptx"
+  },
+  {
+   "name": "Beauty_Instagram_Kit_EN.pptx",
+   "path": "Beauty Business Bundle/Beauty_Instagram_Kit_EN.pptx"
+  },
+  {
+   "name": "Beauty_Price_List_Bundle_EN.pptx",
+   "path": "Beauty Business Bundle/Beauty_Price_List_Bundle_EN.pptx"
+  }
+ ],
+ "beauty-academy-workbook-template-bundle": [
+  {
+   "name": "Beauty_Academy_Workbook_EN.pptx",
+   "path": "Beauty_Academy_Workbook_EN.pptx"
+  },
+  {
+   "name": "Beauty_Academy_Workbook_FR.pptx",
+   "path": "Beauty_Academy_Workbook_FR.pptx"
+  }
+ ],
+ "beauty-instagram-kit-160-templates-fr-en": [
+  {
+   "name": "Beauty_Instagram_Kit_EN.pptx",
+   "path": "Beauty_Instagram_Kit_EN.pptx"
+  },
+  {
+   "name": "Beauty_Instagram_Kit_FR.pptx",
+   "path": "Beauty_Instagram_Kit_FR.pptx"
+  }
+ ],
+ "vacation-planner-pro-digital-excel": [
+  {
+   "name": "Organisateur_de_Voyage_Pro_FR_EUR.xlsx",
+   "path": "Organisateur_de_Voyage_Pro_FR_EUR.xlsx"
+  },
+  {
+   "name": "Vacation_Planner_Pro_EN_USD_GBP.xlsx",
+   "path": "Vacation_Planner_Pro_EN_USD_GBP.xlsx"
+  }
+ ],
+ "the-thanksgiving-method": [
+  {
+   "name": "The_Thanksgiving_Method_CDL_Network.epub",
+   "path": "The_Thanksgiving_Method_CDL_Network.epub"
+  },
+  {
+   "name": "La_Methode_Thanksgiving_CDL_Network.epub",
+   "path": "La_Methode_Thanksgiving_CDL_Network.epub"
+  }
+ ],
+ "the-chefs-method": [
+  {
+   "name": "La_Methode_du_Chef_CDL_Network.epub",
+   "path": "La_Methode_du_Chef_CDL_Network.epub"
+  },
+  {
+   "name": "The_Chefs_Method_CDL_Network.epub",
+   "path": "The_Chefs_Method_CDL_Network.epub"
+  }
+ ],
+ "michael-jackson-songs-context-truth": [
+  {
+   "name": "MICHAEL JACKSON : Songs, Context, Truth.epub",
+   "path": "MICHAEL JACKSON : Songs, Context, Truth.epub"
+  }
+ ],
+ "the-power-of-affirmative-prayer-complete-guide-co-creating-reality": [
+  {
+   "name": "The Power of Affirmative Prayer Complete Guide to Co-creating Reality.epub",
+   "path": "The Power of Affirmative Prayer Complete Guide to Co-creating Reality.epub"
+  },
+  {
+   "name": "La Puissance de la Priere Affirmative.epub",
+   "path": "La Puissance de la Priere Affirmative.epub"
+  }
+ ],
+ "the-resonance-blueprint": [
+  {
+   "name": "The Resonance Blueprint.epub",
+   "path": "The Resonance Blueprint.epub"
+  }
+ ],
+ "the-art-of-the-first-date-masterclass-guide": [
+  {
+   "name": "L'art du Premier Date.zip",
+   "path": "L'art du Premier Date.zip"
+  },
+  {
+   "name": "The Art of the First Date The Masterclass Guide.epub",
+   "path": "The Art of the First Date The Masterclass Guide.epub"
+  }
+ ],
+ "digitals-planners-journals-canva-templates": [
+  {
+   "name": "120 Gratitude Journal Prompts.pdf",
+   "path": "Spiritual Planners/120 Gratitude Journal Prompts.pdf"
+  },
+  {
+   "name": "2026 Gratitude Journal.pdf",
+   "path": "Spiritual Planners/2026 Gratitude Journal.pdf"
+  },
+  {
+   "name": "2026 Prayer Journal.pdf",
+   "path": "Spiritual Planners/2026 Prayer Journal.pdf"
+  },
+  {
+   "name": "5 Minute Gratitude Journal.pdf",
+   "path": "Spiritual Planners/5 Minute Gratitude Journal.pdf"
+  },
+  {
+   "name": "Abundance Journal Canva.pdf",
+   "path": "Spiritual Planners/Abundance Journal Canva.pdf"
+  },
+  {
+   "name": "Abundance Journal.pdf",
+   "path": "Spiritual Planners/Abundance Journal.pdf"
+  },
+  {
+   "name": "Abundance Mindset Journal.pdf",
+   "path": "Spiritual Planners/Abundance Mindset Journal.pdf"
+  },
+  {
+   "name": "Calming Your Mind Journal.pdf",
+   "path": "Spiritual Planners/Calming Your Mind Journal.pdf"
+  },
+  {
+   "name": "Daily Affirmation.pdf",
+   "path": "Spiritual Planners/Daily Affirmation.pdf"
+  },
+  {
+   "name": "Daily Devotional journal.pdf",
+   "path": "Spiritual Planners/Daily Devotional journal.pdf"
+  },
+  {
+   "name": "Daily gratitude.pdf",
+   "path": "Spiritual Planners/Daily gratitude.pdf"
+  },
+  {
+   "name": "Daily Manifestation Guide.pdf",
+   "path": "Spiritual Planners/Daily Manifestation Guide.pdf"
+  },
+  {
+   "name": "Devotional Planner.pdf",
+   "path": "Spiritual Planners/Devotional Planner.pdf"
+  },
+  {
+   "name": "Digitals Planners & Journals (Canva Templates).pdf",
+   "path": "Spiritual Planners/Digitals Planners & Journals (Canva Templates).pdf"
+  },
+  {
+   "name": "Digitals Planners Journals Canva Templates.pdf",
+   "path": "Spiritual Planners/Digitals Planners Journals Canva Templates.pdf"
+  },
+  {
+   "name": "Dream Journal & Diary.pdf",
+   "path": "Spiritual Planners/Dream Journal & Diary.pdf"
+  },
+  {
+   "name": "Faith Based Journal.pdf",
+   "path": "Spiritual Planners/Faith Based Journal.pdf"
+  },
+  {
+   "name": "Gratitude Journal 2.pdf",
+   "path": "Spiritual Planners/Gratitude Journal 2.pdf"
+  },
+  {
+   "name": "Gratitude Journal With Prompts .pdf",
+   "path": "Spiritual Planners/Gratitude Journal With Prompts .pdf"
+  },
+  {
+   "name": "Gratitude Journal With Prompts For Women.pdf",
+   "path": "Spiritual Planners/Gratitude Journal With Prompts For Women.pdf"
+  },
+  {
+   "name": "Gratitude Journal.pdf",
+   "path": "Spiritual Planners/Gratitude Journal.pdf"
+  },
+  {
+   "name": "Law of Attraction Planner Canva.pdf",
+   "path": "Spiritual Planners/Law of Attraction Planner Canva.pdf"
+  },
+  {
+   "name": "Law of Attraction Planner.pdf",
+   "path": "Spiritual Planners/Law of Attraction Planner.pdf"
+  },
+  {
+   "name": "Manifestation Dream Life Journal.pdf",
+   "path": "Spiritual Planners/Manifestation Dream Life Journal.pdf"
+  },
+  {
+   "name": "Manifestation Journal.pdf",
+   "path": "Spiritual Planners/Manifestation Journal.pdf"
+  },
+  {
+   "name": "Manifestation Planner.pdf",
+   "path": "Spiritual Planners/Manifestation Planner.pdf"
+  },
+  {
+   "name": "Prayer Journal 2.pdf",
+   "path": "Spiritual Planners/Prayer Journal 2.pdf"
+  },
+  {
+   "name": "Prayer Journal Bundle.pdf",
+   "path": "Spiritual Planners/Prayer Journal Bundle.pdf"
+  },
+  {
+   "name": "Prayer Journal-2.pdf",
+   "path": "Spiritual Planners/Prayer Journal-2.pdf"
+  },
+  {
+   "name": "Prayer Request Journal.pdf",
+   "path": "Spiritual Planners/Prayer Request Journal.pdf"
+  },
+  {
+   "name": "Spiritual Awakening Workbook.pdf",
+   "path": "Spiritual Planners/Spiritual Awakening Workbook.pdf"
+  },
+  {
+   "name": "Spiritual Planners & Journals Canva.pdf",
+   "path": "Spiritual Planners/Spiritual Planners & Journals Canva.pdf"
+  },
+  {
+   "name": "Spirituality & Awakening Journal.pdf",
+   "path": "Spiritual Planners/Spirituality & Awakening Journal.pdf"
+  },
+  {
+   "name": "Spirituality And Awakening Journal.pdf",
+   "path": "Spiritual Planners/Spirituality And Awakening Journal.pdf"
+  },
+  {
+   "name": "Vision Book Journal.pdf",
+   "path": "Spiritual Planners/Vision Book Journal.pdf"
+  }
+ ],
+ "walking-with-jesus-through-lent-46-day-devotional-ash-wednesday-resurrection-sunday": [
+  {
+   "name": "Lenten-Devotional-Series.zip",
+   "path": "Lenten-Devotional-Series.zip"
+  }
+ ],
+ "etsy-4542956167": [
+  {
+   "name": "Video That Converts.epub",
+   "path": "Video That Converts.epub"
+  }
+ ],
+ "etsy-4479266755": [
+  {
+   "name": "WeeklyWellnessTracker.zip",
+   "path": "WeeklyWellnessTracker.zip"
+  }
+ ],
+ "ultimate-guide-stress-free-christmas": [
+  {
+   "name": "The_Ultimate_Guide_to_a_Stress_Free_Christmas_EN.epub",
+   "path": "The_Ultimate_Guide_to_a_Stress_Free_Christmas_EN.epub"
+  },
+  {
+   "name": "Le_Guide_Ultime_Pour_Un_Noel_Sans_Stress_FR.epub",
+   "path": "Le_Guide_Ultime_Pour_Un_Noel_Sans_Stress_FR.epub"
+  }
+ ],
+ "apple-books-6838911853": [
+  {
+   "name": "Christmas_Simplified_EN.epub",
+   "path": "Christmas_Simplified_EN.epub"
+  },
+  {
+   "name": "Noel_En_Toute_Simplicite_FR.epub",
+   "path": "Noel_En_Toute_Simplicite_FR.epub"
+  }
+ ],
+ "apple-books-6838908579": [
+  {
+   "name": "Noel_En_Toute_Simplicite_FR.epub",
+   "path": "Noel_En_Toute_Simplicite_FR.epub"
+  },
+  {
+   "name": "Christmas_Simplified_EN.epub",
+   "path": "Christmas_Simplified_EN.epub"
+  }
+ ],
+ "faceless-marketing-faceless-instagram-ebook-template": [
+  {
+   "name": "Faceless Marketing.zip",
+   "path": "Faceless Marketing.zip"
+  },
+  {
+   "name": "Marketing sans visage.zip",
+   "path": "Marketing sans visage.zip"
+  }
+ ],
+ "marketing-sans-visage-faceless-instagram-ebook-template-fr": [
+  {
+   "name": "Marketing sans visage.zip",
+   "path": "Marketing sans visage.zip"
+  },
+  {
+   "name": "Faceless Marketing.zip",
+   "path": "Faceless Marketing.zip"
+  }
+ ],
+ "the-ai-marketing-edge": [
+  {
+   "name": "THE AI MARKETING EDGE.epub",
+   "path": "THE AI MARKETING EDGE.epub"
+  }
+ ],
+ "the-ai-marketing-edge-bundle": [
+  {
+   "name": "The AI MARKETING Bundle.zip",
+   "path": "The AI MARKETING Bundle.zip"
+  }
+ ],
+ "cdl-master-library-400000-digital-products": [
+  {
+   "name": "400 000 DigitalsProducts.pdf",
+   "path": "400 000 DigitalsProducts.pdf"
+  },
+  {
+   "name": "400 000 produits digitaux.pdf",
+   "path": "400 000 produits digitaux.pdf"
+  }
+ ],
+ "etsy-4556776979": [
+  {
+   "name": "AI_Marketing_Tracker_Workbook.zip",
+   "path": "etsy-4556776979_AI_Marketing_Tracker_Workbook.zip"
+  }
+ ],
+ "etsy-4556772568": [
+  {
+   "name": "EDGEWORK_Marketing_Planner_Toolkit.zip",
+   "path": "etsy-4556772568_EDGEWORK_Marketing_Planner_Toolkit.zip"
+  }
+ ],
+ "etsy-4556212319": [
+  {
+   "name": "Faith_Entrepreneur_Ideas.pdf",
+   "path": "etsy-4556212319_Faith_Entrepreneur_Ideas.pdf"
+  }
+ ],
+ "etsy-4556210697": [
+  {
+   "name": "Bible_Study_Toolkit.pdf",
+   "path": "etsy-4556210697_Bible_Study_Toolkit.pdf"
+  }
+ ],
+ "etsy-4556217542": [
+  {
+   "name": "Bible_Companion_Guide.pdf",
+   "path": "etsy-4556217542_Bible_Companion_Guide.pdf"
+  }
+ ],
+ "etsy-4556209108": [
+  {
+   "name": "Pastoral_Competency_Assessment.pdf",
+   "path": "etsy-4556209108_Pastoral_Competency_Assessment.pdf"
+  }
+ ],
+ "etsy-4556205590": [
+  {
+   "name": "Strategic_Transformation_Roadmap.pdf",
+   "path": "etsy-4556205590_Strategic_Transformation_Roadmap.pdf"
+  }
+ ],
+ "etsy-4556013869": [
+  {
+   "name": "Bible_Overview_Study_Deck.pdf",
+   "path": "etsy-4556013869_Bible_Overview_Study_Deck.pdf"
+  }
+ ],
+ "etsy-4555999487": [
+  {
+   "name": "The_Sacred_Prompt_Library.zip",
+   "path": "etsy-4555999487_The_Sacred_Prompt_Library.zip"
+  }
+ ],
+ "etsy-4555903023": [
+  {
+   "name": "Bible_Study_SOP_System.zip",
+   "path": "etsy-4555903023_Bible_Study_SOP_System.zip"
+  }
+ ],
+ "etsy-4555877747": [
+  {
+   "name": "The_Bible_The_Method_The_Skill.zip",
+   "path": "etsy-4555877747_The_Bible_The_Method_The_Skill.zip"
+  }
+ ],
+ "etsy-4555870638": [
+  {
+   "name": "Bible_Study_Operating_System.pdf",
+   "path": "etsy-4555870638_Bible_Study_Operating_System.pdf"
+  }
+ ],
+ "etsy-4555858270": [
+  {
+   "name": "Bible_Reading_Tracker_Journal.pdf",
+   "path": "etsy-4555858270_Bible_Reading_Tracker_Journal.pdf"
+  }
+ ],
+ "etsy-4575801449": [
+  {
+   "name": "Bible_Study_QA_Companion.pdf",
+   "path": "etsy-4575801449_Bible_Study_QA_Companion.pdf"
+  }
+ ],
+ "etsy-4568038770": [
+  {
+   "name": "Bible_Study_Guide_Manual.zip",
+   "path": "etsy-4568038770_Bible_Study_Guide_Manual.zip"
+  }
+ ],
+ "etsy-4567219720": [
+  {
+   "name": "Bible_Study_Guide_Bundle.zip",
+   "path": "etsy-4567219720_Bible_Study_Guide_Bundle.zip"
+  }
+ ],
+ "etsy-4561127334": [
+  {
+   "name": "AI_Marketing_Quick_Start_Guide.pdf",
+   "path": "etsy-4561127334_AI_Marketing_Quick_Start_Guide.pdf"
+  }
+ ],
+ "etsy-4561057643": [
+  {
+   "name": "AI_Marketing_Executive_Action_Plan.zip",
+   "path": "etsy-4561057643_AI_Marketing_Executive_Action_Plan.zip"
+  }
+ ],
+ "etsy-4561074930": [
+  {
+   "name": "AI_Marketing_Toolkit_260_Cards.zip",
+   "path": "etsy-4561074930_AI_Marketing_Toolkit_260_Cards.zip"
+  }
+ ],
+ "etsy-4479121975": [
+  {
+   "name": "AI_Marketing_SEO_Mastery_Bundle.zip",
+   "path": "etsy-4479121975_AI_Marketing_SEO_Mastery_Bundle.zip"
+  }
+ ],
+ "etsy-4569411589": [
+  {
+   "name": "Content_Marketing_Guide.zip",
+   "path": "etsy-4569411589_Content_Marketing_Guide.zip"
+  }
+ ],
+ "etsy-4517829497": [
+  {
+   "name": "The_Travel_Companion.zip",
+   "path": "etsy-4517829497_The_Travel_Companion.zip"
+  }
+ ],
+ "etsy-4569454342": [
+  {
+   "name": "Online_Business_Startup_Guide.zip",
+   "path": "etsy-4569454342_Online_Business_Startup_Guide.zip"
+  }
+ ],
+ "etsy-4561114970": [
+  {
+   "name": "AI_Marketing_Complete_Library_Guidebook_Edition.zip",
+   "path": "etsy-4561114970_AI_Marketing_Complete_Library_Guidebook_Edition_v2.zip"
+  }
+ ],
+ "etsy-4561108822": [
+  {
+   "name": "AI_Marketing_Complete_Library_343_Pages.zip",
+   "path": "etsy-4561108822_AI_Marketing_Complete_Library_343_Pages_v2.zip"
+  }
+ ],
+ "etsy-4561070649": [
+  {
+   "name": "AI_Marketing_Complete_Library_147_Pages.zip",
+   "path": "etsy-4561070649_AI_Marketing_Complete_Library_147_Pages_v2.zip"
+  }
+ ],
+ "etsy-4561064631": [
+  {
+   "name": "AI_Marketing_Strategy_Framework_ROI_Calculator.zip",
+   "path": "etsy-4561064631_AI_Marketing_Strategy_Framework_ROI_Calculator_v2.zip"
+  }
+ ],
+ "etsy-4556203420": [
+  {
+   "name": "The_Alabaster_Year_Planner.zip",
+   "path": "etsy-4556203420_The_Alabaster_Year_Planner.zip"
+  }
+ ],
+ "etsy-4556004965": [
+  {
+   "name": "Rituals_The_Ritual_Architecture.zip",
+   "path": "etsy-4556004965_Rituals_The_Ritual_Architecture.zip"
+  }
+ ],
+ "etsy-4617045137": [
+  {
+   "name": "AI_Marketing_Desk_Guide_2026.docx",
+   "path": "etsy-4617045137_AI_Marketing_Desk_Guide_2026.docx"
+  }
+ ],
+ "etsy-4573812695": [
+  {
+   "name": "Speaking_French_Without_Freezing.pdf",
+   "path": "etsy-4573812695_Speaking_French_Without_Freezing.pdf"
+  }
+ ],
+ "etsy-4573859880": [
+  {
+   "name": "Speaking_Yoruba.pdf",
+   "path": "etsy-4573859880_Speaking_Yoruba.pdf"
+  }
+ ],
+ "etsy-4512199632": [
+  {
+   "name": "Funeral_Memorial_Planning_Guide.pdf",
+   "path": "etsy-4512199632_Funeral_Memorial_Planning_Guide.pdf"
+  },
+  {
+   "name": "Funeral_Planning_Template.pdf",
+   "path": "etsy-4512199632_Funeral_Planning_Template.pdf"
+  }
+ ],
+ "etsy-4554772054": [
+  {
+   "name": "La_boussole_biblique_FR.pdf",
+   "path": "La_boussole_biblique_FR.pdf"
+  },
+  {
+   "name": "The_Scripture_Compass_EN.pdf",
+   "path": "The_Scripture_Compass_EN.pdf"
+  }
+ ],
+ "etsy-4555850648": [
+  {
+   "name": "The_Sacred_Canon_Workbook.pdf",
+   "path": "The_Sacred_Canon_Workbook.pdf"
+  }
+ ],
+ "etsy-4555854693": [
+  {
+   "name": "The_Bible_Compendium_Cheat_Sheet.pdf",
+   "path": "Bible Study Cheat Sheet/The_Bible_Compendium_Cheat_Sheet.pdf"
+  }
+ ],
+ "etsy-4623098079": [
+  {
+   "name": "Beauty_Price_List_Bundle_EN.pptx",
+   "path": "Beauty Business Bundle/Beauty_Price_List_Bundle_EN.pptx"
+  }
+ ],
+ "etsy-4623813287": [
+  {
+   "name": "Beauty_Branding_Kit_FR.pptx",
+   "path": "Beauty Business Bundle/Beauty_Branding_Kit_FR.pptx"
+  }
+ ],
+ "etsy-4649449763": [
+  {
+   "name": "CDB_Cartes-Educatives_FR.zip",
+   "path": "CDB_Cartes-Educatives_FR.zip"
+  },
+  {
+   "name": "CDB_Kids-Flash-Cards_EN.zip",
+   "path": "CDB_Kids-Flash-Cards_EN.zip"
+  }
+ ],
+ "etsy-4649437358": [
+  {
+   "name": "CDB_Bons-Cadeaux-Fidelite_FR.zip",
+   "path": "CDB_Bons-Cadeaux-Fidelite_FR.zip"
+  },
+  {
+   "name": "CDB_Beauty-Gift-Loyalty_EN.zip",
+   "path": "CDB_Beauty-Gift-Loyalty_EN.zip"
+  }
+ ],
+ "etsy-4649403230": [
+  {
+   "name": "CDB_Affiches-Wall-Art_2x3.zip",
+   "path": "CDB_Affiches-Wall-Art_2x3.zip"
+  },
+  {
+   "name": "CDB_Affiches-Wall-Art_3x4.zip",
+   "path": "CDB_Affiches-Wall-Art_3x4.zip"
+  },
+  {
+   "name": "CDB_Affiches-Wall-Art_4x5_11x14.zip",
+   "path": "CDB_Affiches-Wall-Art_4x5_11x14.zip"
+  },
+  {
+   "name": "CDB_Affiches-Wall-Art_5x7.zip",
+   "path": "CDB_Affiches-Wall-Art_5x7.zip"
+  },
+  {
+   "name": "CDB_Affiches-Wall-Art_ISO-A.zip",
+   "path": "CDB_Affiches-Wall-Art_ISO-A.zip"
+  }
+ ],
+ "etsy-4623375699": [
+  {
+   "name": "Beauty_Aftercare_Cards_FR.pptx",
+   "path": "Beauty Business Bundle/Beauty_Aftercare_Cards_FR.pptx"
+  }
+ ],
+ "etsy-4624733718": [
+  {
+   "name": "Maison_Eclat_Beauty_Consultation_Forms_EN.pptx",
+   "path": "Beauty Business Bundle/Maison_Eclat_Beauty_Consultation_Forms_EN.pptx"
+  }
+ ],
+ "etsy-4623387359": [
+  {
+   "name": "Beauty_Studio_Welcome_Guide.pdf",
+   "path": "etsy-4623387359_Beauty_Studio_Welcome_Guide.pdf"
+  }
+ ],
+ "etsy-4556937409": [
+  {
+   "name": "Maitriser_le_Kituba.pdf",
+   "path": "etsy-4556937409_Maitriser_le_Kituba.pdf"
+  },
+  {
+   "name": "Maitriser_le_Kituba.epub",
+   "path": "etsy-4556937409_Maitriser_le_Kituba.epub"
+  }
+ ],
+ "etsy-4535762176": [
+  {
+   "name": "AI_Marketing_Edge_Playbook.pdf",
+   "path": "etsy-4535762176_AI_Marketing_Edge_Playbook_CDB.pdf"
+  }
+ ],
+ "etsy-4556199127": [
+  {
+   "name": "Cartes_Ancien_Testament_FR_A4.pdf",
+   "path": "Cartes_Ancien_Testament_FR_A4.pdf"
+  },
+  {
+   "name": "Cartes_Ancien_Testament_FR_Letter.pdf",
+   "path": "Cartes_Ancien_Testament_FR_Letter.pdf"
+  },
+  {
+   "name": "Cartes_Ancien_Testament_FR_Ecran.pdf",
+   "path": "Cartes_Ancien_Testament_FR_Ecran.pdf"
+  },
+  {
+   "name": "Old_Testament_Study_Cards_EN_Letter.pdf",
+   "path": "Old_Testament_Study_Cards_EN_Letter.pdf"
+  },
+  {
+   "name": "Old_Testament_Study_Cards_EN_A4.pdf",
+   "path": "Old_Testament_Study_Cards_EN_A4.pdf"
+  },
+  {
+   "name": "Old_Testament_Study_Cards_EN_Screen.pdf",
+   "path": "Old_Testament_Study_Cards_EN_Screen.pdf"
+  }
+ ],
+ "apple-books-6843052713": [
+  {
+   "name": "From_Library_to_Catalog_EN.epub",
+   "path": "From_Library_to_Catalog_EN.epub"
+  },
+  {
+   "name": "De_la_Bibliotheque_au_Catalogue_FR.epub",
+   "path": "De_la_Bibliotheque_au_Catalogue_FR.epub"
+  }
+ ],
+ "apple-books-6843050582": [
+  {
+   "name": "De_la_Bibliotheque_au_Catalogue_FR.epub",
+   "path": "De_la_Bibliotheque_au_Catalogue_FR.epub"
+  },
+  {
+   "name": "From_Library_to_Catalog_EN.epub",
+   "path": "From_Library_to_Catalog_EN.epub"
+  }
+ ],
+ "apple-books-6843301285": [
+  {
+   "name": "Follow_Through_EN.epub",
+   "path": "Follow_Through_EN.epub"
+  }
+ ],
+ "one-answer-at-a-time": [
+  {
+   "name": "One_Answer_at_a_Time_EN.epub",
+   "path": "One_Answer_at_a_Time_EN.epub"
+  }
+ ],
+ "une-reponse-a-la-fois": [
+  {
+   "name": "Une_reponse_a_la_fois_FR.epub",
+   "path": "Une_reponse_a_la_fois_FR.epub"
+  }
+ ],
+ "the-shirt-they-wear-again": [
+  {
+   "name": "The_Shirt_They_Wear_Again_EN.epub",
+   "path": "The_Shirt_They_Wear_Again_EN.epub"
+  }
+ ],
+ "le-t-shirt-quon-remet": [
+  {
+   "name": "Le_t-shirt_qu_on_remet_FR.epub",
+   "path": "Le_t-shirt_qu_on_remet_FR.epub"
+  }
+ ],
+ "here-let-me-show-you": [
+  {
+   "name": "Here_Let_Me_Show_You_EN.epub",
+   "path": "Here_Let_Me_Show_You_EN.epub"
+  }
+ ],
+ "attendez-je-vous-montre": [
+  {
+   "name": "Attendez_je_vous_montre_FR.epub",
+   "path": "Attendez_je_vous_montre_FR.epub"
+  }
+ ],
+ "three-customers-first": [
+  {
+   "name": "Three_Customers_First_EN.epub",
+   "path": "Three_Customers_First_EN.epub"
+  }
+ ],
+ "trois-clients-dabord": [
+  {
+   "name": "Trois_clients_dabord_FR.epub",
+   "path": "Trois_clients_dabord_FR.epub"
+  }
+ ],
+ "the-page-missing-from-the-box": [
+  {
+   "name": "The_Page_Missing_from_the_Box_EN.epub",
+   "path": "The_Page_Missing_from_the_Box_EN.epub"
+  }
+ ],
+ "la-page-qui-manquait-dans-la-boite": [
+  {
+   "name": "La_page_qui_manquait_dans_la_boite_FR.epub",
+   "path": "La_page_qui_manquait_dans_la_boite_FR.epub"
+  }
+ ],
+ "one-more-leg-to-stand-on": [
+  {
+   "name": "One_More_Leg_to_Stand_On_EN.epub",
+   "path": "One_More_Leg_to_Stand_On_EN.epub"
+  }
+ ],
+ "un-pied-de-plus-sous-la-table": [
+  {
+   "name": "Un_pied_de_plus_sous_la_table_FR.epub",
+   "path": "Un_pied_de_plus_sous_la_table_FR.epub"
+  }
+ ],
+ "the-first-revenue-stream": [
+  {
+   "name": "The_First_Revenue_Stream_EN.epub",
+   "path": "The_First_Revenue_Stream_EN.epub"
+  }
+ ],
+ "the-wedding-one-decision-at-a-time": [
+  {
+   "name": "The_Wedding_One_Decision_at_a_Time_EN.epub",
+   "path": "The_Wedding_One_Decision_at_a_Time_EN.epub"
+  }
+ ],
+ "le-mariage-decision-par-decision": [
+  {
+   "name": "Le_Mariage_decision_par_decision_FR.epub",
+   "path": "Le_Mariage_decision_par_decision_FR.epub"
+  }
+ ],
+ "is-that-one-of-yours": [
+  {
+   "name": "Is_That_One_of_Yours_EN.epub",
+   "path": "Is_That_One_of_Yours_EN.epub"
+  }
+ ],
+ "elle-est-de-vous-cette-photo": [
+  {
+   "name": "Elle_est_de_vous_cette_photo_FR.epub",
+   "path": "Elle_est_de_vous_cette_photo_FR.epub"
+  }
+ ],
+ "the-valentines-day-blueprint": [
+  {
+   "name": "The_Valentines_Day_Blueprint_EN.epub",
+   "path": "The_Valentines_Day_Blueprint_EN.epub"
+  }
+ ],
+ "saint-valentin-mode-demploi": [
+  {
+   "name": "Saint-Valentin_mode_d_emploi_FR.epub",
+   "path": "Saint-Valentin_mode_d_emploi_FR.epub"
+  }
+ ],
+ "where-were-we": [
+  {
+   "name": "Where_Were_We_EN.epub",
+   "path": "Where_Were_We_EN.epub"
+  }
+ ],
+ "on-en-etait-ou": [
+  {
+   "name": "On_en_etait_ou_FR.epub",
+   "path": "On_en_etait_ou_FR.epub"
+  }
+ ],
+ "learning-kituba": [
+  {
+   "name": "Learning_Kituba_EN.epub",
+   "path": "Kituba_Slowly_EN.epub"
+  }
+ ],
+ "apprendre-le-kituba": [
+  {
+   "name": "Apprendre_le_kituba_FR.epub",
+   "path": "Kituba_doucement_FR.epub"
+  }
+ ],
+ "small-affiliate-program": [
+  {
+   "name": "Their_Fair_Share_EN.epub",
+   "path": "Their_Fair_Share_EN.epub"
+  }
+ ],
+ "petit-programme-affiliation": [
+  {
+   "name": "La_part_des_autres_FR.epub",
+   "path": "La_part_des_autres_FR.epub"
+  }
+ ],
+ "questions-you-keep-getting": [
+  {
+   "name": "Still_True_Next_Year_EN.epub",
+   "path": "Still_True_Next_Year_EN.epub"
+  }
+ ],
+ "repondre-questions-qui-reviennent": [
+  {
+   "name": "Encore_vrai_lan_prochain_FR.epub",
+   "path": "Encore_vrai_lan_prochain_FR.epub"
+  }
+ ],
+ "we-met-on-saturday": [
+  {
+   "name": "We_Met_on_Saturday_EN.epub",
+   "path": "We_Met_on_Saturday_EN.epub"
+  }
+ ],
+ "on-sest-croises-samedi": [
+  {
+   "name": "On_sest_croises_samedi_FR.epub",
+   "path": "On_sest_croises_samedi_FR.epub"
+  }
+ ],
+ "theyd-rather-not-say": [
+  {
+   "name": "Theyd_Rather_Not_Say_EN.epub",
+   "path": "Theyd_Rather_Not_Say_EN.epub"
+  }
+ ],
+ "sans-avoir-a-le-dire": [
+  {
+   "name": "Sans_avoir_a_le_dire_FR.epub",
+   "path": "Sans_avoir_a_le_dire_FR.epub"
+  }
+ ],
+ "a-friend-sent-me": [
+  {
+   "name": "A_Friend_Sent_Me_EN.epub",
+   "path": "A_Friend_Sent_Me_EN.epub"
+  }
+ ],
+ "de-la-part-dune-amie": [
+  {
+   "name": "De_la_part_dune_amie_FR.epub",
+   "path": "De_la_part_dune_amie_FR.epub"
+  }
+ ],
+ "who-gets-this-one": [
+  {
+   "name": "Who_Gets_This_One_EN.epub",
+   "path": "Who_Gets_This_One_EN.epub"
+  }
+ ],
+ "chacun-son-courrier": [
+  {
+   "name": "Chacun_son_courrier_FR.epub",
+   "path": "Chacun_son_courrier_FR.epub"
+  }
+ ],
+ "anything-else": [
+  {
+   "name": "Anything_Else_EN.epub",
+   "path": "Anything_Else_EN.epub"
+  }
+ ],
+ "et-avec-ceci": [
+  {
+   "name": "Et_avec_ceci_FR.epub",
+   "path": "Et_avec_ceci_FR.epub"
+  }
+ ],
+ "small-useful-finished": [
+  {
+   "name": "Small_Useful_Finished_EN.epub",
+   "path": "Small_Useful_Finished_EN.epub"
+  }
+ ],
+ "petit-utile-fini": [
+  {
+   "name": "Petit_utile_fini_FR.epub",
+   "path": "Petit_utile_fini_FR.epub"
+  }
+ ],
+ "worth-recommending": [
+  {
+   "name": "Worth_Recommending_EN.epub",
+   "path": "Worth_Recommending_EN.epub"
+  }
+ ],
+ "ce-qui-merite-detre-recommande": [
+  {
+   "name": "Ce_qui_merite_d_etre_recommande_FR.epub",
+   "path": "Ce_qui_merite_d_etre_recommande_FR.epub"
+  }
+ ],
+ "write-to-the-people-who-said-yes": [
+  {
+   "name": "Write_to_the_People_Who_Said_Yes_EN.epub",
+   "path": "Write_to_the_People_Who_Said_Yes_EN.epub"
+  }
+ ],
+ "ecrire-a-ceux-qui-ont-dit-oui": [
+  {
+   "name": "Ecrire_a_ceux_qui_ont_dit_oui_FR.epub",
+   "path": "Ecrire_a_ceux_qui_ont_dit_oui_FR.epub"
+  }
+ ],
+ "before-you-put-your-name-on-it": [
+  {
+   "name": "Before_You_Put_Your_Name_on_It_EN.epub",
+   "path": "Before_You_Put_Your_Name_on_It_EN.epub"
+  }
+ ],
+ "avant-dy-mettre-votre-nom": [
+  {
+   "name": "Avant_Dy_Mettre_Votre_Nom_FR.epub",
+   "path": "Avant_Dy_Mettre_Votre_Nom_FR.epub"
+  }
+ ],
+ "the-shop-in-their-pocket": [
+  {
+   "name": "The_Shop_in_Their_Pocket_EN.epub",
+   "path": "The_Shop_in_Their_Pocket_EN.epub"
+  }
+ ],
+ "la-boutique-dans-leur-poche": [
+  {
+   "name": "La_Boutique_Dans_Leur_Poche_FR.epub",
+   "path": "La_Boutique_Dans_Leur_Poche_FR.epub"
+  }
+ ],
+ "ton-premier-produit-digital-en-7-jours": [
+  {
+   "name": "Ton_premier_produit_digital_en_7_jours_FR.epub",
+   "path": "Ton_premier_produit_digital_en_7_jours_FR.epub"
+  }
+ ],
+ "your-first-digital-product-in-7-days": [
+  {
+   "name": "Your_First_Digital_Product_in_7_Days_EN.epub",
+   "path": "Your_First_Digital_Product_in_7_Days_EN.epub"
+  }
+ ],
+ "30-prompts-ia-contenu-petit-business": [
+  {
+   "name": "30_prompts_IA_contenu_petit_business_FR.epub",
+   "path": "30_prompts_IA_contenu_petit_business_FR.epub"
+  }
+ ],
+ "30-ai-prompts-small-business-content": [
+  {
+   "name": "30_AI_Prompts_Small_Business_Content_EN.epub",
+   "path": "30_AI_Prompts_Small_Business_Content_EN.epub"
+  }
+ ]
 }

@@ -1177,4 +1177,40 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=questions-you-keep-getting&amp;lang=fr" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=questions-you-keep-getting&amp;lang=en" />
   </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=ton-premier-produit-digital-en-7-jours&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=ton-premier-produit-digital-en-7-jours&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=ton-premier-produit-digital-en-7-jours&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=ton-premier-produit-digital-en-7-jours&amp;lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=ton-premier-produit-digital-en-7-jours&amp;lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=ton-premier-produit-digital-en-7-jours&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=ton-premier-produit-digital-en-7-jours&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=ton-premier-produit-digital-en-7-jours&amp;lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=30-idees-produits-digitaux-sans-audience&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=30-idees-produits-digitaux-sans-audience&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=30-idees-produits-digitaux-sans-audience&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=30-idees-produits-digitaux-sans-audience&amp;lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=30-idees-produits-digitaux-sans-audience&amp;lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=30-idees-produits-digitaux-sans-audience&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=30-idees-produits-digitaux-sans-audience&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=30-idees-produits-digitaux-sans-audience&amp;lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=30-prompts-ia-contenu-petit-business&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=30-prompts-ia-contenu-petit-business&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=30-prompts-ia-contenu-petit-business&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=30-prompts-ia-contenu-petit-business&amp;lang=en" />
+  </url>
+  <url>
+    <loc>https://cdbprojects.com/product.html?id=30-prompts-ia-contenu-petit-business&amp;lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cdbprojects.com/product.html?id=30-prompts-ia-contenu-petit-business&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cdbprojects.com/product.html?id=30-prompts-ia-contenu-petit-business&amp;lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cdbprojects.com/product.html?id=30-prompts-ia-contenu-petit-business&amp;lang=en" />
+  </url>
 </urlset>

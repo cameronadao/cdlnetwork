@@ -81,6 +81,8 @@
     "the-first-revenue-stream": "https://buy.stripe.com/00waEX9LS0vsdLOdjJ4Vy1X",
     "the-wedding-one-decision-at-a-time": {fr:"https://buy.stripe.com/dRm3cv9LS7XUcHK1B14Vy22",en:"https://buy.stripe.com/dRm7sL8HO3HE4be0wX4Vy23"},
     "the-valentines-day-blueprint": {fr:"https://buy.stripe.com/3cIeVdbU03HE8rugvV4Vy29",en:"https://buy.stripe.com/14A7sL6zGfqm5ficfF4Vy28"},
+    "ton-premier-produit-digital-en-7-jours": {fr:"https://buy.stripe.com/00w6oH2jq6TQcHKcfF4Vy2l",en:"https://buy.stripe.com/3cIbJ18HO3HE37agvV4Vy2m"},
+    "30-prompts-ia-contenu-petit-business": {fr:"https://buy.stripe.com/3cI7sL1fmfqm6jmdjJ4Vy2n",en:"https://buy.stripe.com/9B6aEXgag5PM4be3J94Vy2o"},
     "questions-you-keep-getting": {fr:"https://buy.stripe.com/8x200j0bia622361B14Vy2j",en:"https://buy.stripe.com/cNiaEX8HOcea37a3J94Vy2k"},
     "small-affiliate-program": {fr:"https://buy.stripe.com/4gM8wP1fma626jmgvV4Vy2h",en:"https://buy.stripe.com/cNi8wP7DK7XU6jmgvV4Vy2i"},
     "learning-kituba": {fr:"https://buy.stripe.com/cNi9AT9LSba6fTW5Rh4Vy2c",en:"https://buy.stripe.com/4gM7sL9LScea7nq3J94Vy2d"},

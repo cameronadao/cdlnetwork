@@ -41,3 +41,6 @@
 /prestations /prestations.html 200
 
 /notre-histoire /notre-histoire.html 200
+
+/assets/downloads/30_idees_produits_digitaux_sans_audience_FR.epub /api/free-guide?lang=fr 200!
+/assets/downloads/30_Digital_Product_Ideas_Without_an_Audience_EN.epub /api/free-guide?lang=en 200!
