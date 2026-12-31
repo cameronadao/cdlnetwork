@@ -139,7 +139,9 @@
     "aliases": [
       "family-niche-markets"
     ],
-    "products": ["etsy-4512199632"],
+    "products": [
+      "etsy-4512199632"
+    ],
     "subcategories": [
       {
         "id": "holidays",
@@ -259,6 +261,7 @@
     "products": [
       "the-valentines-day-blueprint",
       "the-wedding-one-decision-at-a-time",
+      "handmade-wedding-favors",
       "the-resonance-blueprint",
       "the-art-of-the-first-date-masterclass-guide"
     ],
