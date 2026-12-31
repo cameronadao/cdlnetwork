@@ -22,17 +22,17 @@
       "EPUB"
     ],
     "publishedAt": "2026-12-31T12:00:00+01:00",
-    "cover": "/assets/images/handmade-wedding-favors-en-0.jpg",
+    "cover": "https://cdb-delivery.cameronadao.workers.dev/cover/en",
     "covers": {
-      "en": "/assets/images/handmade-wedding-favors-en-0.jpg",
-      "fr": "/assets/images/handmade-wedding-favors-fr-0.jpg"
+      "en": "https://cdb-delivery.cameronadao.workers.dev/cover/en",
+      "fr": "https://cdb-delivery.cameronadao.workers.dev/cover/fr"
     },
     "gallery": {
       "en": [
-        "/assets/images/handmade-wedding-favors-en-0.jpg"
+        "https://cdb-delivery.cameronadao.workers.dev/cover/en"
       ],
       "fr": [
-        "/assets/images/handmade-wedding-favors-fr-0.jpg"
+        "https://cdb-delivery.cameronadao.workers.dev/cover/fr"
       ]
     },
     "status": "published",
