@@ -1,4 +1,8 @@
 {
+  "priere-affirmative-5-temps": ["par-ou-commencer-la-bible", "routine-developpement-personnel-durable"],
+  "choisir-cadeaux-invites-mariage": ["12-idees-cadeaux-invites-mariage", "retroplanning-cadeaux-invites-mariage", "devis-traiteur-mariage-prix-par-personne"],
+  "12-idees-cadeaux-invites-mariage": ["choisir-cadeaux-invites-mariage", "retroplanning-cadeaux-invites-mariage", "organiser-grand-repas-famille-sans-epuisement"],
+  "retroplanning-cadeaux-invites-mariage": ["choisir-cadeaux-invites-mariage", "12-idees-cadeaux-invites-mariage", "prestataire-mariage-annule-que-recuperer"],
   "par-ou-commencer-la-bible": {"fr": ["routine-developpement-personnel-durable", "analyser-discographie-nourrir-creativite", "lingala-ou-kituba-lequel-apprendre"], "en": ["routine-developpement-personnel-durable", "analyser-discographie-nourrir-creativite", "enregistrer-langue-grands-parents-telephone"]},
   "the-ai-marketing-edge-strategie-2027": ["adapter-strategie-marketing-ere-ia", "choisir-premier-chantier-ia-marketing", "valider-idee-entreprise-methode-fondations", "ia-promouvoir-sa-marque"],
   "adapter-strategie-marketing-ere-ia": ["the-ai-marketing-edge-strategie-2027", "choisir-premier-chantier-ia-marketing", "faceless-instagram-proof-before-passive-income", "ia-promouvoir-sa-marque"],

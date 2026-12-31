@@ -1,5 +1,1844 @@
 [
   {
+    "id": "priere-affirmative-5-temps",
+    "audience": "daily-grace-room",
+    "title": {
+      "fr": "« S'il te plaît, fais que… » : passer de la demande qui tourne en rond à une prière affirmative en 5 temps",
+      "en": "\"Please, just make it…\" : from the request that goes in circles to affirmative prayer in five steps"
+    },
+    "seoTitle": {
+      "fr": "Prière affirmative en 5 temps : sortir de la demande qui tourne en rond | CDB Projects",
+      "en": "Affirmative Prayer in Five Steps: Leaving the Looping Plea Behind | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Ta prière tourne en rond le soir ? Distingue plainte, demande et affirmation, adoucis la phrase qui te serre la gorge et déploie-la en 5 temps.",
+      "en": "Does your prayer go in circles at night? Tell complaint, request, and affirmation apart, soften the sentence that tightens your throat, and unfold it in five steps."
+    },
+    "summary": {
+      "fr": "Il est tard, tu relis la même demande que la veille et tu la réécris presque à l'identique. Voici comment passer de la phrase qui tourne en rond à une prière affirmative en cinq temps.",
+      "en": "It is late, you reread the same request as last night and rewrite it almost word for word. Here is how to turn a looping plea into a five-step affirmative prayer."
+    },
+    "category": {
+      "fr": "Prière · Méthode",
+      "en": "Prayer · How-to"
+    },
+    "publishedAt": "2026-12-31",
+    "image": {
+      "fr": "/assets/images/editorial/priere-affirmative-5-temps-photo.webp",
+      "en": "/assets/images/editorial/affirmative-prayer-five-steps-photo.webp"
+    },
+    "imageAlt": {
+      "fr": "Un carnet ouvert sur une table le soir, une phrase raturée puis réécrite, un crayon posé à côté, lumière chaude",
+      "en": "An open notebook on a table at night, one sentence crossed out and rewritten, a pencil beside it, warm light"
+    },
+    "url": {
+      "fr": "/article-priere-affirmative-5-temps.html?lang=fr",
+      "en": "/article-affirmative-prayer-five-steps.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/fr/produits/affirmative-prayer-21-day-journal/",
+      "en": "/en/products/affirmative-prayer-21-day-journal/"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir Prière affirmative",
+      "en": "See Affirmative Prayer"
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "Il est tard, tu rouvres ton carnet et tu relis la même phrase que la veille : « S'il te plaît, fais que ça s'arrange. » Tu l'effaces, tu la réécris presque à l'identique, puis tu refermes le carnet avec l'impression d'avoir seulement remué ton inquiétude.",
+          "en": "It is late, you open your notebook again, and you reread the same sentence as last night: \"Please, just make it work out.\" You cross it out, rewrite it almost word for word, then close the notebook feeling you have only stirred your worry."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ce moment ne dit rien de ta foi ni de ta valeur. Tes mots tournent autour du souhait sans encore le nommer : « fais que je ne tremble pas », « fais que ce soit vite fini », « fais que je n'aie plus peur ». Plus tu répètes la phrase, plus elle sonne comme une supplique dont tu t'excuses presque.",
+          "en": "That moment says nothing about your faith or your worth. Your words are circling the wish without naming it: \"please don't let me shake,\" \"please let this be over quickly,\" \"please take this fear away.\" The more you repeat the sentence, the more it sounds like a plea you are almost apologizing for."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La réponse courte : distingue plainte, demande et affirmation, adoucis la phrase qui serre la gorge, puis déploie-la en cinq temps en dix minutes. Voici comment, pas à pas, avec un simple carnet.",
+          "en": "The short answer: tell complaint, request, and affirmation apart, soften the sentence that tightens your throat, then unfold it in five steps over ten minutes. Here is how, step by step, with nothing more than a notebook."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Le détail qui bloque : une phrase formulée uniquement contre",
+          "en": "The detail that blocks it: a sentence built only against"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Le blocage tient souvent à un détail : la phrase ne dit que ce que tu veux fuir, jamais ce que tu veux vivre. « Je ne veux plus avoir peur » décrit le manque, sans donner de direction. La prière devient une liste d'urgences relue chaque soir, et le doute s'installe.",
+          "en": "The block often comes down to one detail: the sentence says only what you want to escape, never what you want to live. \"I don't want to be afraid anymore\" describes the lack, without giving a direction. Prayer becomes a list of emergencies reread every night, and doubt settles in."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Plainte, demande, affirmation : trois formulations",
+          "en": "Complaint, request, affirmation: three ways of wording a wish"
+        },
+        "headers": {
+          "fr": [
+            "Formulation",
+            "Ce qu'elle fait",
+            "Exemple"
+          ],
+          "en": [
+            "Wording",
+            "What it does",
+            "Example"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Plainte",
+              "Décrit le manque",
+              "« Je n'en peux plus, rien ne s'arrange. »"
+            ],
+            [
+              "Demande",
+              "Ouvre à l'aide",
+              "« Aide-moi à traverser cette semaine. »"
+            ],
+            [
+              "Affirmation",
+              "Donne un cap",
+              "« Je traverse cette semaine pas à pas, avec le calme dont j'ai besoin pour aujourd'hui. »"
+            ]
+          ],
+          "en": [
+            [
+              "Complaint",
+              "Describes the lack",
+              "\"I can't take this anymore, nothing is working out.\""
+            ],
+            [
+              "Request",
+              "Opens to help",
+              "\"Help me get through this week.\""
+            ],
+            [
+              "Affirmation",
+              "Sets a course",
+              "\"I am getting through this week step by step, with the calm I need for today.\""
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Le chapitre 1 du livre distingue ces trois formulations. La demande garde sa place, mais l'affirmation change ta posture : tu sais vers quoi tu vas, pas seulement ce que tu fuis.",
+          "en": "Chapter 1 of the book distinguishes these three wordings. The request keeps its place, but the affirmation changes your posture: you know where you are headed, not only what you are fleeing."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Encore faut-il que la phrase soit prononçable. « Je suis totalement serein » quand tout tremble ajoute de la culpabilité au lieu d'apaiser. Le livre le dit simplement, au chapitre 1 :",
+          "en": "The sentence still has to be speakable. \"I am completely serene\" while everything is shaking adds guilt instead of easing anything. The book puts it simply, in chapter 1:"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "« Si une phrase te serre la gorge, elle est à reformuler. »",
+          "en": "\"If a sentence tightens your throat, it needs rewording.\""
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "C'est le test le plus fiable : une bonne affirmation est courte, juste, dicible à voix haute sans te mentir. « J'apprends à revenir au calme, une respiration à la fois » vaut mieux qu'une phrase intense que tu ne crois pas.",
+          "en": "That is the most reliable test: a good affirmation is short, honest, and sayable out loud without lying to yourself. \"I am learning to come back to calm, one breath at a time\" beats an intense sentence you do not believe."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "L'exemple suivi : Inès, la veille d'une présentation",
+          "en": "The worked example: Sofia, the night before a presentation"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Exemple fictif : Inès, personnage inventé, présente un projet demain matin. Le soir, sa phrase tourne en rond : « S'il te plaît, fais que je ne tremble pas. » De près, elle souhaite surtout parler lentement, rester claire sur ses trois idées, et ne pas tout contrôler. Sa prière, selon les cinq temps du chapitre 3 :",
+          "en": "Fictional example: Sofia, an invented character, presents a project tomorrow morning. Tonight, her sentence goes in circles: \"Please, just don't let me shake.\" Up close, what she wants is to speak slowly, stay clear about her three ideas, and stop trying to control everything. Her prayer, following the five steps of chapter 3:"
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Reconnaître : « Je reconnais une présence plus grande que mon inquiétude de ce soir. »",
+            "S'unir : « Je m'y relie en respirant lentement, je ne suis pas seule face à demain. »",
+            "Affirmer : « Je présente mes idées une à une, avec les mots simples que je connais. »",
+            "Remercier : « Merci pour le travail déjà fait et pour les personnes qui m'écouteront. »",
+            "Lâcher prise : « Je prépare mes notes ce soir, et je laisse le reste se déployer. »"
+          ],
+          "en": [
+            "Recognize: \"I recognize a presence greater than tonight's worry.\"",
+            "Unite: \"I connect with it as I breathe slowly; I am not alone facing tomorrow.\"",
+            "Affirm: \"I present my ideas one by one, in the simple words I know.\"",
+            "Give thanks: \"Thank you for the work already done and for the people who will listen.\"",
+            "Release: \"I prepare my notes tonight, and I let the rest unfold.\""
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ce qu'Inès a fait ce soir-là : elle a préparé ses notes, écrit ses cinq phrases, puis refermé le carnet. Aucune de ces phrases ne garantit le résultat de demain. Elles changent la place qu'elle occupe ce soir : elle sait ce qu'elle prépare, ce qu'elle demande, et ce qu'elle laisse aller.",
+          "en": "What Sofia did that night: she prepared her notes, wrote her five sentences, then closed the notebook. None of these sentences guarantees tomorrow's outcome. They change the place she stands in tonight: she knows what she is preparing, what she is asking for, and what she is letting go."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les phrases à copier, puis à adoucir",
+          "en": "Sentences to copy, then to soften"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Si ta phrase du soir te serre la gorge, ne la force pas : adoucis-la d'un cran, jusqu'à pouvoir la dire sans te mentir. Trois exemples, à adapter à ta situation :",
+          "en": "If tonight's sentence tightens your throat, do not force it: soften it by one notch, until you can say it without lying to yourself. Three examples, to adapt to your situation:"
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Adoucir une phrase qui serre la gorge",
+          "en": "Softening a sentence that tightens your throat"
+        },
+        "headers": {
+          "fr": [
+            "Phrase qui serre",
+            "Version plus dicible"
+          ],
+          "en": [
+            "Sentence that tightens",
+            "A more sayable version"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "« Je suis totalement serein. »",
+              "« J'apprends à revenir au calme, une respiration à la fois. »"
+            ],
+            [
+              "« Je n'ai plus peur. »",
+              "« J'avance avec ma peur, un pas à la fois, pour aujourd'hui. »"
+            ],
+            [
+              "« Tout va s'arranger demain. »",
+              "« Je fais ce qui dépend de moi ce soir, et je laisse le reste à demain. »"
+            ]
+          ],
+          "en": [
+            [
+              "\"I am completely serene.\"",
+              "\"I am learning to come back to calm, one breath at a time.\""
+            ],
+            [
+              "\"I am not afraid anymore.\"",
+              "\"I move forward with my fear, one step at a time, for today.\""
+            ],
+            [
+              "\"Everything will work out tomorrow.\"",
+              "\"I do what depends on me tonight, and I leave the rest to tomorrow.\""
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Trois adoucissants suffisent souvent : « j'apprends », « aujourd'hui », « pas à pas ». Ils ne réduisent pas ton souhait ; ils le rendent prononçable ce soir.",
+          "en": "Three softeners are often enough: \"I am learning,\" \"today,\" \"step by step.\" They do not shrink your wish; they make it speakable tonight."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Le geste à essayer ce soir, en dix minutes",
+          "en": "The move to try tonight, in ten minutes"
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Écris ton souhait en trois versions : plainte, demande, affirmation. Une phrase chacune, sans te censurer.",
+            "Lis l'affirmation à voix haute, lentement, deux fois. Si elle te serre la gorge, adoucis-la jusqu'à pouvoir la dire sans te mentir.",
+            "Déploie-la en cinq temps : reconnaître, s'unir, affirmer, remercier, lâcher prise. Une phrase par temps suffit."
+          ],
+          "en": [
+            "Write your wish in three versions: complaint, request, affirmation. One sentence each, without censoring yourself.",
+            "Read the affirmation out loud, slowly, twice. If it tightens your throat, soften it until you can say it without lying to yourself.",
+            "Unfold it in five steps: recognize, unite, affirm, give thanks, release. One sentence per step is enough."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pour vérifier ce qui a changé, note en une ligne, avant et après, ce que tu ressens : apaisement, résistance, indifférence. Tout est une information utile. Si la phrase d'après est plus dicible que celle d'avant, le geste a fonctionné, même si la situation, elle, n'a pas encore bougé.",
+          "en": "To check what changed, note in one line, before and after, what you feel: relief, resistance, indifference. All of it is useful information. If the after-sentence is more sayable than the before-sentence, the move worked, even if the situation itself has not moved yet."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "La fiche à garder : les cinq temps",
+          "en": "The sheet to keep: the five steps"
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Fiche des cinq temps à remplir",
+          "en": "Five-step sheet to fill in"
+        },
+        "headers": {
+          "fr": [
+            "Temps",
+            "La question à te poser",
+            "Ta phrase"
+          ],
+          "en": [
+            "Step",
+            "The question to ask yourself",
+            "Your sentence"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "1. Reconnaître",
+              "Qu'est-ce qui est plus grand que mon inquiétude de ce soir ?",
+              ""
+            ],
+            [
+              "2. S'unir",
+              "Comment je m'y relie, concrètement, maintenant ?",
+              ""
+            ],
+            [
+              "3. Affirmer",
+              "Quelle phrase dicible dit ce que je veux vivre ?",
+              ""
+            ],
+            [
+              "4. Remercier",
+              "Qu'est-ce qui est déjà là, ce soir ?",
+              ""
+            ],
+            [
+              "5. Lâcher prise",
+              "Qu'est-ce que je prépare, et qu'est-ce que je laisse aller ?",
+              ""
+            ]
+          ],
+          "en": [
+            [
+              "1. Recognize",
+              "What is greater than tonight's worry?",
+              ""
+            ],
+            [
+              "2. Unite",
+              "How do I connect with it, concretely, right now?",
+              ""
+            ],
+            [
+              "3. Affirm",
+              "Which sayable sentence names what I want to live?",
+              ""
+            ],
+            [
+              "4. Give thanks",
+              "What is already here, tonight?",
+              ""
+            ],
+            [
+              "5. Release",
+              "What do I prepare, and what do I let go?",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Une ligne par temps suffit. Date la fiche, garde-la dans ton carnet, et relis-la le lendemain avant d'en écrire une autre : c'est en comparant deux soirs que tu verras ce qui bouge, ou non.",
+          "en": "One line per step is enough. Date the sheet, keep it in your notebook, and reread it the next day before writing another: comparing two evenings is how you will see what is shifting, or not."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Quand le doute revient",
+          "en": "When doubt comes back"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Il reviendra, certains soirs. Le chapitre 5 propose des gestes simples : nommer la pensée qui passe, regarder ce qu'elle protège, reformuler l'affirmation si elle est devenue trop lourde, et raccourcir la pratique les jours difficiles plutôt que l'abandonner.",
+          "en": "It will, some nights. Chapter 5 offers simple moves: name the thought passing through, look at what it is protecting, reword the affirmation if it has grown too heavy, and shorten the practice on hard days instead of dropping it."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Quand le doute revient : trois situations, trois gestes",
+          "en": "When doubt comes back: three situations, three moves"
+        },
+        "headers": {
+          "fr": [
+            "Ce soir, c'est…",
+            "Le geste"
+          ],
+          "en": [
+            "Tonight it feels like…",
+            "The move"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "La phrase est devenue trop lourde",
+              "Adoucis-la d'un cran : « j'apprends », « aujourd'hui », « pas à pas »."
+            ],
+            [
+              "Tu as manqué un jour",
+              "Reprends là où tu t'étais arrêté, sans te juger. Un jour manqué n'annule rien."
+            ],
+            [
+              "Tu ne ressens rien",
+              "Note-le en une ligne, comme le reste. L'indifférence est aussi une information."
+            ]
+          ],
+          "en": [
+            [
+              "The sentence has grown too heavy",
+              "Soften it by one notch: \"I am learning,\" \"today,\" \"step by step.\""
+            ],
+            [
+              "You missed a day",
+              "Pick up where you left off, without judging yourself. A missed day cancels nothing."
+            ],
+            [
+              "You feel nothing",
+              "Write it down in one line, like the rest. Indifference is information too."
+            ]
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Ce que cette pratique ne promet pas",
+          "en": "What this practice does not promise"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Soyons clairs : cette méthode ne promet ni guérison, ni revenu, ni résultat garanti. C'est un accompagnement intérieur, qui ne remplace ni un avis médical, ni un suivi psychologique, ni un conseil financier. Elle propose une manière de prier et d'écrire, pas une garantie sur ce qui arrivera.",
+          "en": "Let us be clear: this method promises no healing, no income, no guaranteed outcome. It is an inner companion, not a replacement for medical care, psychological support, or financial advice. It offers a way to pray and write, not a guarantee about what will happen."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Par quoi commencer",
+          "en": "Where to start"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ce soir, prends ton carnet et dix minutes. Écris les trois versions de ton souhait, lis l'affirmation à voix haute, adoucis-la si elle serre, puis remplis la fiche des cinq temps, une phrase par ligne. C'est tout pour ce soir.",
+          "en": "Tonight, take your notebook and ten minutes. Write the three versions of your wish, read the affirmation out loud, soften it if it tightens, then fill in the five-step sheet, one sentence per line. That is all for tonight."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Si tu veux un cadre pour tenir la pratique, le livre « Prière affirmative » déploie la méthode en huit chapitres, avec un rituel de dix minutes matin et soir et un journal de prière de 21 jours, une consigne par jour. Tu peux aussi simplement garder le geste de ce soir : trois versions, une phrase dicible, cinq temps.",
+          "en": "If you want a frame to hold the practice, the book \"Affirmative Prayer\" unfolds the method across eight chapters, with a ten-minute morning and evening ritual and a 21-day prayer journal, one prompt a day. You can also simply keep tonight's move: three versions, one sayable sentence, five steps."
+        }
+      },
+      {
+        "type": "cta",
+        "text": {
+          "fr": "Huit chapitres, un rituel de dix minutes matin et soir, un journal de 21 jours : le cadre complet de la méthode, à ton rythme, sans promesse de résultat.",
+          "en": "Eight chapters, a ten-minute morning and evening ritual, a 21-day journal: the full frame of the method, at your own pace, with no promise of outcome."
+        },
+        "button": {
+          "fr": "Voir Prière affirmative",
+          "en": "See Affirmative Prayer"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "À garder pour la prochaine fois que la phrase tournera en rond.\n\n— Daily Grace Room",
+          "en": "Worth keeping for the next time the sentence starts going in circles.\n\n— Daily Grace Room"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Cet article propose une manière de prier et d'écrire ; il ne remplace ni un avis médical, ni un suivi psychologique, ni un conseil financier, ni l'enseignement d'une communauté religieuse. Article préparé avec l'aide d'un outil d'IA et publié par CDB Projects, qui en répond. Le livre cité est le nôtre.",
+          "en": "This article offers a way to pray and write; it replaces neither medical care, psychological support, financial advice, nor the teaching of a religious community. Prepared with the help of an AI tool and published by CDB Projects, which stands behind it. The book mentioned is ours."
+        }
+      }
+    ]
+  },
+  {
+    "id": "choisir-cadeaux-invites-mariage",
+    "audience": "family-niches-market",
+    "title": {
+      "fr": "« 108 invités, 68 cadeaux ? » Choisir vos cadeaux d'invités selon invités, temps et budget",
+      "en": "\"120 Guests, 77 Favors?\" Choose Handmade Wedding Favors by Guest Count, Time, and Budget"
+    },
+    "seoTitle": {
+      "fr": "Choisir ses cadeaux d'invités de mariage : invités, temps, budget | CDB Projects",
+      "en": "How to Choose Handmade Wedding Favors: Guests, Time, Budget | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Nombre d'invités, heures réelles et budget par invité : trois chiffres et un prototype chronométré pour choisir des cadeaux d'invités faits main faisables en série.",
+      "en": "Guest count, real hours, and budget per guest: three numbers and a timed prototype to choose handmade wedding favors you can actually make in batches."
+    },
+    "summary": {
+      "fr": "108 invités ne font pas toujours 108 cadeaux. Trois chiffres, un prototype chronométré, et le choix devient simple.",
+      "en": "120 guests do not always mean 120 favors. Three numbers, one timed prototype, and the choice gets simple."
+    },
+    "category": {
+      "fr": "Mariage · Méthode",
+      "en": "Wedding · How-to"
+    },
+    "publishedAt": "2026-12-31",
+    "image": "/assets/images/editorial/choisir-cadeaux-invites-mariage-photo.webp",
+    "imageAlt": {
+      "fr": "Une table d'atelier avec des sachets en tissu, une liste d'invités et un chronomètre",
+      "en": "A work table with fabric sachets, a guest list, and a timer"
+    },
+    "url": {
+      "fr": "/article-choisir-cadeaux-invites-mariage.html?lang=fr",
+      "en": "/article-choose-handmade-wedding-favors.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=handmade-wedding-favors&lang=fr",
+      "en": "/product.html?id=handmade-wedding-favors&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Cadeaux d'invités de mariage faits main »",
+      "en": "See \"Handmade Wedding Favors\""
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "Dimanche soir, Léa et Hugo ont 108 noms sur leur liste, une photo de bougies miniatures épinglée depuis trois mois, et aucune idée du nombre de soirées qu'il leur reste vraiment.",
+          "en": "Sunday evening, Maya and Jordan have 120 names on their list, a photo of miniature candles saved three months ago, and no clear idea how many evenings they really have left."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La réponse courte : posez trois chiffres avant d'acheter quoi que ce soit — le nombre de pièces à produire, les heures de fabrication réellement disponibles, et le budget par invité, emballage compris. Puis fabriquez un prototype complet, chronomètre en main. C'est lui qui tranche.",
+          "en": "The short answer: write down three numbers before buying anything — how many pieces you need, how many making hours you truly have, and your budget per guest, packaging included. Then make one complete prototype, timer running. The prototype decides."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "L'exemple suivi : Léa et Hugo et leurs 108 invités",
+          "en": "The worked example: Maya, Jordan, and their 120 guests"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Exemple fictif, chiffres compris. Léa et Hugo se marient dans dix semaines. Leur liste compte 108 invités. Ils hésitent entre des bougies miniatures, une par personne, et des sachets parfumés, un par couple ou par famille.",
+          "en": "A fictional example, numbers included. Maya and Jordan marry in ten weeks. Their list holds 120 guests. They are torn between miniature candles, one per person, and scented sachets, one per couple or family."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Leur premier calcul change tout : 108 invités, mais seulement 62 couples et familles. Avec une marge de sécurité de 10 %, cela fait 68 sachets — contre 119 bougies. Même idée de cadeau, presque moitié moins de pièces.",
+          "en": "Their first calculation changes everything: 120 guests, but only 70 couples and households. With a 10 percent safety margin, that is 77 sachets — versus 132 candles. Same kind of gift, nearly half the pieces."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "1. Combien de pièces, exactement ?",
+          "en": "1. How many pieces, exactly?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Partez de votre liste d'invités, même provisoire, et choisissez la règle : un cadeau par personne, ou un par couple et par famille. Un objet destiné au foyer, comme une bougie ou un sachet, se partage bien. Un marque-place personnalisé ou un éventail demande une pièce par personne.",
+          "en": "Start from your guest list, even a draft one, and pick the rule: one favor per person, or one per couple and family. Something meant for the home, like a candle or a sachet, shares well. A personalized place card or a fan needs one per person."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ajoutez ensuite environ 10 % de marge : invités ajoutés tardivement, exemplaires ratés, pièce abîmée au transport, et les deux que vous garderez en souvenir. Si le calcul donne 90 pièces, préparez-en une centaine. Pensez aussi aux variantes : quelques exemplaires sans parfum, adaptés aux allergies, ou plus légers pour les invités qui voyagent.",
+          "en": "Then add a safety margin of about 10 percent: late additions, failed attempts, a piece damaged in transit, and the two you will keep. If the math says 90 pieces, plan for about 100. Think about variations too: a few unscented pieces, allergy-friendly options, or lighter ones for guests who travel."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Choisir la règle de distribution",
+          "en": "Choosing the giving rule"
+        },
+        "headers": {
+          "fr": [
+            "Votre cadeau",
+            "Règle qui convient",
+            "À prévoir"
+          ],
+          "en": [
+            "Your favor",
+            "Rule that fits",
+            "Plan for"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Objet pour le foyer (bougie, sachet, confiture)",
+              "Un par couple ou par famille",
+              "Étiquette au nom du couple"
+            ],
+            [
+              "Objet personnel (marque-place, éventail, carte)",
+              "Un par personne",
+              "Prénoms relus un à un"
+            ],
+            [
+              "Objet à déguster sur place",
+              "Un par personne, ou un par table",
+              "Quantité selon le service"
+            ]
+          ],
+          "en": [
+            [
+              "Something for the home (candle, sachet, jam)",
+              "One per couple or household",
+              "Tag addressed to the couple"
+            ],
+            [
+              "Something personal (place card, fan, card)",
+              "One per person",
+              "Names proofread one by one"
+            ],
+            [
+              "Something to taste on the day",
+              "One per person, or one per table",
+              "Quantity matched to the serving"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "2. Combien d'heures avez-vous vraiment ?",
+          "en": "2. How many hours do you really have?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Regardez vos agendas des semaines à venir, pas les soirées libres que vous espérez. Travail, rendez-vous, essayages et repos comptent. Une session de fabrication de 90 minutes, installation et rangement compris, est une unité réaliste : assez longue pour avancer, assez courte pour rester agréable.",
+          "en": "Look at your calendars for the coming weeks, not at the free evenings you hope will appear. Work, appointments, fittings, and rest all count. A making session of about ninety minutes, setup and cleanup included, is a realistic unit: long enough to progress, short enough to stay enjoyable."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Léa et Hugo trouvent deux sessions par semaine pendant six semaines, avant la semaine du mariage : environ 18 heures d'atelier. Dix minutes par pièce n'ont pas le même poids pour 40 cadeaux que pour 140. Si le calcul dépasse votre enveloppe, simplifiez le modèle, passez à un cadeau par couple, ou changez d'idée.",
+          "en": "Maya and Jordan find two sessions a week for six weeks, before the wedding week: about 18 hours of making time. Ten minutes per piece weighs very differently across 40 favors than across 140. If the math exceeds your envelope, simplify the design, switch to one per couple, or choose another idea."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Estimer votre enveloppe de temps",
+          "en": "Estimating your time envelope"
+        },
+        "headers": {
+          "fr": [
+            "Sessions possibles",
+            "Durée par session",
+            "Enveloppe totale"
+          ],
+          "en": [
+            "Sessions you can fit",
+            "Length per session",
+            "Total envelope"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "1 par semaine, 6 semaines",
+              "90 minutes",
+              "9 heures"
+            ],
+            [
+              "2 par semaine, 6 semaines",
+              "90 minutes",
+              "18 heures"
+            ],
+            [
+              "2 par semaine, 10 semaines",
+              "90 minutes",
+              "30 heures"
+            ]
+          ],
+          "en": [
+            [
+              "1 a week, 6 weeks",
+              "90 minutes",
+              "9 hours"
+            ],
+            [
+              "2 a week, 6 weeks",
+              "90 minutes",
+              "18 hours"
+            ],
+            [
+              "2 a week, 10 weeks",
+              "90 minutes",
+              "30 hours"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "3. Quel budget par invité, emballage compris ?",
+          "en": "3. What budget per guest, packaging included?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Fixez d'abord un montant global pour l'ensemble des cadeaux, puis divisez-le par le nombre de pièces, marge comprise. Léa et Hugo posent une enveloppe fictive de 340 euros pour 68 sachets : 5 euros par pièce. Ce chiffre n'est ni une norme ni un objectif, juste un outil de tri propre à leur mariage.",
+          "en": "Set an overall amount for all the favors first, then divide it by the number of pieces, margin included. Maya and Jordan set a fictional envelope of $420 for 77 sachets: about $5.50 per piece. That figure is neither a standard nor a target, just a sorting tool for their wedding."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Estimez le coût complet d'une pièce terminée : contenu, contenant, étiquette, ruban, emballage, part des prototypes et des consommables, frais de livraison. Si une idée dépasse l'enveloppe, essayez un format plus petit, un contenant plus simple, ou une personnalisation concentrée sur l'étiquette. Ne commandez en quantité qu'après le prototype.",
+          "en": "Estimate the full cost of one finished piece: contents, container, tag, ribbon, packaging, a share of prototypes and consumables, and shipping. If an idea exceeds the envelope, try a smaller format, a simpler container, or personalization concentrated on the tag. Only order in quantity after the prototype."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Le prototype chronométré, avant de décider",
+          "en": "The timed prototype, before you decide"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Fabriquez un exemplaire complet, du premier geste jusqu'à l'étiquette posée, en vous chronométrant sans vous presser. Léa et Hugo mesurent 14 minutes pour une bougie miniature finie, et 6 minutes pour un sachet. Pour 68 pièces : environ 16 heures de bougies, contre 7 heures de sachets. Leur enveloppe est de 18 heures — les bougies passent, mais sans aucune marge pour le reste des préparatifs.",
+          "en": "Make one complete sample, from the first step to the tied tag, timing yourselves without rushing. Maya and Jordan measure 14 minutes for a finished miniature candle and 6 minutes for a sachet. For 77 pieces: about 18 hours of candles, versus 8 hours of sachets. Their envelope is 18 hours — candles fit, but with no margin left for everything else."
+        }
+      },
+      {
+        "type": "list",
+        "items": {
+          "fr": [
+            "Fabriquez un exemplaire complet, étiquette et emballage compris.",
+            "Chronométrez sans vous presser, installation comprise.",
+            "Multipliez par le nombre de pièces, marge de 10 % incluse.",
+            "Regardez le prototype le lendemain, près d'une assiette et d'un verre.",
+            "Vérifiez le coût réel d'une pièce, tout compris.",
+            "Si temps, budget et aspect conviennent, décidez ; sinon, ajustez un seul élément et refaites un essai."
+          ],
+          "en": [
+            "Make one complete sample, tag and packaging included.",
+            "Time it without rushing, setup included.",
+            "Multiply by the number of pieces, 10 percent margin included.",
+            "Look at the prototype the next day, beside a plate and a glass.",
+            "Check the real cost of one piece, everything included.",
+            "If time, budget, and look all fit, decide; if not, adjust one element and test again."
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "En série, les gestes répétés deviennent généralement plus rapides. Gardez ce gain comme une marge de confort, jamais comme la condition qui rend un plan impossible soudain possible.",
+          "en": "In batches, repeated gestures usually get faster. Treat that gain as comfort margin, never as the thing that makes an impossible plan suddenly possible."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Pourquoi le choix bloque souvent",
+          "en": "Why the choice often stalls"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Parce qu'on compare des photos, pas des productions. Une photo montre une pièce réussie ; elle ne dit ni le temps de séchage, ni le rangement, ni les 67 autres exemplaires. Vos trois chiffres, eux, décrivent la production entière.",
+          "en": "Because we compare photos, not productions. A photo shows one successful piece; it says nothing about drying time, storage, or the other 76 copies. Your three numbers describe the whole production."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Choisissez aussi pour les mains que vous avez aujourd'hui, pas pour une technique à apprendre pendant les préparatifs. Et pensez aux invités particuliers dès le choix : enfants, grands-parents, personnes sensibles aux parfums ou à certains ingrédients, voyageurs en bagage cabine.",
+          "en": "Choose for the hands you have today, too, not for a technique to learn during planning. And think about particular guests from the start: children, grandparents, anyone sensitive to scents or ingredients, guests traveling with carry-on luggage."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les phrases à copier",
+          "en": "Sentences you can copy"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Sur l'étiquette, pour un cadeau par couple : « Pour vous deux, merci d'être là. Léa et Hugo, [date]. » Pour la variante sans parfum : « Version sans parfum, pensée pour vous. » Et pour vous, avant de commander : « Prototype validé le [date], temps mesuré : [x] minutes par pièce, quantité à produire : [x]. »",
+          "en": "On the tag, for one favor per couple: \"For the two of you, thank you for being here. Maya and Jordan, [date].\" For the unscented version: \"Unscented version, made with you in mind.\" And for yourselves, before ordering: \"Prototype approved on [date], measured time: [x] minutes per piece, quantity to make: [x].\""
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Dernier filtre avant de décider : regardez le prototype sur une table dressée, photographié avec une assiette et un verre. Se voit-il sans gêner le repas ? Tiendra-t-il le transport et quelques heures sur la table ? Ajustez couleur, taille ou étiquette maintenant, quand ajuster ne coûte rien.",
+          "en": "One last filter before deciding: look at the prototype on a set table, photographed with a plate and a glass. Is it visible without getting in the way of the meal? Will it survive transport and a few hours on the table? Adjust color, size, or tag now, while adjusting costs nothing."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Ce que Léa et Hugo ont fait",
+          "en": "What Maya and Jordan did"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ils ont gardé les sachets, un par couple et par famille, 68 pièces, avec six exemplaires sans parfum. Production prévue : sept sessions de 90 minutes, terminée deux semaines avant le mariage. Les bougies miniatures, elles, sont devenues le cadeau des témoins — quatre pièces, sans pression.",
+          "en": "They kept the sachets, one per couple and family, 77 pieces, including six unscented ones. Planned production: six sessions of ninety minutes, finished two weeks before the wedding. The miniature candles became gifts for the wedding party instead — four pieces, no pressure."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "La fiche à garder",
+          "en": "The sheet to keep"
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Fiche de choix des cadeaux d'invités",
+          "en": "Favor choice sheet"
+        },
+        "headers": {
+          "fr": [
+            "",
+            "Votre chiffre"
+          ],
+          "en": [
+            "",
+            "Your number"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Invités sur la liste",
+              ""
+            ],
+            [
+              "Règle choisie (par personne / par couple)",
+              ""
+            ],
+            [
+              "Pièces à produire, marge de 10 % comprise",
+              ""
+            ],
+            [
+              "Sessions possibles avant la semaine du mariage",
+              ""
+            ],
+            [
+              "Enveloppe de temps totale",
+              ""
+            ],
+            [
+              "Budget global, puis budget par pièce",
+              ""
+            ],
+            [
+              "Temps mesuré au prototype, par pièce",
+              ""
+            ],
+            [
+              "Temps total estimé",
+              ""
+            ],
+            [
+              "Idée retenue et variantes",
+              ""
+            ]
+          ],
+          "en": [
+            [
+              "Guests on the list",
+              ""
+            ],
+            [
+              "Rule chosen (per person / per couple)",
+              ""
+            ],
+            [
+              "Pieces to make, 10 percent margin included",
+              ""
+            ],
+            [
+              "Sessions available before the wedding week",
+              ""
+            ],
+            [
+              "Total time envelope",
+              ""
+            ],
+            [
+              "Overall budget, then budget per piece",
+              ""
+            ],
+            [
+              "Measured prototype time, per piece",
+              ""
+            ],
+            [
+              "Estimated total time",
+              ""
+            ],
+            [
+              "Chosen idea and variations",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Par quoi commencer",
+          "en": "Where to start"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ce soir, en 20 minutes : comptez vos couples et familles sur la liste, posez votre règle, ajoutez 10 %, et écrivez le nombre de pièces sur une feuille. Ce seul chiffre rend la suite beaucoup plus simple.",
+          "en": "Tonight, in 20 minutes: count the couples and households on your list, pick your rule, add 10 percent, and write the number of pieces on a sheet of paper. That single number makes everything after it simpler."
+        }
+      },
+      {
+        "type": "cta",
+        "text": {
+          "fr": "Notre guide « Cadeaux d'invités de mariage faits main : 12 idées à fabriquer en série, personnaliser et offrir le jour J » détaille chaque idée, sa difficulté, ses personnalisations et ses pièges, avec des checklists de production. Revenez ensuite à votre prototype : c'est lui qui a le dernier mot.",
+          "en": "Our guide \"Handmade Wedding Favors: 12 Ideas to Make in Batches, Personalize, and Give on the Day\" details each idea, its difficulty, personalization options, and pitfalls, with production checklists. Then come back to your prototype: it gets the last word."
+        },
+        "button": {
+          "fr": "Voir le guide",
+          "en": "See the guide"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Information générale pour préparer vos cadeaux d'invités : vérifiez toujours ingrédients, allergies, règles du lieu et délais de conservation selon votre idée. Article préparé avec l'aide d'un outil d'IA et publié par CDB Projects, qui en répond. Le livre cité est le nôtre.",
+          "en": "General information for planning your favors: always check ingredients, allergies, venue rules, and storage times for the idea you choose. Prepared with the help of an AI tool and published by CDB Projects, which stands behind it. The book mentioned is ours."
+        }
+      }
+    ]
+  },
+  {
+    "id": "12-idees-cadeaux-invites-mariage",
+    "audience": "family-niches-market",
+    "title": {
+      "fr": "12 idées de cadeaux d'invités de mariage faits main faisables en série",
+      "en": "12 Handmade Wedding Favor Ideas That Work in Batches"
+    },
+    "seoTitle": {
+      "fr": "12 idées de cadeaux d'invités de mariage faits main en série | CDB Projects",
+      "en": "12 Handmade Wedding Favor Ideas for Batch Making | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "Sachets parfumés, bougies miniatures, confitures, graines à planter et huit autres idées de cadeaux d'invités faits main, pensées pour être fabriquées en série à la maison.",
+      "en": "Scented sachets, miniature candles, jams, seeds to plant, and eight more handmade wedding favor ideas designed to be made in batches at home."
+    },
+    "summary": {
+      "fr": "Douze idées à garder, déguster, planter ou écrire — et une méthode simple pour départager vos deux favorites.",
+      "en": "Twelve ideas to keep, taste, plant, or write — and a simple way to choose between your two favorites."
+    },
+    "category": {
+      "fr": "Mariage · Méthode",
+      "en": "Wedding · How-to"
+    },
+    "publishedAt": "2026-12-31",
+    "image": "/assets/images/editorial/12-idees-cadeaux-invites-mariage-photo.webp",
+    "imageAlt": {
+      "fr": "Douze cadeaux d'invités faits main alignés sur une table : sachets, bougies, pots de confiture et graines",
+      "en": "Twelve handmade wedding favors lined up on a table: sachets, candles, jam jars, and seed packets"
+    },
+    "url": {
+      "fr": "/article-12-idees-cadeaux-invites-mariage.html?lang=fr",
+      "en": "/article-12-handmade-wedding-favor-ideas.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=handmade-wedding-favors&lang=fr",
+      "en": "/product.html?id=handmade-wedding-favors&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Cadeaux d'invités de mariage faits main »",
+      "en": "See \"Handmade Wedding Favors\""
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "Nora et Sam ont 80 invités, deux idées préférées — bougies miniatures ou graines à planter — et un dimanche après-midi pour décider.",
+          "en": "Emma and Noah have 90 guests, two favorite ideas — miniature candles or seeds to plant — and one Sunday afternoon to decide."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La réponse courte : les douze idées ci-dessous se fabriquent en série à la maison. Pour départager, revenez à vos chiffres — nombre de pièces, temps par pièce, budget par invité — et testez un prototype de vos deux favorites.",
+          "en": "The short answer: all twelve ideas below can be made in batches at home. To choose, come back to your numbers — pieces, time per piece, budget per guest — and test one prototype of each favorite."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "L'exemple suivi : Nora et Sam, 80 invités",
+          "en": "The worked example: Emma and Noah, 90 guests"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Exemple fictif, chiffres compris. Nora et Sam comptent 80 invités, soit 46 couples et familles. Bougies : 51 pièces avec la marge, 14 minutes pièce au prototype, près de 12 heures. Graines : 88 sachets si une pièce par personne, 4 minutes pièce, environ 6 heures. Les deux tiennent dans leurs huit semaines ; c'est le transport, en train pour la moitié des invités, qui fera pencher la balance.",
+          "en": "A fictional example, numbers included. Emma and Noah count 90 guests, or 52 couples and households. Candles: 57 pieces with the margin, 14 minutes each at prototype stage, close to 13 hours. Seeds: 99 packets at one per person, 4 minutes each, about 7 hours. Both fit their eight weeks; travel, with half the guests flying carry-on, is what will tip the balance."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Un bon cadeau d'invités se comprend en un regard, trouve une place dans la vie de la personne qui le reçoit, et se reproduit plusieurs dizaines de fois sans épuiser les mariés. Les douze idées sont regroupées en quatre familles.",
+          "en": "A good wedding favor reads at a glance, finds a place in the recipient's life, and can be reproduced dozens of times without exhausting the couple. The twelve ideas fall into four families."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les cadeaux parfumés et à garder",
+          "en": "Scented favors, and favors to keep"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "1. Les sachets parfumés. Un petit sachet en tissu rempli de fleurs séchées, lavande ou verveine, à glisser dans un tiroir. Dosez le parfum avec légèreté et prévoyez quelques sachets neutres pour les personnes sensibles aux odeurs.",
+          "en": "1. Scented sachets. A small fabric sachet filled with dried lavender or lemon verbena, made for a drawer or closet. Keep the scent light and prepare a few unscented versions for sensitive guests."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "2. Les bougies miniatures. Une petite bougie coulée dans un pot, à allumer chez soi en souvenir de la soirée. La fabrication se fait par fournées, à condition de tester un exemplaire complet, allumage compris.",
+          "en": "2. Miniature candles. A small candle poured into a jar, to light at home in memory of the evening. You pour in batches, after testing one completely, lighting included."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "3. Les savons artisanaux. Un savon moulé en petite forme, enveloppé de papier avec une étiquette indiquant les ingrédients. La base à fondre est la plus accessible ; la saponification à froid demande une formation et plusieurs semaines de cure.",
+          "en": "3. Handmade soaps. A small molded bar wrapped in paper, with ingredients on the tag. A melt-and-pour base is the accessible route; cold-process soap needs training and several weeks of curing."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "4. Les éventails personnalisés. Adaptés à une cérémonie en plein air, ils servent pendant la journée puis tout l'été. Prénoms, date, voire programme imprimés, après vérification de l'assemblage et de la tenue de l'encre.",
+          "en": "4. Personalized fans. Made for an outdoor ceremony, useful on the day and all summer after. Names, date, even the order of the day printed on them, once you have tested the assembly and the ink."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les cadeaux à déguster",
+          "en": "Favors to taste"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "5. Les confitures miniatures. Un petit pot de confiture maison, à ouvrir au petit déjeuner du lendemain. L'étiquette porte la date de fabrication et un conseil de consommation.",
+          "en": "5. Miniature jams. A small jar of homemade jam for the next morning's breakfast. The tag carries the date it was made and a note on enjoying it soon."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "6. Les biscuits décorés. Un biscuit sablé en forme de cœur ou d'initiale, décoré au glaçage, dans un sachet transparent. Ils se préparent dans les derniers jours : bloquez une session dédiée et indiquez les ingrédients principaux.",
+          "en": "6. Decorated cookies. A shortbread cookie shaped like a heart or an initial, iced and slipped into a clear bag. They are made in the final days: block out a dedicated session and list the main ingredients."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "7. L'huile aromatisée miniature. Une petite bouteille d'huile d'olive aromatisée, au romarin ou au citron, avec une idée d'utilisation sur l'étiquette. Aromates secs, bouteilles propres et bien séchées, consommation rapide et conservation au frais après ouverture.",
+          "en": "7. Flavored oil. A miniature bottle of olive oil flavored with rosemary or lemon, with a serving idea on the tag. Dry aromatics, clean and fully dry bottles, enjoy soon and refrigerate after opening."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les cadeaux à planter, à écrire et à photographier",
+          "en": "Favors to plant, write, and photograph"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "8. Les graines à planter. Un sachet de graines de fleurs ou d'herbes aromatiques, avec un mot invitant à les semer en pensant à vous. Vérifiez que la période de semis convient à la date du mariage et indiquez-la sur l'étiquette.",
+          "en": "8. Seeds to plant. A packet of flower or herb seeds with a note inviting guests to sow them while thinking of you. Check the sowing season fits your wedding date and print it on the tag."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "9. Les marque-places qui se gardent. Le marque-place devient le cadeau : étiquette épaisse, galet peint, rondelle de bois ou marque-page au prénom de l'invité. Prévoyez des exemplaires vierges et un feutre le jour J, et relisez chaque prénom.",
+          "en": "9. Place cards worth keeping. The place card becomes the favor: a thick tag, painted pebble, wood slice, or bookmark with each guest's name. Keep blank pieces and a pen ready on the day, and proofread every name."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "10. Les cartes manuscrites. Un mot écrit à la main pour chaque invité, dans une enveloppe posée à sa place. Le plus personnel de la liste ; écrivez par sessions d'une dizaine de cartes, en commençant tôt.",
+          "en": "10. Handwritten cards. A note written by hand for each guest, in an envelope at their place. The most personal idea on this list; write in sessions of ten and start early."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "11. Les photos instantanées. Un appareil instantané circule, ou un coin photo est installé, et chaque invité repart avec sa photo dans une pochette aux couleurs du mariage. Prévoyez davantage de film qu'une photo par personne et désignez une personne responsable.",
+          "en": "11. Instant photos. An instant camera makes the rounds, or a photo corner is set up, and each guest leaves with a photo in a sleeve in your colors. Allow more film than one photo per person and name one person in charge."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Le cadeau qui se partage autrement",
+          "en": "The favor that gives differently"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "12. Le don à une cause. Au lieu d'un objet, un don à une association qui vous tient à cœur, et une carte pour chaque invité expliquant ce choix simplement, avec gratitude. Combinable avec un petit cadeau fait main.",
+          "en": "12. A donation to a cause. Instead of an object, a donation to a charity close to your hearts, with a card for each guest explaining the choice simply and with gratitude. It pairs well with a small handmade favor."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Comment départager deux idées ?",
+          "en": "How do you choose between two ideas?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Pensez à vos invités — enfants, grands-parents, voyageurs — et visez un format qui tient dans la main sans encombrer la table. Un bon cadeau se comprend en un regard et trouve une place dans la vie de la personne qui le reçoit.",
+          "en": "Think about your guests — children, grandparents, travelers — and aim for a format that fits in the hand without crowding the table. A good favor reads at a glance and finds a place in the life of the person receiving it."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Comparer les familles d'idées",
+          "en": "Comparing the idea families"
+        },
+        "headers": {
+          "fr": [
+            "Famille",
+            "Temps par pièce",
+            "Point de vigilance"
+          ],
+          "en": [
+            "Family",
+            "Time per piece",
+            "Watch out for"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Parfumés et à garder",
+              "Moyen, par fournées",
+              "Parfum léger, variantes sans parfum"
+            ],
+            [
+              "À déguster",
+              "Variable, souvent en une fois",
+              "Hygiène, ingrédients, conservation"
+            ],
+            [
+              "À planter, écrire, photographier",
+              "Court à long selon l'idée",
+              "Saison de semis, prénoms, film en réserve"
+            ],
+            [
+              "Don à une cause",
+              "Très court",
+              "Texte de la carte, ton simple et reconnaissant"
+            ]
+          ],
+          "en": [
+            [
+              "Scented and to keep",
+              "Medium, in batches",
+              "Light scent, unscented variations"
+            ],
+            [
+              "To taste",
+              "Varies, often all at once",
+              "Hygiene, ingredients, storage"
+            ],
+            [
+              "To plant, write, photograph",
+              "Short to long, by idea",
+              "Sowing season, names, spare film"
+            ],
+            [
+              "Donation to a cause",
+              "Very short",
+              "Card wording, simple and grateful tone"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Si deux idées passent le test des chiffres, choisissez celle que vous aurez plaisir à fabriquer : vos invités le sentiront. Le plaisir n'est pas un critère vague, c'est ce qui fait tenir six sessions de production.",
+          "en": "If two ideas pass the numbers test, choose the one you will enjoy making: your guests will feel it. Enjoyment is not a vague criterion; it is what carries you through six production sessions."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les phrases à copier sur l'étiquette",
+          "en": "Tag wording you can copy"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Graines : « À semer au printemps, en pensant à nous. Nora et Sam, [date]. » Don : « En votre honneur, nous avons fait un don à [association]. Merci d'être là. » Confiture : « Faite le [date], à déguster dans les semaines qui viennent. »",
+          "en": "Seeds: \"Sow in spring, and think of us. Emma and Noah, [date].\" Donation: \"In your honor, we made a donation to [charity]. Thank you for being here.\" Jam: \"Made on [date], best enjoyed in the coming weeks.\""
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Ce que Nora et Sam ont fait",
+          "en": "What Emma and Noah did"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ils ont choisi les graines à planter, un sachet par personne, légers pour les voyageurs, avec la période de semis imprimée sur l'étiquette. Les bougies miniatures sont restées pour la table d'honneur. Production : quatre sessions, terminée trois semaines avant le mariage.",
+          "en": "They chose seeds to plant, one packet per person, light for travelers, with the sowing season printed on the tag. The miniature candles stayed for the head table. Production: four sessions, finished three weeks before the wedding."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "La fiche à garder",
+          "en": "The sheet to keep"
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Fiche de comparaison des idées",
+          "en": "Idea comparison sheet"
+        },
+        "headers": {
+          "fr": [
+            "",
+            "Idée A",
+            "Idée B"
+          ],
+          "en": [
+            "",
+            "Idea A",
+            "Idea B"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Pièces à produire",
+              ""
+            ],
+            [
+              "Temps mesuré au prototype",
+              ""
+            ],
+            [
+              "Temps total estimé",
+              ""
+            ],
+            [
+              "Budget par pièce, tout compris",
+              ""
+            ],
+            [
+              "Transport et stockage",
+              ""
+            ],
+            [
+              "Variantes à prévoir",
+              ""
+            ],
+            [
+              "Plaisir à fabriquer, de 1 à 5",
+              ""
+            ]
+          ],
+          "en": [
+            [
+              "Pieces to make",
+              ""
+            ],
+            [
+              "Measured prototype time",
+              ""
+            ],
+            [
+              "Estimated total time",
+              ""
+            ],
+            [
+              "Budget per piece, all in",
+              ""
+            ],
+            [
+              "Travel and storage",
+              ""
+            ],
+            [
+              "Variations to plan",
+              ""
+            ],
+            [
+              "Joy of making it, 1 to 5",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Par quoi commencer",
+          "en": "Where to start"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ce soir, en 15 minutes : gardez deux idées, pas cinq. Écrivez pour chacune le nombre de pièces et le temps que vous imaginez par pièce. Le prototype du week-end confirmera ou corrigera ces chiffres.",
+          "en": "Tonight, in 15 minutes: keep two ideas, not five. For each, write the number of pieces and the time you imagine per piece. This weekend's prototype will confirm or correct those numbers."
+        }
+      },
+      {
+        "type": "cta",
+        "text": {
+          "fr": "Pour chaque idée, notre guide « Cadeaux d'invités de mariage faits main : 12 idées à fabriquer en série, personnaliser et offrir le jour J » précise le matériel, le temps par pièce, la difficulté, les personnalisations et le piège à éviter.",
+          "en": "For each idea, our guide \"Handmade Wedding Favors: 12 Ideas to Make in Batches, Personalize, and Give on the Day\" gives the supplies, time per piece, difficulty, personalization options, and the pitfall to avoid."
+        },
+        "button": {
+          "fr": "Voir le guide",
+          "en": "See the guide"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Information générale pour préparer vos cadeaux d'invités : vérifiez toujours ingrédients, allergies, règles du lieu et délais de conservation selon votre idée. Article préparé avec l'aide d'un outil d'IA et publié par CDB Projects, qui en répond. Le livre cité est le nôtre.",
+          "en": "General information for planning your favors: always check ingredients, allergies, venue rules, and storage times for the idea you choose. Prepared with the help of an AI tool and published by CDB Projects, which stands behind it. The book mentioned is ours."
+        }
+      }
+    ]
+  },
+  {
+    "id": "retroplanning-cadeaux-invites-mariage",
+    "audience": "family-niches-market",
+    "title": {
+      "fr": "Rétroplanning des cadeaux d'invités : quoi faire à 12, 8 et 4 semaines du mariage",
+      "en": "Wedding Favor Countdown: What to Do 12, 8, and 4 Weeks Before"
+    },
+    "seoTitle": {
+      "fr": "Rétroplanning cadeaux d'invités : 12, 8 et 4 semaines | CDB Projects",
+      "en": "Wedding Favor Production Countdown: 12, 8, 4 Weeks | CDB Projects"
+    },
+    "metaDescription": {
+      "fr": "À 12, 8 ou 4 semaines du mariage, organisez la fabrication de vos cadeaux d'invités faits main, terminez une semaine avant et évitez les erreurs fréquentes.",
+      "en": "At 12, 8, or 4 weeks before the wedding, organize handmade favor production, finish a week ahead, and avoid the mistakes that cost couples time."
+    },
+    "summary": {
+      "fr": "Prototype d'abord, production par étapes, dernière semaine libre : le même rétroplanning, adapté au temps qu'il vous reste.",
+      "en": "Prototype first, production by steps, final week free: the same countdown, adjusted to the time you have left."
+    },
+    "category": {
+      "fr": "Mariage · Méthode",
+      "en": "Wedding · How-to"
+    },
+    "publishedAt": "2026-12-31",
+    "image": "/assets/images/editorial/retroplanning-cadeaux-invites-mariage-photo.webp",
+    "imageAlt": {
+      "fr": "Des boîtes étiquetées de marque-places en bois, un calendrier et des rubans sur une table",
+      "en": "Labeled boxes of wooden place cards, a calendar, and ribbons on a table"
+    },
+    "url": {
+      "fr": "/article-retroplanning-cadeaux-invites-mariage.html?lang=fr",
+      "en": "/article-wedding-favor-production-countdown.html?lang=en"
+    },
+    "productUrl": {
+      "fr": "/product.html?id=handmade-wedding-favors&lang=fr",
+      "en": "/product.html?id=handmade-wedding-favors&lang=en"
+    },
+    "status": "published",
+    "productLabel": {
+      "fr": "Voir « Cadeaux d'invités de mariage faits main »",
+      "en": "See \"Handmade Wedding Favors\""
+    },
+    "sections": [
+      {
+        "type": "lead",
+        "text": {
+          "fr": "Il reste huit semaines à Inès et Paul, 75 marque-places à fabriquer, et un carton de rondelles de bois qui attend dans l'entrée depuis quinze jours.",
+          "en": "Sofia and Ben have eight weeks left, 84 place cards to make, and a box of wood slices waiting by the front door for two weeks."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La réponse courte : à 12, 8 ou 4 semaines, la logique ne change pas — prototype d'abord, achats ensuite, production par étapes en sessions de 90 minutes, dernière semaine sans fabrication. Ce qui change, c'est la simplicité de l'idée.",
+          "en": "The short answer: at 12, 8, or 4 weeks, the logic stays the same — prototype first, purchases second, production by steps in ninety-minute sessions, final week with no making. What changes is how simple the idea needs to be."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "L'exemple suivi : Inès et Paul, huit semaines",
+          "en": "The worked example: Sofia and Ben, eight weeks"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Exemple fictif, chiffres compris. Inès et Paul attendent 75 invités. Marque-places en rondelles de bois : 83 pièces avec la marge. Prototype chronométré : 5 minutes pièce, soit environ 7 heures de production. Ils placent six sessions de 90 minutes sur cinq semaines, et gardent la dernière semaine libre.",
+          "en": "A fictional example, numbers included. Sofia and Ben expect 84 guests. Wood-slice place cards: 92 pieces with the margin. Timed prototype: 5 minutes each, about 8 hours of production. They schedule six ninety-minute sessions over five weeks and keep the final week free."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "À 12 semaines : choisir, tester, puis commander",
+          "en": "Twelve weeks out: choose, test, then buy"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Avec douze semaines, le rythme est confortable. Les deux premières servent au choix de l'idée et au prototype chronométré, regardé le lendemain sur une table dressée. Les achats groupés viennent ensuite, quantités calculées, marge de sécurité comprise.",
+          "en": "With twelve weeks, the pace is comfortable. The first two are for choosing the idea and the timed prototype, looked at the next day on a set table. Bulk purchases come after, quantities calculated, safety margin included."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "La production suit, par étapes plutôt que pièce par pièce : toutes les découpes, puis tous les remplissages, puis toutes les finitions. Des gabarits simples — cuillère doseuse, trait pour les rubans, modèle d'étiquette — assurent la régularité. Ce calendrier convient aussi aux idées qui demandent un temps de repos, comme les savons en saponification à froid et leurs semaines de cure. Si le troisième essai d'une technique nouvelle n'est pas présentable, changez d'idée.",
+          "en": "Production follows, by steps rather than piece by piece: all the cutting, then all the filling, then all the finishing. Simple templates — a measuring spoon, a mark for ribbon lengths, a tag layout — keep things consistent. This calendar also suits ideas that need resting time, like cold-process soaps and their weeks of curing. If the third try at a new technique is not presentable, change ideas."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "À 8 semaines : resserrer sans précipiter",
+          "en": "Eight weeks out: tighten up, without rushing"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Huit semaines suffisent pour la plupart des idées, si vous ne laissez pas filer la première. Prototype dès la première semaine, commande immédiate après validation, production sur environ cinq semaines, sessions placées dès maintenant dans vos agendas.",
+          "en": "Eight weeks is enough for most ideas, if you do not let the first one slip. Prototype in week one, order immediately after approval, produce over about five weeks, sessions placed in your calendars now."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Notez après chaque session l'étape réalisée, le nombre de pièces terminées et le temps passé : ce suivi simple évite l'angoisse du « on ne sait plus combien il en reste ». Contrôlez la qualité — étiquette droite, nœud serré, prénoms relus — et corrigez tout défaut qui se répète avant de continuer. Prévoyez le stockage : boîtes rigides étiquetées, papier de soie entre les couches fragiles, endroit sec.",
+          "en": "After each session, note the step completed, pieces finished, and time spent: that simple log prevents the \"we no longer know how many are left\" anxiety. Check quality — tags straight, knots tight, names proofread — and fix any repeating flaw before going on. Plan storage: rigid labeled boxes, tissue paper between fragile layers, a dry spot."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "À 4 semaines : simplifier le projet, protéger la dernière semaine",
+          "en": "Four weeks out: simplify, and protect the final week"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Avec quatre semaines, visez la simplicité : graines à planter, éventails personnalisés, cartes manuscrites ou don à une cause avec une carte soignée, sans finitions compliquées. Prototype dans les tout premiers jours, achats immédiats en matériel facile à trouver.",
+          "en": "With four weeks, aim for simplicity: seed packets, personalized fans, handwritten cards, or a donation with a well-made card, without complicated finishing. Prototype in the first days, buy immediately, with easy-to-find supplies."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Produisez en sessions rapprochées, par étapes, en visant une fin de production une semaine avant le mariage : la dernière semaine appartient aux essayages, aux invités qui arrivent et à votre tranquillité. Pour les biscuits décorés, préparés quelques jours avant par nature, bloquez la session dès maintenant. Plan B décidé au calme : un cadeau par couple, personnalisation concentrée sur l'étiquette, ou aide de proches pour les étapes simples.",
+          "en": "Produce in close-together sessions, by steps, aiming to finish production one week before the wedding: the final week belongs to fittings, arriving guests, and your peace of mind. For decorated cookies, made a few days ahead by nature, block the session now. Decide a calm plan B in advance: one favor per couple, personalization concentrated on the tag, or help from loved ones on the simple steps."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Stockage et transport, dès le début",
+          "en": "Storage and transport, from the start"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Prévoyez où les pièces finies attendront : boîtes rigides étiquetées, papier de soie entre les couches fragiles, endroit sec et à l'abri des odeurs de cuisine. Comptez les boîtes au fur et à mesure, par table si les cadeaux sont personnalisés.",
+          "en": "Plan where finished pieces will wait: rigid labeled boxes, tissue paper between fragile layers, a dry spot away from kitchen smells. Count boxes as you go, by table if favors are personalized."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Le jour du transport, vous chargerez des boîtes fermées et comptées, avec un kit de réparation : rubans de rechange, étiquettes vierges, feutre, exemplaires en plus. Décidez dès maintenant qui les disposera sur les tables, et mettez le plan par écrit.",
+          "en": "On transport day, you will load closed, counted boxes, with a repair kit: spare ribbons, blank tags, a pen, extra pieces. Decide now who will set them on the tables, and put the plan in writing."
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Rétroplanning selon le temps restant",
+          "en": "Countdown by time remaining"
+        },
+        "headers": {
+          "fr": [
+            "Temps restant",
+            "Idées adaptées",
+            "Rythme"
+          ],
+          "en": [
+            "Time left",
+            "Ideas that fit",
+            "Pace"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "12 semaines",
+              "Toutes, y compris cure et techniques nouvelles",
+              "Choix et prototype, puis production étalée"
+            ],
+            [
+              "8 semaines",
+              "La plupart, sans changer d'idée en route",
+              "Prototype semaine 1, production sur 5 semaines"
+            ],
+            [
+              "4 semaines",
+              "Graines, éventails, cartes, don",
+              "Sessions rapprochées, fin une semaine avant"
+            ]
+          ],
+          "en": [
+            [
+              "12 weeks",
+              "All of them, including curing and new techniques",
+              "Choose and prototype, then spread production"
+            ],
+            [
+              "8 weeks",
+              "Most, with no changing your mind midway",
+              "Prototype in week 1, produce over 5 weeks"
+            ],
+            [
+              "4 weeks",
+              "Seeds, fans, cards, donation",
+              "Close-together sessions, done a week ahead"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les erreurs à éviter, quel que soit votre calendrier",
+          "en": "Mistakes to avoid, whatever your calendar"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Première erreur : commander avant de tester — contenant trop petit, couleur décevante, parfum trop fort se découvrent au prototype. Deuxième : fabriquer pièce par pièce au lieu de travailler par étapes, ce qui rend la production interminable et les finitions irrégulières.",
+          "en": "First mistake: ordering before testing — a too-small container, a disappointing color, an overpowering scent all show up at prototype stage. Second: making piece by piece instead of by steps, which makes production endless and finishing uneven."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Troisième erreur : sous-estimer les à-côtés — étiquettes, rubans, boîtes, kit de réparation, exemplaires de rechange. Quatrième : ne pas prévoir qui transportera et disposera les cadeaux. Réglez-le la semaine précédente, par écrit : le jour J, votre rôle est de vous marier. Et ne sacrifiez ni le sommeil ni vos moments à deux : si une session devient une tension, allégez le projet plutôt que d'accélérer.",
+          "en": "Third mistake: underestimating the extras — tags, ribbons, boxes, a repair kit, spare pieces. Fourth: not deciding who will transport and set out the favors. Settle it the week before, in writing: on the day, your job is to get married. And sacrifice neither sleep nor your time together: if a session turns tense, lighten the project instead of speeding up."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Enfin, les cartes manuscrites méritent leur propre calendrier : par sessions d'une dizaine, en commençant tôt, pour garder la même attention du premier au dernier mot. Commencées la dernière semaine, elles deviennent une corvée ; étalées sur un mois, elles restent un plaisir.",
+          "en": "Finally, handwritten cards deserve their own calendar: sessions of about ten, starting early, to keep the same care from the first word to the last. Started in the final week, they become a chore; spread over a month, they stay a pleasure."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Les phrases à copier",
+          "en": "Sentences you can copy"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "À la personne qui disposera les cadeaux : « Les boîtes sont étiquetées par table, avec 5 exemplaires de rechange et un feutre dans la boîte 1. Merci ! » Dans votre suivi : « Session du [date] : étape [x], [x] pièces terminées, reste [x]. »",
+          "en": "To the person setting out the favors: \"Boxes are labeled by table, with 5 spare pieces and a pen in box 1. Thank you!\" In your log: \"Session on [date]: step [x], [x] pieces finished, [x] to go.\""
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Et si le temps vient à manquer ?",
+          "en": "And if time runs short?"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Activez le plan B décidé au calme, sans renégocier tout le projet : un cadeau par couple au lieu d'un par personne, personnalisation concentrée sur l'étiquette, finition simplifiée, ou aide de proches sur les étapes simples, tout préparé à l'avance. Un projet allégé et terminé vaut mieux qu'un projet parfait abandonné à moitié.",
+          "en": "Activate the plan B you decided calmly, without renegotiating the whole project: one favor per couple instead of per person, personalization concentrated on the tag, simpler finishing, or help from loved ones on the simple steps, everything prepared in advance. A lighter, finished project beats a perfect one abandoned halfway."
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Gardez aussi une session de réserve dans le calendrier, non affectée. Si tout avance, elle devient une soirée libre ; si une livraison tarde ou qu'une étape prend plus de temps, elle absorbe le retard sans toucher à la dernière semaine.",
+          "en": "Keep one spare session in the calendar, unassigned. If all goes well, it becomes a free evening; if a delivery is late or a step takes longer, it absorbs the delay without touching the final week."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Ce qu'Inès et Paul ont fait",
+          "en": "What Sofia and Ben did"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Six sessions, un gabarit pour centrer les prénoms, boîtes étiquetées par table au fur et à mesure. Production terminée neuf jours avant le mariage, kit de réparation préparé, transport confié à une témoin avec le plan par écrit.",
+          "en": "Six sessions, a template to center the names, boxes labeled by table as they went. Production finished nine days before the wedding, repair kit ready, transport entrusted to a member of the wedding party with the plan in writing."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "La fiche à garder",
+          "en": "The sheet to keep"
+        }
+      },
+      {
+        "type": "table",
+        "label": {
+          "fr": "Fiche de suivi de production",
+          "en": "Production tracking sheet"
+        },
+        "headers": {
+          "fr": [
+            "",
+            "Date / nombre"
+          ],
+          "en": [
+            "",
+            "Date / count"
+          ]
+        },
+        "rows": {
+          "fr": [
+            [
+              "Prototype validé le",
+              ""
+            ],
+            [
+              "Commandes passées le",
+              ""
+            ],
+            [
+              "Sessions prévues (dates)",
+              ""
+            ],
+            [
+              "Pièces terminées après chaque session",
+              ""
+            ],
+            [
+              "Boîtes étiquetées par table",
+              ""
+            ],
+            [
+              "Kit de réparation préparé",
+              ""
+            ],
+            [
+              "Transport et disposition confiés à",
+              ""
+            ],
+            [
+              "Fin de production visée (une semaine avant)",
+              ""
+            ]
+          ],
+          "en": [
+            [
+              "Prototype approved on",
+              ""
+            ],
+            [
+              "Orders placed on",
+              ""
+            ],
+            [
+              "Sessions scheduled (dates)",
+              ""
+            ],
+            [
+              "Pieces finished after each session",
+              ""
+            ],
+            [
+              "Boxes labeled by table",
+              ""
+            ],
+            [
+              "Repair kit ready",
+              ""
+            ],
+            [
+              "Transport and setup entrusted to",
+              ""
+            ],
+            [
+              "Production finish target (one week ahead)",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "fr": "Par quoi commencer",
+          "en": "Where to start"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Ce soir, en 15 minutes : ouvrez vos agendas, placez vos sessions de 90 minutes jusqu'à une semaine avant le mariage, et comptez-les. Vous saurez si votre idée tient, ou s'il faut la simplifier.",
+          "en": "Tonight, in 15 minutes: open your calendars, place your ninety-minute sessions up to one week before the wedding, and count them. You will know whether your idea fits, or needs simplifying."
+        }
+      },
+      {
+        "type": "cta",
+        "text": {
+          "fr": "Notre guide « Cadeaux d'invités de mariage faits main : 12 idées à fabriquer en série, personnaliser et offrir le jour J » va plus loin : méthode d'atelier en série, personnalisation, présentation le jour J, checklists et tableau de production.",
+          "en": "Our guide \"Handmade Wedding Favors: 12 Ideas to Make in Batches, Personalize, and Give on the Day\" goes further: batch workshop method, personalization, presentation on the day, checklists, and a production table."
+        },
+        "button": {
+          "fr": "Voir le guide",
+          "en": "See the guide"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "fr": "Information générale pour préparer vos cadeaux d'invités : vérifiez toujours ingrédients, allergies, règles du lieu et délais de conservation selon votre idée. Article préparé avec l'aide d'un outil d'IA et publié par CDB Projects, qui en répond. Le livre cité est le nôtre.",
+          "en": "General information for planning your favors: always check ingredients, allergies, venue rules, and storage times for the idea you choose. Prepared with the help of an AI tool and published by CDB Projects, which stands behind it. The book mentioned is ours."
+        }
+      }
+    ]
+  },
+  {
     "id": "par-ou-commencer-la-bible",
     "audience": "lifestyle-hobbyist",
     "title": {
