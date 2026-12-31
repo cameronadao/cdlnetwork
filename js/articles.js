@@ -18,7 +18,8 @@
     { id: 'family-niches-market', en: 'For Family & Niche Markets', fr: 'Pour les familles et les marchés de niche' },
     { id: 'lifestyle-hobbyist', en: 'For Lifestyle & Hobbyist', fr: 'Pour les loisirs et le mode de vie' },
     { id: 'personal-growth-coach', en: 'For Personal Growth Coach', fr: 'Pour les coachs en développement personnel' },
-    { id: 'specialists', en: 'For Specialists', fr: 'Pour les spécialistes' }
+    { id: 'specialists', en: 'For Specialists', fr: 'Pour les spécialistes' },
+    { id: 'daily-grace-room', en: 'Daily Grace Room', fr: 'Daily Grace Room' }
   ];
   const localized = (value, language) => typeof value === 'string' ? value : (value?.[language] || value?.en || value?.fr || '');
   const slug = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
