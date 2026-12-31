@@ -277,7 +277,62 @@
   }
   return out
  }
- root.CDBProspect={STATUSES,COUNTRIES,countryOptions,FIELDS,SOCIAL_FIELDS, socialUrl,webUrl,linkedinUrl,phoneOf,LABELS,fieldLabel,LIMITS,str,noteText,normEmail,normDomain,normLinkedin,normText,cleanItem,invalid,fullName,buildIndex,strongMatches,fuzzyMatches,decode,detectSeparator,parseCSV,guessMapping,buildRows,classify,mappable}
+ // Same normalization for the generated GeoNames index and user input.
+ const cityKey=value=>normText(value).replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^\p{L}\p{N}]/gu,'')
+ const cityBucket=key=>key.codePointAt(0)%64
+ const cityCache=new Map()
+ async function cityLookup(key){
+  const n=cityBucket(key)
+  if(!cityCache.has(n))cityCache.set(n,fetch('/js/city-country/'+n+'.json').then(res=>{
+   if(!res.ok)throw Error('city index')
+   return res.json()
+  }).catch(err=>{cityCache.delete(n);throw err}))
+  const data=await cityCache.get(n)
+  return Object.hasOwn(data,key)?data[key]:[]
+ }
+ function linkCity(city,country,render,lookup=cityLookup){
+  let auto='',generation=0,timer,pending,start
+  function update(){
+   clearTimeout(timer);start=pending=null
+   const id=++generation,key=cityKey(city.value)
+   if(auto&&country.value===auto)country.value=''
+   auto=''
+   render('')
+   if(!key)return
+   const run=async()=>{
+    const current=()=>id===generation&&cityKey(city.value)===key
+    try{
+     const names=await lookup(key)
+     if(!current())return
+     const choices=names.filter(name=>COUNTRIES.includes(name))
+     if(!choices.length){render('Ville non reconnue. Choisis le pays manuellement.');return}
+     if(!country.value&&choices.length===1&&names.length===1){
+      country.value=auto=choices[0]
+      render('Pays proposé · '+auto+' — modifiable.')
+     }else if(!choices.includes(country.value)){
+      render(country.value?'Pays actuel conservé. Autres possibilités':'Plusieurs pays possibles',choices,name=>{
+       if(current()){country.value=name;country.dispatchEvent(new Event('change',{bubbles:true}))}
+      })
+     }
+    }catch{if(current())render('Recherche indisponible. Choisis le pays manuellement.')}
+   }
+   start=()=>{start=null;pending=run()}
+   timer=setTimeout(start,300)
+  }
+  city.addEventListener('input',update)
+  country.addEventListener('change',()=>{
+   clearTimeout(timer);start=pending=null;generation++;auto='';render('')
+  })
+  return async()=>{
+   clearTimeout(timer)
+   start?.()
+   if(!pending)return
+   let timeout
+   try{await Promise.race([pending,new Promise(resolve=>{timeout=setTimeout(resolve,2000)})])}
+   finally{clearTimeout(timeout)}
+  }
+ }
+ root.CDBProspect={cityKey,cityBucket,linkCity,STATUSES,COUNTRIES,countryOptions,FIELDS,SOCIAL_FIELDS, socialUrl,webUrl,linkedinUrl,phoneOf,LABELS,fieldLabel,LIMITS,str,noteText,normEmail,normDomain,normLinkedin,normText,cleanItem,invalid,fullName,buildIndex,strongMatches,fuzzyMatches,decode,detectSeparator,parseCSV,guessMapping,buildRows,classify,mappable}
 })(globalThis)
 
 // ======================= Interface =======================
@@ -651,6 +706,21 @@ function prosCoordinateFields(parent,kind,r,editing=false){
   else if(CDBProspect.SOCIAL_FIELDS.includes(f))el.placeholder='https://… ou @identifiant'
  }
  for(const f of CDBProspect.FIELDS[kind])if(!socials.includes(f))field(grid,f)
+ const hint=add(parent,'div','','flex')
+ hint.setAttribute('aria-live','polite')
+ hint.hidden=true
+ inputs.city.finishLookup=CDBProspect.linkCity(inputs.city,inputs.country,(message,names=[],choose)=>{
+  hint.replaceChildren()
+  hint.hidden=!message
+  if(!message)return
+  add(hint,'small',message)
+  for(const name of names){
+   const b=add(hint,'button',name,'alt');b.type='button';b.onclick=()=>choose(name)
+  }
+  const credit=add(hint,'a','GeoNames · CC BY 4.0')
+  credit.href='https://www.geonames.org/about.html';credit.target='_blank';credit.rel='noopener noreferrer'
+  credit.style.fontSize='0.75rem'
+ })
  const social=add(parent,'section','','memo prSocialFields');add(social,'h3','Réseaux sociaux')
  add(social,'small','Renseigne uniquement les profils utilisés par cette fiche. Les liens apparaissent dans la liste et en haut de la fiche après enregistrement.')
  const socialGrid=add(social,'div','','pair')
@@ -834,6 +904,7 @@ function prosOpen(kind,id){
  }
  d._prDirty=()=>Object.keys(changes()).length>2
  bind(add(saveBar,'button','Enregistrer'),async()=>{
+  await inputs.city.finishLookup()
   const params=changes()
   if(Object.keys(params).length===2)throw Error('Aucune modification.')
   d._prSaving=true
@@ -1088,6 +1159,7 @@ function prosNew(kind,person=null){
  save.onclick=async()=>{
   save.disabled=true;d._prSaving=true
   try{
+   await inputs.city.finishLookup()
    const fields=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]))
    if(person)fields.personId=person.personId
    fields.notes=notes.value

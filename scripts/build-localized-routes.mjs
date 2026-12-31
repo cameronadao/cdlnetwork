@@ -210,3 +210,6 @@ for (const block of historical.match(/<url>[\s\S]*?<\/url>/g) || []) {
 await writeFile(join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n'+
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+urls.join('\n')+'\n</urlset>\n');
 console.log('Localized routes generated:', urls.length);
+
+const { buildCityIndex } = await import('./city-index.mjs');
+await buildCityIndex(output);
