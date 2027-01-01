@@ -1,4 +1,16 @@
 {
+ "online-business-launch-checklist": [
+  {
+   "name": "Online_Business_Launch_Checklist_EN.epub",
+   "path": "Online_Business_Launch_Checklist_EN.epub"
+  }
+ ],
+ "checklist-lancement-business-en-ligne": [
+  {
+   "name": "Checklist_lancement_business_FR.epub",
+   "path": "Checklist_lancement_business_FR.epub"
+  }
+ ],
  "video-marketing-small-business": [
   {
    "name": "Video_Marketing_Small_Business_EN.epub",
@@ -1436,7 +1448,7 @@
    "name": "Affiliation_petit_business_FR.epub",
    "path": "Affiliation_petit_business_FR.epub"
   }
- ] ,
+ ],
  "online-business-ideas-to-test": [
   {
    "name": "Online_Business_Ideas_to_Test_2027_EN.epub",
