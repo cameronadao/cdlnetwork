@@ -1,27 +1,27 @@
 {
  "video-marketing-small-business": [
-   {
-     "name": "Video_Marketing_Small_Business_EN.epub",
-     "path": "Video_Marketing_Small_Business_EN.epub"
-   }
+  {
+   "name": "Video_Marketing_Small_Business_EN.epub",
+   "path": "Video_Marketing_Small_Business_EN.epub"
+  }
  ],
  "videos-marketing-petit-business": [
-   {
-     "name": "Videos_marketing_petit_business_FR.epub",
-     "path": "Videos_marketing_petit_business_FR.epub"
-   }
+  {
+   "name": "Videos_marketing_petit_business_FR.epub",
+   "path": "Videos_marketing_petit_business_FR.epub"
+  }
  ],
  "12-month-wedding-checklist": [
-   {
-     "name": "12_Month_Wedding_Checklist_EN.epub",
-     "path": "12_Month_Wedding_Checklist_EN.epub"
-   }
+  {
+   "name": "12_Month_Wedding_Checklist_EN.epub",
+   "path": "12_Month_Wedding_Checklist_EN.epub"
+  }
  ],
  "checklist-mariage-12-mois": [
-   {
-     "name": "Checklist_mariage_12_mois_FR.epub",
-     "path": "Checklist_mariage_12_mois_FR.epub"
-   }
+  {
+   "name": "Checklist_mariage_12_mois_FR.epub",
+   "path": "Checklist_mariage_12_mois_FR.epub"
+  }
  ],
  "cadeaux-invites-mariage-faits-main": [
   {
@@ -1365,64 +1365,76 @@
    "path": "Affirmative_Prayer_EN.epub"
   }
  ],
-  "cdb-sv27-01": [
-    {
-      "name": "CDB-SV27-01-Piste.zip",
-      "path": "CDB-SV27-01/v1/CDB-SV27-01-Piste.zip"
-    }
-  ],
-  "cdb-sv27-02": [
-    {
-      "name": "CDB-SV27-02-Calendrier.zip",
-      "path": "CDB-SV27-02/v1/CDB-SV27-02-Calendrier.zip"
-    }
-  ],
-  "cdb-sv27-03": [
-    {
-      "name": "CDB-SV27-03-Menu.zip",
-      "path": "CDB-SV27-03/v1/CDB-SV27-03-Menu.zip"
-    }
-  ],
-  "cdb-sv27-04": [
-    {
-      "name": "CDB-SV27-04-Etiquettes.zip",
-      "path": "CDB-SV27-04/v1/CDB-SV27-04-Etiquettes.zip"
-    }
-  ],
-  "cdb-sv27-05": [
-    {
-      "name": "CDB-SV27-05-Photos.zip",
-      "path": "CDB-SV27-05/v1/CDB-SV27-05-Photos.zip"
-    }
-  ],
-  "cdb-sv27-06": [
-    {
-      "name": "CDB-SV27-06-Bons.zip",
-      "path": "CDB-SV27-06/v1/CDB-SV27-06-Bons.zip"
-    }
-  ],
-  "cdb-sv27-07": [
-    {
-      "name": "CDB-SV27-07-Cahier.zip",
-      "path": "CDB-SV27-07/v1/CDB-SV27-07-Cahier.zip"
-    }
-  ],
-  "cdb-sv27-08": [
-    {
-      "name": "CDB-SV27-08-Questions.zip",
-      "path": "CDB-SV27-08/v1/CDB-SV27-08-Questions.zip"
-    }
-  ],
-  "cdb-sv27-09": [
-    {
-      "name": "CDB-SV27-09-Classe.zip",
-      "path": "CDB-SV27-09/v1/CDB-SV27-09-Classe.zip"
-    }
-  ],
-  "cdb-sv27-10": [
-    {
-      "name": "CDB-SV27-10-Distance.zip",
-      "path": "CDB-SV27-10/v1/CDB-SV27-10-Distance.zip"
-    }
-  ]
+ "cdb-sv27-01": [
+  {
+   "name": "CDB-SV27-01-Piste.zip",
+   "path": "CDB-SV27-01/v1/CDB-SV27-01-Piste.zip"
+  }
+ ],
+ "cdb-sv27-02": [
+  {
+   "name": "CDB-SV27-02-Calendrier.zip",
+   "path": "CDB-SV27-02/v1/CDB-SV27-02-Calendrier.zip"
+  }
+ ],
+ "cdb-sv27-03": [
+  {
+   "name": "CDB-SV27-03-Menu.zip",
+   "path": "CDB-SV27-03/v1/CDB-SV27-03-Menu.zip"
+  }
+ ],
+ "cdb-sv27-04": [
+  {
+   "name": "CDB-SV27-04-Etiquettes.zip",
+   "path": "CDB-SV27-04/v1/CDB-SV27-04-Etiquettes.zip"
+  }
+ ],
+ "cdb-sv27-05": [
+  {
+   "name": "CDB-SV27-05-Photos.zip",
+   "path": "CDB-SV27-05/v1/CDB-SV27-05-Photos.zip"
+  }
+ ],
+ "cdb-sv27-06": [
+  {
+   "name": "CDB-SV27-06-Bons.zip",
+   "path": "CDB-SV27-06/v1/CDB-SV27-06-Bons.zip"
+  }
+ ],
+ "cdb-sv27-07": [
+  {
+   "name": "CDB-SV27-07-Cahier.zip",
+   "path": "CDB-SV27-07/v1/CDB-SV27-07-Cahier.zip"
+  }
+ ],
+ "cdb-sv27-08": [
+  {
+   "name": "CDB-SV27-08-Questions.zip",
+   "path": "CDB-SV27-08/v1/CDB-SV27-08-Questions.zip"
+  }
+ ],
+ "cdb-sv27-09": [
+  {
+   "name": "CDB-SV27-09-Classe.zip",
+   "path": "CDB-SV27-09/v1/CDB-SV27-09-Classe.zip"
+  }
+ ],
+ "cdb-sv27-10": [
+  {
+   "name": "CDB-SV27-10-Distance.zip",
+   "path": "CDB-SV27-10/v1/CDB-SV27-10-Distance.zip"
+  }
+ ],
+ "affiliate-marketing-small-business": [
+  {
+   "name": "Affiliate_Marketing_Small_Business_EN.epub",
+   "path": "Affiliate_Marketing_Small_Business_EN.epub"
+  }
+ ],
+ "affiliation-petit-business": [
+  {
+   "name": "Affiliation_petit_business_FR.epub",
+   "path": "Affiliation_petit_business_FR.epub"
+  }
+ ]
 }
