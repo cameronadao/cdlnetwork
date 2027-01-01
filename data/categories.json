@@ -266,6 +266,23 @@
       "the-resonance-blueprint",
       "the-art-of-the-first-date-masterclass-guide"
     ],
-    "subcategories": []
+    "subcategories": [
+      {
+        "id": "saint-valentin",
+        "name": "Saint-Valentin / Valentine’s Day",
+        "products": [
+          "cdb-sv27-01",
+          "cdb-sv27-02",
+          "cdb-sv27-03",
+          "cdb-sv27-04",
+          "cdb-sv27-05",
+          "cdb-sv27-06",
+          "cdb-sv27-07",
+          "cdb-sv27-08",
+          "cdb-sv27-09",
+          "cdb-sv27-10"
+        ]
+      }
+    ]
   }
 ]
