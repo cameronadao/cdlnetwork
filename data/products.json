@@ -4295,5 +4295,545 @@
         "description": "Print a weekly tracker to plan meals and keep a daily record of points.\n\nEnglish · ZIP\n\nAfter payment, check your email for a private download link. The link is valid for 24 hours. Extract the ZIP archive before opening its contents."
       }
     }
+  },
+  {
+    "id": "cdb-sv27-01",
+    "status": "published",
+    "language": [
+      "fr",
+      "en"
+    ],
+    "price": 4.79,
+    "currency": "EUR",
+    "formats": [
+      "ZIP",
+      "PDF"
+    ],
+    "isFree": false,
+    "productFamily": "kits-bundles",
+    "translations": {
+      "fr": {
+        "title": "La dernière cachette",
+        "shortDescription": "Transformez six objets du quotidien en étapes d’un jeu qui se termine par un mot personnel.",
+        "description": "Transformez six objets du quotidien en étapes d’un jeu qui se termine par un mot personnel.\n\n6 énigmes avec 3 variantes • 1 billet final • plan de pose et solutions séparées. PDF en français et anglais américain, A4 et US Letter.\n\nGardez le fichier Solutions à l’écart de la personne qui joue.\n\nUn seul fichier ZIP contient 8 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 4 pages, notices comprises.\n\nEt si je n’ai pas toutes les cachettes ? Utilisez une variante à la place de l’indice concerné. La fiche de pose donne un exemple.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus."
+      },
+      "en": {
+        "title": "The Last Hiding Place",
+        "shortDescription": "Turn six everyday objects into a trail that ends with a handwritten surprise.",
+        "description": "Turn six everyday objects into a trail that ends with a handwritten surprise.\n\n6 clues with 3 swaps • 1 final note • separate setup map and answer key. French and US English PDFs in A4 and US Letter.\n\nKeep the host key hidden from the player.\n\nOne ZIP includes 8 PDFs. Choose French or US English, then A4 or US Letter. Each combination includes 4 pages, including instructions.\n\nWhat if my home doesn’t have every hiding spot? Substitute one of the spare clues. The host sheet includes a worked example.\n\nUnzip the archive and print single-sided at actual size. No physical item will be shipped.\n\nUse a PDF reader. Cover props are not included."
+      }
+    },
+    "covers": {
+      "fr": "/assets/images/editions/cdb-sv27-01-FR.jpg",
+      "en": "/assets/images/editions/cdb-sv27-01-EN.jpg"
+    },
+    "title": "La dernière cachette",
+    "shortDescription": "Transformez six objets du quotidien en étapes d’un jeu qui se termine par un mot personnel.",
+    "description": "Transformez six objets du quotidien en étapes d’un jeu qui se termine par un mot personnel.\n\n6 énigmes avec 3 variantes • 1 billet final • plan de pose et solutions séparées. PDF en français et anglais américain, A4 et US Letter.\n\nGardez le fichier Solutions à l’écart de la personne qui joue.\n\nUn seul fichier ZIP contient 8 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 4 pages, notices comprises.\n\nEt si je n’ai pas toutes les cachettes ? Utilisez une variante à la place de l’indice concerné. La fiche de pose donne un exemple.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus.",
+    "cover": "/assets/images/editions/cdb-sv27-01-FR.jpg",
+    "category": "Kits & Bundles",
+    "productGroup": "Kits & Bundles",
+    "productType": "toolkits",
+    "prices": {
+      "fr": 4.79,
+      "en": 4.79
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/editions/cdb-sv27-01-EN.jpg",
+        "/assets/images/editions/cdb-sv27-01-EN-extrait.png"
+      ],
+      "fr": [
+        "/assets/images/editions/cdb-sv27-01-FR.jpg",
+        "/assets/images/editions/cdb-sv27-01-FR-extrait.png"
+      ]
+    },
+    "checkoutProvider": "stripe"
+  },
+  {
+    "id": "cdb-sv27-02",
+    "status": "published",
+    "language": [
+      "fr",
+      "en"
+    ],
+    "price": 3.49,
+    "currency": "EUR",
+    "formats": [
+      "ZIP",
+      "PDF"
+    ],
+    "isFree": false,
+    "productFamily": "planning-tracking",
+    "translations": {
+      "fr": {
+        "title": "Quatorze petites exceptions",
+        "shortDescription": "Glissez chaque jour une attention de cinq minutes dans une routine qui existe déjà.",
+        "description": "Glissez chaque jour une attention de cinq minutes dans une routine qui existe déjà.\n\n14 billets à découper • 1 calendrier sans dates • 14 variantes à distance. PDF en français et anglais américain, A4 et US Letter.\n\nCommencez le jour de votre choix et alternez les rôles.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 5 pages, notices comprises.\n\nFaut-il commencer le 1er février ? Numérotez les jours à votre rythme. Une option par message permet de participer même en décalé.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus."
+      },
+      "en": {
+        "title": "14 Little Ways to Break Routine",
+        "shortDescription": "Turn an everyday routine into a five-minute gesture for your partner.",
+        "description": "Turn an everyday routine into a five-minute gesture for your partner.\n\n14 cut-out notes • 1 undated tracker • 14 ways to join by text. French and US English PDFs in A4 and US Letter.\n\nStart any day and take turns giving the notes.\n\nOne ZIP includes 4 PDFs. Choose French or US English, then A4 or US Letter. Each combination includes 5 pages, including instructions.\n\nDo we have to start on February 1? Start any day. Each gesture has a text-message option for days when you miss each other.\n\nUnzip the archive and print single-sided at actual size. No physical item will be shipped.\n\nUse a PDF reader. Cover props are not included."
+      }
+    },
+    "covers": {
+      "fr": "/assets/images/editions/cdb-sv27-02-FR.jpg",
+      "en": "/assets/images/editions/cdb-sv27-02-EN.jpg"
+    },
+    "title": "Quatorze petites exceptions",
+    "shortDescription": "Glissez chaque jour une attention de cinq minutes dans une routine qui existe déjà.",
+    "description": "Glissez chaque jour une attention de cinq minutes dans une routine qui existe déjà.\n\n14 billets à découper • 1 calendrier sans dates • 14 variantes à distance. PDF en français et anglais américain, A4 et US Letter.\n\nCommencez le jour de votre choix et alternez les rôles.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 5 pages, notices comprises.\n\nFaut-il commencer le 1er février ? Numérotez les jours à votre rythme. Une option par message permet de participer même en décalé.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus.",
+    "cover": "/assets/images/editions/cdb-sv27-02-FR.jpg",
+    "category": "Planning & Tracking",
+    "productGroup": "Planning & Tracking",
+    "productType": "planners",
+    "prices": {
+      "fr": 3.49,
+      "en": 3.49
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/editions/cdb-sv27-02-EN.jpg",
+        "/assets/images/editions/cdb-sv27-02-EN-extrait.png"
+      ],
+      "fr": [
+        "/assets/images/editions/cdb-sv27-02-FR.jpg",
+        "/assets/images/editions/cdb-sv27-02-FR-extrait.png"
+      ]
+    },
+    "checkoutProvider": "stripe"
+  },
+  {
+    "id": "cdb-sv27-03",
+    "status": "published",
+    "language": [
+      "fr",
+      "en"
+    ],
+    "price": 4.29,
+    "currency": "EUR",
+    "formats": [
+      "ZIP",
+      "PDF"
+    ],
+    "isFree": false,
+    "productFamily": "templates-documents",
+    "translations": {
+      "fr": {
+        "title": "À la carte, à deux",
+        "shortDescription": "Donnez à votre dîner un menu à poser sur la table, avec une place pour raconter le choix d’un plat.",
+        "description": "Donnez à votre dîner un menu à poser sur la table, avec une place pour raconter le choix d’un plat.\n\n2 compositions, classique et à partager • PDF à champs et version manuscrite • 2 menus par feuille. PDF en français et anglais américain, A4 et US Letter. Lecteur PDF compatible avec les formulaires requis pour la saisie.\n\nChaque champ accepte jusqu’à 40 caractères, sous réserve de la largeur du texte. Faites un essai avant impression.\n\nUn seul fichier ZIP contient 8 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 6 pages, notices comprises. Les deux fichiers proposent les mêmes menus en version manuscrite ou à champs.\n\nDois-je ouvrir un compte pour le personnaliser ? Remplissez les champs dans un lecteur PDF compatible ou écrivez directement sur le tirage vierge.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus."
+      },
+      "en": {
+        "title": "A Table for Two",
+        "shortDescription": "Set the table with a menu that tells the story behind one dish.",
+        "description": "Set the table with a menu that tells the story behind one dish.\n\n2 layouts, three courses or shared plates • fillable and handwritten versions • 2 menus per sheet. French and US English PDFs in A4 and US Letter. A form-compatible PDF reader is required for typing.\n\nEach field allows up to 40 characters, subject to text width. Check the fit before printing.\n\nOne ZIP includes 8 PDFs. Choose French or US English, then A4 or US Letter. Each combination includes 6 pages, including instructions. The same menus come in two versions for handwriting or typing.\n\nDo I need a design account? Type into a compatible PDF reader or write on the blank printed version.\n\nUnzip the archive and print single-sided at actual size. No physical item will be shipped.\n\nUse a PDF reader. Cover props are not included."
+      }
+    },
+    "covers": {
+      "fr": "/assets/images/editions/cdb-sv27-03-FR.jpg",
+      "en": "/assets/images/editions/cdb-sv27-03-EN.jpg"
+    },
+    "title": "À la carte, à deux",
+    "shortDescription": "Donnez à votre dîner un menu à poser sur la table, avec une place pour raconter le choix d’un plat.",
+    "description": "Donnez à votre dîner un menu à poser sur la table, avec une place pour raconter le choix d’un plat.\n\n2 compositions, classique et à partager • PDF à champs et version manuscrite • 2 menus par feuille. PDF en français et anglais américain, A4 et US Letter. Lecteur PDF compatible avec les formulaires requis pour la saisie.\n\nChaque champ accepte jusqu’à 40 caractères, sous réserve de la largeur du texte. Faites un essai avant impression.\n\nUn seul fichier ZIP contient 8 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 6 pages, notices comprises. Les deux fichiers proposent les mêmes menus en version manuscrite ou à champs.\n\nDois-je ouvrir un compte pour le personnaliser ? Remplissez les champs dans un lecteur PDF compatible ou écrivez directement sur le tirage vierge.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus.",
+    "cover": "/assets/images/editions/cdb-sv27-03-FR.jpg",
+    "category": "Templates & Documents",
+    "productGroup": "Templates & Documents",
+    "productType": "templates",
+    "prices": {
+      "fr": 4.29,
+      "en": 4.29
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/editions/cdb-sv27-03-EN.jpg",
+        "/assets/images/editions/cdb-sv27-03-EN-extrait.png"
+      ],
+      "fr": [
+        "/assets/images/editions/cdb-sv27-03-FR.jpg",
+        "/assets/images/editions/cdb-sv27-03-FR-extrait.png"
+      ]
+    },
+    "checkoutProvider": "stripe"
+  },
+  {
+    "id": "cdb-sv27-04",
+    "status": "published",
+    "language": [
+      "fr",
+      "en"
+    ],
+    "price": 2.59,
+    "currency": "EUR",
+    "formats": [
+      "ZIP",
+      "PDF"
+    ],
+    "isFree": false,
+    "productFamily": "templates-documents",
+    "translations": {
+      "fr": {
+        "title": "Une fournée pour toi",
+        "shortDescription": "Assortissez un petit mot au sachet, même si vous ne connaissez pas sa largeur exacte.",
+        "description": "Assortissez un petit mot au sachet, même si vous ne connaissez pas sa largeur exacte.\n\n6 messages • étiquettes à nouer de 50 mm • bandeaux pliés de 100 mm • gabarit et modèle vierge. PDF en français et anglais américain, A4 et US Letter.\n\nMesurez la barre témoin à 100 % et fixez les décorations à l’extérieur du sachet.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 4 pages, notices comprises.\n\nEt si le bandeau est trop étroit ? Utilisez l’étiquette à nouer sur l’extérieur du sachet. Le gabarit permet de tester le bandeau avant de lancer une série.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus."
+      },
+      "en": {
+        "title": "A Batch for You",
+        "shortDescription": "Add a handwritten note to a cookie bag without having to measure the bag first.",
+        "description": "Add a handwritten note to a cookie bag without having to measure the bag first.\n\n6 messages • 2-inch tie-on tags • 4-inch folded toppers • test strip and blank design. French and US English PDFs in A4 and US Letter.\n\nPrint at actual size, check the test strip and attach decorations outside the bag.\n\nOne ZIP includes 4 PDFs. Choose French or US English, then A4 or US Letter. Each combination includes 4 pages, including instructions.\n\nWhat if the topper is too narrow? Use a tie-on tag outside the bag. Try the sizing strip before printing a whole batch.\n\nUnzip the archive and print single-sided at actual size. No physical item will be shipped.\n\nUse a PDF reader. Cover props are not included."
+      }
+    },
+    "covers": {
+      "fr": "/assets/images/editions/cdb-sv27-04-FR.jpg",
+      "en": "/assets/images/editions/cdb-sv27-04-EN.jpg"
+    },
+    "title": "Une fournée pour toi",
+    "shortDescription": "Assortissez un petit mot au sachet, même si vous ne connaissez pas sa largeur exacte.",
+    "description": "Assortissez un petit mot au sachet, même si vous ne connaissez pas sa largeur exacte.\n\n6 messages • étiquettes à nouer de 50 mm • bandeaux pliés de 100 mm • gabarit et modèle vierge. PDF en français et anglais américain, A4 et US Letter.\n\nMesurez la barre témoin à 100 % et fixez les décorations à l’extérieur du sachet.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 4 pages, notices comprises.\n\nEt si le bandeau est trop étroit ? Utilisez l’étiquette à nouer sur l’extérieur du sachet. Le gabarit permet de tester le bandeau avant de lancer une série.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus.",
+    "cover": "/assets/images/editions/cdb-sv27-04-FR.jpg",
+    "category": "Templates & Documents",
+    "productGroup": "Templates & Documents",
+    "productType": "templates",
+    "prices": {
+      "fr": 2.59,
+      "en": 2.59
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/editions/cdb-sv27-04-EN.jpg",
+        "/assets/images/editions/cdb-sv27-04-EN-extrait.png"
+      ],
+      "fr": [
+        "/assets/images/editions/cdb-sv27-04-FR.jpg",
+        "/assets/images/editions/cdb-sv27-04-FR-extrait.png"
+      ]
+    },
+    "checkoutProvider": "stripe"
+  },
+  {
+    "id": "cdb-sv27-05",
+    "status": "published",
+    "language": [
+      "fr",
+      "en"
+    ],
+    "price": 3.89,
+    "currency": "EUR",
+    "formats": [
+      "ZIP",
+      "PDF"
+    ],
+    "isFree": false,
+    "productFamily": "templates-documents",
+    "translations": {
+      "fr": {
+        "title": "Une année dans le cadre",
+        "shortDescription": "Créez à deux un album de douze moments ordinaires, à raison d’une image choisie par mois.",
+        "description": "Créez à deux un album de douze moments ordinaires, à raison d’une image choisie par mois.\n\n12 duos de défis • 12 légendes guidées • planche récapitulative à remplir. PDF en français et anglais américain, A4 et US Letter.\n\nChoisissez une idée par mois, avec ou sans visage, et gardez une légende.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 5 pages, notices comprises.\n\nEt si on n’aime pas poser ? Chaque mois propose un sujet avec une présence humaine et un autre où seuls les objets racontent la scène.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus."
+      },
+      "en": {
+        "title": "A Year in Twelve Frames",
+        "shortDescription": "Build an album of everyday moments together, one favorite shot each month.",
+        "description": "Build an album of everyday moments together, one favorite shot each month.\n\n12 pairs of prompts • 12 caption starters • a year-in-review sheet. French and US English PDFs in A4 and US Letter.\n\nChoose one prompt each month, with or without faces, and save a caption.\n\nOne ZIP includes 4 PDFs. Choose French or US English, then A4 or US Letter. Each combination includes 5 pages, including instructions.\n\nWhat if we hate posing? Each month offers a people shot and a still life that tells the story without faces.\n\nUnzip the archive and print single-sided at actual size. No physical item will be shipped.\n\nUse a PDF reader. Cover props are not included."
+      }
+    },
+    "covers": {
+      "fr": "/assets/images/editions/cdb-sv27-05-FR.jpg",
+      "en": "/assets/images/editions/cdb-sv27-05-EN.jpg"
+    },
+    "title": "Une année dans le cadre",
+    "shortDescription": "Créez à deux un album de douze moments ordinaires, à raison d’une image choisie par mois.",
+    "description": "Créez à deux un album de douze moments ordinaires, à raison d’une image choisie par mois.\n\n12 duos de défis • 12 légendes guidées • planche récapitulative à remplir. PDF en français et anglais américain, A4 et US Letter.\n\nChoisissez une idée par mois, avec ou sans visage, et gardez une légende.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 5 pages, notices comprises.\n\nEt si on n’aime pas poser ? Chaque mois propose un sujet avec une présence humaine et un autre où seuls les objets racontent la scène.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus.",
+    "cover": "/assets/images/editions/cdb-sv27-05-FR.jpg",
+    "category": "Templates & Documents",
+    "productGroup": "Templates & Documents",
+    "productType": "cards",
+    "prices": {
+      "fr": 3.89,
+      "en": 3.89
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/editions/cdb-sv27-05-EN.jpg",
+        "/assets/images/editions/cdb-sv27-05-EN-extrait.png"
+      ],
+      "fr": [
+        "/assets/images/editions/cdb-sv27-05-FR.jpg",
+        "/assets/images/editions/cdb-sv27-05-FR-extrait.png"
+      ]
+    },
+    "checkoutProvider": "stripe"
+  },
+  {
+    "id": "cdb-sv27-06",
+    "status": "published",
+    "language": [
+      "fr",
+      "en"
+    ],
+    "price": 2.99,
+    "currency": "EUR",
+    "formats": [
+      "ZIP",
+      "PDF"
+    ],
+    "isFree": false,
+    "productFamily": "templates-documents",
+    "translations": {
+      "fr": {
+        "title": "La soirée tient dans une poche",
+        "shortDescription": "Offrez une idée de rendez-vous en indiquant dès le départ le temps et la somme que vous voulez y consacrer.",
+        "description": "Offrez une idée de rendez-vous en indiquant dès le départ le temps et la somme que vous voulez y consacrer.\n\n12 bons sans achat • 12 à budget libre • 4 vierges • pochette à plier. PDF en français et anglais américain, A4 et US Letter.\n\nDécoupez les coupons puis pliez la pochette de la dernière page.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 7 pages, notices comprises.\n\nEst-ce que chaque bon oblige à dépenser ? Douze bons se réalisent avec ce que vous avez déjà. Pour les autres, vous fixez vous-mêmes le plafond.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus."
+      },
+      "en": {
+        "title": "Pocket-Size Dates",
+        "shortDescription": "Give a date idea with the time and spending limit agreed up front.",
+        "description": "Give a date idea with the time and spending limit agreed up front.\n\n12 no-spend dates • 12 set-your-budget dates • 4 blanks • foldable sleeve. French and US English PDFs in A4 and US Letter.\n\nCut out the coupons and fold the sleeve on the last page.\n\nOne ZIP includes 4 PDFs. Choose French or US English, then A4 or US Letter. Each combination includes 7 pages, including instructions.\n\nDo we have to spend money to use a coupon? Twelve dates use things you already have. For the rest, set your own spending limit.\n\nUnzip the archive and print single-sided at actual size. No physical item will be shipped.\n\nUse a PDF reader. Cover props are not included."
+      }
+    },
+    "covers": {
+      "fr": "/assets/images/editions/cdb-sv27-06-FR.jpg",
+      "en": "/assets/images/editions/cdb-sv27-06-EN.jpg"
+    },
+    "title": "La soirée tient dans une poche",
+    "shortDescription": "Offrez une idée de rendez-vous en indiquant dès le départ le temps et la somme que vous voulez y consacrer.",
+    "description": "Offrez une idée de rendez-vous en indiquant dès le départ le temps et la somme que vous voulez y consacrer.\n\n12 bons sans achat • 12 à budget libre • 4 vierges • pochette à plier. PDF en français et anglais américain, A4 et US Letter.\n\nDécoupez les coupons puis pliez la pochette de la dernière page.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 7 pages, notices comprises.\n\nEst-ce que chaque bon oblige à dépenser ? Douze bons se réalisent avec ce que vous avez déjà. Pour les autres, vous fixez vous-mêmes le plafond.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus.",
+    "cover": "/assets/images/editions/cdb-sv27-06-FR.jpg",
+    "category": "Templates & Documents",
+    "productGroup": "Templates & Documents",
+    "productType": "cards",
+    "prices": {
+      "fr": 2.99,
+      "en": 2.99
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/editions/cdb-sv27-06-EN.jpg",
+        "/assets/images/editions/cdb-sv27-06-EN-extrait.png"
+      ],
+      "fr": [
+        "/assets/images/editions/cdb-sv27-06-FR.jpg",
+        "/assets/images/editions/cdb-sv27-06-FR-extrait.png"
+      ]
+    },
+    "checkoutProvider": "stripe"
+  },
+  {
+    "id": "cdb-sv27-07",
+    "status": "published",
+    "language": [
+      "fr",
+      "en"
+    ],
+    "price": 5.69,
+    "currency": "EUR",
+    "formats": [
+      "ZIP",
+      "PDF"
+    ],
+    "isFree": false,
+    "productFamily": "planning-tracking",
+    "translations": {
+      "fr": {
+        "title": "Notre rencontre, deux versions",
+        "shortDescription": "Écrivez chacun votre version avant de les lire ensemble et de choisir les détails que vous voulez garder.",
+        "description": "Écrivez chacun votre version avant de les lire ensemble et de choisir les détails que vous voulez garder.\n\n6 thèmes sur 12 pages individuelles • 6 pages communes • couverture et notice, soit 20 pages. PDF en français et anglais américain, A4 et US Letter.\n\nChacun écrit sur ses feuilles, puis vous complétez une page ensemble par thème.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 20 pages, notices comprises.\n\nEt si nous ne sommes pas d’accord sur la date ? Gardez les deux récits. Un repère de saison ou de lieu suffit, même pour une rencontre en ligne.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus."
+      },
+      "en": {
+        "title": "The Day We Met, Told Twice",
+        "shortDescription": "Write separately, compare your memories, then save the details that matter to both of you.",
+        "description": "Write separately, compare your memories, then save the details that matter to both of you.\n\n6 themes across 12 individual pages • 6 shared pages • cover and guide, 20 pages total. French and US English PDFs in A4 and US Letter.\n\nWrite separately, then finish a shared page for each theme.\n\nOne ZIP includes 4 PDFs. Choose French or US English, then A4 or US Letter. Each combination includes 20 pages, including instructions.\n\nWhat if we remember different dates? Keep both versions. A season or place works as a starting point, even if you met online.\n\nUnzip the archive and print single-sided at actual size. No physical item will be shipped.\n\nUse a PDF reader. Cover props are not included."
+      }
+    },
+    "covers": {
+      "fr": "/assets/images/editions/cdb-sv27-07-FR.jpg",
+      "en": "/assets/images/editions/cdb-sv27-07-EN.jpg"
+    },
+    "title": "Notre rencontre, deux versions",
+    "shortDescription": "Écrivez chacun votre version avant de les lire ensemble et de choisir les détails que vous voulez garder.",
+    "description": "Écrivez chacun votre version avant de les lire ensemble et de choisir les détails que vous voulez garder.\n\n6 thèmes sur 12 pages individuelles • 6 pages communes • couverture et notice, soit 20 pages. PDF en français et anglais américain, A4 et US Letter.\n\nChacun écrit sur ses feuilles, puis vous complétez une page ensemble par thème.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 20 pages, notices comprises.\n\nEt si nous ne sommes pas d’accord sur la date ? Gardez les deux récits. Un repère de saison ou de lieu suffit, même pour une rencontre en ligne.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus.",
+    "cover": "/assets/images/editions/cdb-sv27-07-FR.jpg",
+    "category": "Planning & Tracking",
+    "productGroup": "Planning & Tracking",
+    "productType": "journals",
+    "prices": {
+      "fr": 5.69,
+      "en": 5.69
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/editions/cdb-sv27-07-EN.jpg",
+        "/assets/images/editions/cdb-sv27-07-EN-extrait.png"
+      ],
+      "fr": [
+        "/assets/images/editions/cdb-sv27-07-FR.jpg",
+        "/assets/images/editions/cdb-sv27-07-FR-extrait.png"
+      ]
+    },
+    "checkoutProvider": "stripe"
+  },
+  {
+    "id": "cdb-sv27-08",
+    "status": "published",
+    "language": [
+      "fr",
+      "en"
+    ],
+    "price": 3.49,
+    "currency": "EUR",
+    "formats": [
+      "ZIP",
+      "PDF"
+    ],
+    "isFree": false,
+    "productFamily": "templates-documents",
+    "translations": {
+      "fr": {
+        "title": "On rembobine ?",
+        "shortDescription": "Revisitez trois moments de votre histoire à travers une partie de six questions choisies à deux.",
+        "description": "Revisitez trois moments de votre histoire à travers une partie de six questions choisies à deux.\n\n36 cartes en 3 familles de 12 • 2 cartes de remplacement libre • règles express. PDF en français et anglais américain, A4 et US Letter.\n\nTirez deux cartes par famille pour une partie de six questions.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 8 pages, notices comprises.\n\nFaut-il connaître les bonnes réponses ? Il n’y a ni score ni bonne réponse. Remplacez une carte à tout moment, sans vous justifier.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus."
+      },
+      "en": {
+        "title": "Play It Back",
+        "shortDescription": "Look back on your relationship in a six-question anniversary game you build together.",
+        "description": "Look back on your relationship in a six-question anniversary game you build together.\n\n36 prompts in 3 sets of 12 • 2 wild cards • quick-start rules. French and US English PDFs in A4 and US Letter.\n\nDraw two cards from each set for a six-question game.\n\nOne ZIP includes 4 PDFs. Choose French or US English, then A4 or US Letter. Each combination includes 8 pages, including instructions.\n\nWhat if I get an answer wrong? There’s no score or answer key. Swap any card without explaining why.\n\nUnzip the archive and print single-sided at actual size. No physical item will be shipped.\n\nUse a PDF reader. Cover props are not included."
+      }
+    },
+    "covers": {
+      "fr": "/assets/images/editions/cdb-sv27-08-FR.jpg",
+      "en": "/assets/images/editions/cdb-sv27-08-EN.jpg"
+    },
+    "title": "On rembobine ?",
+    "shortDescription": "Revisitez trois moments de votre histoire à travers une partie de six questions choisies à deux.",
+    "description": "Revisitez trois moments de votre histoire à travers une partie de six questions choisies à deux.\n\n36 cartes en 3 familles de 12 • 2 cartes de remplacement libre • règles express. PDF en français et anglais américain, A4 et US Letter.\n\nTirez deux cartes par famille pour une partie de six questions.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 8 pages, notices comprises.\n\nFaut-il connaître les bonnes réponses ? Il n’y a ni score ni bonne réponse. Remplacez une carte à tout moment, sans vous justifier.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus.",
+    "cover": "/assets/images/editions/cdb-sv27-08-FR.jpg",
+    "category": "Templates & Documents",
+    "productGroup": "Templates & Documents",
+    "productType": "cards",
+    "prices": {
+      "fr": 3.49,
+      "en": 3.49
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/editions/cdb-sv27-08-EN.jpg",
+        "/assets/images/editions/cdb-sv27-08-EN-extrait.png"
+      ],
+      "fr": [
+        "/assets/images/editions/cdb-sv27-08-FR.jpg",
+        "/assets/images/editions/cdb-sv27-08-FR-extrait.png"
+      ]
+    },
+    "checkoutProvider": "stripe"
+  },
+  {
+    "id": "cdb-sv27-09",
+    "status": "published",
+    "language": [
+      "fr",
+      "en"
+    ],
+    "price": 3.89,
+    "currency": "EUR",
+    "formats": [
+      "ZIP",
+      "PDF"
+    ],
+    "isFree": false,
+    "productFamily": "templates-documents",
+    "translations": {
+      "fr": {
+        "title": "Un mot pour chaque copain",
+        "shortDescription": "Préparez une carte d’amitié pour chaque élève avec du papier ordinaire et un crayon.",
+        "description": "Préparez une carte d’amitié pour chaque élève avec du papier ordinaire et un crayon.\n\n24 messages • 8 cartes par page • variantes avec et sans destinataire • couleur et coloriage. PDF en français et anglais américain, A4 et US Letter.\n\nImprimez seulement les trois pages de la variante choisie, huit cartes par feuille.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 13 pages, notices comprises.\n\nComment faire si je n’ai pas la liste des prénoms ? Choisissez la version avec signature seule. Une planche monochrome est prévue pour le coloriage.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus."
+      },
+      "en": {
+        "title": "A Note for Every Classmate",
+        "shortDescription": "Make a friendship card for everyone in class with paper and a pencil.",
+        "description": "Make a friendship card for everyone in class with paper and a pencil.\n\n24 messages • 8 cards per page • named and sign-only versions • color and coloring sheets. French and US English PDFs in A4 and US Letter.\n\nPrint just the three pages for your chosen version, eight cards per sheet.\n\nOne ZIP includes 4 PDFs. Choose French or US English, then A4 or US Letter. Each combination includes 13 pages, including instructions.\n\nWhat if I don’t have the class roster? Use the sign-only version. A black-and-white sheet doubles as a coloring activity.\n\nUnzip the archive and print single-sided at actual size. No physical item will be shipped.\n\nUse a PDF reader. Cover props are not included."
+      }
+    },
+    "covers": {
+      "fr": "/assets/images/editions/cdb-sv27-09-FR.jpg",
+      "en": "/assets/images/editions/cdb-sv27-09-EN.jpg"
+    },
+    "title": "Un mot pour chaque copain",
+    "shortDescription": "Préparez une carte d’amitié pour chaque élève avec du papier ordinaire et un crayon.",
+    "description": "Préparez une carte d’amitié pour chaque élève avec du papier ordinaire et un crayon.\n\n24 messages • 8 cartes par page • variantes avec et sans destinataire • couleur et coloriage. PDF en français et anglais américain, A4 et US Letter.\n\nImprimez seulement les trois pages de la variante choisie, huit cartes par feuille.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 13 pages, notices comprises.\n\nComment faire si je n’ai pas la liste des prénoms ? Choisissez la version avec signature seule. Une planche monochrome est prévue pour le coloriage.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus.",
+    "cover": "/assets/images/editions/cdb-sv27-09-FR.jpg",
+    "category": "Templates & Documents",
+    "productGroup": "Templates & Documents",
+    "productType": "cards",
+    "prices": {
+      "fr": 3.89,
+      "en": 3.89
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/editions/cdb-sv27-09-EN.jpg",
+        "/assets/images/editions/cdb-sv27-09-EN-extrait.png"
+      ],
+      "fr": [
+        "/assets/images/editions/cdb-sv27-09-FR.jpg",
+        "/assets/images/editions/cdb-sv27-09-FR-extrait.png"
+      ]
+    },
+    "checkoutProvider": "stripe"
+  },
+  {
+    "id": "cdb-sv27-10",
+    "status": "published",
+    "language": [
+      "fr",
+      "en"
+    ],
+    "price": 4.29,
+    "currency": "EUR",
+    "formats": [
+      "ZIP",
+      "PDF"
+    ],
+    "isFree": false,
+    "productFamily": "templates-documents",
+    "translations": {
+      "fr": {
+        "title": "Entre deux fuseaux",
+        "shortDescription": "Envoyez un mot qui donne à l’autre un petit rendez-vous à attendre ou une surprise à découvrir au réveil.",
+        "description": "Envoyez un mot qui donne à l’autre un petit rendez-vous à attendre ou une surprise à découvrir au réveil.\n\n12 cartes à lire en différé • 6 invitations à deux horaires • 2 cartes vierges. PDF en français et anglais américain, A4 et US Letter.\n\nAjoutez vos deux horaires à la main. Deux cartes vierges sont également incluses.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 6 pages, notices comprises.\n\nEt si on ne trouve aucun horaire commun ? Choisissez une carte à lire en différé. Pour un appel, inscrivez la date et l’heure de chaque côté.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus."
+      },
+      "en": {
+        "title": "Across Two Time Zones",
+        "shortDescription": "Send a note with something to look forward to, whether it’s a call or a surprise to wake up to.",
+        "description": "Send a note with something to look forward to, whether it’s a call or a surprise to wake up to.\n\n12 read-later notes • 6 two-time invitations • 2 blank cards. French and US English PDFs in A4 and US Letter.\n\nFill in both local times by hand. Two blank cards are also included.\n\nOne ZIP includes 4 PDFs. Choose French or US English, then A4 or US Letter. Each combination includes 6 pages, including instructions.\n\nWhat if our schedules never line up? Pick a read-later note. For calls, write the day and time in both places.\n\nUnzip the archive and print single-sided at actual size. No physical item will be shipped.\n\nUse a PDF reader. Cover props are not included."
+      }
+    },
+    "covers": {
+      "fr": "/assets/images/editions/cdb-sv27-10-FR.jpg",
+      "en": "/assets/images/editions/cdb-sv27-10-EN.jpg"
+    },
+    "title": "Entre deux fuseaux",
+    "shortDescription": "Envoyez un mot qui donne à l’autre un petit rendez-vous à attendre ou une surprise à découvrir au réveil.",
+    "description": "Envoyez un mot qui donne à l’autre un petit rendez-vous à attendre ou une surprise à découvrir au réveil.\n\n12 cartes à lire en différé • 6 invitations à deux horaires • 2 cartes vierges. PDF en français et anglais américain, A4 et US Letter.\n\nAjoutez vos deux horaires à la main. Deux cartes vierges sont également incluses.\n\nUn seul fichier ZIP contient 4 PDF. Choisissez le français ou l’anglais américain puis A4 ou US Letter. Chaque combinaison contient 6 pages, notices comprises.\n\nEt si on ne trouve aucun horaire commun ? Choisissez une carte à lire en différé. Pour un appel, inscrivez la date et l’heure de chaque côté.\n\nDécompressez l’archive et imprimez à 100 % en recto simple. Aucun article physique ne sera livré.\n\nUtilisez un lecteur PDF. Les accessoires de la couverture ne sont pas inclus.",
+    "cover": "/assets/images/editions/cdb-sv27-10-FR.jpg",
+    "category": "Templates & Documents",
+    "productGroup": "Templates & Documents",
+    "productType": "cards",
+    "prices": {
+      "fr": 4.29,
+      "en": 4.29
+    },
+    "gallery": {
+      "en": [
+        "/assets/images/editions/cdb-sv27-10-EN.jpg",
+        "/assets/images/editions/cdb-sv27-10-EN-extrait.png"
+      ],
+      "fr": [
+        "/assets/images/editions/cdb-sv27-10-FR.jpg",
+        "/assets/images/editions/cdb-sv27-10-FR-extrait.png"
+      ]
+    },
+    "checkoutProvider": "stripe"
   }
 ]
