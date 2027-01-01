@@ -18,9 +18,11 @@ export default async function createCheckoutSession(request) {
     if (!product) return jsonResponse({ error: 'This product is not available.' }, 404);
     if (product.checkoutProvider !== 'stripe') return jsonResponse({ error: 'Direct checkout is not enabled for this product.' }, 409);
     if (!getProductAssets(product.id, assets).length) return jsonResponse({ error: 'Secure product delivery is not configured.' }, 503);
-    const stripeProduct = stripeProducts?.[product.id];
+    const standard = /^cdb-sv27-(0[1-9]|10)$/.test(product.id);
+    const entry = stripeProducts?.[product.id];
+    const stripeProduct = standard && locale === 'en' ? { ...entry, priceId: null, productId: null, ...entry?.en } : entry;
     if (!stripeProduct?.priceId || !/^price_[A-Za-z0-9]+$/.test(stripeProduct.priceId) || !stripeProduct.taxCode || stripeProduct.taxBehavior !== 'inclusive') {
-      return jsonResponse({ error: 'Managed Payments price, tax category, or TTC configuration is incomplete.' }, 503);
+      return jsonResponse({ error: 'Stripe price, tax category, or TTC configuration is incomplete.' }, 503);
     }
 
     const amount = Number(product.price);
@@ -31,6 +33,10 @@ export default async function createCheckoutSession(request) {
 
     const price = await stripeRequest(`prices/${encodeURIComponent(stripeProduct.priceId)}?expand[]=product`);
     const stripeCatalogProduct = typeof price.product === 'object' ? price.product : null;
+    if (standard && (price.livemode !== true || stripeCatalogProduct?.id !== stripeProduct.productId ||
+        stripeCatalogProduct?.name !== product.translations?.[locale]?.title)) {
+      return jsonResponse({ error: 'Localized Stripe product mismatch.' }, 409);
+    }
     if (!price.active || !stripeCatalogProduct?.active || Number(price.unit_amount) !== Math.round(amount * 100) || String(price.currency).toLowerCase() !== currency || stripeCatalogProduct.tax_code !== stripeProduct.taxCode || price.tax_behavior !== 'inclusive') {
       return jsonResponse({ error: 'The Stripe price, tax category, or TTC setting does not match the published product.' }, 409);
     }
@@ -39,10 +45,10 @@ export default async function createCheckoutSession(request) {
     const form = new URLSearchParams({
       mode: 'payment',
       success_url: `${siteUrl}/order-confirmation.html?session_id={CHECKOUT_SESSION_ID}&lang=${locale}`,
-      cancel_url: `${siteUrl}/product.html?id=${encodeURIComponent(product.id)}`,
+      cancel_url: `${siteUrl}/product.html?id=${encodeURIComponent(product.id)}${standard ? "&lang=" + locale : ""}`,
       'line_items[0][quantity]': '1',
       'line_items[0][price]': stripeProduct.priceId,
-      'managed_payments[enabled]': 'true',
+      ...(standard ? {} : { 'managed_payments[enabled]': 'true' }),
       'metadata[product_id]': product.id,
       'metadata[locale]': locale,
       locale
