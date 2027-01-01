@@ -1,5 +1,71 @@
 [
  {
+  "id": "email-list-small-business",
+  "title": "Build Your Email List for a Small Business: Attract Consenting Subscribers and Send Useful Emails, Without Spam",
+  "shortDescription": "Consent, double opt-in, a useful lead resource, welcome emails, deliverability, and a 30-day plan to build a consenting list. EPUB ebook.",
+  "description": "**Your email list is the one channel you truly own**: no algorithm between you and your readers, no rented audience. But it cannot be bought, and it does not fill up by chance. It is built, with the consent of the people who choose to read you.\n\nThis guide lays the foundations, in the right order: understanding consent (GDPR and ePrivacy, without jargon), setting up a clear form and a clean double opt-in, offering a useful resource that attracts the right people, crafting the welcome email, then sending regular emails your subscribers open because they help. You will also cover deliverability basics (SPF, DKIM, DMARC authentication), easy unsubscribe, and list cleaning.\n\n**What you get**\n\n- 1 EPUB file in English (9,896 words, 13 chapters)\n- Consent explained simply: what to collect, prove, and respect\n- Forms and double opt-in, step by step\n- Templates: signup form, welcome email, reactivation\n- Deliverability basics: SPF, DKIM, DMARC, and mailbox providers' sender rules\n- A 30-day plan, day by day\n\n**Who it is for**\n\nSmall businesses, freelancers, and creators starting their list, and anyone who wants consenting subscribers rather than an inflated audience. Not for anyone looking to buy or rent address lists, or expecting a guaranteed subscriber count, open rate, or income.\n\n**How to read it**\n\nYou need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. This is not a PDF or an editable template. After payment, you receive a protected download link for the EPUB file.\n\n**Good to know**\n\nGeneral information on email best practices, prepared with AI assistance and reviewed for CDB Projects: not legal advice or a personalized compliance opinion. No spam, no purchased lists, no promised rates. No commercial money-back guarantee. The French edition is sold separately on the French version of this page.\n\n— CDB Projects",
+  "category": "Learning & Guides",
+  "productGroup": "Learning & Guides",
+  "productFamily": "learning-guides",
+  "productType": "guidebook",
+  "audience": "Business Builder",
+  "language": [
+   "en",
+   "fr"
+  ],
+  "price": 5.99,
+  "prices": {
+   "en": 5.99,
+   "fr": 5.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "EPUB"
+  ],
+  "publishedAt": "2027-01-01T14:50:00+01:00",
+  "cover": "https://cdb-delivery.cameronadao.workers.dev/cover/email-list/en",
+  "covers": {
+   "en": "https://cdb-delivery.cameronadao.workers.dev/cover/email-list/en",
+   "fr": "https://cdb-delivery.cameronadao.workers.dev/cover/email-list/fr"
+  },
+  "gallery": {
+   "en": [
+    "https://cdb-delivery.cameronadao.workers.dev/cover/email-list/en",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/email-list/en/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/email-list/en/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/email-list/en/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/email-list/en/4"
+   ],
+   "fr": [
+    "https://cdb-delivery.cameronadao.workers.dev/cover/email-list/fr",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/email-list/fr/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/email-list/fr/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/email-list/fr/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/email-list/fr/4"
+   ]
+  },
+  "status": "published",
+  "aliasIds": [
+   "liste-email-petit-business"
+  ],
+  "purchaseUrl": {
+   "en": "https://buy.stripe.com/00wdR97DK0vsfTWenN4Vy2E",
+   "fr": "https://buy.stripe.com/6oUbJ16zG4LIbDG5Rh4Vy2D"
+  },
+  "translations": {
+   "en": {
+    "title": "Build Your Email List for a Small Business: Attract Consenting Subscribers and Send Useful Emails, Without Spam",
+    "shortDescription": "Consent, double opt-in, a useful lead resource, welcome emails, deliverability, and a 30-day plan to build a consenting list. EPUB ebook.",
+    "description": "**Your email list is the one channel you truly own**: no algorithm between you and your readers, no rented audience. But it cannot be bought, and it does not fill up by chance. It is built, with the consent of the people who choose to read you.\n\nThis guide lays the foundations, in the right order: understanding consent (GDPR and ePrivacy, without jargon), setting up a clear form and a clean double opt-in, offering a useful resource that attracts the right people, crafting the welcome email, then sending regular emails your subscribers open because they help. You will also cover deliverability basics (SPF, DKIM, DMARC authentication), easy unsubscribe, and list cleaning.\n\n**What you get**\n\n- 1 EPUB file in English (9,896 words, 13 chapters)\n- Consent explained simply: what to collect, prove, and respect\n- Forms and double opt-in, step by step\n- Templates: signup form, welcome email, reactivation\n- Deliverability basics: SPF, DKIM, DMARC, and mailbox providers' sender rules\n- A 30-day plan, day by day\n\n**Who it is for**\n\nSmall businesses, freelancers, and creators starting their list, and anyone who wants consenting subscribers rather than an inflated audience. Not for anyone looking to buy or rent address lists, or expecting a guaranteed subscriber count, open rate, or income.\n\n**How to read it**\n\nYou need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. This is not a PDF or an editable template. After payment, you receive a protected download link for the EPUB file.\n\n**Good to know**\n\nGeneral information on email best practices, prepared with AI assistance and reviewed for CDB Projects: not legal advice or a personalized compliance opinion. No spam, no purchased lists, no promised rates. No commercial money-back guarantee. The French edition is sold separately on the French version of this page.\n\n— CDB Projects"
+   },
+   "fr": {
+    "title": "Construire sa liste email pour petit business : attirer des abonnés consentants et écrire des emails utiles, sans spam",
+    "shortDescription": "Consentement, double opt-in, ressource utile, emails de bienvenue, délivrabilité et plan 30 jours pour construire une liste consentante. Ebook EPUB.",
+    "description": "**Votre liste email est le seul canal qui vous appartienne vraiment** : pas d'algorithme entre vous et vos lecteurs, pas d'audience louée. Mais elle ne s'achète pas et ne se remplit pas au hasard. Elle se construit, avec le consentement des personnes qui choisissent de vous lire.\n\nCe guide pose les fondations, dans le bon ordre : comprendre le consentement (RGPD et ePrivacy, sans jargon), mettre en place un formulaire clair et un double opt-in propre, proposer une ressource utile qui attire les bonnes personnes, soigner l'email de bienvenue, puis écrire des emails réguliers que vos abonnés ouvrent parce qu'ils les aident. Vous verrez aussi les bases de la délivrabilité (authentification SPF, DKIM, DMARC), la désinscription facile et le nettoyage de liste.\n\n**Ce que vous recevez**\n\n- 1 fichier EPUB en français (9 090 mots, 17 chapitres)\n- Consentement expliqué simplement : quoi recueillir, prouver et respecter\n- Formulaire et double opt-in, étape par étape\n- Modèles : formulaire, email de bienvenue, réactivation\n- Délivrabilité de base : SPF, DKIM, DMARC et règles des grandes boîtes mail\n- Un plan de 30 jours, jour par jour\n\n**Pour qui**\n\nPetits business, indépendants et créateurs qui démarrent leur liste, et celles et ceux qui veulent des abonnés consentants plutôt qu'une audience gonflée. Pas pour qui cherche à acheter ou louer des listes d'adresses, ni un nombre d'abonnés, un taux d'ouverture ou un revenu garantis.\n\n**Comment le lire**\n\nIl faut une application ou liseuse qui ouvre les EPUB, comme Apple Books ou Google Play Books. Ce n'est ni un PDF ni un modèle modifiable. Après le paiement, vous recevez un lien de téléchargement protégé pour le fichier EPUB.\n\n**Bon à savoir**\n\nInformation générale sur les bonnes pratiques email, préparée avec assistance IA et relue pour CDB Projects : ni conseil juridique, ni avis de conformité personnalisé. Aucun spam, aucune liste achetée, aucun taux promis. Aucune garantie de remboursement commerciale. La version anglaise est vendue séparément sur la version anglaise de cette page.\n\n— CDB Projects"
+   }
+  }
+ },
+ {
   "id": "everyday-money-saving-tips",
   "title": "101 Everyday Money-Saving Tips: Home, Groceries, Energy, and Subscriptions, Without Feeling Deprived",
   "shortDescription": "101 practical tips by spending area, a 30-day plan, and a savings tracker, to spend better without feeling deprived. EPUB ebook.",
