@@ -30,10 +30,18 @@
   },
   "gallery": {
    "en": [
-    "https://cdb-delivery.cameronadao.workers.dev/cover/money-saving/en"
+    "https://cdb-delivery.cameronadao.workers.dev/cover/money-saving/en",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/money-saving/en/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/money-saving/en/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/money-saving/en/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/money-saving/en/4"
    ],
    "fr": [
-    "https://cdb-delivery.cameronadao.workers.dev/cover/money-saving/fr"
+    "https://cdb-delivery.cameronadao.workers.dev/cover/money-saving/fr",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/money-saving/fr/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/money-saving/fr/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/money-saving/fr/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/money-saving/fr/4"
    ]
   },
   "status": "published",
@@ -89,10 +97,18 @@
   },
   "gallery": {
    "en": [
-    "https://cdb-delivery.cameronadao.workers.dev/cover/launch-checklist/en"
+    "https://cdb-delivery.cameronadao.workers.dev/cover/launch-checklist/en",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/launch-checklist/en/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/launch-checklist/en/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/launch-checklist/en/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/launch-checklist/en/4"
    ],
    "fr": [
-    "https://cdb-delivery.cameronadao.workers.dev/cover/launch-checklist/fr"
+    "https://cdb-delivery.cameronadao.workers.dev/cover/launch-checklist/fr",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/launch-checklist/fr/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/launch-checklist/fr/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/launch-checklist/fr/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/launch-checklist/fr/4"
    ]
   },
   "status": "published",
@@ -148,10 +164,18 @@
   },
   "gallery": {
    "en": [
-    "https://cdb-delivery.cameronadao.workers.dev/cover/ideas/en"
+    "https://cdb-delivery.cameronadao.workers.dev/cover/ideas/en",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/ideas/en/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/ideas/en/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/ideas/en/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/ideas/en/4"
    ],
    "fr": [
-    "https://cdb-delivery.cameronadao.workers.dev/cover/ideas/fr"
+    "https://cdb-delivery.cameronadao.workers.dev/cover/ideas/fr",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/ideas/fr/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/ideas/fr/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/ideas/fr/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/ideas/fr/4"
    ]
   },
   "status": "published",
@@ -207,10 +231,18 @@
   },
   "gallery": {
    "en": [
-    "https://cdb-delivery.cameronadao.workers.dev/cover/video/en"
+    "https://cdb-delivery.cameronadao.workers.dev/cover/video/en",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/video/en/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/video/en/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/video/en/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/video/en/4"
    ],
    "fr": [
-    "https://cdb-delivery.cameronadao.workers.dev/cover/video/fr"
+    "https://cdb-delivery.cameronadao.workers.dev/cover/video/fr",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/video/fr/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/video/fr/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/video/fr/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/video/fr/4"
    ]
   },
   "status": "published",
@@ -5065,10 +5097,18 @@
   },
   "gallery": {
    "en": [
-    "https://cdb-delivery.cameronadao.workers.dev/cover/affiliate/en"
+    "https://cdb-delivery.cameronadao.workers.dev/cover/affiliate/en",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/affiliate/en/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/affiliate/en/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/affiliate/en/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/affiliate/en/4"
    ],
    "fr": [
-    "https://cdb-delivery.cameronadao.workers.dev/cover/affiliate/fr"
+    "https://cdb-delivery.cameronadao.workers.dev/cover/affiliate/fr",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/affiliate/fr/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/affiliate/fr/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/affiliate/fr/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/affiliate/fr/4"
    ]
   },
   "status": "published",
