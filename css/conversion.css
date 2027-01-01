@@ -1,0 +1,78 @@
+/* Homepage offer navigation and conversion sections */
+.conversion-offers {
+    background: #f3f1ec;
+    color: #141414;
+}
+.conversion-heading {
+    max-width: 760px;
+    margin-bottom: clamp(24px, 4vw, 52px);
+}
+.conversion-heading h2 {
+    font-family: Manrope, sans-serif;
+    font-size: clamp(2rem, 4.5vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -.055em;
+    line-height: 1.08;
+    margin: 16px 0;
+}
+.conversion-heading p, .conversion-card p {
+    font-family: 'DM Sans', sans-serif;
+    color: #4a4946;
+    line-height: 1.55;
+}
+.conversion-heading p { font-size: clamp(1rem, 1.5vw, 1.25rem); }
+.conversion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.conversion-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(22px, 3vw, 40px);
+    background: #fff;
+    border: 1px solid #d6d1c7;
+    color: #141414;
+    text-decoration: none;
+    transition: border-color .2s, box-shadow .2s;
+    scroll-margin-top: 110px;
+}
+.conversion-card:hover, .conversion-card:focus-visible {
+    border-color: #9c7840;
+    box-shadow: 0 5px 20px #33240e12;
+}
+.conversion-card-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #b7a079;
+    color: #705426;
+    font: 700 .8rem Manrope, sans-serif;
+    margin-bottom: 20px;
+}
+.conversion-card h3 {
+    font: 700 clamp(1.35rem, 2.4vw, 2.15rem)/1.16 Manrope, sans-serif;
+    letter-spacing: -.04em;
+    margin: 0 0 10px;
+}
+.conversion-card p { margin: 0 0 22px; max-width: 52ch; }
+.conversion-card-action {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #e6e1d8;
+    width: 100%;
+    font: 700 .95rem Manrope, sans-serif;
+}
+.conversion-pricing { margin-top: 24px; }
+.conversion-pricing a { color: #493416; font-weight: 700; text-underline-offset: 4px; }
+.catalog-home-link#resources { margin-bottom: 12px; scroll-margin-top: 110px; }
+@media (max-width: 680px) {
+    .conversion-grid { grid-template-columns: 1fr; gap: 12px; }
+    .conversion-card-index { margin-bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .conversion-card { transition: none; }
+}
