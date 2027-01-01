@@ -1,5 +1,71 @@
 [
  {
+  "id": "sustainable-freelance-business",
+  "title": "Build a Sustainable Freelance Business: Positioning, Pricing, and Recurring Clients in 90 Days",
+  "shortDescription": "Stabilize your freelance business: positioning, packaged offers, floor rate, recurring clients, cash flow, boundaries, and a 90-day plan. EPUB ebook.",
+  "description": "Landing your first clients is one step. Lasting is another: feast-or-famine income, prices negotiated case by case, overloaded weeks followed by dry spells, and time off that never quite happens. This guide helps working freelancers stabilize their practice, with no miracle recipes.\n\n**What you get**\n\n- 1 EPUB file in English (11,964 words, 18 chapters)\n- Business diagnosis and positioning: one problem, one audience\n- Turning services into readable packaged offers\n- Calculating your floor rate and negotiating without underselling yourself\n- Building recurring work: retainers, follow-ups, regular check-ins\n- Simple processes for scoping, delivery, and follow-up; careful subcontracting\n- Cash-flow tracking, a financial cushion, and general US status and tax basics\n- Time off, boundaries, quarterly review, and a 90-day plan\n- Checklists, tables, labeled fictional examples, and templates\n- Dated official sources appendix\n\n**Who it is for**\n\nWorking freelancers who want a steadier, clearer practice without relying only on constant prospecting.\n\n**How to read it**\n\nYou need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. This is not a PDF or an editable template. After payment, you receive a protected download link for the EPUB file.\n\n**Good to know**\n\nContent prepared with the assistance of artificial intelligence tools, then reviewed and edited by CDB Projects. Results depend on your situation; this guide does not replace accounting or legal advice. No commercial money-back guarantee. The French edition is sold separately on the French version of this page.\n\n— CDB Projects",
+  "category": "Learning & Guides",
+  "productGroup": "Learning & Guides",
+  "productFamily": "learning-guides",
+  "productType": "guidebook",
+  "audience": "Business Builder",
+  "language": [
+   "en",
+   "fr"
+  ],
+  "price": 7.99,
+  "prices": {
+   "en": 7.99,
+   "fr": 7.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "EPUB"
+  ],
+  "publishedAt": "2027-01-02T00:47:00+01:00",
+  "cover": "https://cdb-delivery.cameronadao.workers.dev/cover/sustainable-freelance/en",
+  "covers": {
+   "en": "https://cdb-delivery.cameronadao.workers.dev/cover/sustainable-freelance/en",
+   "fr": "https://cdb-delivery.cameronadao.workers.dev/cover/sustainable-freelance/fr"
+  },
+  "gallery": {
+   "en": [
+    "https://cdb-delivery.cameronadao.workers.dev/cover/sustainable-freelance/en",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/sustainable-freelance/en/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/sustainable-freelance/en/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/sustainable-freelance/en/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/sustainable-freelance/en/4"
+   ],
+   "fr": [
+    "https://cdb-delivery.cameronadao.workers.dev/cover/sustainable-freelance/fr",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/sustainable-freelance/fr/1",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/sustainable-freelance/fr/2",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/sustainable-freelance/fr/3",
+    "https://cdb-delivery.cameronadao.workers.dev/preview/sustainable-freelance/fr/4"
+   ]
+  },
+  "status": "published",
+  "aliasIds": [
+   "activite-freelance-durable"
+  ],
+  "purchaseUrl": {
+   "en": "https://buy.stripe.com/3cIfZh6zGguqgY0enN4Vy2U",
+   "fr": "https://buy.stripe.com/14AdR91fm7XUcHK1B14Vy2T"
+  },
+  "translations": {
+   "en": {
+    "title": "Build a Sustainable Freelance Business: Positioning, Pricing, and Recurring Clients in 90 Days",
+    "shortDescription": "Stabilize your freelance business: positioning, packaged offers, floor rate, recurring clients, cash flow, boundaries, and a 90-day plan. EPUB ebook.",
+    "description": "Landing your first clients is one step. Lasting is another: feast-or-famine income, prices negotiated case by case, overloaded weeks followed by dry spells, and time off that never quite happens. This guide helps working freelancers stabilize their practice, with no miracle recipes.\n\n**What you get**\n\n- 1 EPUB file in English (11,964 words, 18 chapters)\n- Business diagnosis and positioning: one problem, one audience\n- Turning services into readable packaged offers\n- Calculating your floor rate and negotiating without underselling yourself\n- Building recurring work: retainers, follow-ups, regular check-ins\n- Simple processes for scoping, delivery, and follow-up; careful subcontracting\n- Cash-flow tracking, a financial cushion, and general US status and tax basics\n- Time off, boundaries, quarterly review, and a 90-day plan\n- Checklists, tables, labeled fictional examples, and templates\n- Dated official sources appendix\n\n**Who it is for**\n\nWorking freelancers who want a steadier, clearer practice without relying only on constant prospecting.\n\n**How to read it**\n\nYou need an app or e-reader that opens EPUB files, such as Apple Books or Google Play Books. This is not a PDF or an editable template. After payment, you receive a protected download link for the EPUB file.\n\n**Good to know**\n\nContent prepared with the assistance of artificial intelligence tools, then reviewed and edited by CDB Projects. Results depend on your situation; this guide does not replace accounting or legal advice. No commercial money-back guarantee. The French edition is sold separately on the French version of this page.\n\n— CDB Projects"
+   },
+   "fr": {
+    "title": "Construire une activité freelance durable : positionnement, prix et clients récurrents en 90 jours",
+    "shortDescription": "Stabiliser son activité freelance : positionnement, offres packagées, prix plancher, clients récurrents, trésorerie, limites et plan de 90 jours. Ebook EPUB.",
+    "description": "Trouver ses premiers clients est une étape. Tenir dans la durée en est une autre : revenus en dents de scie, prix négociés au cas par cas, semaines surchargées suivies de creux, congés impossibles à poser. Ce guide aide les freelances déjà lancés à stabiliser leur activité, sans recettes miracles.\n\n**Ce que vous recevez**\n\n- 1 fichier EPUB en français (10 981 mots, 18 chapitres)\n- Diagnostic de l'activité et positionnement : un problème, un public\n- Transformer ses prestations en offres packagées lisibles\n- Calculer son prix plancher et négocier sans se brader\n- Fidéliser et créer de la récurrence : suivis, forfaits, rendez-vous réguliers\n- Processus simples de cadrage, livraison et relances ; sous-traitance prudente\n- Trésorerie, matelas de sécurité et repères généraux du statut en France\n- Congés, limites, bilan trimestriel et plan de 90 jours\n- Checklists, tableaux, exemples fictifs étiquetés et modèles\n- Annexe de sources officielles datées\n\n**Pour qui**\n\nFreelances déjà lancés qui veulent une activité plus stable et plus lisible, sans dépendre uniquement de la prospection permanente.\n\n**Comment le lire**\n\nIl vous faut une application ou une liseuse qui ouvre les fichiers EPUB, comme Apple Books ou Google Play Books. Ce n'est ni un PDF ni un modèle modifiable. Après paiement, vous recevez un lien de téléchargement protégé pour le fichier EPUB.\n\n**Bon à savoir**\n\nContenu préparé avec l'assistance d'outils d'intelligence artificielle, puis relu et édité par CDB Projects. Les résultats dépendent de la situation de chacun ; ce guide ne remplace ni un conseil comptable, ni un conseil juridique. Aucune garantie commerciale de remboursement. L'édition anglaise est vendue séparément sur la version anglaise de cette page.\n\n— CDB Projects"
+   }
+  }
+ },
+ {
   "id": "work-from-home-effectively",
   "title": "Work From Home Effectively: Workspace, Routines, and Boundaries to Stay Focused Without Burning Out",
   "shortDescription": "Structure your work at home: workspace even a small one, desk ergonomics, routines, focus blocks, video meetings, boundaries, and a 14-day plan. EPUB ebook.",
