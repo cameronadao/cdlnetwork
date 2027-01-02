@@ -5725,5 +5725,1735 @@
     "description": "**Vous recommandez déjà des produits à vos clients, mais sans cadre clair ni divulgation propre ?** Ce guide aide les indépendants et petites entreprises à choisir une niche utile, sélectionner des produits qu'ils connaissent, divulguer l'affiliation en toute transparence et créer un contenu qui aide avant de vendre.\n\n**Ce que vous recevez**\n\n- 1 fichier EPUB en français (8 954 mots, 14 chapitres)\n- Choisir une niche, évaluer les plateformes d'affiliation actuelles, sélectionner des produits utiles\n- Divulgation d'affiliation : obligations FR/UE, modèles prêts à adapter, consentement et liste email\n- Contenu utile : guides, comparatifs honnêtes, tutoriels, page simple et liens suivis\n- Mesure simple, éthique et confiance, erreurs fréquentes, plan 30 jours et checklists\n\n**Pour qui**\n\nIndépendants et petites entreprises qui veulent recommander proprement des produits utiles. Pas pour qui cherche un revenu garanti ou passif, ni pour qui veut promouvoir sans divulguer.\n\n**Comment le lire**\n\nIl faut une application ou liseuse qui ouvre les EPUB, comme Apple Books ou Google Play Books. Ce n'est ni un PDF ni un modèle modifiable. Après le paiement, vous recevez un lien de téléchargement protégé pour le fichier EPUB.\n\n**Bon à savoir**\n\nMéthode générale préparée avec assistance IA et relue pour CDB Projects. Les résultats dépendent de votre offre, de votre audience et de votre régularité : aucun revenu et aucune commission ne sont promis. Aucune garantie de remboursement commerciale. La version anglaise est vendue séparément sur la version anglaise de cette page.\n\n— CDB Projects"
    }
   }
+ },
+ {
+  "id": "cdb-careme-2027-p01",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 3.99,
+  "prices": {
+   "fr": 3.99,
+   "en": 3.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "planning-tracking",
+  "productType": "calendars",
+  "productGroup": "Planning & Tracking",
+  "category": "Planning & Tracking",
+  "translations": {
+   "fr": {
+    "title": "Calendrier illustré du Carême 2027",
+    "shortDescription": "Du 10 février au 27 mars, un geste court attend votre famille chaque matin. Les six dimanches sont réservés au bilan avant Pâques.",
+    "description": "Du 10 février au 27 mars, un geste court attend votre famille chaque matin. Les six dimanches sont réservés au bilan avant Pâques.\n\n40 gestes datés et 6 pauses du dimanche. 6 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Illustrated Lent Calendar 2027",
+    "shortDescription": "From February 10 through March 27, check off a small act each morning and use the six Sundays to look back together before Easter.",
+    "description": "From February 10 through March 27, check off a small act each morning and use the six Sundays to look back together before Easter.\n\n40 dated acts and 6 Sunday pauses. 6 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p01-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p01-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p01-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p01-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p01-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p01-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p01-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Calendrier illustré du Carême 2027",
+  "shortDescription": "Du 10 février au 27 mars, un geste court attend votre famille chaque matin. Les six dimanches sont réservés au bilan avant Pâques.",
+  "description": "Du 10 février au 27 mars, un geste court attend votre famille chaque matin. Les six dimanches sont réservés au bilan avant Pâques.\n\n40 gestes datés et 6 pauses du dimanche. 6 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p02",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 1.99,
+  "prices": {
+   "fr": 1.99,
+   "en": 1.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "templates-documents",
+  "productType": "worksheets",
+  "productGroup": "Templates & Documents",
+  "category": "Templates & Documents",
+  "translations": {
+   "fr": {
+    "title": "Mon chemin vers Pâques à colorier",
+    "shortDescription": "Affichez la feuille près du petit-déjeuner. Chaque pétale colorié rend le chemin parcouru visible, même pour les plus jeunes.",
+    "description": "Affichez la feuille près du petit-déjeuner. Chaque pétale colorié rend le chemin parcouru visible, même pour les plus jeunes.\n\n40 motifs à colorier et un bilan à dessiner. 1 page par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Color My Way to Easter",
+    "shortDescription": "Post the sheet by the breakfast table. Each new colored flower helps young children see how far they’ve come.",
+    "description": "Post the sheet by the breakfast table. Each new colored flower helps young children see how far they’ve come.\n\n40 coloring spaces and a drawing prompt. 1 page per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p02-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p02-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p02-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p02-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p02-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p02-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p02-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Mon chemin vers Pâques à colorier",
+  "shortDescription": "Affichez la feuille près du petit-déjeuner. Chaque pétale colorié rend le chemin parcouru visible, même pour les plus jeunes.",
+  "description": "Affichez la feuille près du petit-déjeuner. Chaque pétale colorié rend le chemin parcouru visible, même pour les plus jeunes.\n\n40 motifs à colorier et un bilan à dessiner. 1 page par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p03",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 5.99,
+  "prices": {
+   "fr": 5.99,
+   "en": 5.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "templates-documents",
+  "productType": "cards",
+  "productGroup": "Templates & Documents",
+  "category": "Templates & Documents",
+  "translations": {
+   "fr": {
+    "title": "Le chemin de croix en 14 cartes",
+    "shortDescription": "Disposez les cartes dans l’ordre traditionnel. Lisez une intention, puis laissez à chacun le temps de répondre à la question illustrée.",
+    "description": "Disposez les cartes dans l’ordre traditionnel. Lisez une intention, puis laissez à chacun le temps de répondre à la question illustrée.\n\n14 scènes, 14 intentions et 14 questions. 4 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "14 Stations of the Cross Cards",
+    "shortDescription": "Arrange the traditional stations in order. Read one prayer intention and give everyone time to consider the question below the picture.",
+    "description": "Arrange the traditional stations in order. Read one prayer intention and give everyone time to consider the question below the picture.\n\n14 scenes with prayers and questions. 4 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p03-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p03-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p03-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p03-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p03-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p03-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p03-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Le chemin de croix en 14 cartes",
+  "shortDescription": "Disposez les cartes dans l’ordre traditionnel. Lisez une intention, puis laissez à chacun le temps de répondre à la question illustrée.",
+  "description": "Disposez les cartes dans l’ordre traditionnel. Lisez une intention, puis laissez à chacun le temps de répondre à la question illustrée.\n\n14 scènes, 14 intentions et 14 questions. 4 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p04",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 3.99,
+  "prices": {
+   "fr": 3.99,
+   "en": 3.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "templates-documents",
+  "productType": "worksheets",
+  "productGroup": "Templates & Documents",
+  "category": "Templates & Documents",
+  "translations": {
+   "fr": {
+    "title": "Les 14 stations à colorier",
+    "shortDescription": "Une scène par feuille permet à chaque enfant de prendre son temps. La question au bas du dessin ouvre la conversation sans imposer de réponse.",
+    "description": "Une scène par feuille permet à chaque enfant de prendre son temps. La question au bas du dessin ouvre la conversation sans imposer de réponse.\n\n14 dessins en noir et blanc et pistes de dialogue. 14 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Stations of the Cross Coloring Pages",
+    "shortDescription": "Each scene gets its own sheet. A question beneath the picture invites children to talk through the story at their own pace.",
+    "description": "Each scene gets its own sheet. A question beneath the picture invites children to talk through the story at their own pace.\n\n14 line drawings and conversation starters. 14 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p04-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p04-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p04-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p04-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p04-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p04-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p04-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Les 14 stations à colorier",
+  "shortDescription": "Une scène par feuille permet à chaque enfant de prendre son temps. La question au bas du dessin ouvre la conversation sans imposer de réponse.",
+  "description": "Une scène par feuille permet à chaque enfant de prendre son temps. La question au bas du dessin ouvre la conversation sans imposer de réponse.\n\n14 dessins en noir et blanc et pistes de dialogue. 14 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p05",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 3.49,
+  "prices": {
+   "fr": 3.49,
+   "en": 3.49
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "templates-documents",
+  "productType": "cards",
+  "productGroup": "Templates & Documents",
+  "category": "Templates & Documents",
+  "translations": {
+   "fr": {
+    "title": "40 gestes de bienveillance",
+    "shortDescription": "Glissez ces défis dans un bocal. Un enfant peut en tirer un avant l’école et raconter le soir ce qu’il a essayé.",
+    "description": "Glissez ces défis dans un bocal. Un enfant peut en tirer un avant l’école et raconter le soir ce qu’il a essayé.\n\n40 défis à découper pour aider autour de soi. 5 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "40 Lenten Acts of Kindness",
+    "shortDescription": "Put these challenges in a jar. Pull one before school and talk at dinner about how it went.",
+    "description": "Put these challenges in a jar. Pull one before school and talk at dinner about how it went.\n\n40 cut-apart challenges for everyday kindness. 5 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p05-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p05-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p05-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p05-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p05-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p05-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p05-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "40 gestes de bienveillance",
+  "shortDescription": "Glissez ces défis dans un bocal. Un enfant peut en tirer un avant l’école et raconter le soir ce qu’il a essayé.",
+  "description": "Glissez ces défis dans un bocal. Un enfant peut en tirer un avant l’école et raconter le soir ce qu’il a essayé.\n\n40 défis à découper pour aider autour de soi. 5 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p06",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 3.99,
+  "prices": {
+   "fr": 3.99,
+   "en": 3.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "templates-documents",
+  "productType": "cards",
+  "productGroup": "Templates & Documents",
+  "category": "Templates & Documents",
+  "translations": {
+   "fr": {
+    "title": "Prier, jeûner, partager",
+    "shortDescription": "Trois repères illustrés aident à choisir entre une prière, un renoncement simple et un service. Les propositions de sobriété ne demandent pas de sauter un repas.",
+    "description": "Trois repères illustrés aident à choisir entre une prière, un renoncement simple et un service. Les propositions de sobriété ne demandent pas de sauter un repas.\n\n40 cartes à piocher autour des trois piliers. 5 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Pray, Fast, Give",
+    "shortDescription": "Three visual cues help children choose prayer, a small sacrifice or a gift of time. The activities don’t ask children to skip meals.",
+    "description": "Three visual cues help children choose prayer, a small sacrifice or a gift of time. The activities don’t ask children to skip meals.\n\n40 daily cards for the three pillars of Lent. 5 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p06-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p06-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p06-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p06-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p06-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p06-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p06-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Prier, jeûner, partager",
+  "shortDescription": "Trois repères illustrés aident à choisir entre une prière, un renoncement simple et un service. Les propositions de sobriété ne demandent pas de sauter un repas.",
+  "description": "Trois repères illustrés aident à choisir entre une prière, un renoncement simple et un service. Les propositions de sobriété ne demandent pas de sauter un repas.\n\n40 cartes à piocher autour des trois piliers. 5 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p07",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 3.99,
+  "prices": {
+   "fr": 3.99,
+   "en": 3.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "learning-guides",
+  "productType": "workbooks",
+  "productGroup": "Learning & Guides",
+  "category": "Learning & Guides",
+  "translations": {
+   "fr": {
+    "title": "Mon premier Carême • 3 à 6 ans",
+    "shortDescription": "Un adulte lit une phrase, puis l’enfant dessine, mime ou dicte sa réponse. Commencez par le chemin du petit âne.",
+    "description": "Un adulte lit une phrase, puis l’enfant dessine, mime ou dicte sa réponse. Commencez par le chemin du petit âne.\n\n6 activités guidées par un adulte, sans lecture autonome. 6 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "My First Lent • Ages 3–6",
+    "shortDescription": "Read one prompt aloud and let your child draw, act or dictate an answer. Start by drawing a path for the little donkey.",
+    "description": "Read one prompt aloud and let your child draw, act or dictate an answer. Start by drawing a path for the little donkey.\n\n6 grown-up-led activities for early learners. 6 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p07-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p07-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p07-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p07-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p07-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p07-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p07-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Mon premier Carême • 3 à 6 ans",
+  "shortDescription": "Un adulte lit une phrase, puis l’enfant dessine, mime ou dicte sa réponse. Commencez par le chemin du petit âne.",
+  "description": "Un adulte lit une phrase, puis l’enfant dessine, mime ou dicte sa réponse. Commencez par le chemin du petit âne.\n\n6 activités guidées par un adulte, sans lecture autonome. 6 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p08",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 4.99,
+  "prices": {
+   "fr": 4.99,
+   "en": 4.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "learning-guides",
+  "productType": "workbooks",
+  "productGroup": "Learning & Guides",
+  "category": "Learning & Guides",
+  "translations": {
+   "fr": {
+    "title": "L’atelier du Carême • 6 à 12 ans",
+    "shortDescription": "Passez des mots mélangés au dessin puis à un projet collectif. Les quatre premiers exercices ont un corrigé et les suivants laissent place aux idées des enfants.",
+    "description": "Passez des mots mélangés au dessin puis à un projet collectif. Les quatre premiers exercices ont un corrigé et les suivants laissent place aux idées des enfants.\n\n8 ateliers avec réponses pour les exercices fermés. 9 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Lent Activity Pack • Ages 6–12",
+    "shortDescription": "Move from word scrambles to drawing and planning a service project. The first four activities have answers and the rest invite original ideas.",
+    "description": "Move from word scrambles to drawing and planning a service project. The first four activities have answers and the rest invite original ideas.\n\n8 activities with keys for closed questions. 9 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p08-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p08-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p08-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p08-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p08-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p08-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p08-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "L’atelier du Carême • 6 à 12 ans",
+  "shortDescription": "Passez des mots mélangés au dessin puis à un projet collectif. Les quatre premiers exercices ont un corrigé et les suivants laissent place aux idées des enfants.",
+  "description": "Passez des mots mélangés au dessin puis à un projet collectif. Les quatre premiers exercices ont un corrigé et les suivants laissent place aux idées des enfants.\n\n8 ateliers avec réponses pour les exercices fermés. 9 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p09",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 6.99,
+  "prices": {
+   "fr": 6.99,
+   "en": 6.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "planning-tracking",
+  "productType": "journals",
+  "productGroup": "Planning & Tracking",
+  "category": "Planning & Tracking",
+  "translations": {
+   "fr": {
+    "title": "40 matins de prière",
+    "shortDescription": "Ouvrez votre Bible à la référence du jour. Notez un détail du passage, écrivez votre prière et gardez une action pour la journée.",
+    "description": "Ouvrez votre Bible à la référence du jour. Notez un détail du passage, écrivez votre prière et gardez une action pour la journée.\n\n40 pages guidées pour lire, prier et écrire. 40 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Prévoyez votre propre Bible.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "40 Mornings of Prayer",
+    "shortDescription": "Open your Bible to the day’s passage. Capture a detail, write a prayer and take one action into your day.",
+    "description": "Open your Bible to the day’s passage. Capture a detail, write a prayer and take one action into your day.\n\n40 guided pages for reading, prayer and reflection. 40 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. Bring your own Bible.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p09-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p09-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p09-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p09-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p09-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p09-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p09-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "40 matins de prière",
+  "shortDescription": "Ouvrez votre Bible à la référence du jour. Notez un détail du passage, écrivez votre prière et gardez une action pour la journée.",
+  "description": "Ouvrez votre Bible à la référence du jour. Notez un détail du passage, écrivez votre prière et gardez une action pour la journée.\n\n40 pages guidées pour lire, prier et écrire. 40 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Prévoyez votre propre Bible.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p10",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 3.99,
+  "prices": {
+   "fr": 3.99,
+   "en": 3.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "planning-tracking",
+  "productType": "calendars",
+  "productGroup": "Planning & Tracking",
+  "category": "Planning & Tracking",
+  "translations": {
+   "fr": {
+    "title": "Le calendrier des services en famille",
+    "shortDescription": "Répartissez les petites tâches entre un responsable et un partenaire. Les 42 lignes couvrent six semaines complètes, dimanches compris.",
+    "description": "Répartissez les petites tâches entre un responsable et un partenaire. Les 42 lignes couvrent six semaines complètes, dimanches compris.\n\n6 semaines de missions à répartir et un tableau des rôles. 7 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Family Service Calendar",
+    "shortDescription": "Pair a leader with a helper. The 42 entries cover six full weeks including Sundays, with space to record who volunteered.",
+    "description": "Pair a leader with a helper. The 42 entries cover six full weeks including Sundays, with space to record who volunteered.\n\n6 weeks of shared chores and a family roster. 7 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p10-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p10-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p10-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p10-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p10-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p10-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p10-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Le calendrier des services en famille",
+  "shortDescription": "Répartissez les petites tâches entre un responsable et un partenaire. Les 42 lignes couvrent six semaines complètes, dimanches compris.",
+  "description": "Répartissez les petites tâches entre un responsable et un partenaire. Les 42 lignes couvrent six semaines complètes, dimanches compris.\n\n6 semaines de missions à répartir et un tableau des rôles. 7 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p11",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 2.99,
+  "prices": {
+   "fr": 2.99,
+   "en": 2.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "kits-bundles",
+  "productType": "toolkits",
+  "productGroup": "Kits & Bundles",
+  "category": "Kits & Bundles",
+  "translations": {
+   "fr": {
+    "title": "La roue de la Semaine sainte",
+    "shortDescription": "Faites tourner la fenêtre pour raconter les événements dans l’ordre. Prévoyez une attache parisienne, des ciseaux et un adulte pour le montage.",
+    "description": "Faites tourner la fenêtre pour raconter les événements dans l’ordre. Prévoyez une attache parisienne, des ciseaux et un adulte pour le montage.\n\n2 disques à assembler et 8 scènes à retrouver. 3 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Holy Week Story Wheel",
+    "shortDescription": "Turn the window to tell the story in sequence. Bring scissors and a brass paper fastener, with a grown-up to assemble the wheel.",
+    "description": "Turn the window to tell the story in sequence. Bring scissors and a brass paper fastener, with a grown-up to assemble the wheel.\n\n2 assembly discs and 8 scenes to explore. 3 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p11-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p11-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p11-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p11-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p11-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p11-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p11-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "La roue de la Semaine sainte",
+  "shortDescription": "Faites tourner la fenêtre pour raconter les événements dans l’ordre. Prévoyez une attache parisienne, des ciseaux et un adulte pour le montage.",
+  "description": "Faites tourner la fenêtre pour raconter les événements dans l’ordre. Prévoyez une attache parisienne, des ciseaux et un adulte pour le montage.\n\n2 disques à assembler et 8 scènes à retrouver. 3 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p13",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 2.49,
+  "prices": {
+   "fr": 2.49,
+   "en": 2.49
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "kits-bundles",
+  "productType": "toolkits",
+  "productGroup": "Kits & Bundles",
+  "category": "Kits & Bundles",
+  "translations": {
+   "fr": {
+    "title": "La chaîne des 40 jours",
+    "shortDescription": "Montez une guirlande dont chaque maillon contient une intention. Retirez une boucle chaque jour de votre parcours. Prévoyez du ruban adhésif.",
+    "description": "Montez une guirlande dont chaque maillon contient une intention. Retirez une boucle chaque jour de votre parcours. Prévoyez du ruban adhésif.\n\n40 bandes à assembler avec des intentions quotidiennes. 4 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "40-Day Lent Paper Chain",
+    "shortDescription": "Build a countdown garland with an intention on every link. Use tape to close each loop and remove one link a day.",
+    "description": "Build a countdown garland with an intention on every link. Use tape to close each loop and remove one link a day.\n\n40 strips to link with daily intentions. 4 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p13-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p13-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p13-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p13-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p13-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p13-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p13-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "La chaîne des 40 jours",
+  "shortDescription": "Montez une guirlande dont chaque maillon contient une intention. Retirez une boucle chaque jour de votre parcours. Prévoyez du ruban adhésif.",
+  "description": "Montez une guirlande dont chaque maillon contient une intention. Retirez une boucle chaque jour de votre parcours. Prévoyez du ruban adhésif.\n\n40 bandes à assembler avec des intentions quotidiennes. 4 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p14",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 4.99,
+  "prices": {
+   "fr": 4.99,
+   "en": 4.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "kits-bundles",
+  "productType": "toolkits",
+  "productGroup": "Kits & Bundles",
+  "category": "Kits & Bundles",
+  "translations": {
+   "fr": {
+    "title": "Bingo des symboles du Carême",
+    "shortDescription": "Un meneur tire les symboles et 2 à 24 joueurs les cherchent sur leur grille. Des petits carrés de papier suffisent comme jetons.",
+    "description": "Un meneur tire les symboles et 2 à 24 joueurs les cherchent sur leur grille. Des petits carrés de papier suffisent comme jetons.\n\n24 grilles différentes et 16 cartes d’appel. 25 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Lent Picture Bingo",
+    "shortDescription": "One caller draws a picture while 2–24 players look for it on their boards. Use small paper squares as markers.",
+    "description": "One caller draws a picture while 2–24 players look for it on their boards. Use small paper squares as markers.\n\n24 unique boards and 16 calling cards. 25 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p14-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p14-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p14-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p14-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p14-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p14-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p14-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Bingo des symboles du Carême",
+  "shortDescription": "Un meneur tire les symboles et 2 à 24 joueurs les cherchent sur leur grille. Des petits carrés de papier suffisent comme jetons.",
+  "description": "Un meneur tire les symboles et 2 à 24 joueurs les cherchent sur leur grille. Des petits carrés de papier suffisent comme jetons.\n\n24 grilles différentes et 16 cartes d’appel. 25 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p15",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 3.99,
+  "prices": {
+   "fr": 3.99,
+   "en": 3.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "templates-documents",
+  "productType": "cards",
+  "productGroup": "Templates & Documents",
+  "category": "Templates & Documents",
+  "translations": {
+   "fr": {
+    "title": "50 questions sur le Carême",
+    "shortDescription": "Commencez par les stations, poursuivez avec les fêtes et terminez par les récits bibliques. Cachez la dernière page avant de distribuer les questions.",
+    "description": "Commencez par les stations, poursuivez avec les fêtes et terminez par les récits bibliques. Cachez la dernière page avant de distribuer les questions.\n\n50 questions en trois manches et corrigé séparé. 6 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "50 Lent Trivia Questions",
+    "shortDescription": "Start with the stations, move to the church calendar and end with Bible stories. Set the answer page aside before handing out the questions.",
+    "description": "Start with the stations, move to the church calendar and end with Bible stories. Set the answer page aside before handing out the questions.\n\n50 questions in three rounds with a separate answer key. 6 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p15-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p15-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p15-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p15-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p15-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p15-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p15-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "50 questions sur le Carême",
+  "shortDescription": "Commencez par les stations, poursuivez avec les fêtes et terminez par les récits bibliques. Cachez la dernière page avant de distribuer les questions.",
+  "description": "Commencez par les stations, poursuivez avec les fêtes et terminez par les récits bibliques. Cachez la dernière page avant de distribuer les questions.\n\n50 questions en trois manches et corrigé séparé. 6 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p16",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 5.99,
+  "prices": {
+   "fr": 5.99,
+   "en": 5.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "kits-bundles",
+  "productType": "toolkits",
+  "productGroup": "Kits & Bundles",
+  "category": "Kits & Bundles",
+  "translations": {
+   "fr": {
+    "title": "Le code du jardin • Jeu d’évasion",
+    "shortDescription": "Un groupe de 1 à 5 joueurs cherche les quatre chiffres de la porte du jardin. L’adulte garde les indices et la solution jusqu’au bon moment.",
+    "description": "Un groupe de 1 à 5 joueurs cherche les quatre chiffres de la porte du jardin. L’adulte garde les indices et la solution jusqu’au bon moment.\n\n4 énigmes, 8 indices et un code final pour les 9 ans et plus. 6 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "The Garden Code • Escape Game",
+    "shortDescription": "One to five players solve four locks to open the garden gate. A grown-up holds the hints and answer key until they’re needed.",
+    "description": "One to five players solve four locks to open the garden gate. A grown-up holds the hints and answer key until they’re needed.\n\n4 puzzles, 8 hints and a final code for ages 9 and up. 6 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p16-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p16-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p16-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p16-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p16-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p16-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p16-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Le code du jardin • Jeu d’évasion",
+  "shortDescription": "Un groupe de 1 à 5 joueurs cherche les quatre chiffres de la porte du jardin. L’adulte garde les indices et la solution jusqu’au bon moment.",
+  "description": "Un groupe de 1 à 5 joueurs cherche les quatre chiffres de la porte du jardin. L’adulte garde les indices et la solution jusqu’au bon moment.\n\n4 énigmes, 8 indices et un code final pour les 9 ans et plus. 6 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p17",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 1.99,
+  "prices": {
+   "fr": 1.99,
+   "en": 1.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "kits-bundles",
+  "productType": "toolkits",
+  "productGroup": "Kits & Bundles",
+  "category": "Kits & Bundles",
+  "translations": {
+   "fr": {
+    "title": "Ma tirelire du partage",
+    "shortDescription": "Transformez une feuille en petit cube pour y glisser des promesses de service. Un adulte découpe la fente. Le registre permet de suivre aussi les dons en temps.",
+    "description": "Transformez une feuille en petit cube pour y glisser des promesses de service. Un adulte découpe la fente. Le registre permet de suivre aussi les dons en temps.\n\nPatron de boîte et journal des dons en temps ou en argent. 2 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "My Giving Box",
+    "shortDescription": "Turn a sheet into a small cube for folded service pledges. A grown-up cuts the slot. The giving log tracks gifts of time as well as money.",
+    "description": "Turn a sheet into a small cube for folded service pledges. A grown-up cuts the slot. The giving log tracks gifts of time as well as money.\n\nBox net and giving log for time or money. 2 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p17-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p17-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p17-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p17-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p17-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p17-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p17-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Ma tirelire du partage",
+  "shortDescription": "Transformez une feuille en petit cube pour y glisser des promesses de service. Un adulte découpe la fente. Le registre permet de suivre aussi les dons en temps.",
+  "description": "Transformez une feuille en petit cube pour y glisser des promesses de service. Un adulte découpe la fente. Le registre permet de suivre aussi les dons en temps.\n\nPatron de boîte et journal des dons en temps ou en argent. 2 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p19",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 2.99,
+  "prices": {
+   "fr": 2.99,
+   "en": 2.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "templates-documents",
+  "productType": "checklists",
+  "productGroup": "Templates & Documents",
+  "category": "Templates & Documents",
+  "translations": {
+   "fr": {
+    "title": "40 lectures vers Pâques",
+    "shortDescription": "Gardez ce plan dans votre Bible. Chaque ligne associe un passage à un thème et laisse de la place pour un mot personnel. Les textes bibliques ne sont pas inclus.",
+    "description": "Gardez ce plan dans votre Bible. Chaque ligne associe un passage à un thème et laisse de la place pour un mot personnel. Les textes bibliques ne sont pas inclus.\n\n40 références avec pistes d’observation et suivi. 4 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Prévoyez votre propre Bible.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "40 Bible Readings for Lent",
+    "shortDescription": "Keep this plan inside your Bible. Each row pairs a passage with a theme and space for one word. Scripture text is not included.",
+    "description": "Keep this plan inside your Bible. Each row pairs a passage with a theme and space for one word. Scripture text is not included.\n\n40 Scripture references with prompts and a tracker. 4 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. Bring your own Bible.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p19-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p19-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p19-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p19-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p19-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p19-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p19-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "40 lectures vers Pâques",
+  "shortDescription": "Gardez ce plan dans votre Bible. Chaque ligne associe un passage à un thème et laisse de la place pour un mot personnel. Les textes bibliques ne sont pas inclus.",
+  "description": "Gardez ce plan dans votre Bible. Chaque ligne associe un passage à un thème et laisse de la place pour un mot personnel. Les textes bibliques ne sont pas inclus.\n\n40 références avec pistes d’observation et suivi. 4 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Prévoyez votre propre Bible.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p20",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 3.49,
+  "prices": {
+   "fr": 3.49,
+   "en": 3.49
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "kits-bundles",
+  "productType": "toolkits",
+  "productGroup": "Kits & Bundles",
+  "category": "Kits & Bundles",
+  "translations": {
+   "fr": {
+    "title": "L’atelier du mercredi des Cendres",
+    "shortDescription": "Animez une séance pour les 6–10 ans avec une croix à observer, six gestes à classer et un billet d’engagement à remplir ou dessiner.",
+    "description": "Animez une séance pour les 6–10 ans avec une croix à observer, six gestes à classer et un billet d’engagement à remplir ou dessiner.\n\nSéance de 30 minutes, cartes de tri et billet d’engagement. 3 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Prévoyez votre propre Bible. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Ash Wednesday Lesson Kit",
+    "shortDescription": "Guide ages 6–10 through a cross observation, a six-card sorting activity and a promise they can draw or write.",
+    "description": "Guide ages 6–10 through a cross observation, a six-card sorting activity and a promise they can draw or write.\n\n30-minute lesson, sorting cards and a promise slip. 3 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. Bring your own Bible. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p20-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p20-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p20-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p20-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p20-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p20-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p20-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "L’atelier du mercredi des Cendres",
+  "shortDescription": "Animez une séance pour les 6–10 ans avec une croix à observer, six gestes à classer et un billet d’engagement à remplir ou dessiner.",
+  "description": "Animez une séance pour les 6–10 ans avec une croix à observer, six gestes à classer et un billet d’engagement à remplir ou dessiner.\n\nSéance de 30 minutes, cartes de tri et billet d’engagement. 3 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Prévoyez votre propre Bible. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p21",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 3.99,
+  "prices": {
+   "fr": 3.99,
+   "en": 3.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "courses-training",
+  "productType": "challenge",
+  "productGroup": "Courses & Training",
+  "category": "Courses & Training",
+  "translations": {
+   "fr": {
+    "title": "40 pauses loin des réseaux",
+    "shortDescription": "Au moment d’ouvrir un réseau, choisissez une courte activité hors ligne. Notez votre ressenti et décidez quelles pauses conserver après Pâques.",
+    "description": "Au moment d’ouvrir un réseau, choisissez une courte activité hors ligne. Notez votre ressenti et décidez quelles pauses conserver après Pâques.\n\n40 expériences hors ligne et bilans de fin de parcours. 7 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "40 Social Media Breaks for Lent",
+    "shortDescription": "When you reach for a feed, try a short offline activity. Record how it felt and decide which breaks to keep after Easter.",
+    "description": "When you reach for a feed, try a short offline activity. Record how it felt and decide which breaks to keep after Easter.\n\n40 offline activities and guided reviews. 7 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p21-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p21-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p21-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p21-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p21-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p21-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p21-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "40 pauses loin des réseaux",
+  "shortDescription": "Au moment d’ouvrir un réseau, choisissez une courte activité hors ligne. Notez votre ressenti et décidez quelles pauses conserver après Pâques.",
+  "description": "Au moment d’ouvrir un réseau, choisissez une courte activité hors ligne. Notez votre ressenti et décidez quelles pauses conserver après Pâques.\n\n40 expériences hors ligne et bilans de fin de parcours. 7 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p22",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 4.99,
+  "prices": {
+   "fr": 4.99,
+   "en": 4.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "planning-tracking",
+  "productType": "journals",
+  "productGroup": "Planning & Tracking",
+  "category": "Planning & Tracking",
+  "translations": {
+   "fr": {
+    "title": "Six soirées de Carême en couple",
+    "shortDescription": "Prévoyez quinze minutes à deux chaque semaine. Alternez écoute et parole, puis choisissez ensemble un geste et une date.",
+    "description": "Prévoyez quinze minutes à deux chaque semaine. Alternez écoute et parole, puis choisissez ensemble un geste et une date.\n\n6 dialogues guidés et 6 pages de bilan à deux. 12 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Six Lent Evenings for Couples",
+    "shortDescription": "Set aside fifteen minutes together each week. Take turns listening, then agree on a shared action and a date.",
+    "description": "Set aside fifteen minutes together each week. Take turns listening, then agree on a shared action and a date.\n\n6 guided conversations and 6 shared reviews. 12 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p22-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p22-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p22-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p22-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p22-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p22-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p22-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Six soirées de Carême en couple",
+  "shortDescription": "Prévoyez quinze minutes à deux chaque semaine. Alternez écoute et parole, puis choisissez ensemble un geste et une date.",
+  "description": "Prévoyez quinze minutes à deux chaque semaine. Alternez écoute et parole, puis choisissez ensemble un geste et une date.\n\n6 dialogues guidés et 6 pages de bilan à deux. 12 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p23",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 11.99,
+  "prices": {
+   "fr": 11.99,
+   "en": 11.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "courses-training",
+  "productType": "lesson-library",
+  "productGroup": "Courses & Training",
+  "category": "Courses & Training",
+  "translations": {
+   "fr": {
+    "title": "Six semaines de catéchèse",
+    "shortDescription": "Pour les groupes de 8 à 12 ans, chaque séance associe un passage à lire dans votre Bible et une réalisation sur papier. Le déroulé est minuté.",
+    "description": "Pour les groupes de 8 à 12 ans, chaque séance associe un passage à lire dans votre Bible et une réalisation sur papier. Le déroulé est minuté.\n\n6 séances de 35 minutes et leurs feuilles élèves. 12 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Prévoyez votre propre Bible.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Six Weeks of Lent Lessons",
+    "shortDescription": "For ages 8–12, each timed lesson pairs a reading from your own Bible with a hands-on paper activity.",
+    "description": "For ages 8–12, each timed lesson pairs a reading from your own Bible with a hands-on paper activity.\n\n6 detailed 35-minute sessions with student sheets. 12 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. Bring your own Bible.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p23-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p23-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p23-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p23-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p23-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p23-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p23-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Six semaines de catéchèse",
+  "shortDescription": "Pour les groupes de 8 à 12 ans, chaque séance associe un passage à lire dans votre Bible et une réalisation sur papier. Le déroulé est minuté.",
+  "description": "Pour les groupes de 8 à 12 ans, chaque séance associe un passage à lire dans votre Bible et une réalisation sur papier. Le déroulé est minuté.\n\n6 séances de 35 minutes et leurs feuilles élèves. 12 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Prévoyez votre propre Bible.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p24",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 5.99,
+  "prices": {
+   "fr": 5.99,
+   "en": 5.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "kits-bundles",
+  "productType": "toolkits",
+  "productGroup": "Kits & Bundles",
+  "category": "Kits & Bundles",
+  "translations": {
+   "fr": {
+    "title": "Le Carême à la maison",
+    "shortDescription": "Installez un conseil de famille de dix minutes. Faites circuler la parole et répartissez les services grâce aux coupons à découper.",
+    "description": "Installez un conseil de famille de dix minutes. Faites circuler la parole et répartissez les services grâce aux coupons à découper.\n\n6 conseils de famille, tableau des rôles et coupons de service. 8 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Lent at Home",
+    "shortDescription": "Set a ten-minute family meeting. Give everyone a turn to speak and use the coupons to turn plans into small acts of service.",
+    "description": "Set a ten-minute family meeting. Give everyone a turn to speak and use the coupons to turn plans into small acts of service.\n\n6 family meetings, a roster and service coupons. 8 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p24-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p24-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p24-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p24-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p24-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p24-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p24-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Le Carême à la maison",
+  "shortDescription": "Installez un conseil de famille de dix minutes. Faites circuler la parole et répartissez les services grâce aux coupons à découper.",
+  "description": "Installez un conseil de famille de dix minutes. Faites circuler la parole et répartissez les services grâce aux coupons à découper.\n\n6 conseils de famille, tableau des rôles et coupons de service. 8 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p25",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 6.99,
+  "prices": {
+   "fr": 6.99,
+   "en": 6.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "learning-guides",
+  "productType": "study-guide",
+  "productGroup": "Learning & Guides",
+  "category": "Learning & Guides",
+  "translations": {
+   "fr": {
+    "title": "Du désert à la lumière",
+    "shortDescription": "Suivez un thème par semaine avant de passer à huit moments de la Passion et de Pâques. Chaque rencontre laisse un espace pour écrire.",
+    "description": "Suivez un thème par semaine avant de passer à huit moments de la Passion et de Pâques. Chaque rencontre laisse un espace pour écrire.\n\nParcours de 6 semaines et 8 rencontres de la Semaine sainte. 14 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Prévoyez votre propre Bible.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "From the Desert to the Light",
+    "shortDescription": "Follow one theme each week before moving to eight moments from Palm Sunday through Easter. Write your own responses as you go.",
+    "description": "Follow one theme each week before moving to eight moments from Palm Sunday through Easter. Write your own responses as you go.\n\n6 weekly gatherings and 8 Holy Week reflections. 14 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. Bring your own Bible.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p25-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p25-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p25-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p25-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p25-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p25-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p25-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Du désert à la lumière",
+  "shortDescription": "Suivez un thème par semaine avant de passer à huit moments de la Passion et de Pâques. Chaque rencontre laisse un espace pour écrire.",
+  "description": "Suivez un thème par semaine avant de passer à huit moments de la Passion et de Pâques. Chaque rencontre laisse un espace pour écrire.\n\nParcours de 6 semaines et 8 rencontres de la Semaine sainte. 14 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Prévoyez votre propre Bible.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p26",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 3.99,
+  "prices": {
+   "fr": 3.99,
+   "en": 3.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "templates-documents",
+  "productType": "worksheets",
+  "productGroup": "Templates & Documents",
+  "category": "Templates & Documents",
+  "translations": {
+   "fr": {
+    "title": "Vitraux du chemin de croix",
+    "shortDescription": "Alternez les couleurs autour de chaque scène pour créer un effet de vitrail sur papier. Les dessins centraux sont communs au cahier des 14 stations.",
+    "description": "Alternez les couleurs autour de chaque scène pour créer un effet de vitrail sur papier. Les dessins centraux sont communs au cahier des 14 stations.\n\n14 compositions à colorier dans des cadres géométriques. 14 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Stations of the Cross Stained Glass",
+    "shortDescription": "Alternate colors around the scenes for a stained-glass effect on paper. The central drawings also appear in the Stations coloring book.",
+    "description": "Alternate colors around the scenes for a stained-glass effect on paper. The central drawings also appear in the Stations coloring book.\n\n14 coloring designs with geometric window borders. 14 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p26-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p26-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p26-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p26-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p26-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p26-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p26-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Vitraux du chemin de croix",
+  "shortDescription": "Alternez les couleurs autour de chaque scène pour créer un effet de vitrail sur papier. Les dessins centraux sont communs au cahier des 14 stations.",
+  "description": "Alternez les couleurs autour de chaque scène pour créer un effet de vitrail sur papier. Les dessins centraux sont communs au cahier des 14 stations.\n\n14 compositions à colorier dans des cadres géométriques. 14 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p27",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 4.99,
+  "prices": {
+   "fr": 4.99,
+   "en": 4.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "kits-bundles",
+  "productType": "toolkits",
+  "productGroup": "Kits & Bundles",
+  "category": "Kits & Bundles",
+  "translations": {
+   "fr": {
+    "title": "Le théâtre de la Semaine sainte",
+    "shortDescription": "Repliez les socles des douze pièces. Une personne lit les huit scènes tandis qu’une autre anime les personnages et les décors sur une table.",
+    "description": "Repliez les socles des douze pièces. Une personne lit les huit scènes tandis qu’une autre anime les personnages et les décors sur une table.\n\nFigurines à poser, décors et 8 scènes à jouer. 3 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Holy Week Tabletop Theater",
+    "shortDescription": "Fold the bases of twelve pieces. One reader tells the eight scenes as a partner moves the figures and scenery across the table.",
+    "description": "Fold the bases of twelve pieces. One reader tells the eight scenes as a partner moves the figures and scenery across the table.\n\nStanding figures, scenery and 8 scenes to perform. 3 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p27-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p27-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p27-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p27-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p27-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p27-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p27-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Le théâtre de la Semaine sainte",
+  "shortDescription": "Repliez les socles des douze pièces. Une personne lit les huit scènes tandis qu’une autre anime les personnages et les décors sur une table.",
+  "description": "Repliez les socles des douze pièces. Une personne lit les huit scènes tandis qu’une autre anime les personnages et les décors sur une table.\n\nFigurines à poser, décors et 8 scènes à jouer. 3 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p28",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 3.49,
+  "prices": {
+   "fr": 3.49,
+   "en": 3.49
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "templates-documents",
+  "productType": "cards",
+  "productGroup": "Templates & Documents",
+  "category": "Templates & Documents",
+  "translations": {
+   "fr": {
+    "title": "À table pendant le Carême",
+    "shortDescription": "Choisissez une carte au dîner et laissez chacun répondre ou passer son tour. Les six thèmes vont du silence à l’espérance.",
+    "description": "Choisissez une carte au dîner et laissez chacun répondre ou passer son tour. Les six thèmes vont du silence à l’espérance.\n\n24 cartes de discussion pour le repas. 3 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Lent Dinner Conversations",
+    "shortDescription": "Pick one dinner card and let each person answer or pass. Six themes lead from quiet reflection to hope.",
+    "description": "Pick one dinner card and let each person answer or pass. Six themes lead from quiet reflection to hope.\n\n24 conversation starters for mealtime. 3 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p28-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p28-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p28-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p28-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p28-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p28-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p28-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "À table pendant le Carême",
+  "shortDescription": "Choisissez une carte au dîner et laissez chacun répondre ou passer son tour. Les six thèmes vont du silence à l’espérance.",
+  "description": "Choisissez une carte au dîner et laissez chacun répondre ou passer son tour. Les six thèmes vont du silence à l’espérance.\n\n24 cartes de discussion pour le repas. 3 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p29",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 2.99,
+  "prices": {
+   "fr": 2.99,
+   "en": 2.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "templates-documents",
+  "productType": "worksheets",
+  "productGroup": "Templates & Documents",
+  "category": "Templates & Documents",
+  "translations": {
+   "fr": {
+    "title": "Les trois piliers du Carême",
+    "shortDescription": "Réservez un mur pour les trois affiches. Utilisez ensuite la dernière page pour choisir quand et comment vivre chaque pilier.",
+    "description": "Réservez un mur pour les trois affiches. Utilisez ensuite la dernière page pour choisir quand et comment vivre chaque pilier.\n\n3 affiches illustrées et une fiche de mise en pratique. 4 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Three Pillars of Lent Posters",
+    "shortDescription": "Display the three posters together. Use the final worksheet to decide when and how to practice each pillar.",
+    "description": "Display the three posters together. Use the final worksheet to decide when and how to practice each pillar.\n\n3 illustrated posters and an application sheet. 4 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p29-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p29-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p29-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p29-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p29-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p29-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p29-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Les trois piliers du Carême",
+  "shortDescription": "Réservez un mur pour les trois affiches. Utilisez ensuite la dernière page pour choisir quand et comment vivre chaque pilier.",
+  "description": "Réservez un mur pour les trois affiches. Utilisez ensuite la dernière page pour choisir quand et comment vivre chaque pilier.\n\n3 affiches illustrées et une fiche de mise en pratique. 4 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-p30",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 8.99,
+  "prices": {
+   "fr": 8.99,
+   "en": 8.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF",
+   "HTML"
+  ],
+  "isFree": false,
+  "productFamily": "templates-documents",
+  "productType": "templates",
+  "productGroup": "Templates & Documents",
+  "category": "Templates & Documents",
+  "translations": {
+   "fr": {
+    "title": "Annonces de Carême pour paroisses",
+    "shortDescription": "Personnalisez le titre, le lieu et l’heure dans le fichier HTML hors ligne. Exportez en PNG carré, vertical, A4 ou Letter. Les PDF sont des versions à remplir à la main.",
+    "description": "Personnalisez le titre, le lieu et l’heure dans le fichier HTML hors ligne. Exportez en PNG carré, vertical, A4 ou Letter. Les PDF sont des versions à remplir à la main.\n\n6 modèles modifiables pour affiches et réseaux sociaux. 6 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Éditeur HTML inclus pour les annonces uniquement. Navigateur moderne avec JavaScript requis. Exportez avant de fermer.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers. Les annonces exportées peuvent être diffusées pour une paroisse.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Parish Lent Announcement Templates",
+    "shortDescription": "Edit the title, venue and time in the offline HTML file. Export square, portrait, A4 or Letter PNGs. The PDFs are for handwriting.",
+    "description": "Edit the title, venue and time in the offline HTML file. Export square, portrait, A4 or Letter PNGs. The PDFs are for handwriting.\n\n6 editable announcements for print and social media. 6 pages per size in each language.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. An HTML editor is included for announcements only. Requires a modern browser with JavaScript. Export before closing.\n\nFor one household or group. No resale or file sharing. Finished notices may be shared for one parish.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-p30-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-p30-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-p30-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-p30-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-p30-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-p30-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-p30-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Annonces de Carême pour paroisses",
+  "shortDescription": "Personnalisez le titre, le lieu et l’heure dans le fichier HTML hors ligne. Exportez en PNG carré, vertical, A4 ou Letter. Les PDF sont des versions à remplir à la main.",
+  "description": "Personnalisez le titre, le lieu et l’heure dans le fichier HTML hors ligne. Exportez en PNG carré, vertical, A4 ou Letter. Les PDF sont des versions à remplir à la main.\n\n6 modèles modifiables pour affiches et réseaux sociaux. 6 pages par format et par langue.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Éditeur HTML inclus pour les annonces uniquement. Navigateur moderne avec JavaScript requis. Exportez avant de fermer.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers. Les annonces exportées peuvent être diffusées pour une paroisse.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-b01",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 7.99,
+  "prices": {
+   "fr": 7.99,
+   "en": 7.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "kits-bundles",
+  "productType": "complete-kit",
+  "productGroup": "Kits & Bundles",
+  "category": "Kits & Bundles",
+  "translations": {
+   "fr": {
+    "title": "Les petits pas du Carême",
+    "shortDescription": "Commencez par un dessin avec votre enfant avant de passer aux gestes de partage. Les découpages et la lecture sont réservés à l’adulte.",
+    "description": "Commencez par un dessin avec votre enfant avant de passer aux gestes de partage. Les découpages et la lecture sont réservés à l’adulte.\n\nPremier parcours accompagné pour les 3 à 6 ans. 20 pages par format et par langue.\n\nContenu du coffret\n• Mon premier Carême • 3 à 6 ans\n• Mon chemin vers Pâques à colorier\n• 40 gestes de bienveillance\n• La chaîne des 40 jours\n• Les trois piliers du Carême\nDes motifs, lectures, questions ou gestes peuvent revenir dans plusieurs supports.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Little Lent",
+    "shortDescription": "Start with a drawing together, then introduce small acts of kindness. A grown-up handles reading and cutting.",
+    "description": "Start with a drawing together, then introduce small acts of kindness. A grown-up handles reading and cutting.\n\nGuided first steps for ages 3–6. 20 pages per size in each language.\n\nIncluded resources\n• My First Lent • Ages 3–6\n• Color My Way to Easter\n• 40 Lenten Acts of Kindness\n• 40-Day Lent Paper Chain\n• Three Pillars of Lent Posters\nArtwork, readings, questions or actions may recur across activities.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-b01-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-b01-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-b01-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-b01-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-b01-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-b01-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-b01-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Les petits pas du Carême",
+  "shortDescription": "Commencez par un dessin avec votre enfant avant de passer aux gestes de partage. Les découpages et la lecture sont réservés à l’adulte.",
+  "description": "Commencez par un dessin avec votre enfant avant de passer aux gestes de partage. Les découpages et la lecture sont réservés à l’adulte.\n\nPremier parcours accompagné pour les 3 à 6 ans. 20 pages par format et par langue.\n\nContenu du coffret\n• Mon premier Carême • 3 à 6 ans\n• Mon chemin vers Pâques à colorier\n• 40 gestes de bienveillance\n• La chaîne des 40 jours\n• Les trois piliers du Carême\nDes motifs, lectures, questions ou gestes peuvent revenir dans plusieurs supports.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-b02",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 13.99,
+  "prices": {
+   "fr": 13.99,
+   "en": 13.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "kits-bundles",
+  "productType": "complete-kit",
+  "productGroup": "Kits & Bundles",
+  "category": "Kits & Bundles",
+  "translations": {
+   "fr": {
+    "title": "Le Carême des enfants",
+    "shortDescription": "Alternez activités calmes, bricolages et jeux collectifs. Réservez les énigmes aux 9 ans et plus.",
+    "description": "Alternez activités calmes, bricolages et jeux collectifs. Réservez les énigmes aux 9 ans et plus.\n\nActivités et jeux pour les enfants lecteurs. 75 pages par format et par langue.\n\nContenu du coffret\n• Mon chemin vers Pâques à colorier\n• Les 14 stations à colorier\n• 40 gestes de bienveillance\n• L’atelier du Carême • 6 à 12 ans\n• La roue de la Semaine sainte\n• La chaîne des 40 jours\n• Bingo des symboles du Carême\n• 50 questions sur le Carême\n• Le code du jardin • Jeu d’évasion\n• Ma tirelire du partage\nDes motifs, lectures, questions ou gestes peuvent revenir dans plusieurs supports.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni. Attache parisienne pour la roue.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Lent for Kids",
+    "shortDescription": "Rotate quiet activities, paper crafts and group games. Save the escape puzzles for ages nine and up.",
+    "description": "Rotate quiet activities, paper crafts and group games. Save the escape puzzles for ages nine and up.\n\nActivities and games for independent readers. 75 pages per size in each language.\n\nIncluded resources\n• Color My Way to Easter\n• Stations of the Cross Coloring Pages\n• 40 Lenten Acts of Kindness\n• Lent Activity Pack • Ages 6–12\n• Holy Week Story Wheel\n• 40-Day Lent Paper Chain\n• Lent Picture Bingo\n• 50 Lent Trivia Questions\n• The Garden Code • Escape Game\n• My Giving Box\nArtwork, readings, questions or actions may recur across activities.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. A grown-up should handle cutting. Supplies not included. A brass fastener is needed for the wheel.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-b02-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-b02-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-b02-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-b02-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-b02-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-b02-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-b02-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Le Carême des enfants",
+  "shortDescription": "Alternez activités calmes, bricolages et jeux collectifs. Réservez les énigmes aux 9 ans et plus.",
+  "description": "Alternez activités calmes, bricolages et jeux collectifs. Réservez les énigmes aux 9 ans et plus.\n\nActivités et jeux pour les enfants lecteurs. 75 pages par format et par langue.\n\nContenu du coffret\n• Mon chemin vers Pâques à colorier\n• Les 14 stations à colorier\n• 40 gestes de bienveillance\n• L’atelier du Carême • 6 à 12 ans\n• La roue de la Semaine sainte\n• La chaîne des 40 jours\n• Bingo des symboles du Carême\n• 50 questions sur le Carême\n• Le code du jardin • Jeu d’évasion\n• Ma tirelire du partage\nDes motifs, lectures, questions ou gestes peuvent revenir dans plusieurs supports.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Découpage par un adulte. Matériel non fourni. Attache parisienne pour la roue.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-b04",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 13.99,
+  "prices": {
+   "fr": 13.99,
+   "en": 13.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF"
+  ],
+  "isFree": false,
+  "productFamily": "kits-bundles",
+  "productType": "complete-kit",
+  "productGroup": "Kits & Bundles",
+  "category": "Kits & Bundles",
+  "translations": {
+   "fr": {
+    "title": "40 jours de foi",
+    "shortDescription": "Associez lecture, écriture et pauses hors ligne. Le plan de lecture reprend les références du journal sous forme de liste compacte.",
+    "description": "Associez lecture, écriture et pauses hors ligne. Le plan de lecture reprend les références du journal sous forme de liste compacte.\n\nLecture, prière et habitudes quotidiennes. 60 pages par format et par langue.\n\nContenu du coffret\n• Le chemin de croix en 14 cartes\n• Prier, jeûner, partager\n• 40 matins de prière\n• 40 lectures vers Pâques\n• 40 pauses loin des réseaux\nDes motifs, lectures, questions ou gestes peuvent revenir dans plusieurs supports.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Prévoyez votre propre Bible. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "40 Days of Faith",
+    "shortDescription": "Combine reading, journaling and offline breaks. The checklist gathers the journal’s references in a compact format.",
+    "description": "Combine reading, journaling and offline breaks. The checklist gathers the journal’s references in a compact format.\n\nBible reading, prayer and daily habits. 60 pages per size in each language.\n\nIncluded resources\n• 14 Stations of the Cross Cards\n• Pray, Fast, Give\n• 40 Mornings of Prayer\n• 40 Bible Readings for Lent\n• 40 Social Media Breaks for Lent\nArtwork, readings, questions or actions may recur across activities.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. Bring your own Bible. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-b04-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-b04-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-b04-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-b04-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-b04-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-b04-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-b04-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "40 jours de foi",
+  "shortDescription": "Associez lecture, écriture et pauses hors ligne. Le plan de lecture reprend les références du journal sous forme de liste compacte.",
+  "description": "Associez lecture, écriture et pauses hors ligne. Le plan de lecture reprend les références du journal sous forme de liste compacte.\n\nLecture, prière et habitudes quotidiennes. 60 pages par format et par langue.\n\nContenu du coffret\n• Le chemin de croix en 14 cartes\n• Prier, jeûner, partager\n• 40 matins de prière\n• 40 lectures vers Pâques\n• 40 pauses loin des réseaux\nDes motifs, lectures, questions ou gestes peuvent revenir dans plusieurs supports.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Prévoyez votre propre Bible. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+ },
+ {
+  "id": "cdb-careme-2027-b07",
+  "status": "published",
+  "language": [
+   "fr",
+   "en"
+  ],
+  "price": 10.99,
+  "prices": {
+   "fr": 10.99,
+   "en": 10.99
+  },
+  "currency": "EUR",
+  "formats": [
+   "ZIP",
+   "PDF",
+   "HTML"
+  ],
+  "isFree": false,
+  "productFamily": "kits-bundles",
+  "productType": "complete-kit",
+  "productGroup": "Kits & Bundles",
+  "category": "Kits & Bundles",
+  "translations": {
+   "fr": {
+    "title": "Communication paroissiale",
+    "shortDescription": "Préparez les invitations aux offices et imprimez les affiches ainsi que la séance des Cendres. Les annonces utilisent un éditeur HTML local.",
+    "description": "Préparez les invitations aux offices et imprimez les affiches ainsi que la séance des Cendres. Les annonces utilisent un éditeur HTML local.\n\nAnnonces personnalisables, affiches et atelier de lancement. 13 pages par format et par langue.\n\nContenu du coffret\n• Annonces de Carême pour paroisses\n• Les trois piliers du Carême\n• L’atelier du mercredi des Cendres\nDes motifs, lectures, questions ou gestes peuvent revenir dans plusieurs supports.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Éditeur HTML inclus pour les annonces uniquement. Navigateur moderne avec JavaScript requis. Exportez avant de fermer. Prévoyez votre propre Bible. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers. Les annonces exportées peuvent être diffusées pour une paroisse.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
+   },
+   "en": {
+    "title": "Church Communication Kit",
+    "shortDescription": "Prepare service invitations and print the posters and Ash Wednesday lesson. The announcement editor runs in a local browser.",
+    "description": "Prepare service invitations and print the posters and Ash Wednesday lesson. The announcement editor runs in a local browser.\n\nEditable event notices, posters and kickoff lesson. 13 pages per size in each language.\n\nIncluded resources\n• Parish Lent Announcement Templates\n• Three Pillars of Lent Posters\n• Ash Wednesday Lesson Kit\nArtwork, readings, questions or actions may recur across activities.\n\nFrench and English included. Download both ZIP files or choose your language. Unzip each file to access the instructions and two PDFs with the same content in A4 and US Letter. Print one size at 100% in a PDF reader. No physical item will be shipped. An HTML editor is included for announcements only. Requires a modern browser with JavaScript. Export before closing. Bring your own Bible. A grown-up should handle cutting. Supplies not included.\n\nFor one household or group. No resale or file sharing. Finished notices may be shared for one parish.\n\nCreated by CDB Projects with AI assistance for writing and illustrations."
+   }
+  },
+  "covers": {
+   "fr": "/assets/images/editions/cdb-careme-2027-b07-FR.jpg",
+   "en": "/assets/images/editions/cdb-careme-2027-b07-EN.jpg"
+  },
+  "cover": "/assets/images/editions/cdb-careme-2027-b07-FR.jpg",
+  "gallery": {
+   "fr": [
+    "/assets/images/editions/cdb-careme-2027-b07-FR.jpg",
+    "/assets/images/editions/cdb-careme-2027-b07-FR-extrait.jpg"
+   ],
+   "en": [
+    "/assets/images/editions/cdb-careme-2027-b07-EN.jpg",
+    "/assets/images/editions/cdb-careme-2027-b07-EN-extrait.jpg"
+   ]
+  },
+  "checkoutProvider": "stripe",
+  "title": "Communication paroissiale",
+  "shortDescription": "Préparez les invitations aux offices et imprimez les affiches ainsi que la séance des Cendres. Les annonces utilisent un éditeur HTML local.",
+  "description": "Préparez les invitations aux offices et imprimez les affiches ainsi que la séance des Cendres. Les annonces utilisent un éditeur HTML local.\n\nAnnonces personnalisables, affiches et atelier de lancement. 13 pages par format et par langue.\n\nContenu du coffret\n• Annonces de Carême pour paroisses\n• Les trois piliers du Carême\n• L’atelier du mercredi des Cendres\nDes motifs, lectures, questions ou gestes peuvent revenir dans plusieurs supports.\n\nFrançais et anglais inclus. Téléchargez les deux archives ZIP ou choisissez votre langue. Décompressez chaque archive pour accéder à la notice et aux deux PDF identiques en A4 et US Letter. Imprimez un seul format à 100 % avec un lecteur PDF. Aucun article physique envoyé. Éditeur HTML inclus pour les annonces uniquement. Navigateur moderne avec JavaScript requis. Exportez avant de fermer. Prévoyez votre propre Bible. Découpage par un adulte. Matériel non fourni.\n\nPour un foyer ou un seul groupe. Pas de revente ni de redistribution des fichiers. Les annonces exportées peuvent être diffusées pour une paroisse.\n\nCréation CDB Projects avec assistance de l’intelligence artificielle pour les textes et les illustrations."
  }
 ]
