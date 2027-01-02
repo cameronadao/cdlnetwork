@@ -125,5 +125,389 @@
       "taxBehavior": "inclusive",
       "taxCode": "txcd_10503000"
     }
+  },
+  "cdb-careme-2027-p01": {
+    "productId": "prod_VvI2BuOEeCwF2z",
+    "priceId": "price_1UtRS2E2U8puF4rUFRxJNi8g",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2QeyiaVYIAR",
+      "priceId": "price_1UtRS7E2U8puF4rUsx9uPGIP",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p02": {
+    "productId": "prod_VvBz2CjXiqrBTm",
+    "priceId": "price_1UtLbqE2U8puF4rUFfNF6Kv2",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvBzspRhSa8B3J",
+      "priceId": "price_1UtLbyE2U8puF4rUQpt8zet2",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p03": {
+    "productId": "prod_VvI2jmnfyW8G4t",
+    "priceId": "price_1UtRS2E2U8puF4rUy0DMMj5b",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2uAncxgy1xo",
+      "priceId": "price_1UtRS9E2U8puF4rUMA1cqhtW",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p04": {
+    "productId": "prod_VvI2NbEso9iUuV",
+    "priceId": "price_1UtRSDE2U8puF4rUJHjarUp1",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2yXpZ95zsn5",
+      "priceId": "price_1UtRSJE2U8puF4rUBfvgL7ol",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p05": {
+    "productId": "prod_VvI2mxAl0qMulg",
+    "priceId": "price_1UtRS3E2U8puF4rUir5uAAM4",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2PXQxIAvoOZ",
+      "priceId": "price_1UtRS8E2U8puF4rUdqqecnfF",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p06": {
+    "productId": "prod_VvI2x9tVmfALgu",
+    "priceId": "price_1UtRSEE2U8puF4rULNGKwCgU",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2o4v1PTYkTQ",
+      "priceId": "price_1UtRSIE2U8puF4rU7ndmZ3Lh",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p07": {
+    "productId": "prod_VvI2eZQEDmrO4l",
+    "priceId": "price_1UtRSOE2U8puF4rUrUgvycDi",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI22bYgEhmOFI",
+      "priceId": "price_1UtRSSE2U8puF4rUFna7qMwS",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p08": {
+    "productId": "prod_VvI2IAvwb6roTN",
+    "priceId": "price_1UtRSBE2U8puF4rUKzznzvjn",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2UDoas0FcmQ",
+      "priceId": "price_1UtRSHE2U8puF4rUoFbkR4OQ",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p09": {
+    "productId": "prod_VvI2WW0D3IOBzh",
+    "priceId": "price_1UtRSNE2U8puF4rUcTDGrwlX",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2JJb7IcT47C",
+      "priceId": "price_1UtRSUE2U8puF4rUq6ggGvKC",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p10": {
+    "productId": "prod_VvC0Gr4xjX2oAO",
+    "priceId": "price_1UtLc1E2U8puF4rUFtjUdv58",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvC0Pv8xE1nSQ5",
+      "priceId": "price_1UtLc3E2U8puF4rUbnU70k0O",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p11": {
+    "productId": "prod_VvI22WIwXAEyfP",
+    "priceId": "price_1UtRSME2U8puF4rUp6liSeHz",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2O4KTChTsSI",
+      "priceId": "price_1UtRSRE2U8puF4rU4x6bzKNC",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p13": {
+    "productId": "prod_VvC0CLstJ2r364",
+    "priceId": "price_1UtLc6E2U8puF4rUvJwpg2ws",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvC09Ej5rOpFQX",
+      "priceId": "price_1UtLc9E2U8puF4rUNueeLn5Z",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p14": {
+    "productId": "prod_VvI28hycaeqYJP",
+    "priceId": "price_1UtRSXE2U8puF4rURGCbR52C",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2YUvUJmWGro",
+      "priceId": "price_1UtRSdE2U8puF4rUarudxlj4",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p15": {
+    "productId": "prod_VvC54SYvgbZIkl",
+    "priceId": "price_1UtLheE2U8puF4rU4ZbESeaI",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvC5ZjZqRhrqi1",
+      "priceId": "price_1UtLhhE2U8puF4rUksfgdkoj",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p16": {
+    "productId": "prod_VvI2RcT96Nsbdz",
+    "priceId": "price_1UtRSaE2U8puF4rUNe99WQyl",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2j1Sdsv1QvA",
+      "priceId": "price_1UtRSeE2U8puF4rUSn9k4iko",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p17": {
+    "productId": "prod_VvI2Hn2gyVo37a",
+    "priceId": "price_1UtRSjE2U8puF4rUL9D2LWEv",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2OOftBC3Dvt",
+      "priceId": "price_1UtRSnE2U8puF4rUhkMI1HPI",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p19": {
+    "productId": "prod_VvC6mMTx8AqUT2",
+    "priceId": "price_1UtLi4E2U8puF4rUNwy2vcSZ",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvC60Q7HQhHI7u",
+      "priceId": "price_1UtLi7E2U8puF4rUPAl9qI7g",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p20": {
+    "productId": "prod_VvI2ZS7bjYlBzf",
+    "priceId": "price_1UtRSkE2U8puF4rUPjHTx3J7",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2UTGpmY4Lig",
+      "priceId": "price_1UtRSoE2U8puF4rUDT8dduzO",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p21": {
+    "productId": "prod_VvC645nFvYJl4l",
+    "priceId": "price_1UtLiHE2U8puF4rUFB2kVObw",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvC6NU0kCRw0iP",
+      "priceId": "price_1UtLiKE2U8puF4rUbMGzYmKl",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p22": {
+    "productId": "prod_VvC6TznxQHPRTH",
+    "priceId": "price_1UtLiTE2U8puF4rUN4mCekv7",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvC66bIyGFCzBz",
+      "priceId": "price_1UtLiWE2U8puF4rUfA4LgjvJ",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p23": {
+    "productId": "prod_VvI2eglhNfC99J",
+    "priceId": "price_1UtRSsE2U8puF4rU3eIdVgqo",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI3kqNLkUrt4z",
+      "priceId": "price_1UtRT0E2U8puF4rUPiAITS2A",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p24": {
+    "productId": "prod_VvI3GroAfvSmDf",
+    "priceId": "price_1UtRSuE2U8puF4rUi95HShmz",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI3E3bYwIm4fs",
+      "priceId": "price_1UtRSxE2U8puF4rUrvff1B6T",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p25": {
+    "productId": "prod_VvI2HqTMFx1Or7",
+    "priceId": "price_1UtRSXE2U8puF4rU5vc7Pm7z",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI2NyYS2Ts29u",
+      "priceId": "price_1UtRSdE2U8puF4rUToAErGDN",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p26": {
+    "productId": "prod_VvI33FhTVTVbZ5",
+    "priceId": "price_1UtRT4E2U8puF4rU1ias6E1g",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI3ZNc0DCvFcx",
+      "priceId": "price_1UtRTAE2U8puF4rUv0gOrxhR",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p27": {
+    "productId": "prod_VvI3FO8pwGqAEi",
+    "priceId": "price_1UtRT5E2U8puF4rUUKeJDm0I",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI37rt4I8t5sd",
+      "priceId": "price_1UtRTCE2U8puF4rUXiemP5oP",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p28": {
+    "productId": "prod_VvI2W5JuuWmz4V",
+    "priceId": "price_1UtRSiE2U8puF4rUUKq64wQr",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI29lv2F4ZHba",
+      "priceId": "price_1UtRSpE2U8puF4rUqv2y3FcO",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p29": {
+    "productId": "prod_VvI3saop2G1Ppr",
+    "priceId": "price_1UtRTDE2U8puF4rUJtgfUElB",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI39qFHv74Hsk",
+      "priceId": "price_1UtRTHE2U8puF4rUIyTsQB0Y",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-p30": {
+    "productId": "prod_VvI32nI6rFwGS8",
+    "priceId": "price_1UtRTIE2U8puF4rUqfCIyO5o",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI5gsFhupJdyR",
+      "priceId": "price_1UtRUtE2U8puF4rUPk00F6UG",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-b01": {
+    "productId": "prod_VvI2iY25KBMNmI",
+    "priceId": "price_1UtRStE2U8puF4rUxc4xVCFO",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI34UP6wf4m8A",
+      "priceId": "price_1UtRSyE2U8puF4rUkaDKzhtj",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-b02": {
+    "productId": "prod_VvI5Uq02CETKXR",
+    "priceId": "price_1UtRUqE2U8puF4rUW8G5Esvp",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI5aUvnoaZoNu",
+      "priceId": "price_1UtRUuE2U8puF4rUZmoq7U8F",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-b04": {
+    "productId": "prod_VvI5kVbqLlrttw",
+    "priceId": "price_1UtRUxE2U8puF4rUpqdwTuPl",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI5cySlg6kAhd",
+      "priceId": "price_1UtRV0E2U8puF4rUNCpZjjRz",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
+  },
+  "cdb-careme-2027-b07": {
+    "productId": "prod_VvI36eyuxBuAYD",
+    "priceId": "price_1UtRT6E2U8puF4rUN2IAnDkK",
+    "taxBehavior": "inclusive",
+    "taxCode": "txcd_10503000",
+    "en": {
+      "productId": "prod_VvI361ujk4glgy",
+      "priceId": "price_1UtRTBE2U8puF4rU2ikLsQzm",
+      "taxBehavior": "inclusive",
+      "taxCode": "txcd_10503000"
+    }
   }
 }

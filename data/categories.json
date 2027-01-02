@@ -251,7 +251,46 @@
       "etsy-4555850648",
       "etsy-4554772054"
     ],
-    "subcategories": []
+    "subcategories": [
+      {
+        "id": "careme-2027",
+        "name": "Carême 2027 / Lent 2027",
+        "products": [
+          "cdb-careme-2027-p01",
+          "cdb-careme-2027-p02",
+          "cdb-careme-2027-p03",
+          "cdb-careme-2027-p04",
+          "cdb-careme-2027-p05",
+          "cdb-careme-2027-p06",
+          "cdb-careme-2027-p07",
+          "cdb-careme-2027-p08",
+          "cdb-careme-2027-p09",
+          "cdb-careme-2027-p10",
+          "cdb-careme-2027-p11",
+          "cdb-careme-2027-p13",
+          "cdb-careme-2027-p14",
+          "cdb-careme-2027-p15",
+          "cdb-careme-2027-p16",
+          "cdb-careme-2027-p17",
+          "cdb-careme-2027-p19",
+          "cdb-careme-2027-p20",
+          "cdb-careme-2027-p21",
+          "cdb-careme-2027-p22",
+          "cdb-careme-2027-p23",
+          "cdb-careme-2027-p24",
+          "cdb-careme-2027-p25",
+          "cdb-careme-2027-p26",
+          "cdb-careme-2027-p27",
+          "cdb-careme-2027-p28",
+          "cdb-careme-2027-p29",
+          "cdb-careme-2027-p30",
+          "cdb-careme-2027-b01",
+          "cdb-careme-2027-b02",
+          "cdb-careme-2027-b04",
+          "cdb-careme-2027-b07"
+        ]
+      }
+    ]
   },
   {
     "id": "relation-core",

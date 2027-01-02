@@ -18,7 +18,17 @@ export default async function createCheckoutSession(request) {
     if (!product) return jsonResponse({ error: 'This product is not available.' }, 404);
     if (product.checkoutProvider !== 'stripe') return jsonResponse({ error: 'Direct checkout is not enabled for this product.' }, 409);
     if (!getProductAssets(product.id, assets).length) return jsonResponse({ error: 'Secure product delivery is not configured.' }, 503);
-    const standard = /^cdb-sv27-(0[1-9]|10)$/.test(product.id);
+    const lent = /^cdb-careme-2027-(?:p(?:0[1-9]|[12][0-9]|30)|b0[1-8])$/.test(product.id);
+    if (lent) {
+      const delivery = getProductAssets(product.id, assets);
+      const ref = product.id.slice(-3).toUpperCase();
+      if (delivery.length !== 2 || !['FR','EN'].every(lang =>
+        delivery.some(file => file.name === ref + '-' + lang + '.zip' &&
+          file.path === product.id.toUpperCase() + '/v2/' + file.name))) {
+        return jsonResponse({ error: 'Bilingual delivery is incomplete.' }, 503);
+      }
+    }
+    const standard = lent || /^cdb-sv27-(0[1-9]|10)$/.test(product.id);
     const entry = stripeProducts?.[product.id];
     const stripeProduct = standard && locale === 'en' ? { ...entry, priceId: null, productId: null, ...entry?.en } : entry;
     if (!stripeProduct?.priceId || !/^price_[A-Za-z0-9]+$/.test(stripeProduct.priceId) || !stripeProduct.taxCode || stripeProduct.taxBehavior !== 'inclusive') {
